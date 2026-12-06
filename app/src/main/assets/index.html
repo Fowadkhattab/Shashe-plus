@@ -1,35 +1,193 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07110d"><title>Shashe Plus</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110d"><title>شاشة بلس</title>
 <style>
-:root{color-scheme:dark;--bg:#07110d;--panel:#10251b;--green:#176b42;--muted:#a9b8af}
+:root{color-scheme:dark;--bg:#07110d;--panel:#10251b;--green:#176b42;--line:#28563c;--muted:#a9b8af;--gold:#d8b56b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 5vw;background:linear-gradient(100deg,#07110d,#123d29);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{font-size:clamp(25px,4vw,40px);font-weight:800;color:#7be0a4}.tag{color:var(--muted)}
-nav{display:flex;gap:10px;flex-wrap:wrap;padding:16px 5vw;border-bottom:1px solid #244333}
-button,input{font:inherit}button{background:#173d2b;color:white;border:1px solid #326849;border-radius:10px;padding:12px 18px;cursor:pointer}
-button:focus,input:focus{outline:3px solid #7be0a4;outline-offset:3px}
-main{padding:20px 5vw 60px}.section{margin:24px 0}.section h2{border-right:4px solid #42b878;padding-right:12px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.tile{min-height:110px;background:linear-gradient(145deg,#173b2a,#0d1d15);border:1px solid #28563c;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.small{color:var(--muted);font-size:13px}.notice{background:#192d22;border:1px solid #416b50;border-radius:12px;padding:14px;color:#d6e7dc}
-input{background:#0d1b13;border:1px solid #386247;color:white;padding:12px;border-radius:10px;min-width:220px}
-.hidden{display:none!important}.lock{border-color:#9c7940;background:#302718}
-@media(min-width:900px){main{max-width:1600px;margin:auto}.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
-</style></head><body>
-<header><div><div class="logo">Shashe Plus</div><div class="tag">قنوات • أفلام • مسلسلات</div></div><input id="search" placeholder="ابحث عن فيلم أو مسلسل أو قناة" aria-label="بحث"></header>
-<nav><button data-target="live">القنوات المباشرة</button><button data-target="movies">الأفلام</button><button data-target="series">المسلسلات</button><button data-target="favorites">مفضلتي</button></nav>
+header{padding:20px 5vw;background:linear-gradient(110deg,#07110d,#123d29);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-size:clamp(26px,5vw,40px);font-weight:900;color:#7be0a4}.tag{color:var(--muted);margin-top:5px}
+input,select,button{font:inherit}input,select{background:#0d1b13;border:1px solid #386247;color:#fff;padding:12px;border-radius:10px;min-width:0}
+button{background:#173d2b;color:#fff;border:1px solid #326849;border-radius:10px;padding:11px 16px;cursor:pointer}
+button:focus,input:focus,select:focus{outline:3px solid #7be0a4;outline-offset:2px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 5vw;border-bottom:1px solid #244333;position:sticky;top:0;background:#07110df2;z-index:5}
+nav button.active{background:#24794c;border-color:#70c995}
+main{padding:18px 5vw 60px;max-width:1600px;margin:auto}.section{margin:24px 0}.section h2{border-right:4px solid #42b878;padding-right:12px;font-size:21px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#173b2a,#0d1d15);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#17271e;display:block}
+.cardbody{padding:10px}.card h3{font-size:15px;line-height:1.45;margin:0 0 7px}.meta{font-size:12px;color:var(--muted);line-height:1.6;min-height:34px}
+.actions{display:flex;gap:7px;margin-top:10px}.actions button{flex:1;padding:9px 5px;font-size:13px}.fav{max-width:44px;color:#ffd98b}
+.notice{background:#192d22;border:1px solid #416b50;border-radius:12px;padding:14px;color:#d6e7dc;line-height:1.7}
+.status{color:var(--muted);padding:12px 2px;min-height:42px}.error{color:#ffb5a8}.hidden{display:none!important}
+.pill{display:inline-block;background:#213d2d;border:1px solid #3d7050;border-radius:20px;padding:3px 8px;font-size:11px;color:#c9e8d3}
+.modal{position:fixed;inset:0;background:#000e;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.modalbox{width:min(900px,100%);background:#0b1710;border:1px solid #39694a;border-radius:16px;padding:14px}
+.modalhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.modal video{width:100%;max-height:70vh;background:#000;border-radius:10px}
+footer{padding:25px 5vw;border-top:1px solid #244333;color:var(--muted);font-size:12px;line-height:1.8}
+a{color:#8edbad}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">شاشة بلس</div><div class="tag">قنوات • أفلام • مسلسلات</div></div><span class="pill">مكتبة مفتوحة المصدر</span></header>
+<nav id="tabs">
+<button class="active" data-type="movies">الأفلام</button>
+<button data-type="series">الأعمال التلفزيونية</button>
+<button data-type="favorites">مفضلتي</button>
+<button data-type="live">القنوات المباشرة</button>
+</nav>
 <main>
-<section class="section" id="live"><h2>القنوات التلفزيونية المباشرة</h2><div class="tiles"><div class="tile"><b>القنوات العربية</b><span class="small">مصادر الناشرين الرسمية بعد التحقق</span></div><div class="tile"><b>القنوات العالمية</b><span class="small">مصادر الناشرين الرسمية</span></div><div class="tile"><b>وثائقي وتعليمي</b><span class="small">قنوات مجانية عند توفر البث</span></div></div></section>
-<section class="section"><h2>أضيفت حديثاً • الأفلام</h2><div class="tiles"><div class="tile"><b>مكتبة الأفلام المفتوحة</b><span class="small">تُضاف الأعمال بعد التحقق من الترخيص</span></div></div></section>
-<section class="section"><h2>أضيفت حديثاً • المسلسلات</h2><div class="tiles"><div class="tile"><b>مكتبة المسلسلات</b><span class="small">مصادر رسمية مجانية عند توفرها</span></div></div></section>
-<section class="section" id="series"><h2>قسم المسلسلات</h2><p class="notice">تصنيفات حسب البلد والنوع والسنة، مع إضافة الحلقات من مصادر مصرح بها.</p></section>
-<section class="section" id="movies"><h2>قسم الأفلام</h2><p class="notice">أفلام مجانية مرخصة أو ضمن الملكية العامة، مع إظهار المصدر والترخيص.</p></section>
-<section class="section" id="favorites"><h2>مفضلتي</h2><p class="small">واجهة أولية؛ التخزين المحلي سيُضاف لاحقاً.</p></section>
-<section class="section"><button class="lock" id="adultToggle">قسم المحتوى الناضج 🔒</button><div id="adultPanel" class="notice hidden"><p>قسم منفصل ومخفي افتراضياً. لا يتضمن مواد إباحية صريحة.</p><p class="small">حماية PIN حقيقية لم تُنفّذ بعد؛ هذه واجهة تجريبية فقط.</p></div></section>
+<section class="section" id="home">
+<h2 id="heading">مكتبة الأفلام</h2>
+<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button><button id="refreshBtn">تحديث المكتبة</button></div>
+<div class="notice" id="intro">نعرض الأعمال التي تتوفر لها بيانات ترخيص مفتوح وملف فيديو قابل للتشغيل. قد تختلف النتائج حسب المحتوى المتاح في الأرشيف.</div>
+<div class="status" id="status" aria-live="polite">جارٍ الاتصال بمكتبة Internet Archive…</div>
+<div class="grid" id="results"></div>
+</section>
+<section class="section hidden" id="liveSection">
+<h2>القنوات المباشرة</h2>
+<div class="notice">قسم القنوات جاهز ضمن الواجهة، لكن لم نضف روابط بث عشوائية. ستظهر القناة هنا فقط بعد التحقق من أن رابطها صادر عن الناشر الرسمي ويسمح بإعادة العرض داخل التطبيق.</div>
+</section>
+<section class="section hidden" id="favoritesSection"><h2>مفضلتي</h2><div class="grid" id="favorites"></div><div class="status" id="favStatus"></div></section>
+<section class="section"><h2>مصادر المكتبة</h2><p class="notice">بيانات وفيديوهات الأعمال المعروضة تأتي من Internet Archive، ويظهر رابط الترخيص وصفحة المصدر مع كل عمل. لا نعرض الأعمال التي لا نستطيع التحقق من ترخيصها أو لا تحتوي ملف فيديو مناسباً.</p></section>
 </main>
+<div class="modal hidden" id="playerModal" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
+<div class="modalbox"><div class="modalhead"><strong id="playerTitle">مشغل شاشة بلس</strong><button id="closePlayer">إغلاق ✕</button></div><video id="video" controls playsinline preload="metadata"></video><p class="meta" id="playerCredit"></p></div>
+</div>
+<footer>
+<div>شاشة بلس — مكتبة مشاهدة للأعمال المتاحة قانونياً</div>
+<div>مصادر بيانات الأعمال والوسائط: Internet Archive. حقوق كل عمل تبقى لأصحابها أو وفق الترخيص المعروض في صفحة المصدر.</div>
+<div>لا يمثل عرض بيانات العمل أو صورته تصريحاً مستقلاً بحقوق بثه؛ لذلك لا نعرض إلا الأعمال التي يحمل سجلها ترخيصاً مفتوحاً واضحاً.</div>
+</footer>
 <script>
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.target)?.scrollIntoView({behavior:'smooth'})));
-document.getElementById('adultToggle').addEventListener('click',()=>document.getElementById('adultPanel').classList.toggle('hidden'));
-document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hidden',!!q&&!t.innerText.toLowerCase().includes(q)))});
-</script></body></html>
+(function(){
+'use strict';
+var API='https://archive.org/advancedsearch.php';
+var activeType='movies';
+var cache={movies:[],series:[]};
+var favorites=readFavorites();
+var $=function(id){return document.getElementById(id);};
+function readFavorites(){try{return JSON.parse(localStorage.getItem('shashe_favorites')||'[]');}catch(e){return [];}}
+function saveFavorites(){try{localStorage.setItem('shashe_favorites',JSON.stringify(favorites));}catch(e){}}
+function cleanText(v){if(Array.isArray(v))return v.join('، ');return v==null?'':String(v);}
+function allowedLicense(md){
+ var url=cleanText(md.licenseurl).toLowerCase();
+ var rights=cleanText(md.rights).toLowerCase();
+ if(url.indexOf('creativecommons.org/publicdomain/')>=0||url.indexOf('creativecommons.org/licenses/by/')>=0||url.indexOf('creativecommons.org/licenses/by-sa/')>=0||url.indexOf('creativecommons.org/zero/')>=0)return true;
+ if(rights.indexOf('public domain')>=0||rights.indexOf('public-domain')>=0||rights.indexOf('creative commons attribution')>=0||rights.indexOf('creative commons zero')>=0)return true;
+ return false;
+}
+function chooseVideo(files){
+ var list=files||[];
+ var candidates=list.filter(function(f){var n=cleanText(f.name).toLowerCase();return /\.mp4$/.test(n)&&!n.includes('_thumb')&&Number(f.size||0)>100000;});
+ candidates.sort(function(a,b){return Number(b.size||0)-Number(a.size||0);});
+ return candidates.length?candidates[0]:null;
+}
+function makeSearchQuery(type,term){
+ var q='mediatype:movies AND collection:opensource_movies';
+ if(type==='series')q+=' AND subject:television';
+ if(term){var safe=term.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
+ return q;
+}
+async function fetchPage(type,term){
+ var params=new URLSearchParams();
+ params.set('q',makeSearchQuery(type,term));
+ params.append('fl[]','identifier');params.append('fl[]','title');params.append('fl[]','year');params.append('fl[]','creator');
+ params.set('rows','18');params.set('page','1');params.set('output','json');params.set('sort[]','downloads desc');
+ var res=await fetch(API+'?'+params.toString(),{headers:{'Accept':'application/json'}});
+ if(!res.ok)throw new Error('تعذر الاتصال بمكتبة الأرشيف ('+res.status+')');
+ var data=await res.json();
+ return data.response&&data.response.docs?data.response.docs:[];
+}
+async function getVerifiedItem(doc){
+ try{
+  var res=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier),{headers:{'Accept':'application/json'}});
+  if(!res.ok)return null;
+  var record=await res.json(),md=record.metadata||{};
+  if(!allowedLicense(md))return null;
+  var video=chooseVideo(record.files);
+  if(!video)return null;
+  return {id:doc.identifier,title:cleanText(md.title)||cleanText(doc.title)||doc.identifier,year:cleanText(md.year||doc.year),creator:cleanText(md.creator||doc.creator),description:cleanText(md.description),license:cleanText(md.licenseurl)||cleanText(md.rights),source:'https://archive.org/details/'+encodeURIComponent(doc.identifier),video:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+video.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier)};
+ }catch(e){return null;}
+}
+function setStatus(message,isError){$('status').textContent=message;$('status').className='status'+(isError?' error':'');}
+function card(item){
+ var el=document.createElement('article');el.className='card';
+ var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='ملصق '+item.title;img.src=item.poster;img.onerror=function(){this.style.visibility='hidden';};
+ var body=document.createElement('div');body.className='cardbody';
+ var h=document.createElement('h3');h.textContent=item.title;
+ var meta=document.createElement('div');meta.className='meta';meta.textContent=[item.year,item.creator].filter(Boolean).join(' • ')||'عمل مرخص مفتوحاً';
+ var acts=document.createElement('div');acts.className='actions';
+ var play=document.createElement('button');play.textContent='▶ تشغيل';play.addEventListener('click',function(){openPlayer(item);});
+ var fav=document.createElement('button');fav.className='fav';fav.textContent=favorites.indexOf(item.id)>=0?'★':'☆';fav.setAttribute('aria-label','إضافة للمفضلة');fav.addEventListener('click',function(){toggleFavorite(item);});
+ var source=document.createElement('button');source.textContent='المصدر';source.addEventListener('click',function(){openSource(item.source);});
+ acts.append(play,fav,source);body.append(h,meta,acts);el.append(img,body);return el;
+}
+function openSource(url){var w=window.open(url,'_blank');if(!w)setStatus('تعذر فتح صفحة المصدر من داخل التطبيق. افتحها من المتصفح لاحقاً.',true);}
+function render(items,target){
+ var root=$(target);root.innerHTML='';
+ if(!items.length){var p=document.createElement('p');p.className='notice';p.textContent='لا توجد نتائج مطابقة تم التحقق من ترخيصها وملف تشغيلها حالياً. جرّب تحديث المكتبة أو البحث باسم آخر.';root.appendChild(p);return;}
+ items.forEach(function(item){root.appendChild(card(item));});
+}
+async function loadLibrary(type,term){
+ activeType=type;
+ $('heading').textContent=type==='series'?'الأعمال التلفزيونية المفتوحة':'مكتبة الأفلام المفتوحة';
+ $('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('home').classList.remove('hidden');
+ $('intro').textContent=type==='series'?'نبحث عن أعمال تلفزيونية ضمن الأرشيف المفتوح، ولا نعرض إلا ما يحمل ترخيصاً واضحاً وملف فيديو.':'نبحث في مجموعة الأفلام المفتوحة، ونتحقق من الترخيص ووجود ملف MP4 قبل إظهار أي نتيجة.';
+ $('results').innerHTML='';setStatus('جارٍ البحث والتحقق من الترخيص وملفات الفيديو…');
+ try{
+  var docs=await fetchPage(type,term||'');
+  var checked=await Promise.all(docs.slice(0,14).map(getVerifiedItem));
+  cache[type]=checked.filter(Boolean);
+  render(cache[type],'results');
+  setStatus('اكتمل الفحص: '+cache[type].length+' عمل متاح بعد التحقق من الترخيص وملف الفيديو من أصل '+docs.length+' نتيجة بحث.');
+ }catch(e){setStatus(e.message||'حدث خطأ أثناء تحميل المكتبة.',true);}
+}
+function toggleFavorite(item){
+ var idx=favorites.indexOf(item.id);
+ if(idx>=0)favorites.splice(idx,1);else favorites.push(item.id);
+ saveFavorites();
+ if(activeType==='favorites')renderFavorites();
+ else render(cache[activeType]||[],'results');
+}
+async function renderFavorites(){
+ $('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.remove('hidden');
+ $('favorites').innerHTML='';$('favStatus').textContent='جارٍ استرجاع العناصر المحفوظة…';
+ var ids=favorites.slice(),items=[];
+ for(var i=0;i<ids.length;i++){
+  var res=await fetch('https://archive.org/metadata/'+encodeURIComponent(ids[i]));
+  if(!res.ok)continue;
+  var rec=await res.json(),md=rec.metadata||{},vf=chooseVideo(rec.files);
+  if(!allowedLicense(md)||!vf)continue;
+  items.push({id:ids[i],title:cleanText(md.title)||ids[i],year:cleanText(md.year),creator:cleanText(md.creator),license:cleanText(md.licenseurl)||cleanText(md.rights),source:'https://archive.org/details/'+encodeURIComponent(ids[i]),video:'https://archive.org/download/'+encodeURIComponent(ids[i])+'/'+vf.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(ids[i])});
+ }
+ render(items,'favorites');$('favStatus').textContent=items.length+' عنصر محفوظ ومتاح.';
+}
+function openPlayer(item){
+ $('playerTitle').textContent=item.title;
+ $('playerCredit').textContent='المصدر: Internet Archive • الترخيص: '+item.license+' • صفحة العمل: '+item.source;
+ var v=$('video');v.pause();v.removeAttribute('src');v.load();v.src=item.video;v.load();
+ $('playerModal').classList.remove('hidden');
+ var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
+}
+function closePlayer(){var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
+$('closePlayer').addEventListener('click',closePlayer);
+$('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
+document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+ var t=b.dataset.type;activeType=t;
+ if(t==='live'){$('home').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('liveSection').classList.remove('hidden');}
+ else if(t==='favorites')renderFavorites();
+ else loadLibrary(t,'');
+ });});
+function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='series'?'series':'movies',q);}
+$('searchBtn').addEventListener('click',doSearch);
+$('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+$('refreshBtn').addEventListener('click',function(){loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());});
+loadLibrary('movies','');
+})();
+</script>
+</body></html>
