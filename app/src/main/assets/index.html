@@ -241,7 +241,7 @@ function isExcludedContent(md){
 }
 function isSeriesRecord(md){
  var tags=(valuesText(md.subject)+' '+valuesText(md.collection)+' '+valuesText(md.type)).toLowerCase();
- return /television|tv series|tv show|web series|serial|episodes/.test(tags);
+ return /television|classic_tv|classic tv|tv series|tv show|web series|serial|episodes/.test(tags);
 }
 function chooseVideo(files){
  var list=files||[];
