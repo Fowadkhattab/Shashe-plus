@@ -58,17 +58,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 }
 .card:focus-within{border-color:#a5f3c1;box-shadow:0 0 0 3px #176b4288}
 
+/* Family-style compact shell with a single side navigation */
+body{min-height:100vh}
+.topbar{height:76px;padding:12px 24px 12px 28px;background:linear-gradient(100deg,#07110d,#123d29);display:flex;align-items:center;justify-content:flex-start;gap:16px;position:sticky;top:0;z-index:8}
+.topbar .brand{display:flex;align-items:center;gap:12px}
+.topbar .logo{font-size:27px}
+.topbar .tag{margin:0;font-size:13px}
+.menu-toggle{font-size:23px;padding:8px 13px;min-width:46px}
+.side-menu{position:fixed;z-index:12;right:0;top:0;bottom:0;width:250px;padding:22px 14px;background:#0b1a11;border-left:1px solid #28563c;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.side-brand{padding:4px 12px 18px;border-bottom:1px solid #244333}
+.side-brand .logo{font-size:28px}
+.side-group{display:grid;gap:6px}
+.side-label{font-size:11px;color:#8da99a;padding:0 12px 5px}
+.side-link{width:100%;text-align:right;display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;padding:12px 14px;border-radius:10px;font-size:15px}
+.side-link.active,.side-link:hover{background:#1b5134;border-color:#397a53;color:#fff}
+.side-link span{flex:1}
+.side-footer{margin-top:auto;border-top:1px solid #244333;padding:15px 12px;color:#b8c9bf;line-height:1.8}
+.drawer-shade{display:none}
+main{margin-right:250px;padding:20px 3vw 60px;max-width:none}
+footer{margin-right:250px}
+.section{margin:20px 0}
+#latestMovies,#latestSeries{margin-top:14px}
+@media(max-width:800px){
+ .topbar{height:64px;padding:8px 12px}
+ .topbar .pill{margin-right:auto}
+ .side-menu{transform:translateX(105%);transition:transform .22s ease;width:min(290px,84vw);box-shadow:-12px 0 35px #0008}
+ .side-menu.open{transform:translateX(0)}
+ .drawer-shade.open{display:block;position:fixed;inset:0;background:#0009;z-index:11}
+ main{margin:0;padding:14px 14px 48px}
+ footer{margin:0}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+ .section h2{font-size:19px}
+}
+@media(min-width:801px){.menu-toggle{display:none}.side-menu{transform:none}}
 </style>
 </head>
 <body>
-<header><div><div class="logo">شاشة بلس</div><div class="tag">قنوات • أفلام • مسلسلات</div></div><span class="pill">مكتبة ومشغّل IPTV</span><div class="iptv-actions"><button id="openIptv">إعداد وتشغيل IPTV</button><button id="openAdult" class="danger">قسم +18 🔒</button></div></header>
-<nav id="tabs">
-<button class="active" data-type="movies">الأفلام</button>
-<button data-type="series">الأعمال التلفزيونية</button>
-<button data-type="favorites">مفضلتي</button>
-<button data-type="live">القنوات المباشرة</button>
-<button data-type="netflix">نتفلكس المجاني</button>
-</nav>
+<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مشغّل ومكتبة</span></header>
+<div id="drawerShade" class="drawer-shade"></div>
+<aside id="sideMenu" class="side-menu" aria-label="القائمة الرئيسية">
+  <div class="side-brand"><div class="logo">شاشة بلس</div><div class="tag">القائمة الرئيسية</div></div>
+  <div class="side-group">
+    <div class="side-label">المكتبة</div>
+    <button class="side-link active" data-type="movies">⌂ <span>الرئيسية والأفلام</span></button>
+    <button class="side-link" data-type="series">▣ <span>المسلسلات</span></button>
+    <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
+  </div>
+  <div class="side-group">
+    <div class="side-label">المشاهدة</div>
+    <button class="side-link" data-type="live">◉ <span>القنوات المباشرة</span></button>
+    <button class="side-link" data-type="netflix">▶ <span>نتفلكس المجاني</span></button>
+    <button class="side-link" data-action="iptv">▤ <span>إعداد IPTV</span></button>
+  </div>
+  <div class="side-group">
+    <div class="side-label">الخصوصية</div>
+    <button class="side-link" data-action="adult">🔒 <span>قسم +18</span></button>
+  </div>
+  <div class="side-footer">شاشة بلس<br><small>اختر قسماً للبدء</small></div>
+</aside>
 <main>
 <section class="section" id="latestMovies">
 <h2>أحدث 5 أفلام</h2><div class="grid" id="latestMoviesGrid"></div><div class="status" id="latestMoviesStatus">جارٍ تحميل أحدث الأفلام…</div>
@@ -88,7 +135,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 <div class="notice">قسم القنوات جاهز ضمن الواجهة، لكن لم نضف روابط بث عشوائية. ستظهر القناة هنا فقط بعد التحقق من أن رابطها صادر عن الناشر الرسمي ويسمح بإعادة العرض داخل التطبيق.</div>
 </section>
 <section class="section hidden" id="favoritesSection"><h2>مفضلتي</h2><div class="grid" id="favorites"></div><div class="status" id="favStatus"></div></section>
-<section class="section"><h2>مصادر المكتبة</h2><p class="notice">بيانات وفيديوهات الأعمال المعروضة تأتي من Internet Archive، ويظهر رابط الترخيص وصفحة المصدر مع كل عمل. لا نعرض الأعمال التي لا نستطيع التحقق من ترخيصها أو لا تحتوي ملف فيديو مناسباً.</p></section>
+<section class="section" id="sourceSection"><h2>مصادر المكتبة</h2><p class="notice">بيانات وفيديوهات الأعمال المعروضة تأتي من Internet Archive، ويظهر رابط الترخيص وصفحة المصدر مع كل عمل. لا نعرض الأعمال التي لا نستطيع التحقق من ترخيصها أو لا تحتوي ملف فيديو مناسباً.</p></section>
 
 
 <section class="section hidden" id="netflixSection">
@@ -334,15 +381,19 @@ function openPlayer(item){
 function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
 $('closePlayer').addEventListener('click',closePlayer);
 $('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
-document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
- document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
- var t=b.dataset.type;activeType=t;
- ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','iptvSection','adultSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+function closeDrawer(){$('sideMenu').classList.remove('open');$('drawerShade').classList.remove('open');}
+$('menuToggle').addEventListener('click',function(){$('sideMenu').classList.toggle('open');$('drawerShade').classList.toggle('open');});
+$('drawerShade').addEventListener('click',closeDrawer);
+document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
+ var t=b.dataset.type;activeType=t;closeDrawer();
+ ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','iptvSection','adultSection','sourceSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
  if(t==='live'){$('liveSection').classList.remove('hidden');}
  else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
- else {if(t==='movies'){$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');}$('home').classList.remove('hidden');loadLibrary(t,'');}
+ else {if(t==='movies'){$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');$('sourceSection').classList.remove('hidden');}$('home').classList.remove('hidden');loadLibrary(t,'');}
  });});
+document.querySelectorAll('#sideMenu [data-action]').forEach(function(b){b.addEventListener('click',function(){closeDrawer();if(b.dataset.action==='iptv')showIptv();if(b.dataset.action==='adult')showAdult();});});
 
 /* IPTV playlist player. User supplies a playlist/provider; no channels are bundled. */
 var iptvItems=[],iptvKind='live',adultUnlocked=false,xtreamSession=null;
@@ -403,8 +454,8 @@ async function loadXtreamEpisodes(series){
  }catch(e){setIptvStatus('تعذر تحميل حلقات المسلسل: '+(e.message||'خطأ اتصال'),true);}
 }
 
-function showIptv(){['home','liveSection','favoritesSection','latestMovies','latestSeries','adultSection'].forEach(function(id){$(id).classList.add('hidden');});$('iptvSection').classList.remove('hidden');}
-function showAdult(){['home','liveSection','favoritesSection','latestMovies','latestSeries','iptvSection'].forEach(function(id){$(id).classList.add('hidden');});$('adultSection').classList.remove('hidden');var has=!!localStorage.getItem('shashe_adult_pin');$('pinSetup').classList.toggle('hidden',has);$('pinUnlock').classList.toggle('hidden',!has);$('adultContent').classList.add('hidden');$('adultStatus').textContent='';adultUnlocked=false;}
+function showIptv(){['home','liveSection','favoritesSection','latestMovies','latestSeries','adultSection','netflixSection','sourceSection'].forEach(function(id){$(id).classList.add('hidden');});$('iptvSection').classList.remove('hidden');}
+function showAdult(){['home','liveSection','favoritesSection','latestMovies','latestSeries','iptvSection','netflixSection','sourceSection'].forEach(function(id){$(id).classList.add('hidden');});$('adultSection').classList.remove('hidden');var has=!!localStorage.getItem('shashe_adult_pin');$('pinSetup').classList.toggle('hidden',has);$('pinUnlock').classList.toggle('hidden',!has);$('adultContent').classList.add('hidden');$('adultStatus').textContent='';adultUnlocked=false;}
 $('openIptv').addEventListener('click',showIptv);
 $('openAdult').addEventListener('click',showAdult);
 $('m3uFile').addEventListener('change',async function(){var f=this.files&&this.files[0];if(!f)return;try{var txt=await f.text();iptvItems=parseM3U(txt);setIptvStatus('تمت قراءة '+iptvItems.length+' عنصراً من الملف.');renderIptv('live');}catch(e){setIptvStatus('تعذرت قراءة الملف.',true);}});
