@@ -75,3 +75,5 @@ jobs:
           name: shashe-plus-signed-release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+# Trigger a fresh build after release-signing secrets were configured.
