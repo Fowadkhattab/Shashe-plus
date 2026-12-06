@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d"><title>Shashe Plus</title>
+<style>
+:root{color-scheme:dark;--bg:#07110d;--panel:#10251b;--green:#176b42;--muted:#a9b8af}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 5vw;background:linear-gradient(100deg,#07110d,#123d29);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-size:clamp(25px,4vw,40px);font-weight:800;color:#7be0a4}.tag{color:var(--muted)}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:16px 5vw;border-bottom:1px solid #244333}
+button,input{font:inherit}button{background:#173d2b;color:white;border:1px solid #326849;border-radius:10px;padding:12px 18px;cursor:pointer}
+button:focus,input:focus{outline:3px solid #7be0a4;outline-offset:3px}
+main{padding:20px 5vw 60px}.section{margin:24px 0}.section h2{border-right:4px solid #42b878;padding-right:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tile{min-height:110px;background:linear-gradient(145deg,#173b2a,#0d1d15);border:1px solid #28563c;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.small{color:var(--muted);font-size:13px}.notice{background:#192d22;border:1px solid #416b50;border-radius:12px;padding:14px;color:#d6e7dc}
+input{background:#0d1b13;border:1px solid #386247;color:white;padding:12px;border-radius:10px;min-width:220px}
+.hidden{display:none!important}.lock{border-color:#9c7940;background:#302718}
+@media(min-width:900px){main{max-width:1600px;margin:auto}.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style></head><body>
+<header><div><div class="logo">Shashe Plus</div><div class="tag">قنوات • أفلام • مسلسلات</div></div><input id="search" placeholder="ابحث عن فيلم أو مسلسل أو قناة" aria-label="بحث"></header>
+<nav><button data-target="live">القنوات المباشرة</button><button data-target="movies">الأفلام</button><button data-target="series">المسلسلات</button><button data-target="favorites">مفضلتي</button></nav>
+<main>
+<section class="section" id="live"><h2>القنوات التلفزيونية المباشرة</h2><div class="tiles"><div class="tile"><b>القنوات العربية</b><span class="small">مصادر الناشرين الرسمية بعد التحقق</span></div><div class="tile"><b>القنوات العالمية</b><span class="small">مصادر الناشرين الرسمية</span></div><div class="tile"><b>وثائقي وتعليمي</b><span class="small">قنوات مجانية عند توفر البث</span></div></div></section>
+<section class="section"><h2>أضيفت حديثاً • الأفلام</h2><div class="tiles"><div class="tile"><b>مكتبة الأفلام المفتوحة</b><span class="small">تُضاف الأعمال بعد التحقق من الترخيص</span></div></div></section>
+<section class="section"><h2>أضيفت حديثاً • المسلسلات</h2><div class="tiles"><div class="tile"><b>مكتبة المسلسلات</b><span class="small">مصادر رسمية مجانية عند توفرها</span></div></div></section>
+<section class="section" id="series"><h2>قسم المسلسلات</h2><p class="notice">تصنيفات حسب البلد والنوع والسنة، مع إضافة الحلقات من مصادر مصرح بها.</p></section>
+<section class="section" id="movies"><h2>قسم الأفلام</h2><p class="notice">أفلام مجانية مرخصة أو ضمن الملكية العامة، مع إظهار المصدر والترخيص.</p></section>
+<section class="section" id="favorites"><h2>مفضلتي</h2><p class="small">واجهة أولية؛ التخزين المحلي سيُضاف لاحقاً.</p></section>
+<section class="section"><button class="lock" id="adultToggle">قسم المحتوى الناضج 🔒</button><div id="adultPanel" class="notice hidden"><p>قسم منفصل ومخفي افتراضياً. لا يتضمن مواد إباحية صريحة.</p><p class="small">حماية PIN حقيقية لم تُنفّذ بعد؛ هذه واجهة تجريبية فقط.</p></div></section>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.target)?.scrollIntoView({behavior:'smooth'})));
+document.getElementById('adultToggle').addEventListener('click',()=>document.getElementById('adultPanel').classList.toggle('hidden'));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hidden',!!q&&!t.innerText.toLowerCase().includes(q)))});
+</script></body></html>
