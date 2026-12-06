@@ -66,7 +66,7 @@ jobs:
           fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/shashe-release.jks"
           echo "signed=true" >> "$GITHUB_OUTPUT"
-          ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/shashe-release.jks" gradle assembleRelease
+          ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/shashe-release.jks" gradle assembleRelease bundleRelease
 
       - name: Upload signed release APK
         if: steps.release.outputs.signed == 'true'
@@ -77,3 +77,11 @@ jobs:
           if-no-files-found: error
 
 # Trigger a fresh build after release-signing secrets were configured.
+
+      - name: Upload signed release AAB
+        if: steps.release.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: shashe-plus-signed-release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
