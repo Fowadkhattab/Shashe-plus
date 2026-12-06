@@ -125,7 +125,7 @@ function setStatus(message,isError){$('status').textContent=message;$('status').
 async function loadWikidataLatest(kind){
  var isMovie=kind==='movie';
  var type=isMovie?'wd:Q11424':'wd:Q5398426';
- var dateProp='wdt:P577'; // تاريخ النشر/العرض الأول للأفلام والمسلسلات
+ var dateProp=isMovie?'wdt:P577':'wdt:P580'; // تاريخ نشر الفيلم، وبداية عرض المسلسل
  var query='SELECT ?item ?itemLabel ?date ?poster ?imdb WHERE { ?item wdt:P31/wdt:P279* '+type+'; '+dateProp+' ?date. FILTER(YEAR(?date)>=2024 && ?date<=NOW()) OPTIONAL{?item wdt:P18 ?poster.} OPTIONAL{?item wdt:P345 ?imdb.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". } } ORDER BY DESC(?date) LIMIT 5';
  var endpoints=['https://query-next.wikidata.org/sparql','https://query.wikidata.org/sparql'];
  var data=null,lastError=null;
