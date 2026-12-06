@@ -121,6 +121,7 @@ a{color:#8edbad}
 <div>مصادر بيانات الأعمال والوسائط: Internet Archive. حقوق كل عمل تبقى لأصحابها أو وفق الترخيص المعروض في صفحة المصدر.</div>
 <div>لا يمثل عرض بيانات العمل أو صورته تصريحاً مستقلاً بحقوق بثه؛ لذلك لا نعرض إلا الأعمال التي يحمل سجلها ترخيصاً مفتوحاً واضحاً.</div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 (function(){
 'use strict';
@@ -289,7 +290,7 @@ function openPlayer(item){
  $('playerModal').classList.remove('hidden');
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
 }
-function closePlayer(){var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
+function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
 $('closePlayer').addEventListener('click',closePlayer);
 $('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
 document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
@@ -301,7 +302,7 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener
  });});
 
 /* IPTV playlist player. User supplies a playlist/provider; no channels are bundled. */
-var iptvItems=[],iptvKind='live',adultUnlocked=false;
+var iptvItems=[],iptvKind='live',adultUnlocked=false,xtreamSession=null;
 function setIptvStatus(t,err){var e=$('iptvStatus');e.textContent=t;e.className='status'+(err?' error':'');}
 function isAdultEntry(text){return /(^|[^a-z0-9])(18\+|xxx|adult|adults|porn|porno|erotic|sex)([^a-z0-9]|$)|إباحي|اباحي|للكبار|للبالغين/.test(String(text||'').toLowerCase());}
 function classifyEntry(group,name,type){var x=(String(group||'')+' '+String(name||'')).toLowerCase();if(isAdultEntry(x))return 'adult';if(type)return type;if(/movie|vod|film|سينما|أفلام|افلام/.test(x))return 'movie';if(/series|serial|مسلسل|مسلسلات/.test(x))return 'series';return 'live';}
@@ -331,12 +332,34 @@ function renderIptv(kind,target){
  });
 }
 function playIptv(item){
+ if(item.kind==='series'){loadXtreamEpisodes(item);return;}
  $('playerTitle').textContent=item.name;
  $('playerCredit').textContent='بث من القائمة التي أضفتها. توفر التشغيل يعتمد على مزوّد البث وصيغة الرابط.';
- var v=$('video');v.pause();v.removeAttribute('src');v.load();
- v.src=item.url;v.onerror=function(){$('playerCredit').textContent='تعذر تشغيل البث. قد يكون الرابط منتهي الصلاحية أو يتطلب مصادقة أو صيغة غير مدعومة.';};
+ var v=$('video');v.pause();if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}v.removeAttribute('src');v.load();
+ if(/\.m3u8(?:$|[?#])/i.test(item.url)&&window.Hls&&Hls.isSupported()){window.shasheHls=new Hls();window.shasheHls.loadSource(item.url);window.shasheHls.attachMedia(v);}
+ else {v.src=item.url;}
+ v.onerror=function(){$('playerCredit').textContent='تعذر تشغيل البث. قد يكون الرابط منتهياً أو يتطلب مصادقة أو صيغة غير مدعومة.';};
  $('playerModal').classList.remove('hidden');var p=v.play();if(p&&p.catch)p.catch(function(){});
 }
+
+async function loadXtreamEpisodes(series){
+ if(!xtreamSession){setIptvStatus('أعد الاتصال بمزوّد Xtream لعرض الحلقات.',true);return;}
+ try{
+  setIptvStatus('جارٍ تحميل مواسم وحلقات: '+series.name);
+  var url=xtreamSession.base+'&action=get_series_info&series_id='+encodeURIComponent(series.series_id);
+  var r=await fetch(url);if(!r.ok)throw new Error('تعذر جلب الحلقات');var data=await r.json(),episodes=data.episodes||{},items=[];
+  Object.keys(episodes).forEach(function(season){
+   (episodes[season]||[]).forEach(function(ep){
+    var ext=String(ep.container_extension||'mp4').replace(/[^a-z0-9]/gi,'');
+    items.push({name:'الموسم '+season+' • الحلقة '+(ep.episode_num||'')+' — '+(ep.title||series.name),kind:'series_episode',logo:ep.info&&ep.info.movie_image||series.logo||'',url:xtreamSession.server+'/series/'+encodeURIComponent(xtreamSession.user)+'/'+encodeURIComponent(xtreamSession.pass)+'/'+ep.id+'.'+ext});
+   });
+  });
+  iptvItems=iptvItems.filter(function(x){return x.kind!=='series_episode';}).concat(items);
+  setIptvStatus('تم تحميل '+items.length+' حلقة من '+series.name);
+  renderIptv('series_episode');
+ }catch(e){setIptvStatus('تعذر تحميل حلقات المسلسل: '+(e.message||'خطأ اتصال'),true);}
+}
+
 function showIptv(){['home','liveSection','favoritesSection','latestMovies','latestSeries','adultSection'].forEach(function(id){$(id).classList.add('hidden');});$('iptvSection').classList.remove('hidden');}
 function showAdult(){['home','liveSection','favoritesSection','latestMovies','latestSeries','iptvSection'].forEach(function(id){$(id).classList.add('hidden');});$('adultSection').classList.remove('hidden');var has=!!localStorage.getItem('shashe_adult_pin');$('pinSetup').classList.toggle('hidden',has);$('pinUnlock').classList.toggle('hidden',!has);$('adultContent').classList.add('hidden');$('adultStatus').textContent='';adultUnlocked=false;}
 $('openIptv').addEventListener('click',showIptv);
@@ -352,7 +375,7 @@ $('connectXtream').addEventListener('click',async function(){
  if(!server||!user||!pass){setIptvStatus('أدخل رابط السيرفر واسم المستخدم وكلمة المرور.',true);return;}
  try{
   setIptvStatus('جارٍ الاتصال بمزوّد Xtream…');
-  var base=server+'/player_api.php?username='+encodeURIComponent(user)+'&password='+encodeURIComponent(pass);
+  var base=server+'/player_api.php?username='+encodeURIComponent(user)+'&password='+encodeURIComponent(pass);xtreamSession={server:server,user:user,pass:pass,base:base};
   var auth=await fetch(base);if(!auth.ok)throw new Error('تعذر الاتصال');var info=await auth.json();
   if(!info.user_info||info.user_info.auth!==1)throw new Error('بيانات الدخول غير صحيحة أو الاشتراك غير فعال');
   var requests=await Promise.all([
@@ -361,7 +384,7 @@ $('connectXtream').addEventListener('click',async function(){
    fetch(base+'&action=get_series').then(r=>r.json())
   ]);
   iptvItems=[];
-  (requests[0]||[]).forEach(x=>iptvItems.push({name:x.name||'قناة',logo:x.stream_icon||'',kind:classifyEntry(x.category_name,x.name,'live'),url:server+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+x.stream_id+'.ts'}));
+  (requests[0]||[]).forEach(x=>iptvItems.push({name:x.name||'قناة',logo:x.stream_icon||'',kind:classifyEntry(x.category_name,x.name,'live'),url:server+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+x.stream_id+'.m3u8'}));
   (requests[1]||[]).forEach(x=>iptvItems.push({name:x.name||'فيلم',logo:x.stream_icon||'',kind:classifyEntry(x.category_name,x.name,'movie'),url:server+'/movie/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+x.stream_id+'.mp4'}));
   (requests[2]||[]).forEach(x=>iptvItems.push({name:x.name||'مسلسل',logo:x.cover||'',kind:classifyEntry(x.category_name,x.name,'series'),url:''}));
   setIptvStatus('تم الاتصال. القنوات: '+requests[0].length+' • الأفلام: '+requests[1].length+' • المسلسلات: '+requests[2].length+'. فتح حلقات المسلسلات يحتاج اختيار الموسم والحلقة، وسيضاف لاحقاً.');
