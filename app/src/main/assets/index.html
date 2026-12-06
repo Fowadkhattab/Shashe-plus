@@ -40,6 +40,12 @@ a{color:#8edbad}
 <button data-type="live">القنوات المباشرة</button>
 </nav>
 <main>
+<section class="section" id="latestMovies">
+<h2>أحدث 5 أفلام</h2><div class="grid" id="latestMoviesGrid"></div><div class="status" id="latestMoviesStatus">جارٍ تحميل أحدث الأفلام…</div>
+</section>
+<section class="section" id="latestSeries">
+<h2>أحدث 5 مسلسلات</h2><div class="grid" id="latestSeriesGrid"></div><div class="status" id="latestSeriesStatus">جارٍ تحميل أحدث المسلسلات…</div>
+</section>
 <section class="section" id="home">
 <h2 id="heading">مكتبة الأفلام</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button><button id="refreshBtn">تحديث المكتبة</button></div>
@@ -113,7 +119,47 @@ async function getVerifiedItem(doc){
   return {id:doc.identifier,title:cleanText(md.title)||cleanText(doc.title)||doc.identifier,year:cleanText(md.year||doc.year),creator:cleanText(md.creator||doc.creator),description:cleanText(md.description),license:cleanText(md.licenseurl)||cleanText(md.rights),source:'https://archive.org/details/'+encodeURIComponent(doc.identifier),video:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+video.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier)};
  }catch(e){return null;}
 }
+
 function setStatus(message,isError){$('status').textContent=message;$('status').className='status'+(isError?' error':'');}
+function escapeSparql(s){return String(s).replace(/[\\\\"]/g,'\\\\function setStatus(message,isError){$('status').textContent=message;$('status').className='status'+(isError?' error':'');}');}
+async function loadWikidataLatest(kind){
+ var isMovie=kind==='movie';
+ var type=isMovie?'wd:Q11424':'wd:Q5398426';
+ var dateProp=isMovie?'wdt:P577':'wdt:P580';
+ var query='SELECT ?item ?itemLabel ?date ?poster ?imdb WHERE { ?item wdt:P31/wdt:P279* '+type+'; '+dateProp+' ?date. FILTER(YEAR(?date)>=2024 && ?date<=NOW()) OPTIONAL{?item wdt:P18 ?poster.} OPTIONAL{?item wdt:P345 ?imdb.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". } } ORDER BY DESC(?date) LIMIT 5';
+ var url='https://query.wikidata.org/sparql?query='+encodeURIComponent(query)+'&format=json';
+ var response=await fetch(url,{headers:{'Accept':'application/sparql-results+json'}});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ var data=await response.json();
+ return (data.results&&data.results.bindings||[]).map(function(x){
+  return {title:x.itemLabel&&x.itemLabel.value||'بدون عنوان',date:x.date&&x.date.value||'',poster:x.poster&&x.poster.value||'',url:x.item&&x.item.value||'',imdb:x.imdb&&x.imdb.value||''};
+ });
+}
+function latestCard(item,kind){
+ var el=document.createElement('article');el.className='card';
+ var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='صورة '+item.title;
+ img.src=item.poster||'https://placehold.co/300x450/10251b/ffffff?text=No+Poster';
+ var body=document.createElement('div');body.className='cardbody';
+ var h=document.createElement('h3');h.textContent=item.title;
+ var date=document.createElement('div');date.className='meta';date.textContent=item.date?new Date(item.date).toLocaleDateString('ar'): 'تاريخ الإصدار غير متوفر';
+ var actions=document.createElement('div');actions.className='actions';
+ var source=document.createElement('button');source.textContent='تفاصيل المصدر';source.addEventListener('click',function(){window.open(item.url,'_blank','noopener');});
+ if(item.imdb){var imdb=document.createElement('button');imdb.textContent='IMDb';imdb.addEventListener('click',function(){window.open('https://www.imdb.com/title/'+encodeURIComponent(item.imdb)+'/','_blank','noopener');});actions.appendChild(imdb);}
+ actions.appendChild(source);body.append(h,date,actions);el.append(img,body);return el;
+}
+async function loadLatestCollections(){
+ var jobs=[{kind:'movie',grid:'latestMoviesGrid',status:'latestMoviesStatus',label:'أفلام'},{kind:'series',grid:'latestSeriesGrid',status:'latestSeriesStatus',label:'مسلسلات'}];
+ await Promise.all(jobs.map(async function(job){
+  try{
+   $(job.status).textContent='جارٍ جلب أحدث '+job.label+' من Wikidata…';
+   var items=await loadWikidataLatest(job.kind),root=$(job.grid);root.innerHTML='';
+   if(!items.length){$(job.status).textContent='لم تتوفر نتائج حالياً.';return;}
+   items.forEach(function(item){root.appendChild(latestCard(item,job.kind));});
+   $(job.status).textContent='تم تحميل '+items.length+' نتائج من Wikidata. قد تختلف التغطية حسب توفر بيانات الإصدار والصور.';
+  }catch(err){$(job.status).textContent='تعذر تحميل البيانات حالياً. جرّب التحديث لاحقاً.';}
+ }));
+}
+
 function card(item){
  var el=document.createElement('article');el.className='card';
  var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='ملصق '+item.title;img.src=item.poster;img.onerror=function(){this.style.visibility='hidden';};
@@ -188,6 +234,7 @@ $('searchBtn').addEventListener('click',doSearch);
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
 $('refreshBtn').addEventListener('click',function(){loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());});
 loadLibrary('movies','');
+loadLatestCollections();
 })();
 </script>
 </body></html>
