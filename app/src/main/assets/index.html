@@ -96,7 +96,7 @@ async function fetchPage(type,term){
  var params=new URLSearchParams();
  params.set('q',makeSearchQuery(type,term));
  params.append('fl[]','identifier');params.append('fl[]','title');params.append('fl[]','year');params.append('fl[]','creator');
- params.set('rows','18');params.set('page','1');params.set('output','json');params.set('sort[]','downloads desc');
+ params.set('rows','18');params.set('page','1');params.set('output','json');params.set('sort[]','-downloads');
  var res=await fetch(API+'?'+params.toString(),{headers:{'Accept':'application/json'}});
  if(!res.ok)throw new Error('تعذر الاتصال بمكتبة الأرشيف ('+res.status+')');
  var data=await res.json();
