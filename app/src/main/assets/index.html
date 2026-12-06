@@ -127,10 +127,19 @@ async function loadWikidataLatest(kind){
  var type=isMovie?'wd:Q11424':'wd:Q5398426';
  var dateProp=isMovie?'wdt:P577':'wdt:P580';
  var query='SELECT ?item ?itemLabel ?date ?poster ?imdb WHERE { ?item wdt:P31/wdt:P279* '+type+'; '+dateProp+' ?date. FILTER(YEAR(?date)>=2024 && ?date<=NOW()) OPTIONAL{?item wdt:P18 ?poster.} OPTIONAL{?item wdt:P345 ?imdb.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". } } ORDER BY DESC(?date) LIMIT 5';
- var url='https://query.wikidata.org/sparql?query='+encodeURIComponent(query)+'&format=json';
- var response=await fetch(url,{headers:{'Accept':'application/sparql-results+json'}});
- if(!response.ok)throw new Error('HTTP '+response.status);
- var data=await response.json();
+ var endpoints=['https://query-next.wikidata.org/sparql','https://query.wikidata.org/sparql'];
+ var data=null,lastError=null;
+ for(var i=0;i<endpoints.length;i++){
+  try{
+   var url=endpoints[i]+'?query='+encodeURIComponent(query)+'&format=json';
+   var response=await fetch(url,{headers:{'Accept':'application/sparql-results+json'}});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   data=await response.json();
+   if(data&&data.results&&Array.isArray(data.results.bindings))break;
+   throw new Error('صيغة استجابة غير متوقعة');
+  }catch(error){lastError=error;}
+ }
+ if(!data||!data.results||!Array.isArray(data.results.bindings))throw(lastError||new Error('تعذر الاتصال بمصدر البيانات'));
  return (data.results&&data.results.bindings||[]).map(function(x){
   return {title:x.itemLabel&&x.itemLabel.value||'بدون عنوان',date:x.date&&x.date.value||'',poster:x.poster&&x.poster.value||'',url:x.item&&x.item.value||'',imdb:x.imdb&&x.imdb.value||''};
  });
