@@ -40,6 +40,24 @@ a{color:#8edbad}
 .danger{border-color:#9b5656;background:#442323}
 
 @media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(154px,1fr))}}
+/* Large-screen / Android TV layout */
+@media(min-width:1100px){
+ header{padding:28px 4vw}
+ nav{justify-content:center;flex-wrap:wrap;padding:16px 4vw}
+ main{padding:28px 4vw 70px}
+ .section{margin:34px 0}
+ .section h2{font-size:28px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+ .card h3{font-size:17px}
+ .cardbody{padding:12px}
+ button{font-size:17px;padding:14px 20px}
+ .toolbar input{font-size:18px}
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:4px solid #a5f3c1;outline-offset:4px;box-shadow:0 0 0 7px #176b4266
+}
+.card:focus-within{border-color:#a5f3c1;box-shadow:0 0 0 3px #176b4288}
+
 </style>
 </head>
 <body>
@@ -434,6 +452,36 @@ function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='ser
 $('searchBtn').addEventListener('click',doSearch);
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
 $('refreshBtn').addEventListener('click',function(){loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());});
+
+/* Android TV / keyboard D-pad navigation between visible controls. */
+document.addEventListener('keydown',function(e){
+ var key=e.key;
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key))return;
+ var tag=(document.activeElement&&document.activeElement.tagName||'').toLowerCase();
+ if(['input','textarea','select'].includes(tag))return;
+ var nodes=Array.from(document.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled])')).filter(function(el){
+  return el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('.hidden');
+ });
+ if(!nodes.length)return;
+ var current=document.activeElement;
+ if(!current||current===document.body||!nodes.includes(current)){
+  e.preventDefault();nodes[0].focus();return;
+ }
+ var r=current.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var best=null,bestScore=Infinity;
+ nodes.forEach(function(el){
+  if(el===current)return;
+  var b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+  var dx=x-cx,dy=y-cy,primary=0,cross=0;
+  if(key==='ArrowRight'){if(dx<=2)return;primary=dx;cross=Math.abs(dy);}
+  if(key==='ArrowLeft'){if(dx>=-2)return;primary=-dx;cross=Math.abs(dy);}
+  if(key==='ArrowDown'){if(dy<=2)return;primary=dy;cross=Math.abs(dx);}
+  if(key==='ArrowUp'){if(dy>=-2)return;primary=-dy;cross=Math.abs(dx);}
+  var score=primary+cross*1.7;
+  if(score<bestScore){bestScore=score;best=el;}
+ });
+ if(best){e.preventDefault();best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});}
+});
 loadLibrary('movies','');
 loadLatestCollections();
 })();
