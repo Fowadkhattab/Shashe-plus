@@ -158,7 +158,7 @@ function latestCard(item,kind){
  var meta=document.createElement('div');meta.className='meta';meta.textContent=[item.year,item.creator].filter(Boolean).join(' • ')||'عمل مرخص ومتاح';
  var actions=document.createElement('div');actions.className='actions';
  var play=document.createElement('button');play.textContent='▶ تشغيل';play.addEventListener('click',function(){openPlayer(item);});
- var fav=document.createElement('button');fav.className='fav';fav.textContent=favorites.indexOf(item.id)>=0?'★':'☆';fav.setAttribute('aria-label','إضافة للمفضلة');fav.addEventListener('click',function(){toggleFavorite(item);});
+ var fav=document.createElement('button');fav.className='fav';fav.textContent=favorites.indexOf(item.id)>=0?'★':'☆';fav.setAttribute('aria-label','إضافة للمفضلة');fav.addEventListener('click',function(){var idx=favorites.indexOf(item.id);if(idx>=0)favorites.splice(idx,1);else favorites.push(item.id);saveFavorites();fav.textContent=idx>=0?'☆':'★';});
  actions.append(play,fav);body.append(h,meta,actions);el.append(img,body);return el;
 }
 async function loadLatestCollections(){
@@ -229,10 +229,11 @@ async function renderFavorites(){
 function openPlayer(item){
  $('playerTitle').textContent=item.title;
  $('playerCredit').textContent='المصدر: Internet Archive • الترخيص: '+item.license+' • صفحة العمل: '+item.source;
- var v=$('video');v.pause();v.removeAttribute('src');v.load();v.src=item.video;v.load();
- $('playerModal').classList.remove('hidden');
+ var v=$('video');v.pause();v.removeAttribute('src');v.load();
  v.onerror=function(){ $('playerCredit').textContent='تعذر تشغيل هذا الملف حالياً. جرّب عملاً آخر أو افتح صفحة المصدر للتحقق من توفره.'; };
  v.onloadedmetadata=function(){ $('playerCredit').textContent='تم تحميل الفيديو بنجاح • المصدر: Internet Archive • الترخيص: '+item.license; };
+ v.src=item.video;v.load();
+ $('playerModal').classList.remove('hidden');
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
 }
 function closePlayer(){var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
