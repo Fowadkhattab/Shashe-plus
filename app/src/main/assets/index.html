@@ -49,7 +49,7 @@ a{color:#8edbad}
 <section class="section" id="home">
 <h2 id="heading">مكتبة الأفلام</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button><button id="refreshBtn">تحديث المكتبة</button></div>
-<div class="notice" id="intro">نعرض الأعمال التي تتوفر لها بيانات ترخيص مفتوح وملف فيديو قابل للتشغيل. قد تختلف النتائج حسب المحتوى المتاح في الأرشيف.</div>
+<div class="notice" id="intro">نعرض فقط الأعمال ذات ترخيص مفتوح واضح وملف MP4 مناسب. أحدث خمسة أعمال هي الأحدث إضافةً إلى المكتبة بعد التحقق.</div>
 <div class="status" id="status" aria-live="polite">جارٍ الاتصال بمكتبة Internet Archive…</div>
 <div class="grid" id="results"></div>
 </section>
@@ -79,117 +79,101 @@ var $=function(id){return document.getElementById(id);};
 function readFavorites(){try{return JSON.parse(localStorage.getItem('shashe_favorites')||'[]');}catch(e){return [];}}
 function saveFavorites(){try{localStorage.setItem('shashe_favorites',JSON.stringify(favorites));}catch(e){}}
 function cleanText(v){if(Array.isArray(v))return v.join('، ');return v==null?'':String(v);}
+function valuesText(v){return Array.isArray(v)?v.join(' '):v==null?'':String(v);}
 function allowedLicense(md){
- var url=cleanText(md.licenseurl).toLowerCase();
- var rights=cleanText(md.rights).toLowerCase();
- if(url.indexOf('creativecommons.org/publicdomain/')>=0||url.indexOf('creativecommons.org/licenses/by/')>=0||url.indexOf('creativecommons.org/licenses/by-sa/')>=0||url.indexOf('creativecommons.org/zero/')>=0)return true;
- if(rights.indexOf('public domain')>=0||rights.indexOf('public-domain')>=0||rights.indexOf('creative commons attribution')>=0||rights.indexOf('creative commons zero')>=0)return true;
+ var url=valuesText(md.licenseurl).toLowerCase().trim();
+ if(!url)return false;
+ if(/creativecommons\\.org\\/(?:publicdomain|zero)\\//.test(url))return true;
+ if(/creativecommons\\.org\\/licenses\\/by\\/(?:1\\.0|2\\.[05]|3\\.0|4\\.0)\\/?(?:$|[?#])/.test(url))return true;
+ if(/creativecommons\\.org\\/licenses\\/by-sa\\/(?:1\\.0|2\\.[05]|3\\.0|4\\.0)\\/?(?:$|[?#])/.test(url))return true;
  return false;
+}
+function isExcludedContent(md){
+ var language=valuesText(md.language).toLowerCase();
+ var origin=[md.country,md.coverage,md.region,md.place,md.location].map(valuesText).join(' ').toLowerCase();
+ var subjects=valuesText(md.subject).toLowerCase();
+ if(/(^|[^a-z])(fa|fas|per|persian|farsi|ku|kur|kurdish)([^a-z]|$)|فارسی|فارسي|كردي|کردی/.test(language))return true;
+ if(/iran|iranian|إيران|ايران|إيراني|ایرانی/.test(origin))return true;
+ if(/iranian cinema|kurdish cinema|persian language|farsi language|iranian film|kurdish language|سينما إيرانية|سينما كردية|أفلام إيرانية|أفلام كردية/.test(subjects))return true;
+ return false;
+}
+function isSeriesRecord(md){
+ var tags=(valuesText(md.subject)+' '+valuesText(md.collection)+' '+valuesText(md.type)).toLowerCase();
+ return /television|tv series|tv show|web series|serial|episodes/.test(tags);
 }
 function chooseVideo(files){
  var list=files||[];
- var candidates=list.filter(function(f){var n=cleanText(f.name).toLowerCase();return /\.mp4$/.test(n)&&!n.includes('_thumb')&&Number(f.size||0)>100000;});
+ var candidates=list.filter(function(f){
+  var n=valuesText(f.name).toLowerCase(),fmt=valuesText(f.format).toLowerCase();
+  return /\\.mp4$/.test(n)&&!/(thumb|thumbnail|sample|preview|trailer|poster)/.test(n)&&Number(f.size||0)>1000000&&(!fmt||/mpeg-?4|mp4|video/.test(fmt));
+ });
  candidates.sort(function(a,b){return Number(b.size||0)-Number(a.size||0);});
  return candidates.length?candidates[0]:null;
 }
 function makeSearchQuery(type,term){
- var q='mediatype:movies AND collection:opensource_movies';
+ var q='mediatype:movies';
  if(type==='series')q+=' AND subject:television';
- if(term){var safe=term.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
+ else q+=' AND -subject:television';
+ if(term){var safe=term.replace(/[+\\-&|!(){}\\[\\]^"~*?:\\\\/]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
  return q;
 }
 async function fetchPage(type,term){
  var params=new URLSearchParams();
  params.set('q',makeSearchQuery(type,term));
- params.append('fl[]','identifier');params.append('fl[]','title');params.append('fl[]','year');params.append('fl[]','creator');
- params.set('rows','18');params.set('page','1');params.set('output','json');params.set('sort[]','-downloads');
+ ['identifier','title','year','creator','language','licenseurl','publicdate','subject','collection'].forEach(function(k){params.append('fl[]',k);});
+ params.set('rows','80');params.set('page','1');params.set('output','json');params.append('sort[]','-publicdate');
  var res=await fetch(API+'?'+params.toString(),{headers:{'Accept':'application/json'}});
  if(!res.ok)throw new Error('تعذر الاتصال بمكتبة الأرشيف ('+res.status+')');
  var data=await res.json();
  return data.response&&data.response.docs?data.response.docs:[];
 }
-async function getVerifiedItem(doc){
+async function getVerifiedItem(doc,type){
  try{
   var res=await fetch('https://archive.org/metadata/'+encodeURIComponent(doc.identifier),{headers:{'Accept':'application/json'}});
   if(!res.ok)return null;
   var record=await res.json(),md=record.metadata||{};
-  if(!allowedLicense(md))return null;
+  if(!allowedLicense(md)||isExcludedContent(md))return null;
+  if(type==='series'&&!isSeriesRecord(md))return null;
+  if(type==='movies'&&isSeriesRecord(md))return null;
   var video=chooseVideo(record.files);
   if(!video)return null;
-  return {id:doc.identifier,title:cleanText(md.title)||cleanText(doc.title)||doc.identifier,year:cleanText(md.year||doc.year),creator:cleanText(md.creator||doc.creator),description:cleanText(md.description),license:cleanText(md.licenseurl)||cleanText(md.rights),source:'https://archive.org/details/'+encodeURIComponent(doc.identifier),video:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+video.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier)};
+  return {id:doc.identifier,title:valuesText(md.title)||valuesText(doc.title)||doc.identifier,year:valuesText(md.year||doc.year),creator:valuesText(md.creator||doc.creator),description:valuesText(md.description),license:valuesText(md.licenseurl),source:'https://archive.org/details/'+encodeURIComponent(doc.identifier),video:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+video.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier),publicdate:valuesText(md.publicdate||doc.publicdate)};
  }catch(e){return null;}
 }
-
+async function verifyDocuments(docs,type,limit){
+ var found=[];
+ for(var i=0;i<docs.length&&found.length<limit;i+=5){
+  var batch=await Promise.all(docs.slice(i,i+5).map(function(doc){return getVerifiedItem(doc,type);}));
+  batch.forEach(function(item){if(item&&found.length<limit)found.push(item);});
+ }
+ return found;
+}
 function setStatus(message,isError){$('status').textContent=message;$('status').className='status'+(isError?' error':'');}
 
-async function loadWikidataLatest(kind){
- var isMovie=kind==='movie';
- var type=isMovie?'wd:Q11424':'wd:Q5398426';
- var dateProp=isMovie?'wdt:P577':'wdt:P580'; // تاريخ نشر الفيلم، وبداية عرض المسلسل
- var query='SELECT ?item ?itemLabel ?date ?poster ?imdb WHERE { ?item wdt:P31/wdt:P279* '+type+'; '+dateProp+' ?date. FILTER(YEAR(?date)>=2024 && ?date<=NOW()) OPTIONAL{?item wdt:P18 ?poster.} OPTIONAL{?item wdt:P345 ?imdb.} SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". } } ORDER BY DESC(?date) LIMIT 5';
- var endpoints=['https://query-next.wikidata.org/sparql','https://query.wikidata.org/sparql'];
- var data=null,lastError=null;
- for(var i=0;i<endpoints.length;i++){
-  try{
-   var url=endpoints[i]+'?query='+encodeURIComponent(query)+'&format=json';
-   var response=await fetch(url,{headers:{'Accept':'application/sparql-results+json'}});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   data=await response.json();
-   if(data&&data.results&&Array.isArray(data.results.bindings))break;
-   throw new Error('صيغة استجابة غير متوقعة');
-  }catch(error){lastError=error;}
- }
- if(!data||!data.results||!Array.isArray(data.results.bindings))throw(lastError||new Error('تعذر الاتصال بمصدر البيانات'));
- return (data.results&&data.results.bindings||[]).map(function(x){
-  return {title:x.itemLabel&&x.itemLabel.value||'بدون عنوان',date:x.date&&x.date.value||'',poster:x.poster&&x.poster.value||'',url:x.item&&x.item.value||'',imdb:x.imdb&&x.imdb.value||''};
- });
-}
-function normalizeTitle(s){return cleanText(s).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();}
-async function findPlayableCopy(item,kind){
- var docs=await fetchPage(kind==='movie'?'movies':'series',item.title);
- for(var i=0;i<docs.length;i++){
-  var candidate=await getVerifiedItem(docs[i]);
-  if(!candidate)continue;
-  var a=normalizeTitle(item.title),b=normalizeTitle(candidate.title);
-  if(a&&b&&(a===b||a.includes(b)||b.includes(a)))return candidate;
- }
- return null;
-}
 function latestCard(item,kind){
  var el=document.createElement('article');el.className='card';
- var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='صورة '+item.title;
- img.src=item.poster||'https://placehold.co/300x450/10251b/ffffff?text=No+Poster';
+ var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='ملصق '+item.title;img.src=item.poster;img.onerror=function(){this.style.visibility='hidden';};
  var body=document.createElement('div');body.className='cardbody';
  var h=document.createElement('h3');h.textContent=item.title;
- var date=document.createElement('div');date.className='meta';date.textContent=item.date?new Date(item.date).toLocaleDateString('ar'):'تاريخ الإصدار غير متوفر';
- var note=document.createElement('div');note.className='meta';note.textContent='بيانات العمل من Wikidata؛ نتحقق من وجود نسخة فيديو مرخصة قبل التشغيل.';
+ var meta=document.createElement('div');meta.className='meta';meta.textContent=[item.year,item.creator].filter(Boolean).join(' • ')||'عمل مرخص ومتاح';
  var actions=document.createElement('div');actions.className='actions';
- var play=document.createElement('button');play.textContent='▶ تحقق وشغّل';
- play.addEventListener('click',async function(){
-  play.disabled=true;play.textContent='جارٍ البحث عن فيديو مرخّص…';
-  try{
-   var playable=await findPlayableCopy(item,kind);
-   if(playable){openPlayer(playable);play.textContent='▶ تشغيل';}
-   else{play.textContent='لا توجد نسخة مرخّصة';note.textContent='لم نعثر على فيديو مطابق بترخيص واضح وملف قابل للتشغيل في الأرشيف المفتوح.';}
-  }catch(e){play.textContent='تعذّر التحقق';note.textContent='تعذّر الاتصال بمصدر الفيديو. حاول لاحقاً.';}
-  play.disabled=false;
- });
- var source=document.createElement('button');source.textContent='تفاصيل المصدر';source.addEventListener('click',function(){window.open(item.url,'_blank','noopener');});
- actions.append(play,source);body.append(h,date,note,actions);el.append(img,body);return el;
+ var play=document.createElement('button');play.textContent='▶ تشغيل';play.addEventListener('click',function(){openPlayer(item);});
+ var fav=document.createElement('button');fav.className='fav';fav.textContent=favorites.indexOf(item.id)>=0?'★':'☆';fav.setAttribute('aria-label','إضافة للمفضلة');fav.addEventListener('click',function(){toggleFavorite(item);});
+ actions.append(play,fav);body.append(h,meta,actions);el.append(img,body);return el;
 }
 async function loadLatestCollections(){
- var jobs=[{kind:'movie',grid:'latestMoviesGrid',status:'latestMoviesStatus',label:'أفلام'},{kind:'series',grid:'latestSeriesGrid',status:'latestSeriesStatus',label:'مسلسلات'}];
+ var jobs=[{kind:'movies',grid:'latestMoviesGrid',status:'latestMoviesStatus',label:'أفلام'},{kind:'series',grid:'latestSeriesGrid',status:'latestSeriesStatus',label:'مسلسلات'}];
  await Promise.all(jobs.map(async function(job){
   try{
-   $(job.status).textContent='جارٍ جلب أحدث '+job.label+' من Wikidata…';
-   var items=await loadWikidataLatest(job.kind),root=$(job.grid);root.innerHTML='';
-   if(!items.length){$(job.status).textContent='لم تتوفر نتائج حالياً.';return;}
+   $(job.status).textContent='جارٍ فحص أحدث الأعمال المتاحة فعلياً…';
+   var docs=await fetchPage(job.kind,'');
+   var items=await verifyDocuments(docs,job.kind,5),root=$(job.grid);root.innerHTML='';
+   if(!items.length){$(job.status).textContent='لم نعثر حالياً على خمسة أعمال مستوفية لشروط الترخيص والتشغيل.';return;}
    items.forEach(function(item){root.appendChild(latestCard(item,job.kind));});
-   $(job.status).textContent='تم تحميل '+items.length+' نتائج من Wikidata. قد تختلف التغطية حسب توفر بيانات الإصدار والصور.';
-  }catch(err){$(job.status).textContent='تعذر تحميل البيانات حالياً. جرّب التحديث لاحقاً.';}
+   $(job.status).textContent='أحدث '+items.length+' أعمال أضيفت إلى المكتبة وتتوفر لها ملفات فيديو مرخصة.';
+  }catch(err){$(job.status).textContent='تعذر تحميل الأعمال حالياً. جرّب التحديث لاحقاً.';}
  }));
 }
-
 function card(item){
  var el=document.createElement('article');el.className='card';
  var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='ملصق '+item.title;img.src=item.poster;img.onerror=function(){this.style.visibility='hidden';};
@@ -210,16 +194,16 @@ function render(items,target){
 }
 async function loadLibrary(type,term){
  activeType=type;
- $('heading').textContent=type==='series'?'الأعمال التلفزيونية المفتوحة':'مكتبة الأفلام المفتوحة';
+ $('heading').textContent=type==='series'?'المسلسلات المتاحة للمشاهدة':'الأفلام المتاحة للمشاهدة';
  $('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('home').classList.remove('hidden');
- $('intro').textContent=type==='series'?'نبحث عن أعمال تلفزيونية ضمن الأرشيف المفتوح، ولا نعرض إلا ما يحمل ترخيصاً واضحاً وملف فيديو.':'نبحث في مجموعة الأفلام المفتوحة، ونتحقق من الترخيص ووجود ملف MP4 قبل إظهار أي نتيجة.';
- $('results').innerHTML='';setStatus('جارٍ البحث والتحقق من الترخيص وملفات الفيديو…');
+ $('intro').textContent='لا نعرض إلا الأعمال التي تحمل رابط ترخيص مفتوحاً واضحاً وملف MP4 مناسباً، مع استبعاد المحتوى الإيراني والفارسي والكردي. أحدث خمسة تعني الأحدث إضافةً للمكتبة.';
+ $('results').innerHTML='';setStatus('جارٍ البحث وفحص الترخيص وملفات الفيديو…');
  try{
   var docs=await fetchPage(type,term||'');
-  var checked=await Promise.all(docs.slice(0,14).map(getVerifiedItem));
-  cache[type]=checked.filter(Boolean);
+  var checked=await verifyDocuments(docs,type,30);
+  cache[type]=checked;
   render(cache[type],'results');
-  setStatus('اكتمل الفحص: '+cache[type].length+' عمل متاح بعد التحقق من الترخيص وملف الفيديو من أصل '+docs.length+' نتيجة بحث.');
+  setStatus('اكتمل الفحص: '+cache[type].length+' عمل اجتاز شروط الترخيص ووجود ملف فيديو من أصل '+docs.length+' نتيجة.');
  }catch(e){setStatus(e.message||'حدث خطأ أثناء تحميل المكتبة.',true);}
 }
 function toggleFavorite(item){
@@ -237,7 +221,7 @@ async function renderFavorites(){
   var res=await fetch('https://archive.org/metadata/'+encodeURIComponent(ids[i]));
   if(!res.ok)continue;
   var rec=await res.json(),md=rec.metadata||{},vf=chooseVideo(rec.files);
-  if(!allowedLicense(md)||!vf)continue;
+  if(!allowedLicense(md)||isExcludedContent(md)||!vf)continue;
   items.push({id:ids[i],title:cleanText(md.title)||ids[i],year:cleanText(md.year),creator:cleanText(md.creator),license:cleanText(md.licenseurl)||cleanText(md.rights),source:'https://archive.org/details/'+encodeURIComponent(ids[i]),video:'https://archive.org/download/'+encodeURIComponent(ids[i])+'/'+vf.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(ids[i])});
  }
  render(items,'favorites');$('favStatus').textContent=items.length+' عنصر محفوظ ومتاح.';
@@ -247,6 +231,8 @@ function openPlayer(item){
  $('playerCredit').textContent='المصدر: Internet Archive • الترخيص: '+item.license+' • صفحة العمل: '+item.source;
  var v=$('video');v.pause();v.removeAttribute('src');v.load();v.src=item.video;v.load();
  $('playerModal').classList.remove('hidden');
+ v.onerror=function(){ $('playerCredit').textContent='تعذر تشغيل هذا الملف حالياً. جرّب عملاً آخر أو افتح صفحة المصدر للتحقق من توفره.'; };
+ v.onloadedmetadata=function(){ $('playerCredit').textContent='تم تحميل الفيديو بنجاح • المصدر: Internet Archive • الترخيص: '+item.license; };
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
 }
 function closePlayer(){var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
