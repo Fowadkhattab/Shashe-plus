@@ -49,6 +49,7 @@ a{color:#8edbad}
 <button data-type="series">الأعمال التلفزيونية</button>
 <button data-type="favorites">مفضلتي</button>
 <button data-type="live">القنوات المباشرة</button>
+<button data-type="netflix">نتفلكس المجاني</button>
 </nav>
 <main>
 <section class="section" id="latestMovies">
@@ -70,6 +71,28 @@ a{color:#8edbad}
 </section>
 <section class="section hidden" id="favoritesSection"><h2>مفضلتي</h2><div class="grid" id="favorites"></div><div class="status" id="favStatus"></div></section>
 <section class="section"><h2>مصادر المكتبة</h2><p class="notice">بيانات وفيديوهات الأعمال المعروضة تأتي من Internet Archive، ويظهر رابط الترخيص وصفحة المصدر مع كل عمل. لا نعرض الأعمال التي لا نستطيع التحقق من ترخيصها أو لا تحتوي ملف فيديو مناسباً.</p></section>
+
+
+<section class="section hidden" id="netflixSection">
+<h2>نتفلكس المجاني الرسمي</h2>
+<div class="notice">هذا القسم يعرض فقط فيديوهات منشورة علناً من حسابات نتفلكس الرسمية، مثل الحلقات الكاملة التي تتيحها الشركة على يوتيوب. لا يفتح مكتبة نتفلكس المدفوعة، وقد تختلف الإتاحة حسب البلد وقد تُزال الفيديوهات لاحقاً.</div>
+<article class="card" style="max-width:760px;margin:16px 0">
+<div style="padding:14px">
+<h3>كوكبنا — الحلقة الكاملة: كوكب واحد</h3>
+<p class="meta">وثائقي • منشور من قناة Netflix الرسمية الموثقة على YouTube.</p>
+<div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000">
+<iframe src="https://www.youtube-nocookie.com/embed/GfO-3Oir-qM" title="Our Planet | One Planet | FULL EPISODE | Netflix" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+</div>
+<p class="meta">إذا لم يعمل التضمين، افتح الحلقة مباشرة على يوتيوب.</p>
+<a href="https://www.youtube.com/watch?v=GfO-3Oir-qM" target="_blank" rel="noopener">مشاهدة الحلقة على YouTube</a>
+</div>
+</article>
+<div class="iptv-panel">
+<h3>المزيد من منشورات نتفلكس الرسمية</h3>
+<p>تصفّح القناة الرسمية الموثقة. بعض المنشورات إعلانات ومقاطع قصيرة، وبعضها قد يكون حلقات أو مواد كاملة متاحة مجاناً.</p>
+<a href="https://www.youtube.com/@Netflix" target="_blank" rel="noopener">قناة Netflix الرسمية على YouTube</a>
+</div>
+</section>
 
 <section class="section hidden" id="iptvSection">
 <h2>مشغّل IPTV</h2>
@@ -296,9 +319,11 @@ $('playerModal').addEventListener('click',function(e){if(e.target===$('playerMod
 document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;
- if(t==='live'){$('home').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('liveSection').classList.remove('hidden');}
+ ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','iptvSection','adultSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ if(t==='live'){$('liveSection').classList.remove('hidden');}
+ else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
- else loadLibrary(t,'');
+ else {if(t==='movies'){$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');}$('home').classList.remove('hidden');loadLibrary(t,'');}
  });});
 
 /* IPTV playlist player. User supplies a playlist/provider; no channels are bundled. */
