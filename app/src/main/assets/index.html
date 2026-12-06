@@ -121,7 +121,7 @@ async function getVerifiedItem(doc){
 }
 
 function setStatus(message,isError){$('status').textContent=message;$('status').className='status'+(isError?' error':'');}
-function escapeSparql(s){return String(s).replace(/[\\\\"]/g,'\\\\function setStatus(message,isError){$('status').textContent=message;$('status').className='status'+(isError?' error':'');}');}
+
 async function loadWikidataLatest(kind){
  var isMovie=kind==='movie';
  var type=isMovie?'wd:Q11424':'wd:Q5398426';
