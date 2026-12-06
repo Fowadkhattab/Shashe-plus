@@ -253,17 +253,21 @@ function chooseVideo(files){
  return candidates.length?candidates[0]:null;
 }
 function makeSearchQuery(type,term){
- var q='mediatype:movies';
- if(type==='series')q+=' AND subject:television';
- else q+=' AND -subject:television';
- if(term){var safe=term.replace(/[+\-&|!(){}\[\]^"~*?:\\/]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
+ /* Internet Archive stores both films and TV episodes under mediatype:movies.
+    Use its Classic TV shelf for series and public-domain film shelves for movies;
+    each item is still checked against its own rights metadata. */
+ var rights=' AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons.org/licenses/by* OR licenseurl:*creativecommons.org/publicdomain*)';
+ var q=type==='series'
+   ? 'mediatype:movies AND collection:classic_tv'+rights
+   : 'mediatype:movies AND (collection:feature_films OR collection:prelinger OR collection:classic_cartoons)'+rights;
+ if(term){var safe=term.replace(/[+\\-&|!(){}\\[\\]^"~*?:\\\\/]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
  return q;
 }
 async function fetchPage(type,term){
  var params=new URLSearchParams();
  params.set('q',makeSearchQuery(type,term));
- ['identifier','title','year','creator','language','licenseurl','publicdate','subject','collection'].forEach(function(k){params.append('fl[]',k);});
- params.set('rows','80');params.set('page','1');params.set('output','json');params.append('sort[]','-publicdate');
+ ['identifier','title','year','creator','language','licenseurl','publicdate','subject','collection','downloads'].forEach(function(k){params.append('fl[]',k);});
+ params.set('rows','100');params.set('page','1');params.set('output','json');params.append('sort[]','-publicdate');
  var res=await fetch(API+'?'+params.toString(),{headers:{'Accept':'application/json'}});
  if(!res.ok)throw new Error('تعذر الاتصال بمكتبة الأرشيف ('+res.status+')');
  var data=await res.json();
