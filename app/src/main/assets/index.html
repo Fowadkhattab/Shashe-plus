@@ -260,7 +260,7 @@ function makeSearchQuery(type,term){
  var q=type==='series'
    ? 'mediatype:movies AND collection:classic_tv'+rights
    : 'mediatype:movies AND (collection:feature_films OR collection:prelinger OR collection:classic_cartoons)'+rights;
- if(term){var safe=term.replace(/[+\\-&|!(){}\\[\\]^"~*?:\\\\/]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
+ if(term){var safe=term.replace(/[^a-zA-Z0-9\u0600-\u06FF\s]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
  return q;
 }
 async function fetchPage(type,term){
