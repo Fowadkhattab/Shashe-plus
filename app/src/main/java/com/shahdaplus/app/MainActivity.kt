@@ -8,20 +8,42 @@ import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val html = assets.open("index.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
+
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.mediaPlaybackRequiresUserGesture = true
+        web.settings.allowFileAccess = false
+        web.settings.allowContentAccess = false
         web.webViewClient = WebViewClient()
         web.webChromeClient = WebChromeClient()
         setContentView(web)
-        web.loadUrl("file:///android_asset/index.html")
+
+        // Give the bundled page an HTTPS origin so the public Archive.org JSON APIs
+        // can be requested without enabling the unsafe file-URL access settings.
+        web.loadDataWithBaseURL(
+            "https://archive.org/",
+            html,
+            "text/html",
+            "UTF-8",
+            null
+        )
     }
+
+    @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (::web.isInitialized && web.canGoBack()) web.goBack() else super.onBackPressed()
+        if (::web.isInitialized && web.canGoBack()) {
+            web.goBack()
+        } else {
+            super.onBackPressed()
+        }
     }
+
     override fun onDestroy() {
         if (::web.isInitialized) web.destroy()
         super.onDestroy()
