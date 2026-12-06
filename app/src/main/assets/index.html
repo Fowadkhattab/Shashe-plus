@@ -126,7 +126,7 @@ function card(item){
  var source=document.createElement('button');source.textContent='المصدر';source.addEventListener('click',function(){openSource(item.source);});
  acts.append(play,fav,source);body.append(h,meta,acts);el.append(img,body);return el;
 }
-function openSource(url){var w=window.open(url,'_blank');if(!w)setStatus('تعذر فتح صفحة المصدر من داخل التطبيق. افتحها من المتصفح لاحقاً.',true);}
+function openSource(url){window.location.href=url;}
 function render(items,target){
  var root=$(target);root.innerHTML='';
  if(!items.length){var p=document.createElement('p');p.className='notice';p.textContent='لا توجد نتائج مطابقة تم التحقق من ترخيصها وملف تشغيلها حالياً. جرّب تحديث المكتبة أو البحث باسم آخر.';root.appendChild(p);return;}
