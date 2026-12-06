@@ -94,7 +94,7 @@ function isExcludedContent(md){
  var subjects=valuesText(md.subject).toLowerCase();
  if(/(^|[^a-z])(fa|fas|per|persian|farsi|ku|kur|kurdish)([^a-z]|$)|فارسی|فارسي|كردي|کردی/.test(language))return true;
  if(/iran|iranian|إيران|ايران|إيراني|ایرانی/.test(origin))return true;
- if(/iranian cinema|kurdish cinema|persian language|farsi language|iranian film|kurdish language|سينما إيرانية|سينما كردية|أفلام إيرانية|أفلام كردية/.test(subjects))return true;
+ if(/iran|iranian|kurdish|kurdistan|persian|farsi|سينما إيرانية|سينما كردية|أفلام إيرانية|أفلام كردية|كردستان|كردي|کردی|ایران|ایرانی/.test(subjects))return true;
  return false;
 }
 function isSeriesRecord(md){
