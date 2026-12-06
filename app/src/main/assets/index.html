@@ -386,7 +386,7 @@ $('connectXtream').addEventListener('click',async function(){
   iptvItems=[];
   (requests[0]||[]).forEach(x=>iptvItems.push({name:x.name||'قناة',logo:x.stream_icon||'',kind:classifyEntry(x.category_name,x.name,'live'),url:server+'/live/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+x.stream_id+'.m3u8'}));
   (requests[1]||[]).forEach(x=>iptvItems.push({name:x.name||'فيلم',logo:x.stream_icon||'',kind:classifyEntry(x.category_name,x.name,'movie'),url:server+'/movie/'+encodeURIComponent(user)+'/'+encodeURIComponent(pass)+'/'+x.stream_id+'.mp4'}));
-  (requests[2]||[]).forEach(x=>iptvItems.push({name:x.name||'مسلسل',logo:x.cover||'',kind:classifyEntry(x.category_name,x.name,'series'),url:''}));
+  (requests[2]||[]).forEach(x=>iptvItems.push({name:x.name||'مسلسل',logo:x.cover||'',kind:classifyEntry(x.category_name,x.name,'series'),series_id:x.series_id,url:''}));
   setIptvStatus('تم الاتصال. القنوات: '+requests[0].length+' • الأفلام: '+requests[1].length+' • المسلسلات: '+requests[2].length+'. فتح حلقات المسلسلات يحتاج اختيار الموسم والحلقة، وسيضاف لاحقاً.');
   renderIptv('live');
  }catch(e){setIptvStatus('لم ينجح الاتصال: '+(e.message||'تحقق من بيانات المزوّد أو دعم CORS في السيرفر.'),true);}
