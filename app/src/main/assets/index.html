@@ -122,7 +122,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 <section class="section" id="home">
 <h2 id="heading">مكتبة الأفلام</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button></div>
-<div class="notice" id="intro">نعرض فقط الأعمال ذات ترخيص مفتوح واضح وملف MP4 مناسب. أحدث خمسة أعمال هي الأحدث إضافةً إلى المكتبة بعد التحقق.</div>
+
 <div class="status" id="status" aria-live="polite">جارٍ الاتصال بمكتبة Internet Archive…</div>
 <div class="grid" id="results"></div>
 </section>
@@ -204,7 +204,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 </div>
 <footer>
 <div>شاشة بلس — مشغّل IPTV للمصادر المجانية والمرخصة</div>
-<div>مصادر بيانات الأعمال والوسائط: Internet Archive. لا نعرض إلا الأعمال التي تجتاز فحص الترخيص المفتوح ووجود ملف فيديو.</div>
+
 <div>القنوات المباشرة تفتح مواقع الجهات الرسمية. لا نضمّن قوائم IPTV مجهولة أو محتوى يتطلب اشتراكاً مدفوعاً.</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
@@ -345,15 +345,12 @@ async function loadLibrary(type,term){
  activeType=type;
  $('heading').textContent=type==='series'?'المسلسلات المتاحة للمشاهدة':'الأفلام المتاحة للمشاهدة';
  $('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('home').classList.remove('hidden');
- $('intro').textContent='لا نعرض إلا الأعمال التي تحمل رابط ترخيص مفتوحاً واضحاً وملف MP4 مناسباً، مع استبعاد المحتوى الإيراني والفارسي والكردي. أحدث خمسة تعني الأحدث إضافةً للمكتبة.';
- $('results').innerHTML='';setStatus('جارٍ البحث وفحص الترخيص وملفات الفيديو…');
- try{
-  var docs=await fetchPage(type,term||'');
-  var checked=await verifyDocuments(docs,type,30);
-  cache[type]=checked;
-  render(cache[type],'results');
-  setStatus('اكتمل الفحص: '+cache[type].length+' عمل اجتاز شروط الترخيص ووجود ملف فيديو من أصل '+docs.length+' نتيجة.');
- }catch(e){setStatus(e.message||'حدث خطأ أثناء تحميل المكتبة.',true);}
+ $('results').innerHTML='';
+ cache[type]=[];
+ var p=document.createElement('div');p.className='notice';
+ p.textContent='لإظهار الأفلام والمسلسلات الحديثة التي تُعرض على القنوات الفضائية وتحديث روابطها تلقائياً، يلزم ربط مصدر بث مرخّص يدعم مكتبة الأفلام والمسلسلات (Xtream Codes أو M3U). افتح «القنوات والمكتبة» وأضف بيانات المزوّد.';
+ $('results').appendChild(p);
+ setStatus('المكتبة بانتظار ربط مصدر البث الخاص بك.');
 }
 function toggleFavorite(item){
  var idx=favorites.indexOf(item.id);
