@@ -65,7 +65,7 @@ body{min-height:100vh}
 .topbar .logo{font-size:27px}
 .topbar .tag{margin:0;font-size:13px}
 .menu-toggle{font-size:23px;padding:8px 13px;min-width:46px}
-.side-menu{position:fixed;z-index:12;right:0;top:0;bottom:0;width:250px;padding:22px 14px;background:#0b1a11;border-left:1px solid #28563c;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.side-menu{position:fixed;z-index:12;right:0;top:18px;bottom:0;width:250px;padding:22px 14px;background:#0b1a11;border-left:1px solid #28563c;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
 .side-brand{padding:4px 12px 18px;border-bottom:1px solid #244333}
 .side-brand .logo{font-size:28px}
 .side-group{display:grid;gap:6px}
@@ -82,7 +82,7 @@ footer{margin-right:250px}
 @media(max-width:800px){
  .topbar{height:64px;padding:8px 12px}
  .topbar .pill{margin-right:auto}
- .side-menu{transform:translateX(105%);transition:transform .22s ease;width:min(290px,84vw);box-shadow:-12px 0 35px #0008}
+ .side-menu{top:14px;transform:translateX(105%);transition:transform .22s ease;width:min(290px,84vw);box-shadow:-12px 0 35px #0008}
  .side-menu.open{transform:translateX(0)}
  .drawer-shade.open{display:block;position:fixed;inset:0;background:#0009;z-index:11}
  main{margin:0;padding:14px 14px 48px}
@@ -103,6 +103,8 @@ footer{margin-right:250px}
     <button class="side-link active" data-type="movies">⌂ <span>الرئيسية والأفلام</span></button>
     <button class="side-link" data-type="series">▣ <span>المسلسلات</span></button>
     <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
+    <button class="side-link" data-type="update">↻ <span>تحديث المكتبة</span></button>
+    <button class="side-link" data-type="sources">ⓘ <span>مصادر المكتبة</span></button>
   </div>
   <div class="side-group">
     <div class="side-label">المشاهدة</div>
@@ -336,7 +338,7 @@ function openPlayer(item){
  $('playerTitle').textContent=item.title;
  $('playerCredit').textContent='المصدر: Internet Archive • الترخيص: '+item.license+' • صفحة العمل: '+item.source;
  var v=$('video');v.pause();v.removeAttribute('src');v.load();
- v.onerror=function(){ $('playerCredit').textContent='تعذر تشغيل هذا الملف حالياً. جرّب عملاً آخر أو افتح صفحة المصدر للتحقق من توفره.'; };
+ v.onerror=function(){ var code=v.error?v.error.code:0; var reason=code===4?'صيغة الفيديو أو الترميز غير مدعوم على هذا الجهاز':code===2?'انقطع الاتصال أثناء تحميل الفيديو':'تعذر تحميل ملف الفيديو'; $('playerCredit').textContent=reason+'؛ افتح صفحة المصدر للتأكد من الملف أو جرّب عملاً آخر. ('+item.source+')'; };
  v.onloadedmetadata=function(){ $('playerCredit').textContent='تم تحميل الفيديو بنجاح • المصدر: Internet Archive • الترخيص: '+item.license; };
  v.src=item.video;v.load();
  $('playerModal').classList.remove('hidden');
@@ -355,6 +357,8 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
  if(t==='live'){$('liveSection').classList.remove('hidden');}
  else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
+ else if(t==='sources'){$('sourceSection').classList.remove('hidden');}
+ else if(t==='update'){$('home').classList.remove('hidden');$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');$('sourceSection').classList.remove('hidden');loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());loadLatestCollections();}
  else {if(t==='movies'){$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');$('sourceSection').classList.remove('hidden');}$('home').classList.remove('hidden');loadLibrary(t,'');}
  });});
 
@@ -362,7 +366,7 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
 function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='series'?'series':'movies',q);}
 $('searchBtn').addEventListener('click',doSearch);
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
-$('refreshBtn').addEventListener('click',function(){loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());});
+$('refreshBtn').addEventListener('click',function(){loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());loadLatestCollections();});
 
 /* Android TV / keyboard D-pad navigation between visible controls. */
 document.addEventListener('keydown',function(e){
