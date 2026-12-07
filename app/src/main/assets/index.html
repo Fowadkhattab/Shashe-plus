@@ -264,7 +264,8 @@ function latestCard(item,kind){
  var actions=document.createElement('div');actions.className='actions';
  var play=document.createElement('button');play.textContent='▶ تشغيل';play.addEventListener('click',function(){openPlayer(item);});
  var fav=document.createElement('button');fav.className='fav';fav.textContent=favorites.indexOf(item.id)>=0?'★':'☆';fav.setAttribute('aria-label','إضافة للمفضلة');fav.addEventListener('click',function(){var idx=favorites.indexOf(item.id);if(idx>=0)favorites.splice(idx,1);else favorites.push(item.id);saveFavorites();fav.textContent=idx>=0?'☆':'★';});
- actions.append(play,fav);body.append(h,meta,actions);el.append(img,body);return el;
+ var source=document.createElement('button');source.textContent='المصدر';source.addEventListener('click',function(){openSource(item.source);});
+ actions.append(play,fav,source);body.append(h,meta,actions);el.append(img,body);return el;
 }
 async function loadLatestCollections(){
  var jobs=[{kind:'movies',grid:'latestMoviesGrid',status:'latestMoviesStatus',label:'أفلام'},{kind:'series',grid:'latestSeriesGrid',status:'latestSeriesStatus',label:'مسلسلات'}];
