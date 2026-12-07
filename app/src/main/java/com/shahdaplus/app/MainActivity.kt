@@ -3,6 +3,7 @@ package com.shahdaplus.app
 import android.app.Activity
 import android.os.Bundle
 import android.webkit.WebChromeClient
+import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
 
@@ -18,9 +19,16 @@ class MainActivity : Activity() {
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.mediaPlaybackRequiresUserGesture = true
+        web.settings.javaScriptCanOpenWindowsAutomatically = true
+        web.settings.setSupportMultipleWindows(false)
+        CookieManager.getInstance().setAcceptCookie(true)
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false
-        web.webViewClient = WebViewClient()
+        web.webViewClient = object : WebViewClient() {
+            // Keep Shahid, YouTube and their sign-in pages inside the app WebView.
+            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean = false
+        }
         web.webChromeClient = WebChromeClient()
         setContentView(web)
 
