@@ -103,8 +103,6 @@ footer{margin-right:250px}
     <button class="side-link active" data-type="movies">⌂ <span>الرئيسية والأفلام</span></button>
     <button class="side-link" data-type="series">▣ <span>المسلسلات</span></button>
     <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
-    <button class="side-link" data-type="update">↻ <span>تحديث المكتبة</span></button>
-    <button class="side-link" data-type="sources">ⓘ <span>مصادر المكتبة</span></button>
   </div>
   <div class="side-group">
     <div class="side-label">المشاهدة</div>
@@ -121,7 +119,7 @@ footer{margin-right:250px}
 </section>
 <section class="section" id="home">
 <h2 id="heading">مكتبة الأفلام</h2>
-<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button><button id="refreshBtn">تحديث المكتبة</button></div>
+<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button></div>
 <div class="notice" id="intro">نعرض فقط الأعمال ذات ترخيص مفتوح واضح وملف MP4 مناسب. أحدث خمسة أعمال هي الأحدث إضافةً إلى المكتبة بعد التحقق.</div>
 <div class="status" id="status" aria-live="polite">جارٍ الاتصال بمكتبة Internet Archive…</div>
 <div class="grid" id="results"></div>
@@ -136,7 +134,6 @@ footer{margin-right:250px}
 </div>
 </section>
 <section class="section hidden" id="favoritesSection"><h2>مفضلتي</h2><div class="grid" id="favorites"></div><div class="status" id="favStatus"></div></section>
-<section class="section" id="sourceSection"><h2>مصادر المكتبة</h2><p class="notice">بيانات وفيديوهات الأعمال المعروضة تأتي من Internet Archive، ويظهر رابط الترخيص وصفحة المصدر مع كل عمل. لا نعرض الأعمال التي لا نستطيع التحقق من ترخيصها أو لا تحتوي ملف فيديو مناسباً.</p></section>
 
 
 <section class="section hidden" id="netflixSection">
@@ -297,7 +294,7 @@ function card(item){
 function openSource(url){window.location.href=url;}
 function render(items,target){
  var root=$(target);root.innerHTML='';
- if(!items.length){var p=document.createElement('p');p.className='notice';p.textContent='لا توجد نتائج مطابقة تم التحقق من ترخيصها وملف تشغيلها حالياً. جرّب تحديث المكتبة أو البحث باسم آخر.';root.appendChild(p);return;}
+ if(!items.length){var p=document.createElement('p');p.className='notice';p.textContent='لا توجد نتائج مطابقة تم التحقق من ترخيصها وملف تشغيلها حالياً. جرّب البحث باسم آخر.';root.appendChild(p);return;}
  items.forEach(function(item){root.appendChild(card(item));});
 }
 async function loadLibrary(type,term){
@@ -353,20 +350,17 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','sourceSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
  if(t==='live'){$('liveSection').classList.remove('hidden');}
  else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
- else if(t==='sources'){$('sourceSection').classList.remove('hidden');}
- else if(t==='update'){$('home').classList.remove('hidden');$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');$('sourceSection').classList.remove('hidden');loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());loadLatestCollections();}
- else {if(t==='movies'){$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');$('sourceSection').classList.remove('hidden');}$('home').classList.remove('hidden');loadLibrary(t,'');}
+ else {if(t==='movies'){$('latestMovies').classList.remove('hidden');$('latestSeries').classList.remove('hidden');}$('home').classList.remove('hidden');loadLibrary(t,'');}
  });});
 
 
 function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='series'?'series':'movies',q);}
 $('searchBtn').addEventListener('click',doSearch);
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
-$('refreshBtn').addEventListener('click',function(){loadLibrary(activeType==='series'?'series':'movies',$('search').value.trim());loadLatestCollections();});
 
 /* Android TV / keyboard D-pad navigation between visible controls. */
 document.addEventListener('keydown',function(e){
