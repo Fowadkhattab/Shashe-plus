@@ -151,6 +151,7 @@ function allowedLicense(md){
  var url=valuesText(md.licenseurl).toLowerCase().trim();
  if(!url)return false;
  if(/creativecommons\.org\/(?:publicdomain|zero)\//.test(url))return true;
+ if(/creativecommons\.org\/licenses\/publicdomain\//.test(url))return true;
  if(/creativecommons\.org\/licenses\/by\/(?:1\.0|2\.[05]|3\.0|4\.0)\/?(?:$|[?#])/.test(url))return true;
  if(/creativecommons\.org\/licenses\/by-sa\/(?:1\.0|2\.[05]|3\.0|4\.0)\/?(?:$|[?#])/.test(url))return true;
  return false;
@@ -324,7 +325,7 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
  if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}else if(t==='live'){$('liveSection').classList.remove('hidden');}
  else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
- else if(t==='movies'||t==='series'){ $('iptvSection').classList.remove('hidden'); iptvKind=t==='movies'?'movie':'series'; document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x.dataset.iptvKind===iptvKind);}); if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;})); else { $('iptvBrowser').classList.add('hidden'); iptvStatus('أضف مصدراً مجانياً ومرخصاً لعرض '+(iptvKind==='movie'?'الأفلام':'المسلسلات')+'.'); } }
+ else if(t==='movies'||t==='series'){ $('home').classList.remove('hidden'); loadLibrary(t,''); }
  else {$('home').classList.remove('hidden');loadLibrary(t,'');}
  });});
 
