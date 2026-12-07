@@ -96,6 +96,8 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
     <div class="side-label">التلفزيون والمصادر</div>
     <button class="side-link" data-type="iptv">▣ <span>القنوات والمكتبة</span></button>
     <button class="side-link" data-type="live">◉ <span>البث الرسمي المجاني</span></button>
+    <button class="side-link" data-type="youtube">▶ <span>يوتيوب داخل التطبيق</span></button>
+    <button class="side-link" data-type="shahid">▣ <span>شاهد</span></button>
   </div>
   <div class="side-footer">شاشة بلس<br><small>مصادر مجانية ومرخصة</small></div>
 </aside>
@@ -160,6 +162,39 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 </section>
 
 
+
+<section class="section hidden" id="youtubeSection">
+<h2>يوتيوب داخل شاشة بلس</h2>
+<div class="notice">ابحث عن الأفلام والمسلسلات والبرامج المنشورة علناً من أصحاب القنوات. ستُفتح نتائج يوتيوب داخل التطبيق، ويمكن تشغيل الفيديوهات التي يسمح أصحابها بالتضمين.</div>
+<div class="toolbar">
+ <input id="youtubeSearch" type="search" placeholder="ابحث على يوتيوب عن فيلم أو مسلسل أو قناة">
+ <button id="youtubeSearchBtn">بحث</button>
+</div>
+<div class="grid" style="margin-top:14px">
+ <article class="card"><div class="cardbody"><h3>NASA Live</h3><div class="meta">بث مباشر رسمي من وكالة ناسا على يوتيوب.</div><div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;margin-top:12px"><iframe src="https://www.youtube-nocookie.com/embed/21X5lGlDOfg" title="NASA Live" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div></article>
+ <article class="card"><div class="cardbody"><h3>Netflix الرسمي</h3><div class="meta">مواد مجانية منشورة من القناة الرسمية، وقد تختلف الإتاحة حسب البلد.</div><div style="position:relative;padding-top:56.25%;overflow:hidden;border-radius:12px;background:#000;margin-top:12px"><iframe src="https://www.youtube-nocookie.com/embed/GfO-3Oir-qM" title="Netflix - Our Planet" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></div></article>
+</div>
+<div class="iptv-panel" style="margin-top:18px">
+<h3>قنوات يوتيوب الرسمية</h3>
+<div class="actions">
+ <button type="button" data-youtube-query="أفلام كاملة رسمية">أفلام كاملة منشورة رسمياً</button>
+ <button type="button" data-youtube-query="مسلسلات كاملة القناة الرسمية">مسلسلات كاملة رسمياً</button>
+ <button type="button" data-youtube-query="أفلام عربية كاملة القنوات الرسمية">أفلام عربية</button>
+ <button type="button" data-youtube-query="مسلسلات عربية كاملة القنوات الرسمية">مسلسلات عربية</button>
+ <button type="button" data-youtube-query="Netflix full episodes">Netflix</button>
+</div>
+<p class="meta">اضغط على التصنيف لعرض نتائج البحث داخل التطبيق. ليس كل ما يظهر مجانياً أو متاحاً للتضمين؛ اختر المحتوى المنشور من صاحبه.</p>
+</div>
+</section>
+<section class="section hidden" id="shahidSection">
+<h2>شاهد داخل شاشة بلس</h2>
+<div class="notice">يفتح موقع شاهد الرسمي ضمن نافذة التطبيق نفسها. تسجيل الدخول والاشتراك، إن لزما، يتمان عبر شاهد مباشرة. قد تمنع بعض الصفحات أو الفيديوهات التشغيل داخل WebView لأسباب حماية أو ترخيص.</div>
+<div class="iptv-panel">
+ <h3>منصة Shahid</h3>
+ <p>الأعمال المجانية تظهر بحسب بلدك وسياسة المنصة، أما المحتوى المدفوع فيحتاج اشتراكاً من شاهد.</p>
+ <button id="openShahid" class="primary" type="button">فتح شاهد داخل التطبيق</button>
+</div>
+</section>
 
 <section class="section" id="iptvSection">
 <h2>التلفزيون والمكتبة</h2>
@@ -386,6 +421,11 @@ function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.sh
 $('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
 $('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
 $('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
+$('openShahid').addEventListener('click',function(){window.location.href='https://shahid.mbc.net/';});
+function searchYouTube(q){var query=(q||$('youtubeSearch').value||'').trim();if(!query)return;window.location.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query);}
+$('youtubeSearchBtn').addEventListener('click',function(){searchYouTube();});
+$('youtubeSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchYouTube();});
+document.querySelectorAll('[data-youtube-query]').forEach(function(b){b.addEventListener('click',function(){searchYouTube(b.dataset.youtubeQuery);});});
 $('closePlayer').addEventListener('click',closePlayer);
 $('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
 function closeDrawer(){$('sideMenu').classList.remove('open');$('drawerShade').classList.remove('open');}
@@ -394,8 +434,8 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
- if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}else if(t==='live'){$('liveSection').classList.remove('hidden');}
+ ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','youtubeSection','shahidSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}else if(t==='live'){$('liveSection').classList.remove('hidden');}else if(t==='youtube'){$('youtubeSection').classList.remove('hidden');}else if(t==='shahid'){$('shahidSection').classList.remove('hidden');}
  else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
  else if(t==='movies'||t==='series'){ $('home').classList.remove('hidden'); loadLibrary(t,''); }
