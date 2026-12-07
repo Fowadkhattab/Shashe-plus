@@ -135,7 +135,10 @@
 (function(){
 'use strict';
 var API='https://archive.org/advancedsearch.php';
-var activeType='movies';\nvar iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[];\nfunction readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}\nfunction saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
+var activeType='movies';
+var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[];
+function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}
+function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
 var cache={movies:[],series:[]};
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
@@ -360,9 +363,9 @@ document.addEventListener('keydown',function(e){
 });
 
 function iptvStatus(t,bad){$('iptvStatus').textContent=t;$('iptvStatus').className='status'+(bad?' error':'');}
-function normalizeHost(h){return String(h||'').trim().replace(/\\/+$/,'');}
+function normalizeHost(h){return String(h||'').trim().replace(/\/+$/,'');}
 function parseM3U(text){
- var lines=String(text||'').replace(/^\\uFEFF/,'').split(/\\r?\\n/),out=[],meta=null;
+ var lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/),out=[],meta=null;
  for(var i=0;i<lines.length;i++){
   var line=lines[i].trim();if(!line)continue;
   if(line.indexOf('#EXTINF:')===0){
@@ -403,7 +406,7 @@ async function xtreamRequest(src,params){
 }
 async function addXtreamSource(){
  var host=normalizeHost($('xtHost').value),username=$('xtUser').value.trim(),password=$('xtPass').value;
- if(!/^https?:\\/\\//i.test(host)||!username||!password){iptvStatus('أدخل عنوان الخادم واسم المستخدم وكلمة المرور بشكل صحيح.',true);return;}
+ if(!/^https?:\/\//i.test(host)||!username||!password){iptvStatus('أدخل عنوان الخادم واسم المستخدم وكلمة المرور بشكل صحيح.',true);return;}
  var src={id:'xt_'+Date.now(),type:'xtream',name:$('xtName').value.trim()||'Xtream',host:host,username:username,password:password};
  try{
   iptvStatus('جارٍ التحقق من بيانات Xtream…');
@@ -464,7 +467,7 @@ async function playIptvItem(item){
  $('playerCredit').textContent='مصدر البث: قائمتك الخاصة • إذا لم يعمل الرابط فتحقق من صلاحية اشتراكك أو صيغة البث.';
  var v=$('video');if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}v.pause();v.removeAttribute('src');v.load();
  $('playerModal').classList.remove('hidden');
- if(/\\.m3u8(?:$|\\?)/i.test(url)&&window.Hls&&Hls.isSupported()){
+ if(/\.m3u8(?:$|\?)/i.test(url)&&window.Hls&&Hls.isSupported()){
   var h=new Hls();window.shasheHls=h;h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,function(_,d){if(d.fatal)$('playerCredit').textContent='تعذر تشغيل البث. قد يكون الرابط منتهي الصلاحية أو يتطلب اتصالاً من مزودك.';});
  }else{v.src=url;v.load();}
  var p=v.play();if(p&&p.catch)p.catch(function(){});
