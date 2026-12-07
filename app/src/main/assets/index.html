@@ -121,7 +121,8 @@
 <div id="iptvItems" class="iptv-list"></div>
 </div>
 </section>
-\n</main>
+
+</main>
 <div class="modal hidden" id="playerModal" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
 <div class="modalbox"><div class="modalhead"><strong id="playerTitle">مشغل شاشة بلس</strong><button id="closePlayer">إغلاق ✕</button></div><video id="video" controls playsinline preload="metadata"></video><p class="meta" id="playerCredit"></p></div>
 </div>
@@ -478,7 +479,8 @@ $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListen
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
 $('iptvSearch').addEventListener('input',function(){showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){showIptvItems(iptvItems);});
 renderSources();
-\n$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.remove('hidden');document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='iptv');});renderSources();
+
+$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.remove('hidden');document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='iptv');});renderSources();
 })();
 </script>
 </body></html>
