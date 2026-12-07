@@ -198,9 +198,10 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 
 <section class="section" id="iptvSection">
 <h2>التلفزيون والمكتبة</h2>
-<div class="notice">أضف قائمة قنوات ومحتوى مجانية تملك حق الوصول إليها بصيغة M3U/M3U8 أو بيانات Xtream من مزوّدك. لا يتضمن التطبيق اشتراكات مدفوعة أو روابط مجهولة المصدر.</div>
+<div class="notice">يتم جلب قوائم القنوات العربية العامة تلقائياً وتحديثها كل 6 ساعات. هذه روابط بث عبر الإنترنت من قوائم عامة، وليست ضبطاً مباشراً لترددات نايل سات أو هوت بيرد. قد تتوقف بعض القنوات أو تختلف إتاحتها.</div>
 <div class="iptv-panel">
 <h3>مصادر المشاهدة</h3>
+<div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
 <div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button></div>
 <div id="m3uForm">
 <div class="iptv-source">
@@ -219,7 +220,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 </div>
 <button id="addXtream">اتصال بمزوّد Xtream</button>
 </div>
-<div class="status" id="iptvStatus" aria-live="polite">بيانات المصدر تحفظ محلياً على هذا الجهاز فقط.</div>
+<div class="status" id="iptvStatus" aria-live="polite">جارٍ تجهيز المصادر التلقائية…</div>
 <div id="savedSources"></div>
 </div>
 <div id="iptvBrowser" class="hidden">
@@ -378,14 +379,17 @@ function render(items,target){
 }
 async function loadLibrary(type,term){
  activeType=type;
- $('heading').textContent=type==='series'?'المسلسلات المتاحة للمشاهدة':'الأفلام المتاحة للمشاهدة';
+ $('heading').textContent=type==='series'?'مسلسلات وأعمال تلفزيونية مجانية مرخصة':'أفلام مجانية مرخصة';
  $('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('home').classList.remove('hidden');
  $('results').innerHTML='';
  cache[type]=[];
- var p=document.createElement('div');p.className='notice';
- p.textContent='لإظهار الأفلام والمسلسلات الحديثة التي تُعرض على القنوات الفضائية وتحديث روابطها تلقائياً، يلزم ربط مصدر بث مرخّص يدعم مكتبة الأفلام والمسلسلات (Xtream Codes أو M3U). افتح «القنوات والمكتبة» وأضف بيانات المزوّد.';
- $('results').appendChild(p);
- setStatus('المكتبة بانتظار ربط مصدر البث الخاص بك.');
+ setStatus('جارٍ البحث في مكتبة الأعمال المجانية المرخصة…');
+ try{
+  var docs=await fetchPage(type==='series'?'series':'movies',term||'');
+  var items=await verifyDocuments(docs,type==='series'?'series':'movies',30);
+  cache[type]=items;render(items,'results');
+  setStatus(items.length?'تم العثور على '+items.length+' عملاً تتوفر له ملفات تشغيل وترخيص معلن.':'لم نعثر حالياً على نتائج مستوفية لشروط الترخيص والتشغيل. هذه المكتبة تركز على الأعمال المجانية المرخصة وليست مكتبة القنوات الحديثة المدفوعة.');
+ }catch(e){setStatus('تعذر تحديث المكتبة حالياً. تحقق من الاتصال ثم أعد المحاولة.',true);}
 }
 function toggleFavorite(item){
  var idx=favorites.indexOf(item.id);
@@ -490,6 +494,36 @@ function parseM3U(text){
  }
  return out;
 }
+var AUTO_COUNTRIES=[
+ {code:'sy',name:'سوريا'},{code:'eg',name:'مصر'},{code:'sa',name:'السعودية'},{code:'ae',name:'الإمارات'},
+ {code:'lb',name:'لبنان'},{code:'jo',name:'الأردن'},{code:'iq',name:'العراق'},{code:'ps',name:'فلسطين'},
+ {code:'qa',name:'قطر'},{code:'kw',name:'الكويت'},{code:'bh',name:'البحرين'},{code:'om',name:'عُمان'},
+ {code:'ye',name:'اليمن'},{code:'ma',name:'المغرب'},{code:'dz',name:'الجزائر'},{code:'tn',name:'تونس'},{code:'ly',name:'ليبيا'}
+];
+var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=6*60*60*1000;
+async function refreshAutomaticSources(force){
+ var stamp=Number(localStorage.getItem('shashe_auto_m3u_updated')||0),existing=iptvSources.find(function(x){return x.id===AUTO_SOURCE_ID;});
+ if(!force&&existing&&Date.now()-stamp<AUTO_REFRESH_MS){iptvStatus('المصادر العربية التلقائية جاهزة • آخر تحديث '+new Date(stamp).toLocaleString('ar'));return;}
+ iptvStatus('جارٍ تحديث القنوات العربية تلقائياً من قوائم البث العامة…');
+ var all=[],ok=0,failed=0;
+ await Promise.all(AUTO_COUNTRIES.map(async function(country){
+  try{
+   var url='https://raw.githubusercontent.com/iptv-org/iptv/master/streams/'+country.code+'.m3u';
+   var response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+   var items=parseM3U(await response.text());
+   items.forEach(function(item){item.group=country.name+' • '+(item.group&&item.group!=='غير مصنف'?item.group:'قنوات');item.country=country.code;item.kind='live';item.source='auto';});
+   if(items.length){ok++;all=all.concat(items);}else failed++;
+  }catch(e){failed++;}
+ }));
+ var unique={},clean=[];
+ all.forEach(function(item){var key=(item.url||'').trim();if(key&&!unique[key]){unique[key]=true;clean.push(item);}});
+ if(!clean.length){iptvStatus('تعذر جلب القوائم العامة الآن. سيعيد التطبيق المحاولة عند فتحه أو عند الضغط على تحديث.',true);return;}
+ var source={id:AUTO_SOURCE_ID,type:'m3u',name:'القنوات العربية — تحديث تلقائي',auto:true,updatedAt:Date.now(),items:clean};
+ var index=iptvSources.findIndex(function(x){return x.id===AUTO_SOURCE_ID;});if(index>=0)iptvSources[index]=source;else iptvSources.unshift(source);
+ saveIptvSources();localStorage.setItem('shashe_auto_m3u_updated',String(Date.now()));renderSources();
+ iptvStatus('تم تحديث '+clean.length+' قناة من '+ok+' قوائم دول عربية'+(failed?' • تعذر تحميل '+failed+' قوائم':'')+'. التحديث التلقائي كل 6 ساعات.');
+ if(iptvCurrent&&iptvCurrent.id===AUTO_SOURCE_ID){iptvCurrent=source;iptvItems=source.items.filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);}
+}
 function renderSources(){
  var root=$('savedSources');root.innerHTML='';
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
@@ -593,6 +627,8 @@ $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListen
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
 $('iptvSearch').addEventListener('input',function(){showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){showIptvItems(iptvItems);});
 renderSources();
+$('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
+refreshAutomaticSources(false);
 
 $('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='movies');});loadLibrary('movies','');
 })();
