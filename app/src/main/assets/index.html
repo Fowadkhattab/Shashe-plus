@@ -3,62 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07110d"><title>شاشة بلس</title>
-<style>
-:root{color-scheme:dark;--bg:#080f0c;--line:#294b38;--mint:#a0f0c2;--muted:#a9b9af}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -15%,#1d4b32 0,transparent 42%),var(--bg);color:#f5fff8;font-family:Arial,sans-serif}
-input,select,button{font:inherit}button{color:#f4fff7;background:#183c2a;border:1px solid #326849;border-radius:12px;padding:11px 16px;cursor:pointer;transition:.18s}button:hover{background:#236342;border-color:#65c58b}button:active{transform:scale(.98)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-input,select{background:#0b1710;border:1px solid #315640;color:#fff;padding:12px 14px;border-radius:12px;min-width:0}a{color:#a7eac1}
-.topbar{height:74px;padding:10px clamp(16px,4vw,54px);background:#09130eeb;border-bottom:1px solid #294b38;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.topbar .brand{display:flex;align-items:center;gap:12px}.topbar .logo{font-size:27px;font-weight:900;color:#a0f0c2}.topbar .tag{margin:0;color:#9eb2a5;font-size:13px}.menu-toggle{font-size:22px;padding:8px 12px;min-width:46px}.topbar>.pill{margin-right:auto}
-.pill{display:inline-flex;background:#183b29;border:1px solid #39734f;border-radius:30px;padding:6px 12px;font-size:11px;color:#c9f3d7}
-.side-menu{position:fixed;z-index:12;right:0;top:74px;bottom:0;width:254px;padding:22px 15px;background:#0b1710;border-left:1px solid #294b38;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
-.side-brand{padding:3px 12px 18px;border-bottom:1px solid #294b38}.side-brand .logo{font-size:27px;font-weight:900;color:#a0f0c2}.side-brand .tag{color:#8fa698;font-size:12px;margin-top:5px}
-.side-group{display:grid;gap:7px}.side-label{font-size:11px;color:#789987;padding:0 12px 5px}.side-link{width:100%;text-align:right;display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;padding:13px 14px;border-radius:12px;font-size:14px;color:#c7d7cc}.side-link span{flex:1}.side-link.active,.side-link:hover{background:linear-gradient(100deg,#1d5637,#143d28);border-color:#397a53;color:#fff}
-.side-footer{margin-top:auto;border-top:1px solid #294b38;padding:15px 12px;color:#9db1a4;line-height:1.9;font-size:12px}.drawer-shade{display:none}
-main{margin-right:254px;padding:28px clamp(18px,3vw,48px) 65px;max-width:none}
-.hero{position:relative;overflow:hidden;min-height:235px;padding:clamp(24px,4vw,42px);border:1px solid #356c4a;border-radius:24px;background:linear-gradient(115deg,#153f2a,#10291d 52%,#0d1a13);box-shadow:0 20px 55px #0005;margin:4px 0 34px}
-.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;left:-90px;top:-150px;background:radial-gradient(circle,#4bbd7b33,transparent 68%);pointer-events:none}
-.hero-content{position:relative;z-index:1;max-width:680px}.hero-kicker{color:#a8eac0;font-size:12px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:0 0 12px;font-weight:900}.hero p{color:#c1d5c8;line-height:1.8;margin:0;max-width:580px;font-size:14px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-actions button{padding:12px 18px}.hero-actions .primary{background:#36a96b;border-color:#68d395;color:#07130c;font-weight:800}.hero-actions .secondary{background:#ffffff0b;border-color:#689779}.hero-mark{position:absolute;left:5%;top:50%;transform:translateY(-50%);font-size:clamp(76px,13vw,150px);font-weight:900;color:#d4ffe01a;line-height:1;pointer-events:none}
-.section{margin:30px 0}.section h2{display:flex;align-items:center;gap:11px;font-size:21px;margin:0 0 16px;font-weight:800}.section h2:before{content:"";height:24px;width:4px;border-radius:5px;background:#49c27d}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px}
-.card{background:linear-gradient(155deg,#15291e,#0e1913);border:1px solid #294b38;border-radius:17px;overflow:hidden;min-width:0;transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);border-color:#4e9a69;box-shadow:0 12px 26px #0005}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#17271e;display:block}.cardbody{padding:11px}.card h3{font-size:14px;line-height:1.5;margin:0 0 7px}.meta{font-size:12px;color:#a9b9af;line-height:1.7;min-height:34px}.actions{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}.actions button{flex:1;padding:9px 5px;font-size:12px;min-width:0}.actions .fav{max-width:40px;color:#ffdf91}
-.notice{background:#13251a;border:1px solid #315b40;border-radius:14px;padding:15px;color:#cfe3d5;line-height:1.8}.status{color:#9db2a4;padding:12px 2px;min-height:42px;font-size:13px}.error{color:#ffb5a8}.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#000e;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modalbox{width:min(900px,100%);background:#0b1710;border:1px solid #39694a;border-radius:18px;padding:16px}.modalhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.modal video{width:100%;max-height:70vh;background:#000;border-radius:12px}
-footer{margin-right:254px;padding:25px clamp(18px,3vw,48px);border-top:1px solid #244333;color:#91a69a;font-size:12px;line-height:1.9}
-.iptv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.iptv-panel{background:#0d1d15;border:1px solid #326849;border-radius:14px;padding:14px;margin:18px 0}.iptv-panel input{width:100%;margin:5px 0 10px}.iptv-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.iptv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:14px}.iptv-item{background:#173b2a;border:1px solid #326849;border-radius:12px;padding:10px;min-width:0}.iptv-item img{width:100%;height:90px;object-fit:contain;background:#0a130e;border-radius:8px}.iptv-item button{width:100%;margin-top:8px}.danger{border-color:#9b5656;background:#442323}
-@media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:18px}.card h3{font-size:15px}.cardbody{padding:13px}}
-@media(max-width:800px){.topbar{height:64px;padding:8px 12px}.topbar .logo{font-size:23px}.topbar .tag{display:none}.side-menu{top:12px;transform:translateX(105%);transition:transform .22s ease;width:min(290px,84vw);box-shadow:-12px 0 35px #0008}.side-menu.open{transform:translateX(0)}.drawer-shade.open{display:block;position:fixed;inset:0;background:#0009;z-index:11}main{margin:0;padding:16px 14px 48px}footer{margin:0}.hero{min-height:220px;border-radius:19px;padding:24px 20px;margin-bottom:27px}.hero-mark{left:-8px;top:25%;font-size:100px}.grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.section{margin:25px 0}.section h2{font-size:19px}.cardbody{padding:8px}.card h3{font-size:13px}.actions button{font-size:11px}}
-@media(min-width:801px){.menu-toggle{display:none}}
-
-.iptv-source{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
-.iptv-source label{display:grid;gap:6px;color:#b9d1c1;font-size:13px}
-.iptv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.iptv-tabs button.active{background:#39a86a;color:#06130b;font-weight:800}
-.iptv-channel{display:flex;align-items:center;gap:10px;text-align:right;width:100%;padding:10px}
-.iptv-channel img{width:48px;height:48px;object-fit:contain;background:#08120c;border-radius:8px}
-.iptv-channel span{min-width:0;flex:1}
-.iptv-channel small{display:block;color:#a8bbae;font-size:11px;margin-top:4px}
-.iptv-empty{padding:18px;border:1px dashed #416c50;border-radius:14px;color:#b7cabb}
-\n</style>
+<style>:root{color-scheme:dark;--bg:#090d16;--line:#263954;--accent:#2788f5;--txt:#f2f6fc;--muted:#9aabc2}html,body{background:var(--bg);color:var(--txt);font-family:Arial,Tahoma,sans-serif}body{background:radial-gradient(ellipse at 50% -30%,#18385d 0,transparent 45%),var(--bg)}.topbar{height:68px;padding:8px 26px;background:#0b1220f2;border-bottom:1px solid var(--line);gap:18px}.topbar .logo,.side-brand .logo{color:#fff;font-size:25px}.topbar .tag,.side-brand .tag{color:var(--muted)}.topbar .pill{background:#132a46;border-color:#28578b;color:#b9ddff}.menu-toggle{background:#14243a;border-color:#2b4668}.side-menu{top:68px;width:238px;background:#0d1523;border-left:1px solid var(--line);padding:20px 13px;gap:20px}.side-brand{border-color:var(--line);padding:8px 13px 20px}.side-label{color:#6f88a7}.side-link{border-radius:9px;color:#bdcbe0;padding:13px 14px}.side-link.active,.side-link:hover{background:linear-gradient(100deg,#174d83,#15365b);border-color:#286bb0;color:#fff}.side-footer{border-color:var(--line);color:#8295af}main{margin-right:238px;padding:28px clamp(18px,3vw,46px) 60px}.hero,#latestMovies,#latestSeries{display:none!important}.section{margin:18px 0 30px}.section h2{font-size:21px;margin:0 0 18px}.section h2:before{background:var(--accent);height:22px}#iptvSection{display:block}#iptvSection>h2{font-size:26px;margin:0 0 20px}#iptvSection>h2:after{content:"";display:block;width:52px;height:3px;background:var(--accent);border-radius:4px;margin-top:12px}.notice{background:#111e30;border:1px solid #263d5b;color:#b8c8dd;border-radius:12px;padding:14px 16px}.iptv-panel{background:linear-gradient(145deg,#121f32,#0e1726);border:1px solid #2a4262;border-radius:16px;padding:20px;margin:16px 0}.iptv-panel h3{font-size:17px;margin:0 0 14px}button{background:#172a43;border:1px solid #345477;border-radius:9px;color:#f2f7ff;padding:11px 16px}button:hover{background:#1d4772;border-color:#3989d8}input,select,textarea{background:#0b1422;border:1px solid #304762;color:#fff;border-radius:9px;padding:12px 13px}input:focus,select:focus,textarea:focus{outline:2px solid #2788f5;outline-offset:1px}.iptv-tabs{gap:8px;margin:16px 0}.iptv-tabs button{border-radius:8px;padding:10px 18px}.iptv-tabs button.active{background:#237fe0;border-color:#3997f7;color:#fff}.iptv-source label,.iptv-panel label{color:#b6c8df}.iptv-item{background:#14243a;border:1px solid #2c4665;border-radius:11px}.iptv-channel{background:#111e30;border:1px solid #263d59;border-radius:10px;text-align:right}.iptv-channel:hover{background:#172e4b;border-color:#3989d8}.iptv-channel img{background:#0b1422;border:1px solid #243b58}.iptv-empty{background:#101b2b;border:1px dashed #38516f;border-radius:12px;color:#9eb0c8;padding:22px;text-align:center}.status{color:#91a5bf}.modal{background:#02060def}.modalbox{background:#0e1929;border:1px solid #355477;border-radius:16px}.modalhead{padding-bottom:10px;border-bottom:1px solid #263d59}footer{margin-right:238px;border-color:var(--line);color:#7186a1}.hidden{display:none!important}@media(max-width:800px){.topbar{height:60px;padding:8px 12px}.side-menu{top:0;width:min(290px,84vw)}main{margin:0;padding:18px 14px 45px}footer{margin:0}.topbar .logo{font-size:22px}}@media(min-width:801px){.menu-toggle{display:none}}</style>
 </head>
 <body>
-<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مشغّل ومكتبة</span></header>
+<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">IPTV PLAYER</span></header>
 <div id="drawerShade" class="drawer-shade"></div>
 <aside id="sideMenu" class="side-menu" aria-label="القائمة الرئيسية">
   <div class="side-brand"><div class="logo">شاشة بلس</div><div class="tag">القائمة الرئيسية</div></div>
   <div class="side-group">
-    <div class="side-label">المكتبة</div>
-    <button class="side-link active" data-type="movies">⌂ <span>الرئيسية والأفلام</span></button>
+    <div class="side-label">المحتوى</div>
+    <button class="side-link active" data-type="movies">▣ <span>الأفلام</span></button>
     <button class="side-link" data-type="series">▣ <span>المسلسلات</span></button>
     <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
   </div>
   <div class="side-group">
-    <div class="side-label">المشاهدة</div>
-    <button class="side-link" data-type="iptv">▤ <span>مشغّل IPTV</span></button>
+    <div class="side-label">التلفزيون والمصادر</div>
+    <button class="side-link" data-type="iptv">▣ <span>القنوات والمكتبة</span></button>
     <button class="side-link" data-type="live">◉ <span>البث الرسمي المجاني</span></button>
   </div>
-  <div class="side-footer">شاشة بلس<br><small>اختر قسماً للبدء</small></div>
+  <div class="side-footer">شاشة بلس<br><small>مصادر مجانية ومرخصة</small></div>
 </aside>
 <main>
 <section class="hero" aria-label="ترحيب شاشة بلس">
@@ -122,11 +85,11 @@ footer{margin-right:254px;padding:25px clamp(18px,3vw,48px);border-top:1px solid
 
 
 
-<section class="section hidden" id="iptvSection">
-<h2>مشغّل IPTV</h2>
-<div class="notice">أضف قائمة M3U/M3U8 أو بيانات Xtream Codes من مزوّدك. التطبيق لا يوفّر اشتراكات أو قنوات مدفوعة، ولا يخزّن بياناتك على خادم خارجي.</div>
+<section class="section" id="iptvSection">
+<h2>التلفزيون والمكتبة</h2>
+<div class="notice">أضف قائمة قنوات ومحتوى مجانية تملك حق الوصول إليها بصيغة M3U/M3U8 أو بيانات Xtream من مزوّدك. لا يتضمن التطبيق اشتراكات مدفوعة أو روابط مجهولة المصدر.</div>
 <div class="iptv-panel">
-<h3>إضافة مصدر جديد</h3>
+<h3>مصادر المشاهدة</h3>
 <div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button></div>
 <div id="m3uForm">
 <div class="iptv-source">
@@ -163,7 +126,7 @@ footer{margin-right:254px;padding:25px clamp(18px,3vw,48px);border-top:1px solid
 <div class="modalbox"><div class="modalhead"><strong id="playerTitle">مشغل شاشة بلس</strong><button id="closePlayer">إغلاق ✕</button></div><video id="video" controls playsinline preload="metadata"></video><p class="meta" id="playerCredit"></p></div>
 </div>
 <footer>
-<div>شاشة بلس — مكتبة مشاهدة للأعمال المتاحة قانونياً</div>
+<div>شاشة بلس — مشغّل IPTV للمصادر المجانية والمرخصة</div>
 <div>مصادر بيانات الأعمال والوسائط: Internet Archive. لا نعرض إلا الأعمال التي تجتاز فحص الترخيص المفتوح ووجود ملف فيديو.</div>
 <div>القنوات المباشرة تفتح مواقع الجهات الرسمية. لا نضمّن قوائم IPTV مجهولة أو محتوى يتطلب اشتراكاً مدفوعاً.</div>
 </footer>
@@ -511,8 +474,7 @@ $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListen
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
 $('iptvSearch').addEventListener('input',function(){showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){showIptvItems(iptvItems);});
 renderSources();
-\nloadLibrary('movies','');
-loadLatestCollections();
+\n$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.remove('hidden');document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='iptv');});renderSources();
 })();
 </script>
 </body></html>
