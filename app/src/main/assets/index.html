@@ -97,7 +97,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 .drawer-shade{opacity:0;pointer-events:none;transition:opacity .2s}
 .drawer-shade.open{opacity:1;pointer-events:auto}
 @media(min-width:801px){.menu-toggle{display:inline-flex!important}.side-menu{top:0!important;z-index:40}.drawer-shade{z-index:35}}
-</style>
+#playlistImport{display:none!important}.auto-library-status{display:block!important;background:#10231d;border:1px solid #28543e;border-radius:12px;padding:13px 15px;margin:12px 0 18px;color:#a9d8bd!important}.auto-library-status.error{color:#ffb1a8!important;border-color:#80443c!important}</style>
 </head>
 <body>
 <header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الترفيهية</span></header>
@@ -235,7 +235,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 
 <section class="section hidden" id="iptvSection">
 <h2>القنوات</h2>
-<div class="notice">القنوات التي يوفّرها مصدر IPTV تُشغَّل عبر مشغّل شاشة بلس الداخلي. تُعرض الأفلام والمسلسلات من المكتبة المرخّصة داخل المشغّل نفسه. لا نفتح مواقع أو تطبيقات خارجية للمشاهدة.</div>
+<div class="notice">تُحمّل شاشة بلس قوائم البث العامة ومكتبات القنوات تلقائياً عند التشغيل، وتحدّثها دورياً. لا تحتاج إلى إدخال رابط أو اختيار ملف. قد يختلف المحتوى المتاح بحسب المصادر العامة واتصال الإنترنت.</div><div class="status auto-library-status" id="autoLibraryStatus" aria-live="polite">جارٍ تحميل المكتبة تلقائياً…</div>
 <div class="iptv-panel" id="playlistImport"><h3>إضافة مكتبة M3U / M3U8</h3><p class="meta">استورد رابطاً أو ملفاً أو الصق محتوى القائمة. ستظهر العناصر ضمن الأقسام المناسبة دون إظهار رابط المصدر.</p><div class="iptv-source"><label>رابط القائمة<input id="playlistUrl" type="url" placeholder="https://.../playlist.m3u"></label><label>أو الصق محتوى القائمة<textarea id="playlistText" rows="4" placeholder="#EXTM3U&#10;#EXTINF:-1,اسم القناة&#10;https://..."></textarea></label></div><div class="import-actions"><button id="choosePlaylistFile" type="button">اختيار ملف M3U</button><button id="importPlaylist" type="button">استيراد المكتبة</button><input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></div><div class="status" id="playlistStatus" aria-live="polite"></div></div><div class="iptv-panel" id="sourceAdminPanel">
 <h3>إعدادات المصادر</h3>
 <div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
@@ -563,7 +563,7 @@ document.addEventListener('keydown',function(e){
  if(best){e.preventDefault();best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});}
 });
 
-function iptvStatus(t,bad){$('iptvStatus').textContent=t;$('iptvStatus').className='status'+(bad?' error':'');}
+function iptvStatus(t,bad){var old=$('iptvStatus');if(old){old.textContent=t;old.className='status'+(bad?' error':'');}var visible=$('autoLibraryStatus');if(visible){visible.textContent=t;visible.className='status auto-library-status'+(bad?' error':'');}}
 function normalizeHost(h){return String(h||'').trim().replace(/\/+$/,'');}
 function parseM3U(text){
  var lines=String(text||'').replace(/^\uFEFF/,'').split(/\r?\n/),out=[],meta=null;
@@ -582,7 +582,7 @@ var AUTO_COUNTRIES=[
  {code:'qa',name:'قطر'},{code:'kw',name:'الكويت'},{code:'bh',name:'البحرين'},{code:'om',name:'عُمان'},
  {code:'ye',name:'اليمن'},{code:'ma',name:'المغرب'},{code:'dz',name:'الجزائر'},{code:'tn',name:'تونس'},{code:'ly',name:'ليبيا'}
 ];
-var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=24*60*60*1000;
+var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=6*60*60*1000;
 async function refreshAutomaticSources(force){
  var stamp=Number(localStorage.getItem('shashe_auto_m3u_updated')||0),existing=iptvSources.find(function(x){return x.id===AUTO_SOURCE_ID;});
  if(!force&&existing&&Date.now()-stamp<AUTO_REFRESH_MS){iptvStatus('المصادر العربية التلقائية جاهزة • آخر تحديث '+new Date(stamp).toLocaleString('ar'));return;}
