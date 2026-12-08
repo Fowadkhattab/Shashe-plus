@@ -79,6 +79,19 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
  .toolbar button{padding-inline:12px}
 }
 @media(min-width:801px){.menu-toggle{display:none}}
+/* Independent Shashe Plus library layout */
+#sourceAdminPanel,#savedSources{display:none!important}
+#iptvSection #iptvBrowser{display:block}
+#iptvSection #iptvBrowser>.iptv-tabs{display:none!important}
+#iptvSection #iptvSearch,#iptvSection #iptvGroup{display:none!important}
+#iptvSection #iptvItems{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+#iptvSection .iptv-channel{min-height:76px;text-align:right}
+.media-card .poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#102019}
+.side-menu{transform:translateX(110%);transition:transform .24s ease}
+.side-menu.open{transform:translateX(0)}
+.drawer-shade{opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-shade.open{opacity:1;pointer-events:auto}
+@media(min-width:801px){.menu-toggle{display:inline-flex!important}.side-menu{top:0!important;z-index:40}.drawer-shade{z-index:35}}
 </style>
 </head>
 <body>
@@ -93,8 +106,8 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
     <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
   </div>
   <div class="side-group">
-    <div class="side-label">التلفزيون والمصادر</div>
-    <button class="side-link" data-type="iptv">▣ <span>القنوات والمكتبة</span></button>
+    <div class="side-label">التلفزيون</div>
+    <button class="side-link" data-type="channels">▣ <span>القنوات</span></button>
   </div>
   <div class="side-footer">شاشة بلس<br><small>مصادر مجانية ومرخصة</small></div>
 </aside>
@@ -118,7 +131,13 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 <section class="section" id="latestSeries">
 <h2>أحدث 5 مسلسلات</h2><div class="grid" id="latestSeriesGrid"></div><div class="status" id="latestSeriesStatus">جارٍ تحميل أحدث المسلسلات…</div>
 </section>
-<section class="section" id="home">
+<section class="section" id="moviesSection">
+<h2>الأفلام</h2><div class="toolbar"><input id="movieSearch" type="search" placeholder="ابحث عن فيلم"><button id="movieSearchBtn">بحث</button></div><div class="grid" id="movieCards"></div><div class="status" id="movieStatus">جارٍ تحميل مكتبة الأفلام تلقائياً…</div>
+</section>
+<section class="section hidden" id="seriesSection">
+<h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
+</section>
+<section class="section hidden" id="home">
 <h2 id="heading">مكتبة الأفلام</h2>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن فيلم أو مسلسل"><button id="searchBtn">بحث</button></div>
 
@@ -209,11 +228,11 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 </div>
 </section>
 
-<section class="section" id="iptvSection">
-<h2>التلفزيون والمكتبة</h2>
+<section class="section hidden" id="iptvSection">
+<h2>القنوات</h2>
 <div class="notice">القنوات التي يوفّرها مصدر IPTV تُشغَّل عبر مشغّل شاشة بلس الداخلي. تُعرض الأفلام والمسلسلات من المكتبة المرخّصة داخل المشغّل نفسه. لا نفتح مواقع أو تطبيقات خارجية للمشاهدة.</div>
-<div class="iptv-panel">
-<h3>مصادر المشاهدة</h3>
+<div class="iptv-panel" id="sourceAdminPanel">
+<h3>إعدادات المصادر</h3>
 <div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
 <div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button></div>
 <div id="m3uForm">
@@ -237,7 +256,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 <div id="savedSources"></div>
 </div>
 <div id="iptvBrowser" class="hidden">
-<div class="iptv-tabs">
+<div class="iptv-tabs hidden">
 <button data-iptv-kind="live" class="active">القنوات</button>
 <button data-iptv-kind="movie">الأفلام</button>
 <button data-iptv-kind="series">المسلسلات</button>
@@ -262,21 +281,45 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 'use strict';
 var API='https://archive.org/advancedsearch.php';
 var activeType='movies';
-var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[];
+var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[],nativeMovies=[],nativeSeries=[],nativeChannels=[];
 function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
 
+function renderMediaCards(items,target,query){
+ var root=$(target);root.innerHTML='';
+ var q=String(query||'').trim().toLowerCase();
+ var filtered=items.filter(function(x){return !q||String(x.name||'').toLowerCase().includes(q);});
+ if(!filtered.length){root.innerHTML='<div class="iptv-empty">يتم تحديث المكتبة تلقائياً. لا توجد عناصر متاحة حالياً.</div>';return;}
+ filtered.forEach(function(item){
+  var card=document.createElement('article');card.className='card media-card';
+  var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt=item.name||'';
+  if(item.logo){img.src=item.logo;img.onerror=function(){this.style.display='none';};}else{img.style.display='none';}
+  var body=document.createElement('div');body.className='cardbody';
+  var h=document.createElement('h3');h.textContent=item.name||'بدون عنوان';
+  var meta=document.createElement('div');meta.className='meta';meta.textContent=item.group||'متاح للمشاهدة';
+  var actions=document.createElement('div');actions.className='actions';
+  var play=document.createElement('button');play.textContent='▶ مشاهدة';play.addEventListener('click',function(){playIptvItem(item);});
+  actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
+ });
+}
+function renderMediaLibraries(){
+ renderMediaCards(nativeMovies,'movieCards',$('movieSearch').value);
+ renderMediaCards(nativeSeries,'seriesCards',$('seriesSearch').value);
+ $('movieStatus').textContent=nativeMovies.length?'تم تحميل '+nativeMovies.length+' فيلم تلقائياً.':'بانتظار تحديث مكتبة الأفلام…';
+ $('seriesStatus').textContent=nativeSeries.length?'تم تحميل '+nativeSeries.length+' مسلسل تلقائياً.':'بانتظار تحديث مكتبة المسلسلات…';
+}
 window.onNativeIptvSources=function(items){
  var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
- if(!safe.length){iptvStatus('لم تصل قنوات من المصدر التلقائي بعد. يمكنك المحاولة لاحقاً.');return;}
- var source={id:'tvplus_native_channels',type:'m3u',name:'قنوات عربية وعالمية — تحديث تلقائي',native:true,items:safe};
+ if(!safe.length)return;
+ nativeMovies=safe.filter(function(x){return x.kind==='movie';});
+ nativeSeries=safe.filter(function(x){return x.kind==='series';});
+ nativeChannels=safe.filter(function(x){return x.kind!=='movie'&&x.kind!=='series';});
+ var source={id:'tvplus_native_channels',type:'m3u',name:'قنوات عربية وعالمية — تحديث تلقائي',native:true,items:nativeChannels};
  var index=iptvSources.findIndex(function(x){return x.id===source.id;});
  if(index>=0)iptvSources[index]=source;else iptvSources.unshift(source);
- saveIptvSources();renderSources();
- if(iptvCurrent&&iptvCurrent.id===source.id){
-  iptvCurrent=source;iptvItems=source.items.filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);
- }
- iptvStatus('تم دمج '+safe.length+' قناة من مصادر Tv-plus العامة. التحديث التلقائي يومياً.');
+ saveIptvSources();renderMediaLibraries();
+ if(iptvCurrent&&iptvCurrent.id===source.id){iptvCurrent=source;iptvItems=source.items;showIptvItems(iptvItems);}
+ iptvStatus('تم تحديث القنوات تلقائياً.');
 };
 window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
@@ -462,26 +505,26 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','latestMovies','latestSeries','favoritesSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
- if(t==='iptv'){
-  $('iptvSection').classList.remove('hidden');renderSources();
+ ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ if(t==='channels'){
+  $('iptvSection').classList.remove('hidden');iptvKind='live';
+  var nativeIndex=iptvSources.findIndex(function(x){return x.id==='tvplus_native_channels';});
+  if(nativeIndex>=0){iptvCurrent=iptvSources[nativeIndex];iptvItems=nativeChannels;showIptvItems(iptvItems);}
+  else iptvStatus('جارٍ تحميل القنوات تلقائياً…');
  }else if(t==='favorites'){
   renderFavorites();
- }else if(t==='movies'||t==='series'){
-  $('iptvSection').classList.remove('hidden');
-  $('iptvBrowser').classList.remove('hidden');
-  iptvKind=t==='movies'?'movie':'series';
-  document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x.dataset.iptvKind===iptvKind);});
-  renderSources();
-  var nativeIndex=iptvSources.findIndex(function(x){return x.id==='tvplus_native_channels';});
-  if(nativeIndex>=0)openIptvSource(nativeIndex);
-  else iptvStatus('بانتظار تحميل قوائم الأفلام والمسلسلات من المصدر التلقائي…');
+ }else if(t==='movies'){
+  $('moviesSection').classList.remove('hidden');renderMediaLibraries();
+ }else if(t==='series'){
+  $('seriesSection').classList.remove('hidden');renderMediaLibraries();
  }
  });});
 
 
 function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='series'?'series':'movies',q);}
 $('searchBtn').addEventListener('click',doSearch);
+$('movieSearchBtn').addEventListener('click',renderMediaLibraries);$('movieSearch').addEventListener('keydown',function(e){if(e.key==='Enter')renderMediaLibraries();});
+$('seriesSearchBtn').addEventListener('click',renderMediaLibraries);$('seriesSearch').addEventListener('keydown',function(e){if(e.key==='Enter')renderMediaLibraries();});
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
 
 /* Android TV / keyboard D-pad navigation between visible controls. */
@@ -669,7 +712,7 @@ if(window.requestNativeIptvRefresh)window.requestNativeIptvRefresh();
 refreshAutomaticSources(false);
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
 
-$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.remove('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='iptv');});renderSources();
+$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.remove('hidden');$('seriesSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='movies');});renderSources();renderMediaLibraries();
 })();
 </script>
 </body></html>
