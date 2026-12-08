@@ -252,6 +252,22 @@ var activeType='movies';
 var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[];
 function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
+
+window.onNativeIptvSources=function(items){
+ var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&/^https?:\\/\\//i.test(x.url);}):[];
+ if(!safe.length){iptvStatus('لم تصل قنوات من المصدر التلقائي بعد. يمكنك المحاولة لاحقاً.');return;}
+ var source={id:'tvplus_native_channels',type:'m3u',name:'قنوات عربية وعالمية — تحديث تلقائي',native:true,items:safe};
+ var index=iptvSources.findIndex(function(x){return x.id===source.id;});
+ if(index>=0)iptvSources[index]=source;else iptvSources.unshift(source);
+ saveIptvSources();renderSources();
+ if(iptvCurrent&&iptvCurrent.id===source.id){
+  iptvCurrent=source;iptvItems=source.items.filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);
+ }
+ iptvStatus('تم دمج '+safe.length+' قناة من مصادر Tv-plus العامة. التحديث التلقائي كل 6 ساعات.');
+};
+window.requestNativeIptvRefresh=function(){
+ if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
+};
 var cache={movies:[],series:[]};
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
@@ -529,10 +545,11 @@ function renderSources(){
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
  iptvSources.forEach(function(src,i){
   var row=document.createElement('div');row.className='iptv-item';var name=document.createElement('strong');name.textContent=src.name;
-  var type=document.createElement('div');type.className='meta';type.textContent=src.type==='xtream'?'Xtream Codes':'M3U / M3U8';
+  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');
   var open=document.createElement('button');open.textContent='فتح المصدر';open.addEventListener('click',function(){openIptvSource(i);});
-  var del=document.createElement('button');del.className='danger';del.textContent='حذف';del.addEventListener('click',function(){if(confirm('حذف هذا المصدر وبيانات الدخول المحفوظة؟')){iptvSources.splice(i,1);saveIptvSources();renderSources();}});
-  row.append(name,type,open,del);root.appendChild(row);
+  row.append(name,type,open);
+  if(!src.native){var del=document.createElement('button');del.className='danger';del.textContent='حذف';del.addEventListener('click',function(){if(confirm('حذف هذا المصدر وبيانات الدخول المحفوظة؟')){iptvSources.splice(i,1);saveIptvSources();renderSources();}});row.appendChild(del);}
+  root.appendChild(row);
  });
 }
 async function addM3uSource(){
@@ -613,6 +630,9 @@ async function playIptvItem(item){
    }catch(e){iptvStatus(e.message||'تعذر تحميل حلقات المسلسل.',true);return;}
   }else{url=base+(item.kind==='live'?'.m3u8':'.'+(item.container||'mp4'));$('playerTitle').textContent=item.name;}
  }else{url=item.url;$('playerTitle').textContent=item.name;}
+ if(window.AndroidIptv&&typeof window.AndroidIptv.play==='function'){
+  window.AndroidIptv.play(url,$('playerTitle').textContent||item.name);return;
+ }
  $('playerCredit').textContent='مصدر البث: قائمتك الخاصة • إذا لم يعمل الرابط فتحقق من صلاحية اشتراكك أو صيغة البث.';
  var v=$('video');if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}v.pause();v.removeAttribute('src');v.load();
  $('playerModal').classList.remove('hidden');
@@ -628,6 +648,7 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){showIptvItems(iptvItems);});
 renderSources();
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
+if(window.requestNativeIptvRefresh)window.requestNativeIptvRefresh();
 refreshAutomaticSources(false);
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
 
