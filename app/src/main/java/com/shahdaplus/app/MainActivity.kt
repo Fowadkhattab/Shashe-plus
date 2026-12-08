@@ -1,11 +1,15 @@
 package com.shahdaplus.app
 
+import android.Manifest
 import android.app.Activity
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
-import android.webkit.WebChromeClient
 import android.webkit.CookieManager
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.core.app.ActivityCompat
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -26,14 +30,21 @@ class MainActivity : Activity() {
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false
         web.webViewClient = object : WebViewClient() {
-            // Keep Shahid, YouTube and their sign-in pages inside the app WebView.
+            // Keep supported video and sign-in pages inside the app WebView.
             override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean = false
         }
         web.webChromeClient = WebChromeClient()
+        web.addJavascriptInterface(NativeIptvBridge(this, web), "AndroidIptv")
         setContentView(web)
 
-        // Give the bundled page an HTTPS origin so the public Archive.org JSON APIs
-        // can be requested without enabling the unsafe file-URL access settings.
+        UpdateWorker.schedule(this)
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 41)
+        }
+
+        // Give the bundled page an HTTPS origin for its public Archive.org APIs.
         web.loadDataWithBaseURL(
             "https://archive.org/",
             html,
