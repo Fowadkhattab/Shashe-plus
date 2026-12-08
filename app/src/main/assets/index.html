@@ -101,10 +101,17 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 .menu-toggle{transform:translateY(3px)!important}
 main{padding-top:10px!important}
 #moviesSection{margin-top:0!important}
-.series-modalbox{width:min(720px,94vw);max-height:82vh;overflow:auto}
-.series-episodes{display:grid;gap:8px;padding:14px}
-.season-heading{font-size:15px;color:#75d8a6;margin:10px 0 2px}
+.series-modalbox{position:fixed;inset:0;width:100%;height:100%;max-height:100dvh;overflow:auto;border:0!important;border-radius:0!important;background:linear-gradient(180deg,#0d1c19,#080e16)!important;padding:0;display:flex;flex-direction:column}
+#seriesDetailsModal{position:fixed;inset:0;padding:0!important;display:flex;align-items:stretch;justify-content:stretch;z-index:90}
+.series-modalbox .modalhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,38px)!important;background:#0d1a19;border-bottom:1px solid #2a5943!important;min-height:68px}
+#seriesDetailTitle{font-size:19px;font-weight:800}
+.series-episodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-content:start;gap:16px;padding:20px clamp(14px,4vw,38px) 40px;max-width:1200px;width:100%;margin:0 auto}
+.season-block{background:#101f1c;border:1px solid #28533e;border-radius:16px;padding:14px;min-width:0}
+.season-heading{font-size:16px;color:#75d8a6;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #28533e}
+.season-episode-list{display:grid;gap:8px}
 .episode-row{width:100%;text-align:right;background:#12271f!important;border:1px solid #28553f!important;padding:13px 15px!important}
+.episode-row:focus{outline:2px solid #39c78a}
+@media(min-width:801px){.series-modalbox{inset:3vh 5vw;width:90vw;height:94vh;max-height:94vh;border:1px solid #347451!important;border-radius:18px!important}.series-modalbox .modalhead{border-radius:18px 18px 0 0}}
 .poster-missing{display:block!important;object-fit:contain!important;background:linear-gradient(145deg,#193d30,#101b25)!important}
 @media(max-width:800px){main{padding-top:6px!important}.menu-toggle{transform:translateY(3px)!important}}
 </style>
@@ -304,15 +311,24 @@ function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_ip
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
 
 function posterFor(item,img){
- var supplied=item.logo||item.poster||item.stream_icon||'';
- if(supplied){img.src=supplied;img.onerror=function(){this.onerror=null;this.classList.add('poster-missing');};return;}
- if(item.kind==='movie'||item._mediaKind==='movie'){
-  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(item.name||'')+'&entity=movie&limit=1')
+ var searched=false;
+ function fallback(){
+  if(searched||!img.isConnected)return;searched=true;
+  var title=String(item.name||'').replace(/\\.(mp4|mkv|avi|mov)$/i,'').replace(/[._]+/g,' ').replace(/\\s+/g,' ').trim();
+  if(!title){img.classList.add('poster-missing');return;}
+  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(title)+'&entity=movie&limit=8')
    .then(function(r){return r.ok?r.json():null;}).then(function(data){
-    var hit=data&&data.results&&data.results[0],url=hit&&(hit.artworkUrl600||hit.artworkUrl100);
-    if(url&&img.isConnected)img.src=url.replace(/100x100bb/g,'600x900bb');
-   }).catch(function(){});
+    if(!img.isConnected)return;
+    var hits=data&&data.results||[];
+    var norm=function(s){return String(s||'').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();};
+    var wanted=norm(title),hit=hits.find(function(x){var candidate=norm(x.trackName||x.collectionName);return candidate===wanted||candidate.indexOf(wanted)>=0||wanted.indexOf(candidate)>=0;})||hits[0];
+    var url=hit&&(hit.artworkUrl600||hit.artworkUrl100);
+    if(url)img.src=url.replace(/\\d+x\\d+bb/g,'600x900bb');else img.classList.add('poster-missing');
+   }).catch(function(){if(img.isConnected)img.classList.add('poster-missing');});
  }
+ var supplied=item.logo||item.poster||item.stream_icon||'';
+ if(supplied){img.onerror=fallback;img.src=supplied;return;}
+ if(item.kind==='movie'||item._mediaKind==='movie')fallback();else img.classList.add('poster-missing');
 }
 function episodeParts(item){
  var name=String(item.name||'').trim(),m=name.match(/^(.*?)[\\s._-]*(?:S(\\d{1,2})E(\\d{1,2})|(\\d{1,2})x(\\d{1,2}))\\b(.*)$/i);
@@ -338,15 +354,18 @@ function openSeriesDetails(series){
  var bySeason=new Map();
  series.episodes.forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
  Array.from(bySeason.keys()).sort(function(a,b){return a-b;}).forEach(function(season){
-  var heading=document.createElement('h3');heading.className='season-heading';heading.textContent='الموسم '+season;root.appendChild(heading);
-  bySeason.get(season).forEach(function(ep,index){
+  var block=document.createElement('section');block.className='season-block';
+  var heading=document.createElement('h3');heading.className='season-heading';heading.textContent='الموسم '+season+' • '+bySeason.get(season).length+' حلقة';
+  var list=document.createElement('div');list.className='season-episode-list';
+  bySeason.get(season).forEach(function(ep){
    var b=document.createElement('button');b.className='episode-row';b.type='button';
    b.textContent='▶  '+(ep._matched?'الحلقة '+ep._episode:ep.name);
-   b.addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');playIptvItem(ep);});
-   root.appendChild(b);
+   b.addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';playIptvItem(ep);});
+   list.appendChild(b);
   });
+  block.append(heading,list);root.appendChild(block);
  });
- $('seriesDetailsModal').classList.remove('hidden');
+ $('seriesDetailsModal').classList.remove('hidden');document.body.style.overflow='hidden';$('closeSeriesDetails').focus();
 }
 function renderMediaCards(items,target,query){
  var root=$(target);root.innerHTML='';
@@ -564,8 +583,8 @@ function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.sh
 $('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
 $('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
 $('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
-$('closeSeriesDetails').addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');});
-$('seriesDetailsModal').addEventListener('click',function(e){if(e.target===$('seriesDetailsModal'))$('seriesDetailsModal').classList.add('hidden');});
+$('closeSeriesDetails').addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';});
+$('seriesDetailsModal').addEventListener('click',function(e){if(e.target===$('seriesDetailsModal')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';}});
 $('closePlayer').addEventListener('click',closePlayer);
 $('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
 function closeDrawer(){$('sideMenu').classList.remove('open');$('drawerShade').classList.remove('open');}
