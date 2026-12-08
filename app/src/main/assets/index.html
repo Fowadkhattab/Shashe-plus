@@ -95,10 +95,6 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
   <div class="side-group">
     <div class="side-label">التلفزيون والمصادر</div>
     <button class="side-link" data-type="iptv">▣ <span>القنوات والمكتبة</span></button>
-    <button class="side-link" data-type="live">◉ <span>البث الرسمي المجاني</span></button>
-    <button class="side-link" data-type="youtube">▶ <span>يوتيوب داخل التطبيق</span></button>
-    <button class="side-link" data-type="shahid">▣ <span>شاهد</span></button>
-    <button class="side-link" data-type="platforms">🎬 <span>منصات الأفلام المجانية</span></button>
   </div>
   <div class="side-footer">شاشة بلس<br><small>مصادر مجانية ومرخصة</small></div>
 </aside>
@@ -124,7 +120,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 </section>
 <section class="section" id="home">
 <h2 id="heading">مكتبة الأفلام</h2>
-<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن اسم فيلم أو عمل تلفزيوني"><button id="searchBtn">بحث</button></div>
+<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن فيلم أو مسلسل"><button id="searchBtn">بحث</button></div>
 
 <div class="status" id="status" aria-live="polite">جارٍ الاتصال بمكتبة Internet Archive…</div>
 <div class="grid" id="results"></div>
@@ -215,7 +211,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 
 <section class="section" id="iptvSection">
 <h2>التلفزيون والمكتبة</h2>
-<div class="notice">يتم جلب قوائم القنوات العربية العامة تلقائياً وتحديثها كل 6 ساعات. هذه روابط بث عبر الإنترنت من قوائم عامة، وليست ضبطاً مباشراً لترددات نايل سات أو هوت بيرد. قد تتوقف بعض القنوات أو تختلف إتاحتها.</div>
+<div class="notice">القنوات التي يوفّرها مصدر IPTV تُشغَّل عبر مشغّل شاشة بلس الداخلي. تُعرض الأفلام والمسلسلات من المكتبة المرخّصة داخل المشغّل نفسه. لا نفتح مواقع أو تطبيقات خارجية للمشاهدة.</div>
 <div class="iptv-panel">
 <h3>مصادر المشاهدة</h3>
 <div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
@@ -258,7 +254,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 <footer>
 <div>شاشة بلس — مشغّل IPTV للمصادر المجانية والمرخصة</div>
 
-<div>القنوات المباشرة تفتح مواقع الجهات الرسمية. لا نضمّن قوائم IPTV مجهولة أو محتوى يتطلب اشتراكاً مدفوعاً.</div>
+<div>القنوات والأفلام والمسلسلات المتوافقة تُشغَّل داخل مشغّل شاشة بلس. لا يتم تحويل المشاهدة إلى متصفح أو تطبيق خارجي.</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
@@ -458,12 +454,6 @@ function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.sh
 $('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
 $('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
 $('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
-$('openShahid').addEventListener('click',function(){window.location.href='https://shahid.mbc.net/';});
-document.querySelectorAll('[data-open-platform]').forEach(function(b){b.addEventListener('click',function(){window.location.href=b.getAttribute('data-open-platform');});});
-function searchYouTube(q){var query=(q||$('youtubeSearch').value||'').trim();if(!query)return;window.location.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query);}
-$('youtubeSearchBtn').addEventListener('click',function(){searchYouTube();});
-$('youtubeSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchYouTube();});
-document.querySelectorAll('[data-youtube-query]').forEach(function(b){b.addEventListener('click',function(){searchYouTube(b.dataset.youtubeQuery);});});
 $('closePlayer').addEventListener('click',closePlayer);
 $('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
 function closeDrawer(){$('sideMenu').classList.remove('open');$('drawerShade').classList.remove('open');}
@@ -472,9 +462,8 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','youtubeSection','shahidSection','platformsSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
- if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}else if(t==='live'){$('liveSection').classList.remove('hidden');}else if(t==='youtube'){$('youtubeSection').classList.remove('hidden');}else if(t==='shahid'){$('shahidSection').classList.remove('hidden');}else if(t==='platforms'){$('platformsSection').classList.remove('hidden');}
- else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
+ ['home','latestMovies','latestSeries','favoritesSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}
  else if(t==='favorites')renderFavorites();
  else if(t==='movies'||t==='series'){ $('home').classList.remove('hidden'); loadLibrary(t,''); }
  else {$('home').classList.remove('hidden');loadLibrary(t,'');}
