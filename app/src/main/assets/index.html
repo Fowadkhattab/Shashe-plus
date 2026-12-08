@@ -276,7 +276,7 @@ window.onNativeIptvSources=function(items){
  if(iptvCurrent&&iptvCurrent.id===source.id){
   iptvCurrent=source;iptvItems=source.items.filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);
  }
- iptvStatus('تم دمج '+safe.length+' قناة من مصادر Tv-plus العامة. التحديث التلقائي كل 6 ساعات.');
+ iptvStatus('تم دمج '+safe.length+' قناة من مصادر Tv-plus العامة. التحديث التلقائي يومياً.');
 };
 window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
@@ -463,10 +463,20 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
  ['home','latestMovies','latestSeries','favoritesSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
- if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}
- else if(t==='favorites')renderFavorites();
- else if(t==='movies'||t==='series'){ $('home').classList.remove('hidden'); loadLibrary(t,''); }
- else {$('home').classList.remove('hidden');loadLibrary(t,'');}
+ if(t==='iptv'){
+  $('iptvSection').classList.remove('hidden');renderSources();
+ }else if(t==='favorites'){
+  renderFavorites();
+ }else if(t==='movies'||t==='series'){
+  $('iptvSection').classList.remove('hidden');
+  $('iptvBrowser').classList.remove('hidden');
+  iptvKind=t==='movies'?'movie':'series';
+  document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x.dataset.iptvKind===iptvKind);});
+  renderSources();
+  var nativeIndex=iptvSources.findIndex(function(x){return x.id==='tvplus_native_channels';});
+  if(nativeIndex>=0)openIptvSource(nativeIndex);
+  else iptvStatus('بانتظار تحميل قوائم الأفلام والمسلسلات من المصدر التلقائي…');
+ }
  });});
 
 
@@ -523,7 +533,7 @@ var AUTO_COUNTRIES=[
  {code:'qa',name:'قطر'},{code:'kw',name:'الكويت'},{code:'bh',name:'البحرين'},{code:'om',name:'عُمان'},
  {code:'ye',name:'اليمن'},{code:'ma',name:'المغرب'},{code:'dz',name:'الجزائر'},{code:'tn',name:'تونس'},{code:'ly',name:'ليبيا'}
 ];
-var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=6*60*60*1000;
+var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=24*60*60*1000;
 async function refreshAutomaticSources(force){
  var stamp=Number(localStorage.getItem('shashe_auto_m3u_updated')||0),existing=iptvSources.find(function(x){return x.id===AUTO_SOURCE_ID;});
  if(!force&&existing&&Date.now()-stamp<AUTO_REFRESH_MS){iptvStatus('المصادر العربية التلقائية جاهزة • آخر تحديث '+new Date(stamp).toLocaleString('ar'));return;}
@@ -659,7 +669,7 @@ if(window.requestNativeIptvRefresh)window.requestNativeIptvRefresh();
 refreshAutomaticSources(false);
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
 
-$('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='movies');});loadLibrary('movies','');
+$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.remove('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='iptv');});renderSources();
 })();
 </script>
 </body></html>

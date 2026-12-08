@@ -12,6 +12,8 @@ object Repo {
     val SOURCES = listOf(
         "عربي" to BASE + "languages/ara.m3u",
         "عربي" to BASE + "countries/sy.m3u",
+        "أفلام" to BASE + "categories/movies.m3u",
+        "مسلسلات" to BASE + "categories/series.m3u",
         "عالمي" to BASE + "categories/news.m3u",
         "عالمي" to BASE + "categories/entertainment.m3u",
         "عالمي" to BASE + "categories/sports.m3u",
@@ -44,7 +46,7 @@ object Repo {
                 info = line
             } else if (line.isNotEmpty() && !line.startsWith("#") && info != null) {
                 if (!BLOCK.containsMatchIn(info + " " + line)) {
-                    val name = info.substringAfterLast(",").trim().replace("\t", " ")
+                    val name = info.substringAfterLast(",").trim().replace("\\t", " ")
                     val logo = Regex("tvg-logo=\"([^\"]*)\"").find(info)?.groupValues?.get(1) ?: ""
                     if (name.isNotEmpty() && (line.startsWith("https://") || line.startsWith("http://"))) {
                         result.add(Ch(category, name, line, logo))
@@ -62,8 +64,8 @@ object Repo {
         val file = dataFile(context)
         if (!file.exists()) return emptyList()
         return file.readLines().mapNotNull { row ->
-            val parts = row.split("\t", limit = 4)
-            if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts.drop(3).joinToString("\t")) else null
+            val parts = row.split("\\t", limit = 4)
+            if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts.drop(3).joinToString("\\t")) else null
         }
     }
 
@@ -76,7 +78,7 @@ object Repo {
         }
         if (unique.isEmpty()) return emptyList()
         dataFile(context).writeText(
-            unique.values.joinToString("\n") { listOf(it.cat, it.name, it.url, it.logo).joinToString("\t") }
+            unique.values.joinToString("\\n") { listOf(it.cat, it.name, it.url, it.logo).joinToString("\\t") }
         )
         if (oldUrls.isEmpty()) return emptyList()
         return unique.values.filter { it.url !in oldUrls }.map { it.name }.take(30)

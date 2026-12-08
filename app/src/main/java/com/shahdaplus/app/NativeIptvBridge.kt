@@ -16,13 +16,18 @@ class NativeIptvBridge(
             Repo.refresh(activity)
             val payload = JSONArray()
             Repo.load(activity).forEach { channel ->
+                val kind = when (channel.cat) {
+                    "أفلام" -> "movie"
+                    "مسلسلات" -> "series"
+                    else -> "live"
+                }
                 payload.put(
                     JSONObject()
                         .put("name", channel.name)
                         .put("group", channel.cat)
                         .put("url", channel.url)
                         .put("logo", channel.logo)
-                        .put("kind", "live")
+                        .put("kind", kind)
                         .put("source", "native")
                 )
             }
