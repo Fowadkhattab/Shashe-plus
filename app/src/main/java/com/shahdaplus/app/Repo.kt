@@ -63,6 +63,9 @@ object Repo {
         return when {
             listOf("movie", "movies", "film", "cinema", "أفلام", "فيلم").any { value.contains(it) } -> "أفلام"
             listOf("series", "serial", "drama", "مسلسل", "مسلسلات", "دراما").any { value.contains(it) } -> "مسلسلات"
+            // IPTV-org movie/series category playlists contain live TV channels, not VOD files.
+            group.isBlank() && fallback == "أفلام" -> "قنوات أفلام"
+            group.isBlank() && fallback == "مسلسلات" -> "قنوات مسلسلات"
             else -> fallback
         }
     }
