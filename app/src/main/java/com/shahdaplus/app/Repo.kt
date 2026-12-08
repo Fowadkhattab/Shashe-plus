@@ -62,7 +62,7 @@ object Repo {
         val file = dataFile(context)
         if (!file.exists()) return emptyList()
         return file.readLines().mapNotNull { row ->
-            val parts = row.split("\t")
+            val parts = row.split("\t", limit = 4)
             if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts.drop(3).joinToString("\t")) else null
         }
     }
