@@ -32,7 +32,7 @@ class MainActivity : Activity() {
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
         web.settings.allowFileAccess = false
-        web.settings.allowContentAccess = false
+        web.settings.allowContentAccess = true // Required for user-selected M3U documents
         web.webViewClient = object : WebViewClient() {
             // Keep supported video and sign-in pages inside the app WebView.
             override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean = false
