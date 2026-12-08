@@ -85,7 +85,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 #movieCards::-webkit-scrollbar,#seriesCards::-webkit-scrollbar{height:5px}
 #movieCards::-webkit-scrollbar-thumb,#seriesCards::-webkit-scrollbar-thumb{background:#286448;border-radius:8px}
 
-#sourceAdminPanel,#savedSources{display:none!important}
+#sourceAdminPanel,#savedSources{display:none!important}#playlistImport{display:block!important}#playlistImport .iptv-source{grid-template-columns:1fr}#playlistFile{display:none}#playlistImport .import-actions{display:flex;flex-wrap:wrap;gap:8px}#playlistImport .import-actions button{flex:1}
 #iptvSection #iptvBrowser{display:block}
 #iptvSection #iptvBrowser>.iptv-tabs{display:none!important}
 #iptvSection #iptvSearch,#iptvSection #iptvGroup{display:none!important}
@@ -236,7 +236,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 <section class="section hidden" id="iptvSection">
 <h2>القنوات</h2>
 <div class="notice">القنوات التي يوفّرها مصدر IPTV تُشغَّل عبر مشغّل شاشة بلس الداخلي. تُعرض الأفلام والمسلسلات من المكتبة المرخّصة داخل المشغّل نفسه. لا نفتح مواقع أو تطبيقات خارجية للمشاهدة.</div>
-<div class="iptv-panel" id="sourceAdminPanel">
+<div class="iptv-panel" id="playlistImport"><h3>إضافة مكتبة M3U / M3U8</h3><p class="meta">استورد رابطاً أو ملفاً أو الصق محتوى القائمة. ستظهر العناصر ضمن الأقسام المناسبة دون إظهار رابط المصدر.</p><div class="iptv-source"><label>رابط القائمة<input id="playlistUrl" type="url" placeholder="https://.../playlist.m3u"></label><label>أو الصق محتوى القائمة<textarea id="playlistText" rows="4" placeholder="#EXTM3U&#10;#EXTINF:-1,اسم القناة&#10;https://..."></textarea></label></div><div class="import-actions"><button id="choosePlaylistFile" type="button">اختيار ملف M3U</button><button id="importPlaylist" type="button">استيراد المكتبة</button><input id="playlistFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain"></div><div class="status" id="playlistStatus" aria-live="polite"></div></div><div class="iptv-panel" id="sourceAdminPanel">
 <h3>إعدادات المصادر</h3>
 <div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
 <div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button></div>
@@ -307,11 +307,12 @@ function renderMediaCards(items,target,query){
   actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
  });
 }
+function getImportedItems(kind){return iptvSources.filter(function(s){return s.type==='m3u'&&!s.auto&&!s.native;}).flatMap(function(s){return (s.items||[]).filter(function(x){return x.kind===kind;}).map(function(x){return Object.assign({},x,{playlistId:s.id});});});}
 function renderMediaLibraries(){
- renderMediaCards(nativeMovies,'movieCards',$('movieSearch').value);
- renderMediaCards(nativeSeries,'seriesCards',$('seriesSearch').value);
- $('movieStatus').textContent=nativeMovies.length?'تم تحميل '+nativeMovies.length+' فيلم تلقائياً.':'بانتظار تحديث مكتبة الأفلام…';
- $('seriesStatus').textContent=nativeSeries.length?'تم تحميل '+nativeSeries.length+' مسلسل تلقائياً.':'بانتظار تحديث مكتبة المسلسلات…';
+ var movies=nativeMovies.concat(getImportedItems('movie')),series=nativeSeries.concat(getImportedItems('series'));
+ renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
+ $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلم.':'بانتظار تحديث مكتبة الأفلام…';
+ $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' مسلسل.':'بانتظار تحديث مكتبة المسلسلات…';
 }
 window.onNativeIptvSources=function(items){
  var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
@@ -617,17 +618,38 @@ function renderSources(){
   root.appendChild(row);
  });
 }
-async function addM3uSource(){
- var name=$('m3uName').value.trim()||'قائمة M3U',url=$('m3uUrl').value.trim(),raw=$('m3uText').value.trim();
- try{
-  iptvStatus('جارٍ قراءة قائمة M3U…');
-  if(!raw&&url){var res=await fetch(url);if(!res.ok)throw new Error('فشل تحميل القائمة: '+res.status);raw=await res.text();}
-  if(!raw)throw new Error('أدخل رابط القائمة أو الصق محتواها أولاً.');
-  var items=parseM3U(raw);if(!items.length)throw new Error('لم نعثر على عناصر صالحة. تأكد أن الملف بصيغة M3U.');
-  var src={id:'m3u_'+Date.now(),type:'m3u',name:name,url:url,text:raw,items:items};
-  iptvSources.push(src);saveIptvSources();renderSources();$('m3uText').value='';iptvStatus('تمت إضافة القائمة: '+items.length+' عنصر.');openIptvSource(iptvSources.length-1);
- }catch(e){iptvStatus(e.message||'تعذر قراءة القائمة. قد يمنع الخادم الاتصال من التطبيق.',true);}
+var m3uRequestSeq=0,m3uPending={};
+window.onNativeM3uLoaded=function(id,content,error){var p=m3uPending[String(id)];if(!p)return;delete m3uPending[String(id)];if(error)p.reject(new Error(error));else p.resolve(content||'');};
+function fetchM3uText(url){
+ if(window.AndroidIptv&&typeof window.AndroidIptv.fetchM3u==='function'){
+  return new Promise(function(resolve,reject){var id=String(++m3uRequestSeq);m3uPending[id]={resolve:resolve,reject:reject};window.AndroidIptv.fetchM3u(url,id);});
+ }
+ return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('فشل تحميل القائمة ('+r.status+')');return r.text();});
 }
+async function importPlaylistText(raw,label){
+ if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف لا يبدو بصيغة M3U صالحة.');
+ var items=parseM3U(raw);if(!items.length)throw new Error('لم نعثر على عناصر داخل القائمة.');
+ var src={id:'m3u_'+Date.now(),type:'m3u',name:label||'قائمة مستوردة',items:items,updatedAt:Date.now()};
+ iptvSources.push(src);saveIptvSources();renderSources();renderMediaLibraries();
+ iptvCurrent=src;iptvKind='live';iptvItems=items.filter(function(x){return x.kind==='live';});showIptvItems(iptvItems);
+ $('iptvBrowser').classList.remove('hidden');
+ $('playlistUrl').value='';$('playlistText').value='';
+ $('playlistStatus').textContent='تم استيراد '+items.length+' عنصر: '+items.filter(function(x){return x.kind==='live';}).length+' قناة، '+items.filter(function(x){return x.kind==='movie';}).length+' فيلم، '+items.filter(function(x){return x.kind==='series';}).length+' مسلسل.';
+ iptvStatus('تم تحميل محتوى القائمة وعرضه ضمن الأقسام المناسبة.');
+}
+async function addM3uSource(){
+ try{
+  $('playlistStatus').textContent='جارٍ قراءة القائمة…';
+  var url=$('playlistUrl').value.trim(),raw=$('playlistText').value.trim();
+  if(!raw&&url){if(!/^https?:\/\//i.test(url))throw new Error('أدخل رابط HTTP أو HTTPS صالحاً.');raw=await fetchM3uText(url);}
+  if(!raw)throw new Error('أدخل رابط القائمة أو الصق محتواها أو اختر ملفاً.');
+  await importPlaylistText(raw,'قائمة M3U');
+ }catch(e){$('playlistStatus').textContent=e.message||'تعذر استيراد القائمة.';iptvStatus(e.message||'تعذر استيراد القائمة.',true);}
+}
+$('choosePlaylistFile').addEventListener('click',function(){$('playlistFile').click();});
+$('playlistFile').addEventListener('change',function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){importPlaylistText(String(reader.result||''),file.name.replace(/\.(m3u8?)$/i,'')||'قائمة من ملف').catch(function(e){$('playlistStatus').textContent=e.message;});};reader.onerror=function(){$('playlistStatus').textContent='تعذرت قراءة الملف.';};reader.readAsText(file);});
+$('importPlaylist').addEventListener('click',addM3uSource);
+
 async function xtreamRequest(src,params){
  var u=new URL(src.host+'/player_api.php');u.searchParams.set('username',src.username);u.searchParams.set('password',src.password);
  Object.keys(params||{}).forEach(function(k){u.searchParams.set(k,params[k]);});
@@ -712,6 +734,7 @@ $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListen
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
 $('iptvSearch').addEventListener('input',function(){showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){showIptvItems(iptvItems);});
 renderSources();
+renderMediaLibraries();
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 if(window.requestNativeIptvRefresh)window.requestNativeIptvRefresh();
 refreshAutomaticSources(false);
