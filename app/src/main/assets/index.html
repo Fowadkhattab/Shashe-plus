@@ -80,6 +80,11 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 }
 @media(min-width:801px){.menu-toggle{display:none}}
 /* Independent Shashe Plus library layout */
+#movieCards,#seriesCards{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:14px;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+#movieCards .media-card,#seriesCards .media-card{flex:0 0 176px;max-width:176px;scroll-snap-align:start}
+#movieCards::-webkit-scrollbar,#seriesCards::-webkit-scrollbar{height:5px}
+#movieCards::-webkit-scrollbar-thumb,#seriesCards::-webkit-scrollbar-thumb{background:#286448;border-radius:8px}
+
 #sourceAdminPanel,#savedSources{display:none!important}
 #iptvSection #iptvBrowser{display:block}
 #iptvSection #iptvBrowser>.iptv-tabs{display:none!important}
@@ -95,7 +100,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 </style>
 </head>
 <body>
-<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">IPTV PLAYER</span></header>
+<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الترفيهية</span></header>
 <div id="drawerShade" class="drawer-shade"></div>
 <aside id="sideMenu" class="side-menu" aria-label="القائمة الرئيسية">
   <div class="side-brand"><div class="logo">شاشة بلس</div><div class="tag">القائمة الرئيسية</div></div>
@@ -109,7 +114,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
     <div class="side-label">التلفزيون</div>
     <button class="side-link" data-type="channels">▣ <span>القنوات</span></button>
   </div>
-  <div class="side-footer">شاشة بلس<br><small>مصادر مجانية ومرخصة</small></div>
+  <div class="side-footer">شاشة بلس<br><small>تجربة مشاهدة متكاملة</small></div>
 </aside>
 <main>
 <section class="hero" aria-label="ترحيب شاشة بلس">
@@ -271,9 +276,9 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 <div class="modalbox"><div class="modalhead"><strong id="playerTitle">مشغل شاشة بلس</strong><button id="closePlayer">إغلاق ✕</button></div><video id="video" controls playsinline preload="metadata"></video><p class="meta" id="playerCredit"></p></div>
 </div>
 <footer>
-<div>شاشة بلس — مشغّل IPTV للمصادر المجانية والمرخصة</div>
+<div>شاشة بلس — عالم الترفيه بين يديك</div>
 
-<div>القنوات والأفلام والمسلسلات المتوافقة تُشغَّل داخل مشغّل شاشة بلس. لا يتم تحويل المشاهدة إلى متصفح أو تطبيق خارجي.</div>
+<div>الأفلام والمسلسلات والقنوات في تجربة واحدة، مع تشغيل المحتوى المتوافق داخل التطبيق.</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
