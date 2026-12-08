@@ -698,9 +698,8 @@ async function openIptvSource(i){
  $('iptvBrowser').classList.remove('hidden');
  document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.classList.toggle('active',b.dataset.iptvKind===iptvKind);});
  if(iptvCurrent.type==='m3u'){
-  if(iptvCurrent.url){try{var res=await fetch(iptvCurrent.url);if(res.ok)iptvCurrent.items=parseM3U(await res.text());}catch(e){}}
-  iptvItems=iptvCurrent.items.filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);
-  iptvStatus('المصدر: '+iptvCurrent.name+' • '+iptvItems.length+' عنصر في هذا القسم.');
+  iptvItems=(iptvCurrent.items||[]).filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);
+  iptvStatus('تم عرض '+iptvItems.length+' عنصر من المكتبة المحفوظة.');
  }else{await loadXtreamKind();}
 }
 async function playIptvItem(item){
