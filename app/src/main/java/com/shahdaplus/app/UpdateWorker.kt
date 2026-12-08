@@ -22,7 +22,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
 
     companion object {
         fun schedule(context: Context) {
-            val request = PeriodicWorkRequestBuilder<UpdateWorker>(24, TimeUnit.HOURS)
+            val request = PeriodicWorkRequestBuilder<UpdateWorker>(6, TimeUnit.HOURS)
                 .setConstraints(
                     Constraints.Builder()
                         .setRequiredNetworkType(NetworkType.CONNECTED)
@@ -31,7 +31,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
                 .build()
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 "shashe_plus_channel_refresh",
-                ExistingPeriodicWorkPolicy.KEEP,
+                ExistingPeriodicWorkPolicy.UPDATE,
                 request
             )
         }
@@ -48,7 +48,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
                     .apply {
                         if (Build.VERSION.SDK_INT >= 26) setChannelId("shashe_updates")
                         setSmallIcon(android.R.drawable.stat_notify_more)
-                        setContentTitle("قنوات جديدة متاحة (${names.size})")
+                        setContentTitle("محتوى جديد متاح (${names.size})")
                         setContentText(names.take(3).joinToString("، "))
                     }
                     .build()
