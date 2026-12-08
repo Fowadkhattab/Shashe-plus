@@ -98,6 +98,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
     <button class="side-link" data-type="live">◉ <span>البث الرسمي المجاني</span></button>
     <button class="side-link" data-type="youtube">▶ <span>يوتيوب داخل التطبيق</span></button>
     <button class="side-link" data-type="shahid">▣ <span>شاهد</span></button>
+    <button class="side-link" data-type="platforms">🎬 <span>منصات الأفلام المجانية</span></button>
   </div>
   <div class="side-footer">شاشة بلس<br><small>مصادر مجانية ومرخصة</small></div>
 </aside>
@@ -193,6 +194,22 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
  <h3>منصة Shahid</h3>
  <p>الأعمال المجانية تظهر بحسب بلدك وسياسة المنصة، أما المحتوى المدفوع فيحتاج اشتراكاً من شاهد.</p>
  <button id="openShahid" class="primary" type="button">فتح شاهد داخل التطبيق</button>
+</div>
+</section>
+
+
+<section class="section hidden" id="platformsSection">
+<h2>منصات الأفلام والمسلسلات المجانية</h2>
+<div class="notice">بوابة موحّدة للمصادر الرسمية التي تعلن إتاحة محتوى مجاني. اضغط على المنصة لفتحها داخل شاشة بلس. قد يتطلب بعضها حساباً مجانياً، وقد يختلف المحتوى حسب البلد أو لا يسمح بالتضمين داخل المشغّل.</div>
+<div class="grid" style="margin-top:16px">
+ <article class="card"><div class="cardbody"><h3>وطن فليكس — محتوى عربي</h3><div class="meta">أفلام ومسلسلات سورية وعربية، وتعلن المنصة عن مشاهدة مجانية مع التسجيل.</div><div class="actions"><button type="button" data-open-platform="https://watanflix.com/ar">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>أفلامنا — سينما عربية مستقلة</h3><div class="meta">أفلام عربية مستقلة مختارة مجاناً لفترات عرض محدودة، وقد تتطلب إنشاء حساب مجاني.</div><div class="actions"><button type="button" data-open-platform="https://aflamuna.online/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>عرابيم TV — تراث عربي</h3><div class="meta">أفلام ومسلسلات مصرية وتراثية، وتعلن الشبكة أن محتواها مجاني.</div><div class="actions"><button type="button" data-open-platform="https://arabeem.com/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>Plex — أفلام عالمية</h3><div class="meta">مكتبة مجانية مدعومة بالإعلانات. العناوين المتاحة تختلف حسب البلد.</div><div class="actions"><button type="button" data-open-platform="https://watch.plex.tv/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>Tubi — أفلام ومسلسلات</h3><div class="meta">خدمة مجانية مدعومة بالإعلانات؛ قد لا تتوفر في بعض البلدان.</div><div class="actions"><button type="button" data-open-platform="https://tubitv.com/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>Pluto TV — أفلام وقنوات</h3><div class="meta">أفلام حسب الطلب وقنوات مجانية، مع قيود توفر جغرافية.</div><div class="actions"><button type="button" data-open-platform="https://pluto.tv/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>شاهد — محتوى مجاني مختار</h3><div class="meta">توجد أعمال مجانية مختارة؛ بقية المكتبة قد تتطلب اشتراكاً.</div><div class="actions"><button type="button" data-open-platform="https://shahid.mbc.net/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>YouTube — قنوات أصحاب الحقوق</h3><div class="meta">أفلام وحلقات كاملة منشورة علناً من القنوات الرسمية، حسب ما يتيحه الناشر.</div><div class="actions"><button type="button" data-open-platform="https://www.youtube.com/">فتح داخل التطبيق</button></div></div></article>
 </div>
 </section>
 
@@ -442,6 +459,7 @@ $('heroMovies').addEventListener('click',function(){document.querySelector('#sid
 $('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
 $('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
 $('openShahid').addEventListener('click',function(){window.location.href='https://shahid.mbc.net/';});
+document.querySelectorAll('[data-open-platform]').forEach(function(b){b.addEventListener('click',function(){window.location.href=b.getAttribute('data-open-platform');});});
 function searchYouTube(q){var query=(q||$('youtubeSearch').value||'').trim();if(!query)return;window.location.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query);}
 $('youtubeSearchBtn').addEventListener('click',function(){searchYouTube();});
 $('youtubeSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchYouTube();});
@@ -454,8 +472,8 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','youtubeSection','shahidSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
- if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}else if(t==='live'){$('liveSection').classList.remove('hidden');}else if(t==='youtube'){$('youtubeSection').classList.remove('hidden');}else if(t==='shahid'){$('shahidSection').classList.remove('hidden');}
+ ['home','latestMovies','latestSeries','liveSection','favoritesSection','netflixSection','youtubeSection','shahidSection','platformsSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ if(t==='iptv'){$('iptvSection').classList.remove('hidden');renderSources();}else if(t==='live'){$('liveSection').classList.remove('hidden');}else if(t==='youtube'){$('youtubeSection').classList.remove('hidden');}else if(t==='shahid'){$('shahidSection').classList.remove('hidden');}else if(t==='platforms'){$('platformsSection').classList.remove('hidden');}
  else if(t==='netflix'){$('netflixSection').classList.remove('hidden');}
  else if(t==='favorites')renderFavorites();
  else if(t==='movies'||t==='series'){ $('home').classList.remove('hidden'); loadLibrary(t,''); }
