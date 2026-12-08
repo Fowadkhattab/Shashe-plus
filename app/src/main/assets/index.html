@@ -114,10 +114,24 @@ main{padding-top:10px!important}
 @media(min-width:801px){.series-modalbox{inset:3vh 5vw;width:90vw;height:94vh;max-height:94vh;border:1px solid #347451!important;border-radius:18px!important}.series-modalbox .modalhead{border-radius:18px 18px 0 0}}
 .poster-missing{display:block!important;object-fit:contain!important;background:linear-gradient(145deg,#193d30,#101b25)!important}
 @media(max-width:800px){main{padding-top:6px!important}.menu-toggle{transform:translateY(3px)!important}}
+
+/* Final requested spacing and menu-button position */
+@media(max-width:800px){
+ main{padding-top:0!important}
+ #moviesSection{margin-top:-8px!important;padding-top:0!important}
+ #moviesSection>h2{margin-top:0!important;margin-bottom:12px!important}
+ .menu-toggle{transform:translateY(9px)!important}
+}
+@media(min-width:801px){
+ #moviesSection{margin-top:-10px!important;padding-top:0!important}
+ #moviesSection>h2{margin-top:0!important;margin-bottom:12px!important}
+ .menu-toggle{transform:translateY(9px)!important}
+}
+
 </style>
 </head>
 <body>
-<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الترفيهية</span></header>
+<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span></header>
 <div id="drawerShade" class="drawer-shade"></div>
 <aside id="sideMenu" class="side-menu" aria-label="القائمة الرئيسية">
   <div class="side-brand"><div class="logo">شاشة بلس</div><div class="tag">القائمة الرئيسية</div></div>
@@ -311,24 +325,33 @@ function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_ip
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
 
 function posterFor(item,img){
+ var isMovie=item.kind==='movie'||item._mediaKind==='movie';
+ var supplied=item.logo||item.poster||item.stream_icon||'';
  var searched=false;
- function fallback(){
+ function showFallback(){
+  if(supplied){img.onerror=null;img.src=supplied;}
+  else img.classList.add('poster-missing');
+ }
+ function searchMoviePoster(){
   if(searched||!img.isConnected)return;searched=true;
-  var title=String(item.name||'').replace(/\\.(mp4|mkv|avi|mov)$/i,'').replace(/[._]+/g,' ').replace(/\\s+/g,' ').trim();
-  if(!title){img.classList.add('poster-missing');return;}
-  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(title)+'&entity=movie&limit=8')
-   .then(function(r){return r.ok?r.json():null;}).then(function(data){
+  var title=String(item.name||'').replace(/\.(mp4|mkv|avi|mov|m4v|ts)$/i,'').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!title){showFallback();return;}
+  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(title)+'&entity=movie&limit=12')
+   .then(function(r){return r.ok?r.json():null;})
+   .then(function(data){
     if(!img.isConnected)return;
     var hits=data&&data.results||[];
-    var norm=function(s){return String(s||'').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();};
-    var wanted=norm(title),hit=hits.find(function(x){var candidate=norm(x.trackName||x.collectionName);return candidate===wanted||candidate.indexOf(wanted)>=0||wanted.indexOf(candidate)>=0;})||hits[0];
+    var norm=function(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();};
+    var wanted=norm(title);
+    var hit=hits.find(function(x){var candidate=norm(x.trackName||x.collectionName);return candidate===wanted||candidate.indexOf(wanted)>=0||wanted.indexOf(candidate)>=0;});
     var url=hit&&(hit.artworkUrl600||hit.artworkUrl100);
-    if(url)img.src=url.replace(/\\d+x\\d+bb/g,'600x900bb');else img.classList.add('poster-missing');
-   }).catch(function(){if(img.isConnected)img.classList.add('poster-missing');});
+    if(url){img.onerror=showFallback;img.src=url.replace(/\d+x\d+bb/g,'600x900bb');}
+    else showFallback();
+   }).catch(showFallback);
  }
- var supplied=item.logo||item.poster||item.stream_icon||'';
- if(supplied){img.onerror=fallback;img.src=supplied;return;}
- if(item.kind==='movie'||item._mediaKind==='movie')fallback();else img.classList.add('poster-missing');
+ if(isMovie){searchMoviePoster();return;}
+ if(supplied){img.onerror=null;img.src=supplied;return;}
+ img.classList.add('poster-missing');
 }
 function episodeParts(item){
  var name=String(item.name||'').trim(),m=name.match(/^(.*?)[\\s._-]*(?:S(\\d{1,2})E(\\d{1,2})|(\\d{1,2})x(\\d{1,2}))\\b(.*)$/i);
