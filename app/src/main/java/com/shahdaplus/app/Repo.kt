@@ -53,7 +53,7 @@ object Repo {
     }
 
     private fun attribute(line: String, key: String): String {
-        val match = Regex("""(?:^|\\s)${Regex.escape(key)}=(?:"([^"]*)"|'([^']*)'|([^\\s,]*))""", RegexOption.IGNORE_CASE)
+        val match = Regex("""(?:^|\s)${Regex.escape(key)}=(?:"([^"]*)"|'([^']*)'|([^\s,]*))""", RegexOption.IGNORE_CASE)
             .find(line) ?: return ""
         return match.groupValues.drop(1).firstOrNull { it.isNotEmpty() }.orEmpty()
     }
@@ -93,7 +93,7 @@ object Repo {
                         val name = attribute(info.orEmpty(), "tvg-name")
                             .ifBlank { info.orEmpty().substringAfter(',', "").trim() }
                             .ifBlank { "بث مباشر" }
-                            .replace("\\t", " ")
+                            .replace("\t", " ")
                         val logo = attribute(info.orEmpty(), "tvg-logo")
                         result.add(Ch(category, name, line, logo))
                     }
@@ -111,7 +111,7 @@ object Repo {
         val file = dataFile(context)
         if (!file.exists()) return emptyList()
         return file.readLines().mapNotNull { row ->
-            val parts = row.split("\\t", limit = 4)
+            val parts = row.split("\t", limit = 4)
             if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts[3]) else null
         }
     }
@@ -127,8 +127,8 @@ object Repo {
         if (unique.isEmpty()) return emptyList()
 
         dataFile(context).writeText(
-            unique.values.joinToString("\\n") {
-                listOf(it.cat, it.name.replace("\\t", " "), it.url, it.logo.replace("\\t", " ")).joinToString("\\t")
+            unique.values.joinToString("\n") {
+                listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " ")).joinToString("\t")
             }
         )
         if (oldUrls.isEmpty()) return emptyList()
