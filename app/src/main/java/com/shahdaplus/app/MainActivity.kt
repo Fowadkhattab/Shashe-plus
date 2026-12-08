@@ -9,7 +9,6 @@ import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.core.app.ActivityCompat
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -41,7 +40,7 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 41)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 41)
         }
 
         // Give the bundled page an HTTPS origin for its public Archive.org APIs.
