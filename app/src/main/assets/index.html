@@ -254,7 +254,7 @@ function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_ip
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
 
 window.onNativeIptvSources=function(items){
- var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&/^https?:\\/\\//i.test(x.url);}):[];
+ var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
  if(!safe.length){iptvStatus('لم تصل قنوات من المصدر التلقائي بعد. يمكنك المحاولة لاحقاً.');return;}
  var source={id:'tvplus_native_channels',type:'m3u',name:'قنوات عربية وعالمية — تحديث تلقائي',native:true,items:safe};
  var index=iptvSources.findIndex(function(x){return x.id===source.id;});
