@@ -129,6 +129,12 @@ main{padding-top:10px!important}
 }
 
 </style>
+<style id="channel-library-light">
+#iptvSection #iptvSearch,#iptvSection #iptvGroup{display:block!important;min-width:0;width:100%}
+#iptvSection #iptvBrowser>.toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin:12px 0}
+#iptvSection .iptv-load-more{width:100%;margin:12px 0;padding:13px;background:#133d2c;border:1px solid #2c8057;color:#eafff3}
+@media(max-width:520px){#iptvSection #iptvBrowser>.toolbar{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span></header>
@@ -844,7 +850,9 @@ async function addXtreamSource(){
   iptvSources.push(src);saveIptvSources();renderSources();iptvStatus('تم الاتصال بالمصدر وحفظه محلياً.');openIptvSource(iptvSources.length-1);
  }catch(e){iptvStatus(e.message||'تعذر الاتصال. قد لا يسمح مزود الخدمة بطلبات WebView (CORS).',true);}
 }
+var iptvVisibleLimit=160,lastIptvRenderedItems=null;
 function showIptvItems(items){
+ if(items!==lastIptvRenderedItems){lastIptvRenderedItems=items;iptvVisibleLimit=160;}
  var root=$('iptvItems');root.innerHTML='';
  var groups=Array.from(new Set(items.map(function(x){return x.group||'غير مصنف';}))).sort();
  var sel=$('iptvGroup'),old=sel.value;sel.innerHTML='<option value="">كل التصنيفات</option>';
@@ -852,12 +860,16 @@ function showIptvItems(items){
  var q=$('iptvSearch').value.trim().toLowerCase(),group=sel.value;
  var filtered=items.filter(function(x){return (!group||(x.group||'غير مصنف')===group)&&(!q||String(x.name).toLowerCase().includes(q));});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">لا توجد عناصر في هذا القسم أو التصنيف.</div>';return;}
- filtered.forEach(function(item){
+ filtered.slice(0,iptvVisibleLimit).forEach(function(item){
   var b=document.createElement('button');b.className='iptv-channel';b.type='button';
-  if(item.logo){var im=document.createElement('img');im.src=item.logo;im.onerror=function(){this.remove();};b.appendChild(im);}
+  if(item.logo){var im=document.createElement('img');im.loading='lazy';im.src=item.logo;im.onerror=function(){this.remove();};b.appendChild(im);}
   var sp=document.createElement('span');sp.textContent=item.name;var sm=document.createElement('small');sm.textContent=item.group||'غير مصنف';sp.appendChild(sm);b.appendChild(sp);
   b.addEventListener('click',function(){playIptvItem(item);});root.appendChild(b);
  });
+ if(filtered.length>iptvVisibleLimit){
+  var more=document.createElement('button');more.className='iptv-load-more';more.type='button';more.textContent='تحميل المزيد • '+(filtered.length-iptvVisibleLimit)+' قناة متبقية';
+  more.addEventListener('click',function(){iptvVisibleLimit+=160;showIptvItems(items);});root.appendChild(more);
+ }
 }
 async function loadXtreamKind(){
  var src=iptvCurrent,action=iptvKind==='live'?'get_live_streams':iptvKind==='movie'?'get_vod_streams':'get_series';
@@ -906,7 +918,7 @@ $('modeM3u').addEventListener('click',function(){$('m3uForm').classList.remove('
 $('modeXtream').addEventListener('click',function(){$('xtreamForm').classList.remove('hidden');$('m3uForm').classList.add('hidden');$('modeXtream').classList.add('active');$('modeM3u').classList.remove('active');});
 $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListener('click',addXtreamSource);
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
-$('iptvSearch').addEventListener('input',function(){showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){showIptvItems(iptvItems);});
+$('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
 loadArchiveCatalog('movies',false);
