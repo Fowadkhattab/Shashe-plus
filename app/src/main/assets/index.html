@@ -696,14 +696,19 @@ $('movieSearchBtn').addEventListener('click',renderMediaLibraries);$('movieSearc
 $('seriesSearchBtn').addEventListener('click',renderMediaLibraries);$('seriesSearch').addEventListener('keydown',function(e){if(e.key==='Enter')renderMediaLibraries();});
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
 
-/* Android TV remote: Back/Escape closes the topmost window or returns to Movies. */
+/* Android TV remote Back is also callable from the native Activity. */
+window.shasheHandleBack=function(){
+ if(!$('playerModal').classList.contains('hidden')){closePlayer();return true;}
+ if(!$('seriesDetailsModal').classList.contains('hidden')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
+ if($('sideMenu').classList.contains('open')){closeDrawer();return true;}
+ if(activeType!=='movies'){document.querySelector('#sideMenu [data-type="movies"]').click();return true;}
+ return false;
+};
+/* D-pad navigation between visible controls. */
 document.addEventListener('keydown',function(e){
  var key=e.key;
  if(key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'){
-  if(!$('playerModal').classList.contains('hidden')){e.preventDefault();closePlayer();return;}
-  if(!$('seriesDetailsModal').classList.contains('hidden')){e.preventDefault();$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return;}
-  if($('sideMenu').classList.contains('open')){e.preventDefault();closeDrawer();return;}
-  if(activeType!=='movies'){e.preventDefault();document.querySelector('#sideMenu [data-type="movies"]').click();return;}
+  if(window.shasheHandleBack()){e.preventDefault();return;}
   return;
  }
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key))return;
