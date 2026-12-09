@@ -146,6 +146,7 @@ main{padding-top:10px!important}
     <button class="side-link active" data-type="movies">▣ <span>الأفلام</span></button>
     <button class="side-link" data-type="series">▣ <span>المسلسلات</span></button>
     <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
+    <button class="side-link" data-type="platforms">▶ <span>المنصات المجانية</span></button>
   </div>
   <div class="side-group">
     <div class="side-label">التلفزيون</div>
@@ -257,14 +258,14 @@ main{padding-top:10px!important}
 
 <section class="section hidden" id="platformsSection">
 <h2>منصات الأفلام والمسلسلات المجانية</h2>
-<div class="notice">بوابة موحّدة للمصادر الرسمية التي تعلن إتاحة محتوى مجاني. اضغط على المنصة لفتحها داخل شاشة بلس. قد يتطلب بعضها حساباً مجانياً، وقد يختلف المحتوى حسب البلد أو لا يسمح بالتضمين داخل المشغّل.</div>
+<div class="notice">بوابة موحّدة للمنصات الرسمية. وطن فليكس وأفلامنا وشاهد تُفتح داخل نافذة شاشة بلس إذا سمح الموقع بذلك. Tubi وPluto TV يفتحان عبر المتصفح أو التطبيق الرسمي احتراماً لشروطهما؛ لا ندمج مشغّلهما داخل تطبيق آخر. التوفر يختلف حسب البلد والحساب.</div>
 <div class="grid" style="margin-top:16px">
  <article class="card"><div class="cardbody"><h3>وطن فليكس — محتوى عربي</h3><div class="meta">أفلام ومسلسلات سورية وعربية، وتعلن المنصة عن مشاهدة مجانية مع التسجيل.</div><div class="actions"><button type="button" data-open-platform="https://watanflix.com/ar">فتح داخل التطبيق</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>أفلامنا — سينما عربية مستقلة</h3><div class="meta">أفلام عربية مستقلة مختارة مجاناً لفترات عرض محدودة، وقد تتطلب إنشاء حساب مجاني.</div><div class="actions"><button type="button" data-open-platform="https://aflamuna.online/">فتح داخل التطبيق</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>عرابيم TV — تراث عربي</h3><div class="meta">أفلام ومسلسلات مصرية وتراثية، وتعلن الشبكة أن محتواها مجاني.</div><div class="actions"><button type="button" data-open-platform="https://arabeem.com/">فتح داخل التطبيق</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>Plex — أفلام عالمية</h3><div class="meta">مكتبة مجانية مدعومة بالإعلانات. العناوين المتاحة تختلف حسب البلد.</div><div class="actions"><button type="button" data-open-platform="https://watch.plex.tv/">فتح داخل التطبيق</button></div></div></article>
- <article class="card"><div class="cardbody"><h3>Tubi — أفلام ومسلسلات</h3><div class="meta">خدمة مجانية مدعومة بالإعلانات؛ قد لا تتوفر في بعض البلدان.</div><div class="actions"><button type="button" data-open-platform="https://tubitv.com/">فتح داخل التطبيق</button></div></div></article>
- <article class="card"><div class="cardbody"><h3>Pluto TV — أفلام وقنوات</h3><div class="meta">أفلام حسب الطلب وقنوات مجانية، مع قيود توفر جغرافية.</div><div class="actions"><button type="button" data-open-platform="https://pluto.tv/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>Tubi — أفلام ومسلسلات</h3><div class="meta">خدمة مجانية رسمية؛ شروط Tubi لا تسمح بتضمين محتواها داخل تطبيق طرف ثالث، لذلك تُفتح خارج شاشة بلس.</div><div class="actions"><button type="button" data-open-platform="https://tubitv.com/">فتح داخل التطبيق</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>Pluto TV — أفلام وقنوات</h3><div class="meta">أفلام حسب الطلب وقنوات مجانية؛ شروط Pluto TV تمنع تضمين الخدمة داخل تطبيق برمجي آخر، لذلك تُفتح خارج شاشة بلس.</div><div class="actions"><button type="button" data-open-platform="https://pluto.tv/">فتح داخل التطبيق</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>شاهد — محتوى مجاني مختار</h3><div class="meta">توجد أعمال مجانية مختارة؛ بقية المكتبة قد تتطلب اشتراكاً.</div><div class="actions"><button type="button" data-open-platform="https://shahid.mbc.net/">فتح داخل التطبيق</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>YouTube — قنوات أصحاب الحقوق</h3><div class="meta">أفلام وحلقات كاملة منشورة علناً من القنوات الرسمية، حسب ما يتيحه الناشر.</div><div class="actions"><button type="button" data-open-platform="https://www.youtube.com/">فتح داخل التطبيق</button></div></div></article>
 </div>
@@ -649,7 +650,7 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','platformsSection','liveSection','shahidSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
  if(t==='channels'){
   $('iptvSection').classList.remove('hidden');iptvKind='live';showAutomaticChannels();
   if(!iptvItems.length){iptvStatus('جارٍ تحميل القنوات تلقائياً…');refreshAutomaticSources(false);window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();}
@@ -659,8 +660,11 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
   $('moviesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('movies',false);
  }else if(t==='series'){
   $('seriesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('series',false);
+ }else if(t==='platforms'){
+  $('platformsSection').classList.remove('hidden');
  }
  });});
+document.querySelectorAll('[data-open-platform]').forEach(function(btn){btn.addEventListener('click',function(){var url=btn.getAttribute('data-open-platform');if(url)window.location.href=url;});});
 
 
 function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='series'?'series':'movies',q);}
