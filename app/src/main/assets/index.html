@@ -135,6 +135,27 @@ main{padding-top:10px!important}
 #iptvSection .iptv-load-more{width:100%;margin:12px 0;padding:13px;background:#133d2c;border:1px solid #2c8057;color:#eafff3}
 @media(max-width:520px){#iptvSection #iptvBrowser>.toolbar{grid-template-columns:1fr}}
 </style>
+
+<style id="tv-independent-windows">
+#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
+ position:fixed!important;top:74px!important;right:0!important;bottom:0!important;left:0!important;
+ width:100%!important;height:auto!important;max-height:none!important;overflow:auto!important;
+ margin:0!important;padding:24px clamp(16px,3vw,42px) 42px!important;
+ background:linear-gradient(180deg,#0d1918 0%,#080e16 100%)!important;
+ z-index:10!important;overscroll-behavior:contain;
+}
+.topbar{z-index:30!important}.menu-toggle{position:relative;z-index:45!important}
+.side-menu{z-index:50!important}.drawer-shade{z-index:45!important}
+#seriesDetailsModal{z-index:80!important}
+#playerModal{position:fixed!important;inset:0!important;z-index:100!important;display:flex;align-items:stretch;justify-content:stretch;padding:0!important}
+#playerModal .modalbox{width:100%!important;height:100%!important;max-height:100dvh!important;border:0!important;border-radius:0!important;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vw,28px)!important}
+#playerModal .modalhead{flex:0 0 auto}
+#playerModal #video{width:100%!important;max-height:calc(100dvh - 130px)!important;flex:1 1 auto;object-fit:contain}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #65efae!important;outline-offset:3px!important;box-shadow:0 0 0 5px #1c8b5a55!important}
+.side-link{min-height:54px!important}
+@media(max-width:800px){#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{top:62px!important;padding:18px 14px 34px!important}}
+@media(min-width:801px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,220px))!important}#moviesSection,#seriesSection{padding-top:22px!important}}
+</style>
 </head>
 <body>
 <header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span></header>
@@ -663,6 +684,8 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
  }else if(t==='platforms'){
   $('platformsSection').classList.remove('hidden');
  }
+ var activeWindow=({movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',platforms:'platformsSection'})[t];
+ if(activeWindow){var first=$(activeWindow).querySelector('button:not([disabled]),a[href],input:not([disabled])');if(first)first.focus();}
  });});
 document.querySelectorAll('[data-open-platform]').forEach(function(btn){btn.addEventListener('click',function(){var url=btn.getAttribute('data-open-platform');if(url)window.location.href=url;});});
 
@@ -673,9 +696,16 @@ $('movieSearchBtn').addEventListener('click',renderMediaLibraries);$('movieSearc
 $('seriesSearchBtn').addEventListener('click',renderMediaLibraries);$('seriesSearch').addEventListener('keydown',function(e){if(e.key==='Enter')renderMediaLibraries();});
 $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
 
-/* Android TV / keyboard D-pad navigation between visible controls. */
+/* Android TV remote: Back/Escape closes the topmost window or returns to Movies. */
 document.addEventListener('keydown',function(e){
  var key=e.key;
+ if(key==='Escape'||key==='Backspace'||key==='BrowserBack'||key==='GoBack'){
+  if(!$('playerModal').classList.contains('hidden')){e.preventDefault();closePlayer();return;}
+  if(!$('seriesDetailsModal').classList.contains('hidden')){e.preventDefault();$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return;}
+  if($('sideMenu').classList.contains('open')){e.preventDefault();closeDrawer();return;}
+  if(activeType!=='movies'){e.preventDefault();document.querySelector('#sideMenu [data-type="movies"]').click();return;}
+  return;
+ }
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key))return;
  var tag=(document.activeElement&&document.activeElement.tagName||'').toLowerCase();
  if(['input','textarea','select'].includes(tag))return;
