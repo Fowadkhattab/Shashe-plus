@@ -5,6 +5,9 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 /**
  * M3U repository shared by the automatic library and the in-app player.
@@ -15,19 +18,28 @@ object Repo {
 
     private const val BASE = "https://iptv-org.github.io/iptv/"
 
-    // Automatic source catalog imported from Fowadkhattab/Tv-plus.
-    val SOURCES = listOf(
-        "عربي" to BASE + "languages/ara.m3u",
-        "عربي" to BASE + "countries/sy.m3u",
-        "أفلام" to BASE + "categories/movies.m3u",
-        "مسلسلات" to BASE + "categories/series.m3u",
-        "عالمي" to BASE + "categories/news.m3u",
-        "عالمي" to BASE + "categories/entertainment.m3u",
-        "عالمي" to BASE + "categories/sports.m3u",
-        "عالمي" to BASE + "categories/documentary.m3u",
-        "عالمي" to BASE + "categories/music.m3u",
-        "عالمي" to BASE + "categories/kids.m3u"
+    // Public channel playlists: Arabic language, Arab countries and useful global categories.
+    private val COUNTRY_SOURCES = listOf(
+        "سوريا" to "sy", "مصر" to "eg", "السعودية" to "sa", "الإمارات" to "ae",
+        "لبنان" to "lb", "الأردن" to "jo", "العراق" to "iq", "فلسطين" to "ps",
+        "قطر" to "qa", "الكويت" to "kw", "البحرين" to "bh", "عُمان" to "om",
+        "اليمن" to "ye", "المغرب" to "ma", "الجزائر" to "dz", "تونس" to "tn",
+        "ليبيا" to "ly", "السودان" to "sd", "موريتانيا" to "mr", "الصومال" to "so",
+        "جيبوتي" to "dj", "جزر القمر" to "km"
     )
+    private val SOURCES: List<Pair<String, String>> =
+        listOf("القنوات العربية" to BASE + "languages/ara.m3u") +
+            COUNTRY_SOURCES.map { (name, code) -> name to (BASE + "countries/" + code + ".m3u") } +
+            listOf(
+                "أخبار" to BASE + "categories/news.m3u",
+                "رياضة" to BASE + "categories/sports.m3u",
+                "أطفال" to BASE + "categories/kids.m3u",
+                "وثائقي" to BASE + "categories/documentary.m3u",
+                "ترفيه" to BASE + "categories/entertainment.m3u",
+                "موسيقى" to BASE + "categories/music.m3u",
+                "أفلام" to BASE + "categories/movies.m3u",
+                "مسلسلات" to BASE + "categories/series.m3u"
+            )
 
     private val BLOCK = Regex(
         "kurd|كورد|كردي|rudaw|kurdsat|iran|persian|farsi|ایران|فارسی|\\.ir\\b|press ?tv|irib|ifilm|manoto|gem tv|payam",
@@ -36,8 +48,8 @@ object Repo {
 
     private fun fetch(url: String): String? = try {
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 15000
-            readTimeout = 30000
+            connectTimeout = 8000
+            readTimeout = 18000
             instanceFollowRedirects = true
             setRequestProperty("User-Agent", "Mozilla/5.0 ShashePlus")
             setRequestProperty("Accept", "audio/x-mpegurl, application/vnd.apple.mpegurl, text/plain, */*")
@@ -58,15 +70,18 @@ object Repo {
         return match.groupValues.drop(1).firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    private fun classify(fallback: String, group: String): String {
+    private fun classify(fallback: String, group: String, url: String): String {
+        val path = url.substringBefore('?').lowercase(Locale.ROOT)
         val value = group.lowercase(Locale.ROOT)
+        val videoFile = Regex(""".(mp4|mkv|avi|mov|m4v|webm)$""").containsMatchIn(path)
         return when {
-            listOf("movie", "movies", "film", "cinema", "أفلام", "فيلم").any { value.contains(it) } -> "أفلام"
-            listOf("series", "serial", "drama", "مسلسل", "مسلسلات", "دراما").any { value.contains(it) } -> "مسلسلات"
-            // IPTV-org movie/series category playlists contain live TV channels, not VOD files.
-            group.isBlank() && fallback == "أفلام" -> "قنوات أفلام"
-            group.isBlank() && fallback == "مسلسلات" -> "قنوات مسلسلات"
-            else -> fallback
+            Regex("""/series/""").containsMatchIn(path) -> "مسلسلات"
+            Regex("""/movie/""").containsMatchIn(path) -> "أفلام"
+            videoFile && listOf("series", "مسلسل").any { value.contains(it) } -> "مسلسلات"
+            videoFile && listOf("vod", "video on demand", "حسب الطلب", "movie", "film", "أفلام", "فيلم").any { value.contains(it) } -> "أفلام"
+            fallback == "القنوات العربية" -> "قنوات عربية"
+            fallback == "أفلام" || fallback == "مسلسلات" -> "قنوات $fallback"
+            else -> "قنوات $fallback"
         }
     }
 
@@ -92,7 +107,7 @@ object Repo {
                         !BLOCK.containsMatchIn(info + " " + line)
                     ) {
                         val metadataGroup = attribute(info.orEmpty(), "group-title").ifBlank { explicitGroup }
-                        val category = classify(fallbackCategory, metadataGroup)
+                        val category = classify(fallbackCategory, metadataGroup, line)
                         val name = attribute(info.orEmpty(), "tvg-name")
                             .ifBlank { info.orEmpty().substringAfter(',', "").trim() }
                             .ifBlank { "بث مباشر" }
@@ -122,9 +137,25 @@ object Repo {
     fun refresh(context: Context): List<String> {
         val oldUrls = load(context).map { it.url }.toSet()
         val unique = LinkedHashMap<String, Ch>()
-        for ((category, sourceUrl) in SOURCES) {
-            val content = fetch(sourceUrl) ?: continue
-            for (channel in parse(content, category)) unique.putIfAbsent(channel.url, channel)
+        val executor = Executors.newFixedThreadPool(6)
+        try {
+            val tasks = SOURCES.map { (category, sourceUrl) ->
+                Callable { fetch(sourceUrl)?.let { parse(it, category) } ?: emptyList() }
+            }
+            val futures = executor.invokeAll(tasks, 30, TimeUnit.SECONDS)
+            for (future in futures) {
+                try {
+                    for (channel in future.get()) {
+                        if (unique.size < 3000) unique.putIfAbsent(channel.url, channel)
+                    }
+                } catch (_: Exception) {
+                    // One unavailable playlist must not block the other sources.
+                }
+            }
+        } catch (_: Exception) {
+            // Keep the last working cache if the source network is temporarily unavailable.
+        } finally {
+            executor.shutdownNow()
         }
         // Never erase a previously working library when every source is temporarily offline.
         if (unique.isEmpty()) return emptyList()
