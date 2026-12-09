@@ -112,10 +112,17 @@ class MainActivity : Activity() {
 
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (::web.isInitialized && web.canGoBack()) {
-            web.goBack()
-        } else {
+        if (!::web.isInitialized) {
             super.onBackPressed()
+            return
+        }
+        // Let the web app close its player/details/drawer or return to Movies first.
+        web.evaluateJavascript(
+            "(function(){return !!(window.shasheHandleBack && window.shasheHandleBack());})()"
+        ) { handled ->
+            if (handled != "true") {
+                if (web.canGoBack()) web.goBack() else super.onBackPressed()
+            }
         }
     }
 
