@@ -108,11 +108,11 @@ object Repo {
                         !BLOCK.containsMatchIn(info + " " + line)
                     ) {
                         val metadataGroup = attribute(info.orEmpty(), "group-title").ifBlank { explicitGroup }
-                        val category = classify(fallbackCategory, metadataGroup, line, name)
                         val name = attribute(info.orEmpty(), "tvg-name")
                             .ifBlank { info.orEmpty().substringAfter(',', "").trim() }
                             .ifBlank { "بث مباشر" }
                             .replace("\t", " ")
+                        val category = classify(fallbackCategory, metadataGroup, line, name)
                         val logo = attribute(info.orEmpty(), "tvg-logo")
                         result.add(Ch(category, name, line, logo))
                     }
