@@ -509,7 +509,7 @@ function toArchiveMedia(item,kind){
  return {name:item.episodeTitle||item.title,url:item.video,logo:item.poster,poster:item.poster,group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
 }
 async function loadArchiveCatalog(kind,force){
- var isSeries=kind==='series',current=isSeries?archiveSeries:archiveMovies,key='shashe_archive_'+kind+'_v2',status=$(isSeries?'seriesStatus':'movieStatus');
+ var isSeries=kind==='series',current=isSeries?archiveSeries:archiveMovies,key='shashe_archive_'+kind+'_v3',status=$(isSeries?'seriesStatus':'movieStatus');
  if(!force&&current.length){renderMediaLibraries();return;}
  if(!force){
   try{
@@ -589,12 +589,16 @@ function chooseVideo(files){
  return candidates.length?candidates[0]:null;
 }
 function makeSearchQuery(type,term){
- /* Wider public-domain / Creative Commons collections; every result is checked against its own rights metadata. */
+ /* Modern-only discovery: exclude archival/classic collections and require a release year from 2015 onward. */
  var q=type==='series'
-   ? 'mediatype:movies AND (collection:classic_tv OR collection:television OR collection:tvarchive OR collection:tvseries OR collection:community_tv)'
-   : 'mediatype:movies AND (collection:feature_films OR collection:prelinger OR collection:classic_cartoons OR collection:silent_films OR collection:scifi_horror OR collection:public_domain_movies)';
+   ? 'mediatype:movies AND year:[2015 TO 9999] AND (collection:television OR collection:tvseries OR collection:community_tv)'
+   : 'mediatype:movies AND year:[2015 TO 9999] AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies)';
  if(term){var safe=term.replace(/[^a-zA-Z0-9\u0600-\u06FF\s]/g,' ').trim();if(safe)q+=' AND title:('+safe+')';}
  return q;
+}
+function hasModernReleaseYear(value){
+ var match=String(value==null?'':value).match(/(?:19|20)\\d{2}/);
+ return !!match&&Number(match[0])>=2015;
 }
 async function fetchPage(type,term){
  var params=new URLSearchParams();
@@ -612,6 +616,7 @@ async function getVerifiedItem(doc,type){
   if(!res.ok)return null;
   var record=await res.json(),md=record.metadata||{};
   if(!allowedLicense(md)||isExcludedContent(md))return null;
+  if(!hasModernReleaseYear(md.year||doc.year))return null;
   if(type==='series'&&!isSeriesRecord(md))return null;
   if(type==='movies'&&isSeriesRecord(md))return null;
   var video=chooseVideo(record.files);
