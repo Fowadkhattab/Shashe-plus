@@ -34,8 +34,22 @@ class MainActivity : Activity() {
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = true // Required for user-selected M3U documents
         web.webViewClient = object : WebViewClient() {
-            // Keep supported video and sign-in pages inside the app WebView.
-            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean = false
+            // Tubi and Pluto TV prohibit embedding their services in third-party apps.
+            // Open these official services in the system browser/app instead of framing them here.
+            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
+                val uri = Uri.parse(url)
+                val host = (uri.host ?: "").lowercase()
+                val restrictedHosts = listOf("tubitv.com", "tubi.tv", "pluto.tv")
+                if (restrictedHosts.any { host == it || host.endsWith(".$it") }) {
+                    return try {
+                        startActivity(Intent(Intent.ACTION_VIEW, uri))
+                        true
+                    } catch (_: Exception) {
+                        false
+                    }
+                }
+                return false
+            }
         }
         web.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
