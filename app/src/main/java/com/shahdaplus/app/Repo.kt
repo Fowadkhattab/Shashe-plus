@@ -70,14 +70,15 @@ object Repo {
         return match.groupValues.drop(1).firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    private fun classify(fallback: String, group: String, url: String): String {
+    private fun classify(fallback: String, group: String, url: String, name: String): String {
         val path = url.substringBefore('?').lowercase(Locale.ROOT)
         val value = group.lowercase(Locale.ROOT)
-        val videoFile = Regex(""".(mp4|mkv|avi|mov|m4v|webm)$""").containsMatchIn(path)
+        val videoFile = Regex("""\.(mp4|mkv|avi|mov|m4v|webm)$""").containsMatchIn(path)
         return when {
             Regex("""/series/""").containsMatchIn(path) -> "مسلسلات"
             Regex("""/movie/""").containsMatchIn(path) -> "أفلام"
-            videoFile && listOf("series", "مسلسل").any { value.contains(it) } -> "مسلسلات"
+            videoFile && (listOf("series", "مسلسل").any { value.contains(it) } ||
+                Regex("""(?i)(s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+)""").containsMatchIn(name)) -> "مسلسلات"
             videoFile && listOf("vod", "video on demand", "حسب الطلب", "movie", "film", "أفلام", "فيلم").any { value.contains(it) } -> "أفلام"
             fallback == "القنوات العربية" -> "قنوات عربية"
             fallback == "أفلام" || fallback == "مسلسلات" -> "قنوات $fallback"
@@ -107,7 +108,7 @@ object Repo {
                         !BLOCK.containsMatchIn(info + " " + line)
                     ) {
                         val metadataGroup = attribute(info.orEmpty(), "group-title").ifBlank { explicitGroup }
-                        val category = classify(fallbackCategory, metadataGroup, line)
+                        val category = classify(fallbackCategory, metadataGroup, line, name)
                         val name = attribute(info.orEmpty(), "tvg-name")
                             .ifBlank { info.orEmpty().substringAfter(',', "").trim() }
                             .ifBlank { "بث مباشر" }
