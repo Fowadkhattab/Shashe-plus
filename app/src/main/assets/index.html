@@ -597,7 +597,7 @@ function makeSearchQuery(type,term){
  return q;
 }
 function hasModernReleaseYear(value){
- var match=String(value==null?'':value).match(/(?:19|20)\\d{2}/);
+ var match=String(value==null?'':value).match(/(?:19|20)\d{2}/);
  return !!match&&Number(match[0])>=2015;
 }
 async function fetchPage(type,term){
