@@ -436,7 +436,7 @@ async function loadArchiveCatalog(kind,force){
  status.textContent='جارٍ البحث عن أعمال مجانية مرخصة وفحص ملفات تشغيلها…';
  try{
   var docs=await fetchPage(kind,'');
-  var verified=await verifyDocuments(docs,kind,24);
+  var verified=await verifyDocuments(docs,kind,40);
   var items=verified.map(function(item){return toArchiveMedia(item,kind);});
   if(isSeries)archiveSeries=items;else archiveMovies=items;
   try{localStorage.setItem(key,JSON.stringify({updatedAt:Date.now(),items:items}));}catch(e){}
@@ -705,8 +705,8 @@ function classifyM3uKind(group,title,url){
  if(/\/series\//i.test(path))return 'series';
  if(/\/movie\//i.test(path))return 'movie';
  if(video&&/series|مسلسل/i.test(group))return 'series';
- if(video&&(/vod|video\s*on\s*demand|حسب\s*الطلب|movie|film|أفلام|فيلم/i.test(group)||/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(title)&&/series|مسلسل/i.test(text)))return 'movie';
  if(video&&/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(title))return 'series';
+ if(video&&/vod|video\s*on\s*demand|حسب\s*الطلب|movie|film|أفلام|فيلم/i.test(group))return 'movie';
  return 'live';
 }
 function parseM3U(text){
@@ -759,14 +759,19 @@ async function refreshAutomaticSources(force){
  iptvStatus('جارٍ تحديث القنوات العربية والعالمية تلقائياً من المصادر العامة…');
  var all=[],ok=0,failed=0;
  var sources=AUTO_COUNTRIES.map(function(country){return {name:country.name,url:'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/'+country.code+'.m3u'};}).concat(AUTO_EXTRA_SOURCES);
- await Promise.all(sources.map(async function(sourceInfo){
-  try{
-   var response=await fetch(sourceInfo.url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
-   var items=parseM3U(await response.text());
-   items.forEach(function(item){item.group=sourceInfo.name+' • '+(item.group&&item.group!=='غير مصنف'?item.group:'قنوات');item.kind='live';item.source='auto';});
-   if(items.length){ok++;all=all.concat(items);}else failed++;
-  }catch(e){failed++;}
- }));
+ var cursor=0;
+ async function sourceWorker(){
+  while(cursor<sources.length){
+   var index=cursor++,sourceInfo=sources[index];
+   try{
+    var response=await fetch(sourceInfo.url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
+    var items=parseM3U(await response.text());
+    items.forEach(function(item){item.group=sourceInfo.name+' • '+(item.group&&item.group!=='غير مصنف'?item.group:'قنوات');item.kind='live';item.source='auto';});
+    if(items.length){ok++;all=all.concat(items);}else failed++;
+   }catch(e){failed++;}
+  }
+ }
+ await Promise.all(Array.from({length:6},sourceWorker));
  var unique={},clean=[];
  all.forEach(function(item){var key=(item.url||'').trim();if(key&&!unique[key]&&clean.length<3000){unique[key]=true;clean.push(item);}});
  if(!clean.length){iptvStatus('تعذر جلب القوائم العامة الآن. سيعيد التطبيق المحاولة عند فتحه أو عند الضغط على تحديث.',true);return;}
@@ -906,7 +911,7 @@ renderSources();
 renderMediaLibraries();
 loadArchiveCatalog('movies',false);
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
-if(window.requestNativeIptvRefresh)window.requestNativeIptvRefresh();
+/* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 refreshAutomaticSources(false);
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
 
