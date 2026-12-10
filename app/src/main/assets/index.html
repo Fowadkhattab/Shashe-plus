@@ -992,7 +992,7 @@ async function refreshM3uSource(src){
  try{
   if(!src||!src.url)throw new Error('هذا المصدر مستورد من ملف أو نص ولا يملك رابط تحديث.');
   var raw=await fetchM3uText(src.url);
-  if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('الرابط لم يُرجع قائمة M3U صالحة.');
+  if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الرابط لم يُرجع قائمة M3U صالحة.');
   var items=parseM3U(raw);if(!items.length)throw new Error('لم يتم العثور على عناصر قابلة للاستيراد.');
   src.items=items;src.updatedAt=Date.now();saveIptvSources();renderSources();renderMediaLibraries();
   iptvStatus('تم تحديث '+src.name+' بنجاح: '+items.length+' عنصر.');
