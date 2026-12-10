@@ -249,7 +249,37 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 #mediaDetailsModal .series-episodes:empty{display:none}
 @media(max-width:600px){main{padding:14px 12px 40px!important}.home-shelf-head h2{font-size:18px!important}.home-row .media-card{flex-basis:142px}.media-details-box{width:100%!important;max-height:100dvh!important;height:100dvh!important;border-radius:0!important}.media-details-content{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:14px}.media-details-copy{gap:9px}.media-details-copy p{font-size:13px;line-height:1.7}.media-details-copy .meta{font-size:11px}.media-details-copy button{font-size:12px;padding:10px}.media-details-box .modalhead{padding:12px 14px!important}#mediaDetailsEpisodes{padding:0 14px 22px!important}}
 @media(min-width:801px){#home{padding:8px 20px!important}.home-row .media-card{flex-basis:185px}}
-</style></head>
+</style><style id="requested-library-layout">
+/* Home: exactly one horizontal shelf per media category. */
+#home .home-row{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ overflow-x:auto!important;overflow-y:hidden!important;gap:14px!important;
+}
+/* Full movie/series pages: responsive vertical multi-row grid. */
+#moviesSection #movieCards,#seriesSection #seriesCards{
+ display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr))!important;
+ grid-auto-flow:row!important;align-items:start!important;gap:16px!important;
+ width:100%!important;overflow:visible!important;padding:4px 2px 22px!important;
+ scroll-snap-type:none!important;
+}
+#moviesSection #movieCards .media-card,#seriesSection #seriesCards .media-card{
+ width:100%!important;max-width:none!important;min-width:0!important;flex:none!important;
+}
+#moviesSection #movieCards .poster,#seriesSection #seriesCards .poster{
+ display:block!important;width:100%!important;aspect-ratio:2/3!important;object-fit:cover!important;
+}
+@media(min-width:560px){
+ #moviesSection #movieCards,#seriesSection #seriesCards{
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:18px!important;
+ }
+}
+@media(min-width:1050px){
+ #moviesSection #movieCards,#seriesSection #seriesCards{
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:20px!important;
+ }
+}
+</style>
+</head>
 <body>
 <header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span><div id="silentProgress" class="silent-progress" aria-hidden="true"><span></span></div></header>
 <div id="drawerShade" class="drawer-shade"></div>
