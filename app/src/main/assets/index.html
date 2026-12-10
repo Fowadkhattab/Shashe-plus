@@ -97,7 +97,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 .drawer-shade{opacity:0;pointer-events:none;transition:opacity .2s}
 .drawer-shade.open{opacity:1;pointer-events:auto}
 @media(min-width:801px){.menu-toggle{display:inline-flex!important}.side-menu{top:0!important;z-index:40}.drawer-shade{z-index:35}}
-#playlistImport{display:none!important}.auto-library-status{display:block!important;background:#10231d;border:1px solid #28543e;border-radius:12px;padding:13px 15px;margin:12px 0 18px;color:#a9d8bd!important}.auto-library-status.error{color:#ffb1a8!important;border-color:#80443c!important}
+#playlistImport{display:none!important}#iptvSection.sources-mode #playlistImport{display:block!important}#iptvSection.sources-mode #sourceAdminPanel{display:block!important}#iptvSection.sources-mode #savedSources{display:block!important}#iptvSection.sources-mode #autoLibraryStatus,#iptvSection.sources-mode #iptvBrowser{display:none!important}.auto-library-status{display:block!important;background:#10231d;border:1px solid #28543e;border-radius:12px;padding:13px 15px;margin:12px 0 18px;color:#a9d8bd!important}.auto-library-status.error{color:#ffb1a8!important;border-color:#80443c!important}
 .menu-toggle{transform:translateY(3px)!important}
 main{padding-top:10px!important}
 #moviesSection{margin-top:0!important}
@@ -299,6 +299,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
   <div class="side-group">
     <div class="side-label">التلفزيون</div>
     <button class="side-link" data-type="channels">▣ <span>القنوات المباشرة</span></button>
+    <button class="side-link" data-type="sources">＋ <span>إضافة مصدر يدوياً</span></button>
     <button class="side-link" data-type="live">◉ <span>البث الرسمي المباشر</span></button>
   </div>
   <div class="side-footer">شاشة بلس<br><small>تجربة مشاهدة متكاملة</small></div>
@@ -817,9 +818,12 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;if(t!==activeType){sectionHistory.push(activeType);}activeType=t;closeDrawer();
- ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','liveSection','shahidSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
- if(t==='channels'){
-  $('iptvSection').classList.remove('hidden');iptvKind='live';showAutomaticChannels();
+ ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','liveSection','shahidSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});$('iptvSection').classList.remove('sources-mode');
+ if(t==='sources'){
+  $('iptvSection').classList.add('sources-mode');$('iptvSection').classList.remove('hidden');$('iptvSection').querySelector('h2').textContent='إضافة وإدارة المصادر';renderSources();
+  $('iptvStatus').textContent='أضف رابط M3U أو الصق القائمة أو اختر ملفاً. ويمكنك إضافة Xtream إذا كان لديك مصدر متوافق.';
+ }else if(t==='channels'){
+  $('iptvSection').querySelector('h2').textContent='القنوات';$('iptvSection').classList.remove('hidden');iptvKind='live';showAutomaticChannels();
   if(!iptvItems.length){iptvStatus('جارٍ تحميل القنوات تلقائياً…');refreshAutomaticSources(false);window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();}
  }else if(t==='favorites'){
   renderFavorites();
@@ -834,7 +838,7 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
  }else if(t==='home'){
   $('home').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('movies',false);loadArchiveCatalog('series',false);
  }
- var activeWindow=({home:'home',movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',shahid:'shahidSection',live:'liveSection'})[t];
+ var activeWindow=({home:'home',movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',sources:'iptvSection',shahid:'shahidSection',live:'liveSection'})[t];
  if(activeWindow){var first=$(activeWindow).querySelector('button:not([disabled]),a[href],input:not([disabled])');if(first)first.focus();}
  });});
 document.querySelectorAll('[data-open-platform]').forEach(function(btn){btn.addEventListener('click',function(){var url=btn.getAttribute('data-open-platform');if(url)window.location.href=url;});});
@@ -984,6 +988,16 @@ async function refreshAutomaticSources(force){
  iptvStatus('تم تحديث '+clean.length+' قناة من '+ok+' مصدراً عربياً وعالمياً'+(failed?' • تعذر تحميل '+failed+' مصادر':'')+'. التحديث التلقائي كل 6 ساعات.');
  if(activeType==='channels')showAutomaticChannels();
 }
+async function refreshM3uSource(src){
+ try{
+  if(!src||!src.url)throw new Error('هذا المصدر مستورد من ملف أو نص ولا يملك رابط تحديث.');
+  var raw=await fetchM3uText(src.url);
+  if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('الرابط لم يُرجع قائمة M3U صالحة.');
+  var items=parseM3U(raw);if(!items.length)throw new Error('لم يتم العثور على عناصر قابلة للاستيراد.');
+  src.items=items;src.updatedAt=Date.now();saveIptvSources();renderSources();renderMediaLibraries();
+  iptvStatus('تم تحديث '+src.name+' بنجاح: '+items.length+' عنصر.');
+ }catch(e){iptvStatus(e.message||'تعذر تحديث المصدر.',true);}
+}
 function renderSources(){
  var root=$('savedSources');root.innerHTML='';
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
@@ -992,6 +1006,7 @@ function renderSources(){
   var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');
   var open=document.createElement('button');open.textContent='فتح المصدر';open.addEventListener('click',function(){openIptvSource(i);});
   row.append(name,type,open);
+  if(src.type==='m3u'&&src.url){var refresh=document.createElement('button');refresh.textContent='تحديث';refresh.addEventListener('click',function(){refreshM3uSource(src);});row.appendChild(refresh);}
   if(!src.native){var del=document.createElement('button');del.className='danger';del.textContent='حذف';del.addEventListener('click',function(){if(confirm('حذف هذا المصدر وبيانات الدخول المحفوظة؟')){iptvSources.splice(i,1);saveIptvSources();renderSources();}});row.appendChild(del);}
   root.appendChild(row);
  });
@@ -1004,10 +1019,10 @@ function fetchM3uText(url){
  }
  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('فشل تحميل القائمة ('+r.status+')');return r.text();});
 }
-async function importPlaylistText(raw,label){
+async function importPlaylistText(raw,label,sourceUrl){
  if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف لا يبدو بصيغة M3U صالحة.');
  var items=parseM3U(raw);if(!items.length)throw new Error('لم نعثر على عناصر داخل القائمة.');
- var src={id:'m3u_'+Date.now(),type:'m3u',name:label||'قائمة مستوردة',items:items,updatedAt:Date.now()};
+ var src={id:'m3u_'+Date.now(),type:'m3u',name:label||'قائمة مستوردة',url:sourceUrl||'',items:items,updatedAt:Date.now()};
  iptvSources.push(src);saveIptvSources();renderSources();renderMediaLibraries();
  iptvCurrent=src;iptvKind='live';iptvItems=items.filter(function(x){return x.kind==='live';});showIptvItems(iptvItems);
  $('iptvBrowser').classList.remove('hidden');
@@ -1021,7 +1036,7 @@ async function addM3uSource(){
   var url=$('playlistUrl').value.trim(),raw=$('playlistText').value.trim();
   if(!raw&&url){if(!/^https?:\/\//i.test(url))throw new Error('أدخل رابط HTTP أو HTTPS صالحاً.');raw=await fetchM3uText(url);}
   if(!raw)throw new Error('أدخل رابط القائمة أو الصق محتواها أو اختر ملفاً.');
-  await importPlaylistText(raw,'قائمة M3U');
+  await importPlaylistText(raw,'قائمة M3U',url);
  }catch(e){$('playlistStatus').textContent=e.message||'تعذر استيراد القائمة.';iptvStatus(e.message||'تعذر استيراد القائمة.',true);}
 }
 $('choosePlaylistFile').addEventListener('click',function(){$('playlistFile').click();});
