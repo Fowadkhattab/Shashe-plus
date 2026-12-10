@@ -1154,7 +1154,11 @@ function showIptvItems(items){
   var b=document.createElement('button');b.className='iptv-channel';b.type='button';
   if(item.logo){var im=document.createElement('img');im.loading='lazy';im.src=item.logo;im.onerror=function(){this.remove();};b.appendChild(im);}
   var sp=document.createElement('span');sp.textContent=item.name;var sm=document.createElement('small');sm.textContent=item.group||'غير مصنف';sp.appendChild(sm);b.appendChild(sp);
-  b.addEventListener('click',function(){playIptvItem(item);});root.appendChild(b);
+  b.addEventListener('click',function(){
+   if(item.source==='xtream'&&item.kind==='series'){openXtreamSeriesDetails(item);return;}
+   if(item.source==='xtream'&&item.kind==='movie'){openXtreamMovieDetails(item);return;}
+   playIptvItem(item);
+  });root.appendChild(b);
  });
  if(filtered.length>iptvVisibleLimit){
   var more=document.createElement('button');more.className='iptv-load-more';more.type='button';more.textContent='تحميل المزيد • '+(filtered.length-iptvVisibleLimit)+' قناة متبقية';
@@ -1170,6 +1174,53 @@ async function loadXtreamKind(){
   showIptvItems(iptvItems);iptvStatus('تم تحميل '+iptvItems.length+' عنصر.');
  }catch(e){iptvStatus(e.message||'تعذر تحميل القسم. تحقق من اتصال المزود.',true);}
 }
+async function openXtreamMovieDetails(item){
+ var src=iptvCurrent,ext=item.container||'mp4';
+ var streamUrl=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(item.id)+'.'+encodeURIComponent(ext);
+ var movie=Object.assign({},item,{url:streamUrl,video:streamUrl,poster:item.logo,source:'xtream'});
+ try{
+  var info=await xtreamRequest(src,{action:'get_vod_info',vod_id:item.id});
+  var d=info&&info.info||{};
+  movie.poster=d.movie_image||d.cover_big||item.logo;
+  movie.description=d.plot||d.description||'';
+  movie.year=d.releasedate||d.releaseDate||'';
+  movie.creator=d.director||'';
+  movie.group=item.group;
+ }catch(e){}
+ openMediaDetails(movie,false);
+}
+async function openXtreamSeriesDetails(item){
+ var src=iptvCurrent;
+ iptvStatus('جارٍ تحميل مواسم وحلقات '+item.name+'…');
+ try{
+  var info=await xtreamRequest(src,{action:'get_series_info',series_id:item.id});
+  var seasons=info&&info.episodes||{},episodes=[];
+  Object.keys(seasons).sort(function(a,b){return Number(a)-Number(b);}).forEach(function(seasonKey){
+   (seasons[seasonKey]||[]).forEach(function(ep,index){
+    var id=String(ep.id||ep.episode_id||'');if(!id)return;
+    episodes.push({
+     name:ep.title||('الحلقة '+(ep.episode_num||index+1)),
+     episodeTitle:ep.title||('الحلقة '+(ep.episode_num||index+1)),
+     id:id,kind:'episode',source:'xtream',
+     container:ep.container_extension||'mkv',
+     _season:Number(ep.season||seasonKey||1),
+     _episode:Number(ep.episode_num||index+1),
+     logo:item.logo||'',group:item.group||'',
+     seriesName:item.name
+    });
+   });
+  });
+  if(!episodes.length)throw new Error('لم يعرض المزود أي حلقات لهذا المسلسل.');
+  var details=Object.assign({},item,{
+   poster:(info.info&&(info.info.cover||info.info.cover_big))||item.logo,
+   description:(info.info&&(info.info.plot||info.info.description))||'',
+   year:(info.info&&info.info.releaseDate)||'',
+   episodes:episodes
+  });
+  iptvStatus('تم تحميل '+episodes.length+' حلقة من '+item.name+'.');
+  openMediaDetails(details,true);
+ }catch(e){iptvStatus(e.message||'تعذر تحميل حلقات المسلسل.',true);}
+}
 async function openIptvSource(i){
  iptvCurrent=iptvSources[i];if(!iptvCurrent)return;
  $('iptvBrowser').classList.remove('hidden');
@@ -1183,16 +1234,9 @@ async function playIptvItem(item){
  var url='';
  if(item.source==='archive'){openPlayer(item);return;}
  if(item.source==='xtream'){
-  var s=iptvCurrent,base=s.host+'/'+(item.kind==='live'?'live':item.kind==='movie'?'movie':'series')+'/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(item.id);
-  if(item.kind==='series'){
-   try{
-    var info=await xtreamRequest(s,{action:'get_series_info',series_id:item.id});
-    var seasons=info.episodes||{},episodes=Object.keys(seasons).sort().flatMap(function(k){return seasons[k]||[];});
-    if(!episodes.length)throw new Error('لا توجد حلقات متاحة لهذا المسلسل.');
-    var ep=episodes[0];url=s.host+'/series/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(ep.id)+'.'+(ep.container_extension||'mkv');
-    $('playerTitle').textContent=item.name+' — '+(ep.title||'الحلقة الأولى');
-   }catch(e){iptvStatus(e.message||'تعذر تحميل حلقات المسلسل.',true);return;}
-  }else{url=base+(item.kind==='live'?'.m3u8':'.'+(item.container||'mp4'));$('playerTitle').textContent=item.name;}
+  var s=iptvCurrent,route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
+  url=s.host+'/'+route+'/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(item.id)+'.'+(item.kind==='live'?'m3u8':(item.container||'mkv'));
+  $('playerTitle').textContent=item.name||'شاشة بلس';
  }else{url=item.url;$('playerTitle').textContent=item.name;}
  if(window.AndroidIptv&&typeof window.AndroidIptv.play==='function'){
   window.AndroidIptv.play(url,$('playerTitle').textContent||item.name);return;
