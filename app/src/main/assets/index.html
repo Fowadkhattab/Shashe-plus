@@ -459,7 +459,8 @@ function posterFor(item,img){
   if(searched||!img.isConnected)return;searched=true;
   var title=String(item.name||'').replace(/\.(mp4|mkv|avi|mov|m4v|webm)$/i,'').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
   if(!title){emptyPoster();return;}
-  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(title)+'&entity=movie&limit=12')
+  var mediaEntity=isMovie?'movie':'tvSeason';
+  fetch('https://itunes.apple.com/search?term='+encodeURIComponent(title)+'&entity='+mediaEntity+'&limit=12')
    .then(function(r){return r.ok?r.json():null;})
    .then(function(data){
     if(!img.isConnected)return;
@@ -476,8 +477,7 @@ function posterFor(item,img){
   img.onerror=function(){img.onerror=null;if(isMovie)searchMoviePoster();else emptyPoster();};
   img.src=supplied;return;
  }
- if(isMovie){searchMoviePoster();return;}
- emptyPoster();
+ searchMoviePoster();return;
 }
 function episodeParts(item){
  var name=String(item.name||'').trim(),m=name.match(/^(.*?)[\\s._-]*(?:S(\\d{1,2})E(\\d{1,2})|(\\d{1,2})x(\\d{1,2}))\\b(.*)$/i);
