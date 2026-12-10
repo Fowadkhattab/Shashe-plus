@@ -28,7 +28,11 @@ object Repo {
         "جيبوتي" to "dj", "جزر القمر" to "km"
     )
     private val SOURCES: List<Pair<String, String>> =
-        listOf("القنوات العربية" to BASE + "languages/ara.m3u") +
+        listOf(
+            "القنوات العربية" to BASE + "languages/ara.m3u",
+            // Curated free-to-air streams; the project documents its free-only policy.
+            "قنوات عالمية مجانية" to "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+        ) +
             COUNTRY_SOURCES.map { (name, code) -> name to (BASE + "countries/" + code + ".m3u") } +
             listOf(
                 "أخبار" to BASE + "categories/news.m3u",
