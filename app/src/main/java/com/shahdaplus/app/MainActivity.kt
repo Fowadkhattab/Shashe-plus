@@ -121,7 +121,9 @@ class MainActivity : Activity() {
             "(function(){return !!(window.shasheHandleBack && window.shasheHandleBack());})()"
         ) { handled ->
             if (handled != "true") {
-                if (web.canGoBack()) web.goBack() else super.onBackPressed()
+                // Do not traverse WebView URL history: the app is a single-page interface.
+                // At the home screen, let Android close the Activity normally.
+                super.onBackPressed()
             }
         }
     }
