@@ -215,9 +215,43 @@ html,body{margin:0!important;width:100%;min-height:100%;overflow-x:hidden}
 @media(min-width:801px){.menu-toggle{display:inline-flex!important}}
 </style>
 
-</head>
+<style id="shashe-home-silent-refresh">
+:root{--accent:#25b979}
+main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42px) 48px!important}
+#home{display:block;max-width:1320px;margin:0 auto!important;padding:0!important}
+#home h2{margin:0 0 16px!important}
+.home-shelf{margin:8px 0 30px}
+.home-shelf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.home-shelf-head h2{font-size:21px!important;font-weight:800;margin:0!important}
+.shelf-more{background:transparent!important;border:1px solid #285a43!important;color:#79dbaa!important;padding:8px 12px!important;font-size:12px}
+.home-row{display:flex!important;flex-wrap:nowrap!important;gap:13px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 15px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.home-row .media-card{flex:0 0 clamp(132px,16vw,185px);max-width:185px;scroll-snap-align:start;cursor:pointer}
+.home-row .media-card .poster{width:100%;aspect-ratio:2/3;object-fit:cover}
+.home-row .media-card .cardbody{padding:10px!important}
+.home-row .media-card .cardbody h3{font-size:13px!important;min-height:2.7em}
+.home-row .media-card .actions button{width:100%}
+.home-row::-webkit-scrollbar{height:5px}.home-row::-webkit-scrollbar-thumb{background:#286448;border-radius:8px}
+.silent-progress{position:fixed;top:76px;left:0;right:0;height:3px;z-index:75;overflow:hidden;background:#13241e;transition:opacity .35s ease}
+.silent-progress span{display:block;width:34%;height:100%;background:linear-gradient(90deg,transparent,#39d994,#a6ffd0,transparent);animation:shasheLoad 1.2s ease-in-out infinite}
+.silent-progress.done{opacity:0;pointer-events:none}.silent-progress.done span{animation:none}
+@keyframes shasheLoad{0%{transform:translateX(300%)}100%{transform:translateX(-300%)}}
+.status,#autoLibraryStatus,#iptvStatus,#movieStatus,#seriesStatus,#latestMoviesStatus,#latestSeriesStatus,#playlistStatus,#favStatus{display:none!important}
+.media-details-box{width:min(100%,1000px)!important;max-height:92dvh!important;overflow:auto!important;padding:0!important}
+.media-details-content{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr);gap:22px;padding:22px}
+#mediaDetailsPoster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:13px;background:#102019}
+.media-details-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.media-details-copy p{color:#d0ded7;line-height:1.9;margin:0;white-space:pre-line}
+#mediaDetailsPlay{margin-top:auto;background:linear-gradient(120deg,#168653,#0e6543)!important;border-color:#239b66!important}
+#mediaDetailsEpisodes{padding:0 22px 24px!important}
+#mediaDetailsModal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px;background:#020806ed}
+#mediaDetailsModal.hidden{display:none!important}
+#mediaDetailsModal .modalhead{position:sticky;top:0;background:#0d1a19;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:15px 20px!important}
+#mediaDetailsModal .series-episodes:empty{display:none}
+@media(max-width:600px){main{padding:14px 12px 40px!important}.home-shelf-head h2{font-size:18px!important}.home-row .media-card{flex-basis:142px}.media-details-box{width:100%!important;max-height:100dvh!important;height:100dvh!important;border-radius:0!important}.media-details-content{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:14px}.media-details-copy{gap:9px}.media-details-copy p{font-size:13px;line-height:1.7}.media-details-copy .meta{font-size:11px}.media-details-copy button{font-size:12px;padding:10px}.media-details-box .modalhead{padding:12px 14px!important}#mediaDetailsEpisodes{padding:0 14px 22px!important}}
+@media(min-width:801px){#home{padding:8px 20px!important}.home-row .media-card{flex-basis:185px}}
+</style></head>
 <body>
-<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span></header>
+<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span></header><div id="silentProgress" class="silent-progress" aria-hidden="true"><span></span></div>
 <div id="drawerShade" class="drawer-shade"></div>
 <aside id="sideMenu" class="side-menu" aria-label="القائمة الرئيسية">
   <div class="side-brand"><div class="logo">شاشة بلس</div><div class="tag">القائمة الرئيسية</div></div>
@@ -260,12 +294,11 @@ html,body{margin:0!important;width:100%;min-height:100%;overflow-x:hidden}
 <section class="section hidden" id="seriesSection">
 <h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
 </section>
-<section class="section hidden" id="home">
-<h2 id="heading">مكتبة الأفلام</h2>
-<div class="toolbar"><input id="search" type="search" placeholder="ابحث عن فيلم أو مسلسل"><button id="searchBtn">بحث</button></div>
-
-<div class="status" id="status" aria-live="polite">جارٍ الاتصال بمكتبة Internet Archive…</div>
-<div class="grid" id="results"></div>
+<section class="section" id="home">
+<h2 id="heading">اكتشف الأفلام والمسلسلات</h2>
+<div class="home-shelf"><div class="home-shelf-head"><h2>أحدث الأفلام</h2><button type="button" class="shelf-more" data-open-section="movies">عرض الكل ←</button></div><div class="home-row" id="homeMovieCards"></div></div>
+<div class="home-shelf"><div class="home-shelf-head"><h2>أحدث المسلسلات</h2><button type="button" class="shelf-more" data-open-section="series">عرض الكل ←</button></div><div class="home-row" id="homeSeriesCards"></div></div>
+<div class="status" id="status" aria-live="polite"></div><div class="grid" id="results"></div>
 </section>
 <section class="section hidden" id="liveSection">
 <h2>البث المباشر الرسمي والمجاني</h2>
@@ -390,6 +423,7 @@ html,body{margin:0!important;width:100%;min-height:100%;overflow-x:hidden}
 </section>
 
 </main>
+<div class="modal hidden" id="mediaDetailsModal" role="dialog" aria-modal="true" aria-label="تفاصيل العمل"><div class="modalbox media-details-box"><div class="modalhead"><strong id="mediaDetailsTitle">تفاصيل العمل</strong><button id="closeMediaDetails">إغلاق ✕</button></div><div class="media-details-content"><img id="mediaDetailsPoster" alt="ملصق العمل"><div class="media-details-copy"><div id="mediaDetailsMeta" class="meta"></div><p id="mediaDetailsSynopsis"></p><button id="mediaDetailsPlay" class="primary" type="button">▶ مشاهدة الآن</button></div></div><div id="mediaDetailsEpisodes" class="series-episodes"></div></div></div>
 <div class="modal hidden" id="seriesDetailsModal" role="dialog" aria-modal="true" aria-label="حلقات المسلسل">
 <div class="modalbox series-modalbox"><div class="modalhead"><strong id="seriesDetailTitle">حلقات المسلسل</strong><button id="closeSeriesDetails">إغلاق ✕</button></div><div id="seriesEpisodes" class="series-episodes"></div></div>
 </div>
@@ -459,29 +493,37 @@ function groupSeries(items){
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
  return Array.from(groups.values());
 }
-function openSeriesDetails(series){
- $('seriesDetailTitle').textContent=series.name;
- var root=$('seriesEpisodes');root.innerHTML='';
- var bySeason=new Map();
- series.episodes.forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
- Array.from(bySeason.keys()).sort(function(a,b){return a-b;}).forEach(function(season){
-  var block=document.createElement('section');block.className='season-block';
-  var heading=document.createElement('h3');heading.className='season-heading';heading.textContent='الموسم '+season+' • '+bySeason.get(season).length+' حلقة';
-  var list=document.createElement('div');list.className='season-episode-list';
-  bySeason.get(season).forEach(function(ep){
-   var b=document.createElement('button');b.className='episode-row';b.type='button';
-   b.textContent='▶  '+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name));
-   b.addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';playIptvItem(ep);});
-   list.appendChild(b);
+function openSeriesDetails(series){openMediaDetails(series,true);}
+function openMediaDetails(item,isSeries){
+ var root=$('mediaDetailsEpisodes');root.innerHTML='';
+ $('mediaDetailsTitle').textContent=item.name||item.title||'تفاصيل العمل';
+ $('mediaDetailsPoster').src=item.poster||item.logo||'';
+ $('mediaDetailsPoster').alt=item.name||item.title||'';
+ $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
+ $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
+ var play=$('mediaDetailsPlay');play.textContent=isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم';
+ play.onclick=function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive')openPlayer(item);else playIptvItem(item);};
+ if(isSeries){
+  var bySeason=new Map();
+  (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
+  Array.from(bySeason.keys()).sort(function(a,b){return a-b;}).forEach(function(season){
+   var block=document.createElement('section');block.className='season-block';
+   var heading=document.createElement('h3');heading.className='season-heading';heading.textContent='الموسم '+season+' • '+bySeason.get(season).length+' حلقة';
+   var list=document.createElement('div');list.className='season-episode-list';
+   bySeason.get(season).forEach(function(ep){
+    var b=document.createElement('button');b.className='episode-row';b.type='button';b.textContent='▶  '+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name));
+    b.addEventListener('click',function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
+    list.appendChild(b);
+   });
+   block.append(heading,list);root.appendChild(block);
   });
-  block.append(heading,list);root.appendChild(block);
- });
- $('seriesDetailsModal').classList.remove('hidden');document.body.style.overflow='hidden';$('closeSeriesDetails').focus();
+ }
+ $('mediaDetailsModal').classList.remove('hidden');document.body.style.overflow='hidden';$('closeMediaDetails').focus();
 }
 function renderMediaCards(items,target,query){
  var root=$(target);root.innerHTML='';
  var q=String(query||'').trim().toLowerCase();
- var isSeries=target==='seriesCards';
+ var isSeries=target==='seriesCards'||target==='homeSeriesCards';
  var source=isSeries?groupSeries(items):items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var filtered=source.filter(function(x){return !q||String(x.name||'').toLowerCase().includes(q);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">يتم تحديث المكتبة تلقائياً. لا توجد عناصر متاحة حالياً.</div>';return;}
@@ -493,8 +535,9 @@ function renderMediaCards(items,target,query){
   var h=document.createElement('h3');h.textContent=item.name||'بدون عنوان';
   var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes.length+' حلقة'):(item.group||'متاح للمشاهدة');
   var actions=document.createElement('div');actions.className='actions';
-  var play=document.createElement('button');play.textContent=isSeries?'عرض الحلقات':'▶ مشاهدة';
-  play.addEventListener('click',function(){if(isSeries)openSeriesDetails(item);else playIptvItem(item);});
+  var play=document.createElement('button');play.textContent=isSeries?'التفاصيل والحلقات':'التفاصيل';
+  play.addEventListener('click',function(){openMediaDetails(item,isSeries);});
+  card.addEventListener('click',function(e){if(!e.target.closest('button'))openMediaDetails(item,isSeries);});
   actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
  });
 }
@@ -502,11 +545,12 @@ function getImportedItems(kind){return iptvSources.filter(function(s){return s.t
 function renderMediaLibraries(){
  var movies=nativeMovies.concat(getImportedItems('movie'),archiveMovies),series=nativeSeries.concat(getImportedItems('series'),archiveSeries);
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
+ renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلم/عمل مرخص.':'جارٍ تحميل مكتبة الأفلام المجانية المرخصة…';
  $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' مسلسل/حلقة مرخصة.':'جارٍ تحميل مكتبة المسلسلات المجانية المرخصة…';
 }
 function toArchiveMedia(item,kind){
- return {name:item.episodeTitle||item.title,url:item.video,logo:item.poster,poster:item.poster,group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
+ return {name:item.episodeTitle||item.title,url:item.video,video:item.video,logo:item.poster,poster:item.poster,description:item.description||'',year:item.year||'',creator:item.creator||'',license:item.license||'',group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
 }
 async function loadArchiveCatalog(kind,force){
  var isSeries=kind==='series',current=isSeries?archiveSeries:archiveMovies,key='shashe_archive_'+kind+'_v3',status=$(isSeries?'seriesStatus':'movieStatus');
@@ -621,7 +665,7 @@ async function getVerifiedItem(doc,type){
   if(type==='movies'&&isSeriesRecord(md))return null;
   var video=chooseVideo(record.files);
   if(!video)return null;
-  return {id:doc.identifier,title:valuesText(md.title)||valuesText(doc.title)||doc.identifier,year:valuesText(md.year||doc.year),creator:valuesText(md.creator||doc.creator),license:valuesText(md.licenseurl),source:'https://archive.org/details/'+encodeURIComponent(doc.identifier),video:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+video.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier),publicdate:valuesText(md.publicdate||doc.publicdate),seriesName:valuesText(md.series_title||md.series||md.show||md.program_title),season:Number(valuesText(md.season_number||md.season)||0)||0,episodeNumber:Number(valuesText(md.episode_number||md.episode)||0)||0,episodeTitle:valuesText(md.episode_title||md.title)};
+  return {id:doc.identifier,title:valuesText(md.title)||valuesText(doc.title)||doc.identifier,description:valuesText(md.description||md.abstract||md.notes),year:valuesText(md.year||doc.year),creator:valuesText(md.creator||doc.creator),license:valuesText(md.licenseurl),source:'https://archive.org/details/'+encodeURIComponent(doc.identifier),video:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+video.name.split('/').map(encodeURIComponent).join('/'),poster:'https://archive.org/services/img/'+encodeURIComponent(doc.identifier),publicdate:valuesText(md.publicdate||doc.publicdate),seriesName:valuesText(md.series_title||md.series||md.show||md.program_title),season:Number(valuesText(md.season_number||md.season)||0)||0,episodeNumber:Number(valuesText(md.episode_number||md.episode)||0)||0,episodeTitle:valuesText(md.episode_title||md.title)};
  }catch(e){return null;}
 }
 async function verifyDocuments(docs,type,limit){
@@ -726,6 +770,8 @@ $('heroMovies').addEventListener('click',function(){document.querySelector('#sid
 $('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
 $('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
 $('closeSeriesDetails').addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';});
+$('closeMediaDetails').addEventListener('click',function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';});
+$('mediaDetailsModal').addEventListener('click',function(e){if(e.target===$('mediaDetailsModal')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';}});
 $('seriesDetailsModal').addEventListener('click',function(e){if(e.target===$('seriesDetailsModal')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';}});
 $('closePlayer').addEventListener('click',closePlayer);
 $('playerModal').addEventListener('click',function(e){if(e.target===$('playerModal'))closePlayer();});
@@ -735,7 +781,7 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','platformsSection','liveSection','shahidSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','platformsSection','liveSection','shahidSection','youtubeSection','netflixSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
  if(t==='channels'){
   $('iptvSection').classList.remove('hidden');iptvKind='live';showAutomaticChannels();
   if(!iptvItems.length){iptvStatus('جارٍ تحميل القنوات تلقائياً…');refreshAutomaticSources(false);window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();}
@@ -747,8 +793,18 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
   $('seriesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('series',false);
  }else if(t==='platforms'){
   $('platformsSection').classList.remove('hidden');
+ }else if(t==='youtube'){
+  $('youtubeSection').classList.remove('hidden');
+ }else if(t==='shahid'){
+  $('shahidSection').classList.remove('hidden');
+ }else if(t==='netflix'){
+  $('netflixSection').classList.remove('hidden');
+ }else if(t==='live'){
+  $('liveSection').classList.remove('hidden');
+ }else if(t==='home'){
+  $('home').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('movies',false);loadArchiveCatalog('series',false);
  }
- var activeWindow=({movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',platforms:'platformsSection'})[t];
+ var activeWindow=({home:'home',movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',platforms:'platformsSection',youtube:'youtubeSection',shahid:'shahidSection',netflix:'netflixSection',live:'liveSection'})[t];
  if(activeWindow){var first=$(activeWindow).querySelector('button:not([disabled]),a[href],input:not([disabled])');if(first)first.focus();}
  });});
 document.querySelectorAll('[data-open-platform]').forEach(function(btn){btn.addEventListener('click',function(){var url=btn.getAttribute('data-open-platform');if(url)window.location.href=url;});});
@@ -763,11 +819,13 @@ $('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()
 /* Android TV remote Back is also callable from the native Activity. */
 window.shasheHandleBack=function(){
  if(!$('playerModal').classList.contains('hidden')){closePlayer();return true;}
+ if(!$('mediaDetailsModal').classList.contains('hidden')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if(!$('seriesDetailsModal').classList.contains('hidden')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if($('sideMenu').classList.contains('open')){closeDrawer();return true;}
  if(activeType!=='movies'){document.querySelector('#sideMenu [data-type="movies"]').click();return true;}
  return false;
 };
+document.querySelectorAll('[data-open-section]').forEach(function(btn){btn.addEventListener('click',function(){var type=btn.getAttribute('data-open-section');var target=document.querySelector('#sideMenu [data-type="'+type+'"]');if(target)target.click();});});
 /* D-pad navigation between visible controls. */
 document.addEventListener('keydown',function(e){
  var key=e.key;
@@ -994,6 +1052,7 @@ async function openIptvSource(i){
 }
 async function playIptvItem(item){
  var url='';
+ if(item.source==='archive'){openPlayer(item);return;}
  if(item.source==='xtream'){
   var s=iptvCurrent,base=s.host+'/'+(item.kind==='live'?'live':item.kind==='movie'?'movie':'series')+'/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(item.id);
   if(item.kind==='series'){
@@ -1024,13 +1083,16 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-loadArchiveCatalog('movies',false);
+var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false)];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 refreshAutomaticSources(false);
+window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();
+Promise.all(startupJobs).then(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
+window.setInterval(function(){loadArchiveCatalog('movies',true);loadArchiveCatalog('series',true);},ARCHIVE_CACHE_TTL);
 
-$('home').classList.add('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.remove('hidden');$('seriesSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='movies');});renderSources();renderMediaLibraries();
+$('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.add('hidden');$('seriesSection').classList.add('hidden');$('platformsSection').classList.add('hidden');$('youtubeSection').classList.add('hidden');$('shahidSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='home');});renderSources();renderMediaLibraries();
 })();
 </script>
 </body></html>
