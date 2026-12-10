@@ -764,11 +764,19 @@ async function renderFavorites(){
  render(items,'favorites');$('favStatus').textContent=items.length+' عنصر محفوظ ومتاح.';
 }
 function openPlayer(item){
- $('playerTitle').textContent=item.title;
- $('playerCredit').textContent='المصدر: Internet Archive • الترخيص: '+item.license+' • صفحة العمل: '+item.source;
+ var title=item.name||item.title||'شاشة بلس';
+ var source=item.archiveSource||item.sourceUrl||'';
+ var credit='المصدر: Internet Archive • '+(item.creator?'العمل: '+item.creator+' • ':'')+'الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+source;
+ $('playerTitle').textContent=title;
+ $('playerCredit').textContent=credit;
+ // On Android use the native Media3 player for reliable MP4 playback and fullscreen controls.
+ if(window.AndroidIptv&&typeof window.AndroidIptv.playWithCredit==='function'){
+  window.AndroidIptv.playWithCredit(item.video,title,credit);
+  return;
+ }
  var v=$('video');v.pause();v.removeAttribute('src');v.load();
- v.onerror=function(){ var code=v.error?v.error.code:0; var reason=code===4?'صيغة الفيديو أو الترميز غير مدعوم على هذا الجهاز':code===2?'انقطع الاتصال أثناء تحميل الفيديو':'تعذر تحميل ملف الفيديو'; $('playerCredit').textContent=reason+'؛ افتح صفحة المصدر للتأكد من الملف أو جرّب عملاً آخر. ('+item.source+')'; };
- v.onloadedmetadata=function(){ $('playerCredit').textContent='تم تحميل الفيديو بنجاح • المصدر: Internet Archive • الترخيص: '+item.license; };
+ v.onerror=function(){var code=v.error?v.error.code:0;var reason=code===4?'صيغة الفيديو أو الترميز غير مدعوم على هذا الجهاز':code===2?'انقطع الاتصال أثناء تحميل الفيديو':'تعذر تحميل ملف الفيديو';$('playerCredit').textContent=reason+' • '+credit;};
+ v.onloadedmetadata=function(){$('playerCredit').textContent='تم تحميل الفيديو بنجاح • '+credit;};
  v.src=item.video;v.load();
  $('playerModal').classList.remove('hidden');
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
