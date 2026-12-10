@@ -543,7 +543,7 @@ function openMediaDetails(item,isSeries){
  play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً';
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
- play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive')openPlayer(item);else playIptvItem(item);};
+ play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive')openPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first)playIptvItem(first);}else playIptvItem(item);};
  if(isSeries){
   var bySeason=new Map();
   (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
@@ -583,12 +583,13 @@ function renderMediaCards(items,target,query){
  });
 }
 function renderMediaLibraries(){
- /* Only entries with actual playable media are allowed into these shelves. */
- var movies=archiveMovies.filter(function(x){return x&&(x.url||x.video);}),series=archiveSeries.filter(function(x){return x&&(x.url||x.video);});
+ /* Remote M3U VOD entries are kept separate from live-TV channel lists. */
+ var movies=archiveMovies.concat(remoteVodMovies).filter(function(x){return x&&(x.url||x.video);});
+ var series=archiveSeries.concat(groupSeries(remoteVodSeries)).filter(function(x){return x&&(x.episodes&&x.episodes.length);});
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
- $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً قابلاً للتشغيل.':'لا يوجد حالياً مصدر أفلام VOD مرتبط بالتطبيق.';
- $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' مسلسلاً قابلاً للتشغيل.':'لا يوجد حالياً مصدر مسلسلات VOD مرتبط بالتطبيق.';
+ $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً من قوائم VOD.':'جارٍ تحميل قوائم الأفلام…';
+ $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' مسلسلاً من قوائم VOD.':'جارٍ تحميل قوائم المسلسلات…';
 }
 function toArchiveMedia(item,kind){
  return {name:item.episodeTitle||item.title,url:item.video,video:item.video,logo:item.poster,poster:item.poster,description:item.description||'',year:item.year||'',creator:item.creator||'',license:item.license||'',group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
@@ -623,7 +624,7 @@ window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
 };
 var cache={movies:[],series:[]};
-var archiveMovies=[],archiveSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
+var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
 function readFavorites(){try{return JSON.parse(localStorage.getItem('shashe_favorites')||'[]');}catch(e){return [];}}
@@ -932,6 +933,61 @@ function parseM3U(text){
  }
  return out;
 }
+var REMOTE_VOD_PLAYLISTS=[
+ {kind:'series',name:'المسلسلات الرائجة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/trending-series.m3u'},
+ {kind:'movie',name:'أعلى أفلام IMDb 2024–2025',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/top-movies.m3u'},
+ {kind:'movie',name:'أفلام أكشن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/action-movies.m3u'},
+ {kind:'movie',name:'أفلام مغامرات',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/adventure-movies.m3u'},
+ {kind:'movie',name:'أفلام أنيميشن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/animation-movies.m3u'},
+ {kind:'movie',name:'أفلام كوميديا',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/comedy-movies.m3u'},
+ {kind:'movie',name:'أفلام جريمة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/crime-movies.m3u'},
+ {kind:'movie',name:'أفلام وثائقية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/documentary-movies.m3u'},
+ {kind:'movie',name:'أفلام دراما',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/drama-movies.m3u'},
+ {kind:'movie',name:'أفلام عائلية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/family-movies.m3u'},
+ {kind:'movie',name:'أفلام فانتازيا',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/fantasy-movies.m3u'},
+ {kind:'movie',name:'أفلام تاريخية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/history-movies.m3u'},
+ {kind:'movie',name:'أفلام رعب',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/horror-movies.m3u'},
+ {kind:'movie',name:'أفلام موسيقية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/music-movies.m3u'},
+ {kind:'movie',name:'أفلام غموض',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/mystery-movies.m3u'},
+ {kind:'movie',name:'أفلام رومانسية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/romance-movies.m3u'},
+ {kind:'movie',name:'أفلام خيال علمي',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/science-fiction-movies.m3u'},
+ {kind:'movie',name:'أفلام تلفزيونية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/tv-movies.m3u'},
+ {kind:'movie',name:'أفلام إثارة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/thriller-movies.m3u'},
+ {kind:'movie',name:'أفلام حروب',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/war-movies.m3u'},
+ {kind:'movie',name:'أفلام ويسترن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/western-movies.m3u'}
+];
+async function refreshRemoteVodCatalog(force){
+ var stamp=Number(localStorage.getItem('shashe_remote_vod_updated')||0);
+ if(!force&&remoteVodMovies.length+remoteVodSeries.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
+ var movieRows=[],seriesRows=[],cursor=0,ok=0;
+ async function worker(){
+  while(cursor<REMOTE_VOD_PLAYLISTS.length){
+   var info=REMOTE_VOD_PLAYLISTS[cursor++];
+   try{
+    var raw=await fetchM3uText(info.url);
+    if(!/^\\s*#EXTM3U/i.test(raw))continue;
+    var rows=parseM3U(raw);
+    rows.forEach(function(row){
+     row.kind=info.kind;row.source='remote-vod';row.sourceName=info.name;
+     row.poster=row.logo||'';row.video=row.url;row.group=info.name;
+     if(info.kind==='series'){
+      var parts=episodeParts(row);row.seriesName=parts.show;row.season=parts.season;row.episodeNumber=parts.episode;row.episodeTitle=row.name;
+      seriesRows.push(row);
+     }else movieRows.push(row);
+    });
+    if(rows.length)ok++;
+   }catch(e){}
+  }
+ }
+ await Promise.all([worker(),worker(),worker(),worker()]);
+ var seen={};
+ remoteVodMovies=movieRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
+ seen={};remoteVodSeries=seriesRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
+ try{localStorage.setItem('shashe_remote_vod_updated',String(Date.now()));}catch(e){}
+ renderMediaLibraries();
+ if(!ok)iptvStatus('تعذر جلب قوائم VOD من المصدر حالياً؛ سيعيد التطبيق المحاولة لاحقاً.',true);
+ else iptvStatus('تم تحديث مكتبة VOD: '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل من '+ok+' قائمة.');
+}
 var AUTO_COUNTRIES=[
  {code:'sy',name:'سوريا'},{code:'eg',name:'مصر'},{code:'sa',name:'السعودية'},{code:'ae',name:'الإمارات'},
  {code:'lb',name:'لبنان'},{code:'jo',name:'الأردن'},{code:'iq',name:'العراق'},{code:'ps',name:'فلسطين'},
@@ -1134,13 +1190,14 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false)];
+var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false)];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 var automaticRefreshJob=refreshAutomaticSources(false);
 window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();
 Promise.all(startupJobs.concat([automaticRefreshJob])).finally(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
+window.setInterval(function(){refreshRemoteVodCatalog(true);},6*60*60*1000);
 
 
 $('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.add('hidden');$('seriesSection').classList.add('hidden');$('platformsSection').classList.add('hidden');$('youtubeSection').classList.add('hidden');$('shahidSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='home');});renderSources();renderMediaLibraries();
