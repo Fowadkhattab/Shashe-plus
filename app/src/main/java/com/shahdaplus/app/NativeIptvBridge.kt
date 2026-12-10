@@ -91,12 +91,22 @@ class NativeIptvBridge(
 
     @JavascriptInterface
     fun play(url: String, title: String) {
-        if (!url.startsWith("https://") && !url.startsWith("http://")) return
+        startPlayer(url, title, "")
+    }
+
+    @JavascriptInterface
+    fun playWithCredit(url: String, title: String, credit: String) {
+        startPlayer(url, title, credit)
+    }
+
+    private fun startPlayer(url: String, title: String, credit: String) {
+        if (!url.startsWith("https://", true) && !url.startsWith("http://", true)) return
         activity.runOnUiThread {
             activity.startActivity(
                 Intent(activity, PlayerActivity::class.java)
                     .putExtra("url", url)
                     .putExtra("title", title)
+                    .putExtra("credit", credit)
             )
         }
     }
