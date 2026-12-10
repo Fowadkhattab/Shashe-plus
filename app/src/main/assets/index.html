@@ -447,7 +447,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <script>
 (function(){
 'use strict';
-var API='https://archive.org/advancedsearch.php';
+// Internet Archive is not used as a content source.
 var activeType='movies';
 var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[],nativeMovies=[],nativeSeries=[],nativeChannels=[];
 function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}
@@ -551,41 +551,29 @@ function renderMediaCards(items,target,query){
 }
 function getImportedItems(kind){/* A playlist label or .mp4 URL is not proof of VOD rights; keep imported M3U entries out of the movie/series catalog. */return [];}
 function renderMediaLibraries(){
- /* M3U playlists are treated as channel sources only. VOD enters the catalog only after per-item license and playable-file checks in the open archive catalog. */
+ /* Public M3U playlists remain available as channel sources. Internet Archive is excluded. */
  var movies=archiveMovies.slice(),series=archiveSeries.slice();
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
- $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلم/عمل مرخص.':'جارٍ تحميل مكتبة الأفلام المجانية المرخصة…';
- $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' مسلسل/حلقة مرخصة.':'جارٍ تحميل مكتبة المسلسلات المجانية المرخصة…';
+ $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' عنصر.':'بانتظار مصادر أفلام قابلة للتشغيل.';
+ $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' عنصر.':'بانتظار مصادر مسلسلات قابلة للتشغيل.';
 }
 function toArchiveMedia(item,kind){
  return {name:item.episodeTitle||item.title,url:item.video,video:item.video,logo:item.poster,poster:item.poster,description:item.description||'',year:item.year||'',creator:item.creator||'',license:item.license||'',group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
 }
 async function loadArchiveCatalog(kind,force){
- var isSeries=kind==='series',current=isSeries?archiveSeries:archiveMovies,key='shashe_archive_'+kind+'_v3',status=$(isSeries?'seriesStatus':'movieStatus');
- if(!force&&current.length){renderMediaLibraries();return;}
- if(!force){
-  try{
-   var saved=JSON.parse(localStorage.getItem(key)||'null');
-   if(saved&&Array.isArray(saved.items)&&Date.now()-Number(saved.updatedAt||0)<ARCHIVE_CACHE_TTL){
-    if(isSeries)archiveSeries=saved.items;else archiveMovies=saved.items;
-    renderMediaLibraries();return;
-   }
-  }catch(e){}
- }
- status.textContent='جارٍ البحث عن أعمال مجانية مرخصة وفحص ملفات تشغيلها…';
- try{
-  var docs=await fetchPage(kind,'');
-  var verified=await verifyDocuments(docs,kind,40);
-  var items=verified.map(function(item){return toArchiveMedia(item,kind);});
-  if(isSeries)archiveSeries=items;else archiveMovies=items;
-  try{localStorage.setItem(key,JSON.stringify({updatedAt:Date.now(),items:items}));}catch(e){}
-  renderMediaLibraries();
-  status.textContent=items.length?'تم تحميل '+items.length+' عملاً مجانياً مرخصاً مع التحقق من ملف التشغيل.':'لم نعثر حالياً على عناصر تستوفي شروط الترخيص والتشغيل في المصدر المفتوح.';
- }catch(e){
-  status.textContent='تعذر تحديث المكتبة المفتوحة الآن. سيبقى المحتوى المحفوظ متاحاً عند وجوده.';
- }
+ // Internet Archive is intentionally excluded from the movie/series catalog.
+ var isSeries=kind==='series';
+ if(isSeries)archiveSeries=[];else archiveMovies=[];
+ try{localStorage.removeItem('shashe_archive_'+kind+'_v3');}catch(e){}
+ renderMediaLibraries();
+ statusText(kind,'');
 }
+function statusText(kind){
+ var status=$(kind==='series'?'seriesStatus':'movieStatus');
+ if(status)status.textContent='سيتم عرض المحتوى عند توفر مصادر أخرى قابلة للتشغيل.';
+}
+
 window.onNativeIptvSources=function(items){
  var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
  if(!safe.length)return;
@@ -1107,7 +1095,7 @@ refreshAutomaticSources(false);
 window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();
 Promise.all(startupJobs).then(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
-window.setInterval(function(){loadArchiveCatalog('movies',true);loadArchiveCatalog('series',true);},ARCHIVE_CACHE_TTL);
+
 
 $('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.add('hidden');$('seriesSection').classList.add('hidden');$('platformsSection').classList.add('hidden');$('youtubeSection').classList.add('hidden');$('shahidSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='home');});renderSources();renderMediaLibraries();
 })();
