@@ -996,15 +996,35 @@ var AUTO_COUNTRIES=[
  {code:'sd',name:'السودان'},{code:'mr',name:'موريتانيا'},{code:'so',name:'الصومال'},{code:'dj',name:'جيبوتي'},{code:'km',name:'جزر القمر'}
 ];
 var AUTO_EXTRA_SOURCES=[
- {name:'القنوات الناطقة بالعربية',url:'https://iptv-org.github.io/iptv/languages/ara.m3u'},
- {name:'قنوات الأخبار',url:'https://iptv-org.github.io/iptv/categories/news.m3u'},
- {name:'القنوات الرياضية',url:'https://iptv-org.github.io/iptv/categories/sports.m3u'},
- {name:'قنوات الأطفال',url:'https://iptv-org.github.io/iptv/categories/kids.m3u'},
- {name:'القنوات الوثائقية',url:'https://iptv-org.github.io/iptv/categories/documentary.m3u'},
- {name:'قنوات الترفيه',url:'https://iptv-org.github.io/iptv/categories/entertainment.m3u'},
- {name:'القنوات الموسيقية',url:'https://iptv-org.github.io/iptv/categories/music.m3u'},
- {name:'قنوات الأفلام التلفزيونية',url:'https://iptv-org.github.io/iptv/categories/movies.m3u'},
- {name:'قنوات المسلسلات التلفزيونية',url:'https://iptv-org.github.io/iptv/categories/series.m3u'}
+ {name:'القنوات الناطقة بالعربية — IPTV-org',url:'https://iptv-org.github.io/iptv/languages/ara.m3u'},
+ {name:'قنوات الأخبار — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/news.m3u'},
+ {name:'القنوات الرياضية — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/sports.m3u'},
+ {name:'قنوات الأطفال — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/kids.m3u'},
+ {name:'القنوات الوثائقية — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/documentary.m3u'},
+ {name:'قنوات الترفيه — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/entertainment.m3u'},
+ {name:'القنوات الموسيقية — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/music.m3u'},
+ {name:'قنوات الأفلام التلفزيونية — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/movies.m3u'},
+ {name:'قنوات المسلسلات التلفزيونية — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/series.m3u'},
+ {name:'تلفزيون إسبانيا والعالم — TDTChannels',url:'https://www.tdtchannels.com/lists/tv.m3u'},
+ {name:'إذاعات — TDTChannels',url:'https://www.tdtchannels.com/lists/radio.m3u'},
+ {name:'الأرجنتين — M3U.CL',url:'https://m3u.cl/lista/AR.m3u'},
+ {name:'بوليفيا — M3U.CL',url:'https://m3u.cl/lista/BO.m3u'},
+ {name:'البرازيل — M3U.CL',url:'https://m3u.cl/lista/BR.m3u'},
+ {name:'تشيلي — M3U.CL',url:'https://m3u.cl/lista/CL.m3u'},
+ {name:'كولومبيا — M3U.CL',url:'https://m3u.cl/lista/CO.m3u'},
+ {name:'كوستاريكا — M3U.CL',url:'https://m3u.cl/lista/CR.m3u'},
+ {name:'جمهورية الدومينيكان — M3U.CL',url:'https://m3u.cl/lista/DO.m3u'},
+ {name:'الإكوادور — M3U.CL',url:'https://m3u.cl/lista/EC.m3u'},
+ {name:'إسبانيا — M3U.CL',url:'https://m3u.cl/lista/ES.m3u'},
+ {name:'أمريكا اللاتينية — M3U.CL',url:'https://m3u.cl/lista/LATAM.m3u'},
+ {name:'المكسيك — M3U.CL',url:'https://m3u.cl/lista/MX.m3u'},
+ {name:'بيرو — M3U.CL',url:'https://m3u.cl/lista/PE.m3u'},
+ {name:'باراغواي — M3U.CL',url:'https://m3u.cl/lista/PY.m3u'},
+ {name:'أوروغواي — M3U.CL',url:'https://m3u.cl/lista/UY.m3u'},
+ {name:'فنزويلا — M3U.CL',url:'https://m3u.cl/lista/VE.m3u'},
+ {name:'القنوات الأكثر مشاهدة — M3U.CL',url:'https://m3u.cl/lista/top.m3u'},
+ {name:'قنوات الموسيقى — M3U.CL',url:'https://m3u.cl/lista/musica.m3u'},
+ {name:'القنوات الدينية — M3U.CL',url:'https://m3u.cl/lista/religiosos.m3u'}
 ];
 var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=6*60*60*1000;
 function showAutomaticChannels(){
@@ -1027,8 +1047,9 @@ async function refreshAutomaticSources(force){
   while(cursor<sources.length){
    var index=cursor++,sourceInfo=sources[index];
    try{
-    var response=await fetch(sourceInfo.url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
-    var items=parseM3U(await response.text());
+    var raw=await fetchM3uText(sourceInfo.url);
+    if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('قائمة M3U غير صالحة');
+    var items=parseM3U(raw);
     items.forEach(function(item){item.group=sourceInfo.name+' • '+(item.group&&item.group!=='غير مصنف'?item.group:'قنوات');item.kind='live';item.source='auto';});
     if(items.length){ok++;all=all.concat(items);}else failed++;
    }catch(e){failed++;}
