@@ -493,6 +493,7 @@ function groupSeries(items){
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
   if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||'',episodes:[]});
   var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;
+  if(item.catalogOnly){g.catalogOnly=true;g.provider=item.provider||g.provider;g.description=item.description||g.description;g.year=item.year||g.year;return;}
   g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
  });
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
@@ -506,8 +507,12 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsPoster').alt=item.name||item.title||'';
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
- var play=$('mediaDetailsPlay');play.textContent=isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم';
- play.onclick=function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive')openPlayer(item);else playIptvItem(item);};
+ var play=$('mediaDetailsPlay');
+ var canPlay=!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return ep.url||ep.video;})):!!(item.url||item.video));
+ play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً';
+ play.disabled=!canPlay;
+ play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
+ play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive')openPlayer(item);else playIptvItem(item);};
  if(isSeries){
   var bySeason=new Map();
   (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
@@ -538,7 +543,7 @@ function renderMediaCards(items,target,query){
   posterFor(item,img);
   var body=document.createElement('div');body.className='cardbody';
   var h=document.createElement('h3');h.textContent=item.name||'بدون عنوان';
-  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes.length+' حلقة'):(item.group||'متاح للمشاهدة');
+  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.catalogOnly?'كتالوج • '+(item.provider||'مصدر خارجي'):(item.episodes.length+' حلقة')):(item.catalogOnly?'كتالوج • '+(item.provider||'مصدر خارجي'):(item.group||'متاح للمشاهدة'));
   var actions=document.createElement('div');actions.className='actions';
   var play=document.createElement('button');play.textContent=isSeries?'التفاصيل والحلقات':'التفاصيل';
   play.addEventListener('click',function(){openMediaDetails(item,isSeries);});
@@ -547,13 +552,57 @@ function renderMediaCards(items,target,query){
  });
 }
 function getImportedItems(kind){/* A playlist label or .mp4 URL is not proof of VOD rights; keep imported M3U entries out of the movie/series catalog. */return [];}
+var providerCatalogMovies=[
+ {name:'The Queen of Sin',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Amber Alert',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Brace for Impact',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Burden of Evil',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Crisis Point',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Crossfire',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Deadly Hope',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Look Again',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Mean Queen',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'First Response',kind:'movie',provider:'wedotv',catalogOnly:true,group:'مضاف حديثاً إلى كتالوج wedotv'},
+ {name:'Game Night: Into the Dollhouse',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'The Kids',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:"Who's Watching",kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'The Farm',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'Mt St Helens: Countdown to Disaster',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'Shock-O-Rama',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'Warm Blood',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'The Final Cut',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'Kelsi Davies: Haunted Dolls',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'},
+ {name:'Badsville',kind:'movie',provider:'Filmzie',catalogOnly:true,group:'إضافة جديدة في Filmzie'}
+];
+var providerCatalogSeries=[
+ {name:'النسيان',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'سعادة المجنون',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'النويلاتي',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'أنا وهي وهيا',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'إلا الطلاق',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'القيصر: لا مكان لا زمان',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'شمس الأصيل',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'سوق الحرامية',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'شام الخير',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'رمضان كريم',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'اصحى يا نايم',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'تحت الأرض',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'السبع',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'نظرة حب',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'مال القبان',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'العهد',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'كذب أبيض',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'بدم بارد',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'دق المي',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'},
+ {name:'بنات الباشا',kind:'series',provider:'WatanFlix',catalogOnly:true,description:'عمل مدرج ضمن أحدث إضافات وطن فليكس.'}
+];
 function renderMediaLibraries(){
- /* Public M3U playlists remain available as channel sources. Internet Archive is excluded. */
- var movies=archiveMovies.slice(),series=archiveSeries.slice();
+ /* Provider catalog metadata is separate from playable media. */
+ var movies=archiveMovies.concat(providerCatalogMovies),series=archiveSeries.concat(providerCatalogSeries);
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
- $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' عنصر.':'بانتظار مصادر أفلام قابلة للتشغيل.';
- $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' عنصر.':'بانتظار مصادر مسلسلات قابلة للتشغيل.';
+ $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' عملاً في الكتالوج • المشاهدة تتفعّل عند توفر مصدر رسمي.':'بانتظار مصادر أفلام قابلة للتشغيل.';
+ $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' عملاً في الكتالوج • الحلقات تتفعّل عند توفر مصدر رسمي.':'بانتظار مصادر مسلسلات قابلة للتشغيل.';
 }
 function toArchiveMedia(item,kind){
  return {name:item.episodeTitle||item.title,url:item.video,video:item.video,logo:item.poster,poster:item.poster,description:item.description||'',year:item.year||'',creator:item.creator||'',license:item.license||'',group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
