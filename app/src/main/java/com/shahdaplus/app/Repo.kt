@@ -30,8 +30,28 @@ object Repo {
     private val SOURCES: List<Pair<String, String>> =
         listOf(
             "القنوات العربية" to BASE + "languages/ara.m3u",
-            // Curated free-to-air streams; the project documents its free-only policy.
-            "قنوات عالمية مجانية" to "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+            // Public free-to-air playlists from maintained community projects.
+            "قنوات عالمية مجانية — Free-TV" to "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+            "تلفزيون إسبانيا والعالم — TDTChannels" to "https://www.tdtchannels.com/lists/tv.m3u",
+            "إذاعات — TDTChannels" to "https://www.tdtchannels.com/lists/radio.m3u",
+            "الأرجنتين — M3U.CL" to "https://m3u.cl/lista/AR.m3u",
+            "بوليفيا — M3U.CL" to "https://m3u.cl/lista/BO.m3u",
+            "البرازيل — M3U.CL" to "https://m3u.cl/lista/BR.m3u",
+            "تشيلي — M3U.CL" to "https://m3u.cl/lista/CL.m3u",
+            "كولومبيا — M3U.CL" to "https://m3u.cl/lista/CO.m3u",
+            "كوستاريكا — M3U.CL" to "https://m3u.cl/lista/CR.m3u",
+            "جمهورية الدومينيكان — M3U.CL" to "https://m3u.cl/lista/DO.m3u",
+            "الإكوادور — M3U.CL" to "https://m3u.cl/lista/EC.m3u",
+            "إسبانيا — M3U.CL" to "https://m3u.cl/lista/ES.m3u",
+            "أمريكا اللاتينية — M3U.CL" to "https://m3u.cl/lista/LATAM.m3u",
+            "المكسيك — M3U.CL" to "https://m3u.cl/lista/MX.m3u",
+            "بيرو — M3U.CL" to "https://m3u.cl/lista/PE.m3u",
+            "باراغواي — M3U.CL" to "https://m3u.cl/lista/PY.m3u",
+            "أوروغواي — M3U.CL" to "https://m3u.cl/lista/UY.m3u",
+            "فنزويلا — M3U.CL" to "https://m3u.cl/lista/VE.m3u",
+            "القنوات الأكثر مشاهدة — M3U.CL" to "https://m3u.cl/lista/top.m3u",
+            "قنوات الموسيقى — M3U.CL" to "https://m3u.cl/lista/musica.m3u",
+            "القنوات الدينية — M3U.CL" to "https://m3u.cl/lista/religiosos.m3u"
         ) +
             COUNTRY_SOURCES.map { (name, code) -> name to (BASE + "countries/" + code + ".m3u") } +
             listOf(
