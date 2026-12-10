@@ -231,7 +231,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 .home-row .media-card .cardbody h3{font-size:13px!important;min-height:2.7em}
 .home-row .media-card .actions button{width:100%}
 .home-row::-webkit-scrollbar{height:5px}.home-row::-webkit-scrollbar-thumb{background:#286448;border-radius:8px}
-.silent-progress{position:fixed;top:76px;left:0;right:0;height:3px;z-index:75;overflow:hidden;background:#13241e;transition:opacity .35s ease}
+.silent-progress{position:absolute;top:auto;bottom:0;left:0;right:0;height:3px;z-index:75;overflow:hidden;background:#13241e;transition:opacity .35s ease}
 .silent-progress span{display:block;width:34%;height:100%;background:linear-gradient(90deg,transparent,#39d994,#a6ffd0,transparent);animation:shasheLoad 1.2s ease-in-out infinite}
 .silent-progress.done{opacity:0;pointer-events:none}.silent-progress.done span{animation:none}
 @keyframes shasheLoad{0%{transform:translateX(300%)}100%{transform:translateX(-300%)}}
@@ -251,7 +251,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 @media(min-width:801px){#home{padding:8px 20px!important}.home-row .media-card{flex-basis:185px}}
 </style></head>
 <body>
-<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span></header><div id="silentProgress" class="silent-progress" aria-hidden="true"><span></span></div>
+<header class="topbar"><button id="menuToggle" class="menu-toggle" aria-label="فتح القائمة">☰</button><div class="brand"><div class="logo">شاشة بلس</div><div class="tag">ترفيهك بمكان واحد</div></div><span class="pill">مكتبتك الشاملة</span><div id="silentProgress" class="silent-progress" aria-hidden="true"><span></span></div></header>
 <div id="drawerShade" class="drawer-shade"></div>
 <aside id="sideMenu" class="side-menu" aria-label="القائمة الرئيسية">
   <div class="side-brand"><div class="logo">شاشة بلس</div><div class="tag">القائمة الرئيسية</div></div>
@@ -264,10 +264,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
     <button class="side-link" data-type="movies">▣ <span>الأفلام</span></button>
     <button class="side-link" data-type="series">▣ <span>المسلسلات</span></button>
     <button class="side-link" data-type="favorites">★ <span>مفضلتي</span></button>
-    <button class="side-link" data-type="platforms">▶ <span>المنصات المجانية</span></button>
-    <button class="side-link" data-type="youtube">▶ <span>يوتيوب الرسمي</span></button>
     <button class="side-link" data-type="shahid">▶ <span>شاهد</span></button>
-    <button class="side-link" data-type="netflix">▶ <span>نتفلكس الرسمي</span></button>
   </div>
   <div class="side-group">
     <div class="side-label">التلفزيون</div>
@@ -786,7 +783,7 @@ $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
  var t=b.dataset.type;activeType=t;closeDrawer();
- ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','platformsSection','liveSection','shahidSection','youtubeSection','netflixSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
+ ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','liveSection','shahidSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
  if(t==='channels'){
   $('iptvSection').classList.remove('hidden');iptvKind='live';showAutomaticChannels();
   if(!iptvItems.length){iptvStatus('جارٍ تحميل القنوات تلقائياً…');refreshAutomaticSources(false);window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();}
@@ -796,31 +793,21 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
   $('moviesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('movies',false);
  }else if(t==='series'){
   $('seriesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('series',false);
- }else if(t==='platforms'){
-  $('platformsSection').classList.remove('hidden');
- }else if(t==='youtube'){
-  $('youtubeSection').classList.remove('hidden');
  }else if(t==='shahid'){
   $('shahidSection').classList.remove('hidden');
- }else if(t==='netflix'){
-  $('netflixSection').classList.remove('hidden');
  }else if(t==='live'){
   $('liveSection').classList.remove('hidden');
  }else if(t==='home'){
   $('home').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('movies',false);loadArchiveCatalog('series',false);
  }
- var activeWindow=({home:'home',movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',platforms:'platformsSection',youtube:'youtubeSection',shahid:'shahidSection',netflix:'netflixSection',live:'liveSection'})[t];
+ var activeWindow=({home:'home',movies:'moviesSection',series:'seriesSection',favorites:'favoritesSection',channels:'iptvSection',shahid:'shahidSection',live:'liveSection'})[t];
  if(activeWindow){var first=$(activeWindow).querySelector('button:not([disabled]),a[href],input:not([disabled])');if(first)first.focus();}
  });});
 document.querySelectorAll('[data-open-platform]').forEach(function(btn){btn.addEventListener('click',function(){var url=btn.getAttribute('data-open-platform');if(url)window.location.href=url;});});
 
 
-function doSearch(){var q=$('search').value.trim();loadLibrary(activeType==='series'?'series':'movies',q);}
-$('searchBtn').addEventListener('click',doSearch);
 $('movieSearchBtn').addEventListener('click',renderMediaLibraries);$('movieSearch').addEventListener('keydown',function(e){if(e.key==='Enter')renderMediaLibraries();});
 $('seriesSearchBtn').addEventListener('click',renderMediaLibraries);$('seriesSearch').addEventListener('keydown',function(e){if(e.key==='Enter')renderMediaLibraries();});
-$('search').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
-
 /* Android TV remote Back is also callable from the native Activity. */
 window.shasheHandleBack=function(){
  if(!$('playerModal').classList.contains('hidden')){closePlayer();return true;}
@@ -1091,9 +1078,9 @@ renderMediaLibraries();
 var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false)];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
-refreshAutomaticSources(false);
+var automaticRefreshJob=refreshAutomaticSources(false);
 window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();
-Promise.all(startupJobs).then(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
+Promise.all(startupJobs.concat([automaticRefreshJob])).finally(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
 
 
