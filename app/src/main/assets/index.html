@@ -549,9 +549,10 @@ function renderMediaCards(items,target,query){
   actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
  });
 }
-function getImportedItems(kind){return iptvSources.filter(function(s){return s.type==='m3u'&&!s.auto&&!s.native;}).flatMap(function(s){return (s.items||[]).filter(function(x){return x.kind===kind;}).map(function(x){return Object.assign({},x,{playlistId:s.id});});});}
+function getImportedItems(kind){/* A playlist label or .mp4 URL is not proof of VOD rights; keep imported M3U entries out of the movie/series catalog. */return [];}
 function renderMediaLibraries(){
- var movies=nativeMovies.concat(getImportedItems('movie'),archiveMovies),series=nativeSeries.concat(getImportedItems('series'),archiveSeries);
+ /* M3U playlists are treated as channel sources only. VOD enters the catalog only after per-item license and playable-file checks in the open archive catalog. */
+ var movies=archiveMovies.slice(),series=archiveSeries.slice();
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلم/عمل مرخص.':'جارٍ تحميل مكتبة الأفلام المجانية المرخصة…';
@@ -588,9 +589,9 @@ async function loadArchiveCatalog(kind,force){
 window.onNativeIptvSources=function(items){
  var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
  if(!safe.length)return;
- nativeMovies=safe.filter(function(x){return x.kind==='movie';});
- nativeSeries=safe.filter(function(x){return x.kind==='series';});
- nativeChannels=safe.filter(function(x){return x.kind!=='movie'&&x.kind!=='series';});
+ /* These automatic public playlists are channel directories, not a licensed on-demand catalog. */
+ nativeMovies=[];nativeSeries=[];
+ nativeChannels=safe.map(function(x){return Object.assign({},x,{kind:'live'});});
  var source={id:'tvplus_native_channels',type:'m3u',name:'قنوات عربية وعالمية — تحديث تلقائي',native:true,items:nativeChannels};
  var index=iptvSources.findIndex(function(x){return x.id===source.id;});
  if(index>=0)iptvSources[index]=source;else iptvSources.unshift(source);
