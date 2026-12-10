@@ -445,7 +445,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 (function(){
 'use strict';
 // Internet Archive is not used as a content source.
-var activeType='movies';
+var activeType='home',sectionHistory=[];
 var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[],nativeMovies=[],nativeSeries=[],nativeChannels=[];
 function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
@@ -782,7 +782,7 @@ $('menuToggle').addEventListener('click',function(){$('sideMenu').classList.togg
 $('drawerShade').addEventListener('click',closeDrawer);
 document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('#sideMenu .side-link').forEach(function(x){x.classList.remove('active');});b.classList.add('active');
- var t=b.dataset.type;activeType=t;closeDrawer();
+ var t=b.dataset.type;if(t!==activeType){sectionHistory.push(activeType);}activeType=t;closeDrawer();
  ['home','moviesSection','seriesSection','latestMovies','latestSeries','favoritesSection','iptvSection','liveSection','shahidSection'].forEach(function(id){var el=$(id);if(el)el.classList.add('hidden');});
  if(t==='channels'){
   $('iptvSection').classList.remove('hidden');iptvKind='live';showAutomaticChannels();
@@ -814,7 +814,17 @@ window.shasheHandleBack=function(){
  if(!$('mediaDetailsModal').classList.contains('hidden')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if(!$('seriesDetailsModal').classList.contains('hidden')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if($('sideMenu').classList.contains('open')){closeDrawer();return true;}
- if(activeType!=='movies'){document.querySelector('#sideMenu [data-type="movies"]').click();return true;}
+ if(sectionHistory.length){
+  var previous=sectionHistory.pop();
+  activeType=previous;
+  var previousButton=document.querySelector('#sideMenu [data-type="'+previous+'"]');
+  if(previousButton){previousButton.click();return true;}
+ }
+ if(activeType!=='home'){
+  activeType='home';
+  var homeButton=document.querySelector('#sideMenu [data-type="home"]');
+  if(homeButton){homeButton.click();return true;}
+ }
  return false;
 };
 document.querySelectorAll('[data-open-section]').forEach(function(btn){btn.addEventListener('click',function(){var type=btn.getAttribute('data-open-section');var target=document.querySelector('#sideMenu [data-type="'+type+'"]');if(target)target.click();});});
