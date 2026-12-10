@@ -1048,7 +1048,7 @@ async function refreshAutomaticSources(force){
    var index=cursor++,sourceInfo=sources[index];
    try{
     var raw=await fetchM3uText(sourceInfo.url);
-    if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('قائمة M3U غير صالحة');
+    if(!/^\s*#EXTM3U/i.test(raw))throw new Error('قائمة M3U غير صالحة');
     var items=parseM3U(raw);
     items.forEach(function(item){item.group=sourceInfo.name+' • '+(item.group&&item.group!=='غير مصنف'?item.group:'قنوات');item.kind='live';item.source='auto';});
     if(items.length){ok++;all=all.concat(items);}else failed++;
