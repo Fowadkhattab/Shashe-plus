@@ -1,6 +1,7 @@
 package com.shahdaplus.app
 
 import android.app.Activity
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -9,30 +10,27 @@ import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
 
 class PlayerActivity : Activity() {
     private var player: ExoPlayer? = null
+    private lateinit var messageView: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        hideSystemUi()
-
-        val title = intent.getStringExtra("title") ?: "شاشة بلس"
-        title.let { this.title = it }
         val url = intent.getStringExtra("url").orEmpty()
         if (!url.startsWith("https://", true) && !url.startsWith("http://", true)) {
-            Toast.makeText(this, "رابط الفيديو غير صالح", Toast.LENGTH_LONG).show()
             finish()
             return
         }
-
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(android.graphics.Color.BLACK)
@@ -44,40 +42,57 @@ class PlayerActivity : Activity() {
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             )
         }
-        layout.addView(playerView)
-
-        val credit = intent.getStringExtra("credit").orEmpty()
-        if (credit.isNotBlank()) {
-            val creditView = TextView(this).apply {
-                text = credit
-                setTextColor(android.graphics.Color.LTGRAY)
-                textSize = 10f
-                setPadding(12, 8, 12, 8)
-                maxLines = 2
-                setBackgroundColor(android.graphics.Color.rgb(12, 20, 18))
-            }
-            layout.addView(creditView, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ))
+        messageView = TextView(this).apply {
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 14f
+            setPadding(18, 14, 18, 14)
+            setBackgroundColor(android.graphics.Color.rgb(24, 24, 24))
+            visibility = View.GONE
         }
+        layout.addView(playerView)
+        layout.addView(messageView, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
         setContentView(layout)
+        hideSystemUi()
+        try {
+            val httpFactory = DefaultHttpDataSource.Factory()
+                .setUserAgent("ShashePlus/1.0 (Android)")
+                .setConnectTimeoutMs(20000)
+                .setReadTimeoutMs(30000)
+                .setAllowCrossProtocolRedirects(true)
+            val dataSourceFactory = DefaultDataSource.Factory(this, httpFactory)
+            val exoPlayer = ExoPlayer.Builder(this)
+                .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
+                .build()
+            player = exoPlayer
+            playerView.player = exoPlayer
+            exoPlayer.addListener(object : Player.Listener {
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    if (playbackState == Player.STATE_BUFFERING) {
+                        showMessage("جارٍ تحميل البث…")
+                    } else if (playbackState == Player.STATE_READY) {
+                        messageView.visibility = View.GONE
+                    }
+                }
+                override fun onPlayerError(error: PlaybackException) {
+                    showMessage("تعذر تشغيل هذا البث. قد يكون الرابط متوقفاً أو يحتاج بيانات دخول أو صيغة غير مدعومة. ارجع للتطبيق وحاول بمصدر آخر.")
+                }
+            })
+            exoPlayer.setMediaItem(MediaItem.fromUri(Uri.parse(url)))
+            exoPlayer.prepare()
+            exoPlayer.playWhenReady = true
+        } catch (_: Exception) {
+            showMessage("حدث خطأ أثناء فتح مشغّل الفيديو. ارجع للتطبيق وحاول مرة أخرى.")
+        }
+    }
 
-        val exoPlayer = ExoPlayer.Builder(this).build()
-        playerView.player = exoPlayer
-        exoPlayer.addListener(object : Player.Listener {
-            override fun onPlayerError(error: PlaybackException) {
-                Toast.makeText(
-                    this@PlayerActivity,
-                    "تعذر تشغيل الفيديو. قد يكون الملف غير متاح أو ترميزه غير مدعوم.",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
-        })
-        exoPlayer.setMediaItem(MediaItem.fromUri(url))
-        exoPlayer.prepare()
-        exoPlayer.playWhenReady = true
-        player = exoPlayer
+    private fun showMessage(message: String) {
+        if (::messageView.isInitialized) {
+            messageView.text = message
+            messageView.visibility = View.VISIBLE
+        }
     }
 
     @Suppress("DEPRECATION")
