@@ -565,7 +565,7 @@ function renderMediaCards(items,target,query){
  var root=$(target);root.innerHTML='';
  var q=String(query||'').trim().toLowerCase();
  var isSeries=target==='seriesCards'||target==='homeSeriesCards';
- var source=isSeries?groupSeries(items):items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
+ var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var filtered=source.filter(function(x){return !q||String(x.name||'').toLowerCase().includes(q);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
  filtered.forEach(function(item){
@@ -577,7 +577,7 @@ function renderMediaCards(items,target,query){
   var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes.length+' حلقة'):(item.group||'متاح للمشاهدة');
   var actions=document.createElement('div');actions.className='actions';
   var play=document.createElement('button');play.textContent=isSeries?'التفاصيل والحلقات':'التفاصيل';
-  play.addEventListener('click',function(){openMediaDetails(item,isSeries);});
+  play.addEventListener('click',function(){if(isSeries&&item.source==='xtream'&&!item.episodes)openXtreamSeriesDetails(item);else openMediaDetails(item,isSeries);});
   card.addEventListener('click',function(e){if(!e.target.closest('button'))openMediaDetails(item,isSeries);});
   actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
  });
@@ -597,8 +597,8 @@ function renderMediaLibraries(){
    seen.add(url);return true;
   });
  }
- var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,imported.filter(function(x){return x.kind==='movie';})));
- var series=uniqueByUrl(archiveSeries.concat(remoteVodSeries,imported.filter(function(x){return x.kind==='series';})));
+ var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
+ var series=uniqueByUrl(archiveSeries.concat(remoteVodSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
@@ -637,7 +637,7 @@ window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
 };
 var cache={movies:[],series:[]};
-var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
+var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],xtreamMovies=[],xtreamSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
 function readFavorites(){try{return JSON.parse(localStorage.getItem('shashe_favorites')||'[]');}catch(e){return [];}}
@@ -1185,12 +1185,14 @@ async function loadXtreamKind(){
  iptvStatus('جارٍ تحميل '+(iptvKind==='live'?'القنوات':iptvKind==='movie'?'الأفلام':'المسلسلات')+' من المزود…');
  try{
   var data=await xtreamRequest(src,{action:action});if(!Array.isArray(data))throw new Error('لم يرجع المزود قائمة صالحة.');
-  iptvItems=data.map(function(x){return {name:x.name||x.title||'بدون اسم',id:String(x.stream_id||x.series_id||''),logo:x.stream_icon||x.cover||'',group:x.category_name||'غير مصنف',kind:iptvKind,source:'xtream',container:x.container_extension||'m3u8'};});
-  showIptvItems(iptvItems);iptvStatus('تم تحميل '+iptvItems.length+' عنصر.');
+  iptvItems=data.map(function(x){return {name:x.name||x.title||'بدون اسم',id:String(x.stream_id||x.series_id||''),logo:x.stream_icon||x.cover||'',group:x.category_name||'غير مصنف',kind:iptvKind,source:'xtream',_sourceId:src.id,container:x.container_extension||'m3u8'};});
+  if(iptvKind==='movie')xtreamMovies=iptvItems.map(function(x){var ext=x.container||'mp4';var url=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(x.id)+'.'+encodeURIComponent(ext);return Object.assign({},x,{url:url,video:url,poster:x.logo});});
+  if(iptvKind==='series')xtreamSeries=iptvItems.slice();
+  renderMediaLibraries();showIptvItems(iptvItems);iptvStatus('تم تحميل '+iptvItems.length+' عنصر.');
  }catch(e){iptvStatus(e.message||'تعذر تحميل القسم. تحقق من اتصال المزود.',true);}
 }
 async function openXtreamMovieDetails(item){
- var src=iptvCurrent,ext=item.container||'mp4';
+ var src=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent,ext=item.container||'mp4';
  var streamUrl=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(item.id)+'.'+encodeURIComponent(ext);
  var movie=Object.assign({},item,{url:streamUrl,video:streamUrl,poster:item.logo,source:'xtream'});
  try{
@@ -1205,7 +1207,7 @@ async function openXtreamMovieDetails(item){
  openMediaDetails(movie,false);
 }
 async function openXtreamSeriesDetails(item){
- var src=iptvCurrent;
+ var src=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;
  iptvStatus('جارٍ تحميل مواسم وحلقات '+item.name+'…');
  try{
   var info=await xtreamRequest(src,{action:'get_series_info',series_id:item.id});
@@ -1216,7 +1218,7 @@ async function openXtreamSeriesDetails(item){
     episodes.push({
      name:ep.title||('الحلقة '+(ep.episode_num||index+1)),
      episodeTitle:ep.title||('الحلقة '+(ep.episode_num||index+1)),
-     id:id,kind:'episode',source:'xtream',
+     id:id,kind:'episode',source:'xtream',_sourceId:src.id,
      container:ep.container_extension||'mkv',
      _season:Number(ep.season||seasonKey||1),
      _episode:Number(ep.episode_num||index+1),
@@ -1236,6 +1238,29 @@ async function openXtreamSeriesDetails(item){
   openMediaDetails(details,true);
  }catch(e){iptvStatus(e.message||'تعذر تحميل حلقات المسلسل.',true);}
 }
+async function loadSavedXtreamCatalog(){
+ var sources=iptvSources.filter(function(src){return src.type==='xtream'&&src.host&&src.username&&src.password;});
+ if(!sources.length)return;
+ await Promise.all(sources.map(async function(src){
+  try{
+   var data=await xtreamRequest(src,{action:'get_vod_streams'});
+   if(Array.isArray(data))data.forEach(function(x){
+    var id=String(x.stream_id||'');if(!id)return;
+    var ext=x.container_extension||'mp4';
+    var url=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(id)+'.'+encodeURIComponent(ext);
+    xtreamMovies.push({name:x.name||x.title||'بدون اسم',id:id,url:url,video:url,logo:x.stream_icon||'',poster:x.stream_icon||'',group:x.category_name||'أفلام',kind:'movie',source:'xtream',_sourceId:src.id,container:ext});
+   });
+  }catch(e){}
+  try{
+   var data2=await xtreamRequest(src,{action:'get_series'});
+   if(Array.isArray(data2))data2.forEach(function(x){
+    var id=String(x.series_id||x.id||'');if(!id)return;
+    xtreamSeries.push({name:x.name||x.title||'بدون اسم',id:id,logo:x.cover||x.stream_icon||'',poster:x.cover||x.stream_icon||'',group:x.category_name||'مسلسلات',kind:'series',source:'xtream',_sourceId:src.id});
+   });
+  }catch(e){}
+ }));
+ renderMediaLibraries();
+}
 async function openIptvSource(i){
  iptvCurrent=iptvSources[i];if(!iptvCurrent)return;
  $('iptvBrowser').classList.remove('hidden');
@@ -1249,7 +1274,8 @@ async function playIptvItem(item){
  var url='';
  if(item.source==='archive'){openPlayer(item);return;}
  if(item.source==='xtream'){
-  var s=iptvCurrent,route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
+  var s=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;if(!s)return;
+  var route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
   url=s.host+'/'+route+'/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(item.id)+'.'+(item.kind==='live'?'m3u8':(item.container||'mkv'));
   $('playerTitle').textContent=item.name||'شاشة بلس';
  }else{url=item.url;$('playerTitle').textContent=item.name;}
@@ -1271,7 +1297,7 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false)];
+var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false),loadSavedXtreamCatalog()];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 var automaticRefreshJob=refreshAutomaticSources(false);
