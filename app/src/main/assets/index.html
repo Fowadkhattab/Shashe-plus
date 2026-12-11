@@ -973,7 +973,7 @@ var OPEN_LICENSED_MOVIES=[
  {"name":"The Daily Dweebs","year":"2018","creator":"Blender Studio","group":"كوميديا • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","url":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","poster":"https://img.youtube.com/vi/RJnKaAtBPhA/hqdefault.jpg","description":"مواقف كوميدية قصيرة لعائلة صغيرة من الشخصيات الكرتونية.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"}
 ];
 var REMOTE_VOD_PLAYLISTS=[
- {kind:'movie',name:'أفلام مفتوحة الترخيص — Legal Free IPTV',url:'https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u'},
+ {kind:'movie',format:'json-catalog',name:'أفلام مفتوحة الترخيص — Legal Free IPTV',url:'https://biskyt.github.io/legalFreeIPTVplaylist/catalog.json'},
  {kind:'series',name:'المسلسلات الرائجة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/trending-series.m3u'},
  {kind:'movie',name:'أعلى أفلام IMDb 2024–2025',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/top-movies.m3u'},
  {kind:'movie',name:'أفلام أكشن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/action-movies.m3u'},
@@ -1005,10 +1005,26 @@ async function refreshRemoteVodCatalog(force){
   while(cursor<REMOTE_VOD_PLAYLISTS.length){
    var info=REMOTE_VOD_PLAYLISTS[cursor++];
    try{
-    var raw=await fetchM3uText(info.url);
-    if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
-    var rows=parseM3U(raw);
-    if(info.name.indexOf('Legal Free IPTV')===0)rows=rows.filter(function(row){return !row.year||Number(row.year)>=1931;});
+    var raw=await fetchM3uText(info.url),rows=[];
+    if(info.format==='json-catalog'){
+     var catalog=JSON.parse(raw),items=Array.isArray(catalog.items)?catalog.items:[];
+     rows=items.filter(function(item){
+      if(item.kind!=='movie'||!item.url)return false;
+      var year=Number(item.year||0),url=String(item.url).toLowerCase();
+      if(year&&year<2000)return false;
+      if(!/^https?:\/\//i.test(item.url))return false;
+      if(!/\.(mp4|m3u8)(?:$|[?#])/i.test(url))return false;
+      return !!(item.license||item.attribution||item.legal);
+     }).map(function(item){
+      return {name:item.title||item.id,url:item.url,video:item.url,kind:'movie',year:item.year||'',group:item.group||'أفلام مفتوحة الترخيص',
+       logo:item.logo||'',poster:item.logo||'',description:item.description||'',license:item.license||'ترخيص موثق في صفحة المصدر',
+       creator:item.attribution||item.source||'',licenseUrl:(item.legal&&item.legal.terms&&item.legal.terms[0])||item.page||'',
+       sourceUrl:item.page||'',source:'remote-vod'};
+     });
+    }else{
+     if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
+     rows=parseM3U(raw);
+    }
     rows.forEach(function(row){
      row.kind=info.kind;row.source='remote-vod';row.sourceName=info.name;
      row.poster=row.logo||'';row.video=row.url;row.group=info.name;
