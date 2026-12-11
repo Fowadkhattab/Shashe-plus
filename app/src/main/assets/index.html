@@ -998,7 +998,7 @@ var REMOTE_VOD_PLAYLISTS=[
 ];
 async function refreshRemoteVodCatalog(force){
  if(!remoteVodMovies.some(function(x){return x.source==='open-movie';})){remoteVodMovies=OPEN_LICENSED_MOVIES.concat(remoteVodMovies);renderMediaLibraries();}
- var stamp=Number(localStorage.getItem('shashe_remote_vod_updated')||0);
+ var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v2')||0);
  if(!force&&remoteVodMovies.length+remoteVodSeries.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
  var movieRows=[],seriesRows=[],cursor=0,ok=0,failed=[];
  async function worker(){
@@ -1024,7 +1024,7 @@ async function refreshRemoteVodCatalog(force){
  var seen={};
  remoteVodMovies=OPEN_LICENSED_MOVIES.concat(movieRows).filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
  seen={};remoteVodSeries=seriesRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
- if(ok>0){try{localStorage.setItem('shashe_remote_vod_updated',String(Date.now()));}catch(e){}}
+ if(ok>0){try{localStorage.setItem('shashe_remote_vod_updated_v2',String(Date.now()));}catch(e){}}
  renderMediaLibraries();
  if(!ok){
   iptvStatus('تمت إضافة '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص من Blender. لم تنجح القوائم الخارجية ('+failed.length+' مصدر)، ولا يوجد حالياً مصدر مسلسلات VOD تلقائي.',false);
