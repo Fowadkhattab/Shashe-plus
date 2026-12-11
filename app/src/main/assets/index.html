@@ -980,7 +980,7 @@ async function refreshRemoteVodCatalog(force){
    var info=REMOTE_VOD_PLAYLISTS[cursor++];
    try{
     var raw=await fetchM3uText(info.url);
-    if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
+    if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
     var rows=parseM3U(raw);
     rows.forEach(function(row){
      row.kind=info.kind;row.source='remote-vod';row.sourceName=info.name;
