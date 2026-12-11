@@ -583,13 +583,26 @@ function renderMediaCards(items,target,query){
  });
 }
 function renderMediaLibraries(){
- /* Remote M3U VOD entries are kept separate from live-TV channel lists. */
- var movies=archiveMovies.concat(remoteVodMovies).filter(function(x){return x&&(x.url||x.video);});
- var series=archiveSeries.concat(groupSeries(remoteVodSeries)).filter(function(x){return x&&(x.episodes&&x.episodes.length);});
+ /* Build the in-app VOD shelf from imported M3U entries as well as configured catalogs.
+    M3U items remain playable media records; they are not rendered as platform shortcuts. */
+ var imported=[];
+ iptvSources.forEach(function(src){
+  if(src.type==='m3u'&&Array.isArray(src.items)) imported=imported.concat(src.items);
+ });
+ function uniqueByUrl(items){
+  var seen=new Set();
+  return items.filter(function(x){
+   var url=x&&(x.url||x.video);
+   if(!url||seen.has(url))return false;
+   seen.add(url);return true;
+  });
+ }
+ var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,imported.filter(function(x){return x.kind==='movie';})));
+ var series=uniqueByUrl(archiveSeries.concat(remoteVodSeries,imported.filter(function(x){return x.kind==='series';})));
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
- $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً من قوائم VOD.':'جارٍ تحميل قوائم الأفلام…';
- $('seriesStatus').textContent=series.length?'تم تحميل '+series.length+' مسلسلاً من قوائم VOD.':'جارٍ تحميل قوائم المسلسلات…';
+ $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
+ $('seriesStatus').textContent=series.length?'تم تحميل '+groupSeries(series).length+' مسلسلاً داخل المكتبة.':'لا توجد حلقات مسلسلات في المصادر المستوردة حالياً.';
 }
 function toArchiveMedia(item,kind){
  return {name:item.episodeTitle||item.title,url:item.video,video:item.video,logo:item.poster,poster:item.poster,description:item.description||'',year:item.year||'',creator:item.creator||'',license:item.license||'',group:item.year?'سنة '+item.year:'مجاني مرخص',kind:kind==='series'?'series':'movie',source:'archive',archiveSource:item.source,seriesName:item.seriesName||'',season:item.season||0,episodeNumber:item.episodeNumber||0,episodeTitle:item.episodeTitle||item.title};
@@ -908,13 +921,15 @@ function m3uAttr(line,key){
  return match?(match[1]||match[2]||''):'';
 }
 function classifyM3uKind(group,title,url){
- var path=String(url||'').split('?')[0].toLowerCase(),text=String(group||'')+' '+String(title||'');
- var video=/\.(mp4|mkv|avi|mov|m4v|webm)$/i.test(path);
+ var path=String(url||'').split('?')[0].toLowerCase();
+ var groupText=String(group||''),nameText=String(title||'');
+ var video=/\.(mp4|mkv|avi|mov|m4v|webm|m3u8)$/i.test(path);
  if(/\/series\//i.test(path))return 'series';
  if(/\/movie\//i.test(path))return 'movie';
- if(video&&/series|مسلسل/i.test(group))return 'series';
- if(video&&/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(title))return 'series';
- if(video&&/vod|video\s*on\s*demand|حسب\s*الطلب|movie|film|أفلام|فيلم/i.test(group))return 'movie';
+ if(/series|مسلسل|حلقات/i.test(groupText)&&(/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(nameText)||/\/series\//i.test(path)))return 'series';
+ if(/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(nameText))return 'series';
+ if(/vod|video\s*on\s*demand|حسب\s*الطلب|movie|film|أفلام|فيلم/i.test(groupText)&&(video||/^https?:/i.test(path)))return 'movie';
+ if(video&&/أفلام|فيلم|movie|film/i.test(nameText))return 'movie';
  return 'live';
 }
 function parseM3U(text){
