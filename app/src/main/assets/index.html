@@ -1008,6 +1008,7 @@ async function refreshRemoteVodCatalog(force){
     var raw=await fetchM3uText(info.url);
     if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
     var rows=parseM3U(raw);
+    if(info.name.indexOf('Legal Free IPTV')===0)rows=rows.filter(function(row){return !row.year||Number(row.year)>=1931;});
     rows.forEach(function(row){
      row.kind=info.kind;row.source='remote-vod';row.sourceName=info.name;
      row.poster=row.logo||'';row.video=row.url;row.group=info.name;
