@@ -539,11 +539,11 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
- var canPlay=!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return ep.url||ep.video||(ep.source==='xtream'&&ep.id&&ep._sourceId);})):!!(item.url||item.video));
+ var canPlay=!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return ep.youtubePlaylistId||ep.url||ep.video||(ep.source==='xtream'&&ep.id&&ep._sourceId);})):!!(item.url||item.video));
  play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً';
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
- play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first)playIptvItem(first);}else playIptvItem(item);};
+ play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else playIptvItem(first);}}else playIptvItem(item);};
  if(isSeries){
   var bySeason=new Map();
   (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
@@ -553,7 +553,7 @@ function openMediaDetails(item,isSeries){
    var list=document.createElement('div');list.className='season-episode-list';
    bySeason.get(season).forEach(function(ep){
     var b=document.createElement('button');b.className='episode-row';b.type='button';b.textContent='▶  '+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name));
-    b.addEventListener('click',function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
+    b.addEventListener('click',function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
     list.appendChild(b);
    });
    block.append(heading,list);root.appendChild(block);
@@ -598,7 +598,7 @@ function renderMediaLibraries(){
   });
  }
  var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
- var series=uniqueByUrl(archiveSeries.concat(remoteVodSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
+ var series=uniqueByUrl(archiveSeries.concat(remoteVodSeries,KABAND_YOUTUBE_SERIES,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
@@ -798,6 +798,16 @@ async function renderFavorites(){
  }
  render(items,'favorites');$('favStatus').textContent=items.length+' عنصر محفوظ ومتاح.';
 }
+function openYoutubePlaylistPlayer(item){
+ var box=$('playerModal').querySelector('.modalbox'),v=$('video');
+ $('playerTitle').textContent=item.seriesName||item.name||'مشاهدة الحلقات';
+ $('playerCredit').textContent='المصدر الرسمي: قبنض ميديا • التشغيل عبر مشغل YouTube المضمّن داخل شاشة بلس.';
+ v.pause();v.style.display='none';
+ var frame=$('youtubePlayerFrame');
+ if(!frame){frame=document.createElement('iframe');frame.id='youtubePlayerFrame';frame.title='مشغل YouTube داخل شاشة بلس';frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';v.parentNode.insertBefore(frame,v.nextSibling);}
+ frame.src='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(item.youtubePlaylistId)+'&playsinline=1&rel=0';
+ $('playerModal').classList.remove('hidden');
+}
 function openPlayer(item){
  var title=item.name||item.title||'شاشة بلس';
  var source=item.sourceUrl||item.archiveSource||'';
@@ -816,7 +826,7 @@ function openPlayer(item){
  $('playerModal').classList.remove('hidden');
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
 }
-function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}var v=$('video');v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
+function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}var frame=$('youtubePlayerFrame');if(frame)frame.src='about:blank';var v=$('video');v.style.display='';v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
 $('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
 $('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
 $('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
@@ -995,6 +1005,14 @@ var REMOTE_VOD_PLAYLISTS=[
  {kind:'movie',name:'أفلام إثارة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/thriller-movies.m3u'},
  {kind:'movie',name:'أفلام حروب',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/war-movies.m3u'},
  {kind:'movie',name:'أفلام ويسترن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/western-movies.m3u'}
+];
+var KABAND_YOUTUBE_SERIES=[
+ {name:'زقاق الجن',seriesName:'زقاق الجن',kind:'series',group:'دراما سورية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy04M27g-YFS0ts20uYcpKY7',youtubeVideoId:'Wjk1XvRXHPE',poster:'https://img.youtube.com/vi/Wjk1XvRXHPE/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/zuqaq-al-jinn',creator:'قبنض ميديا الرسمية',year:'2024'},
+ {name:'البوابات السبع',seriesName:'البوابات السبع',kind:'series',group:'خيال وتشويق • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy0loN3M01k6f0Ggwp_rHPYx',youtubeVideoId:'h08zjk-KCEQ',poster:'https://img.youtube.com/vi/h08zjk-KCEQ/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/seven-gates',creator:'قبنض ميديا الرسمية',year:'2025'},
+ {name:'صولو',seriesName:'صولو',kind:'series',group:'دراما اجتماعية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy3RG9Ed7HDSHSZiqo-roiaT',youtubeVideoId:'m2-QkDfoexU',poster:'https://img.youtube.com/vi/m2-QkDfoexU/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/solo',creator:'قبنض ميديا الرسمية',year:'2025'},
+ {name:'روز',seriesName:'روز',kind:'series',group:'جريمة وتشويق • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy36M4l0-9pBp2ysJuKZB6DL',youtubeVideoId:'1HjklBwbp_c',poster:'https://img.youtube.com/vi/1HjklBwbp_c/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/rose',creator:'قبنض ميديا الرسمية',year:'2025'},
+ {name:'المقعد الأخير',seriesName:'المقعد الأخير',kind:'series',group:'دراما شبابية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy1xlQxwsAfNbrpE-K-o9lXN',youtubeVideoId:'EJjLbEataGQ',poster:'https://img.youtube.com/vi/EJjLbEataGQ/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/the-last-seat',creator:'قبنض ميديا الرسمية',year:'2026'},
+ {name:'اليتيم',seriesName:'اليتيم',kind:'series',group:'دراما اجتماعية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy2kC5RQSP8mse9qEqmH9grY',youtubeVideoId:'Wr_D3Id9BUg',poster:'https://img.youtube.com/vi/Wr_D3Id9BUg/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/al-yateem',creator:'قبنض ميديا الرسمية',year:'2026'}
 ];
 var SIDEWAYS_OPEN_SERIES=[
  {name:'Strictly Moneyless',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:1,episodeTitle:'Strictly Moneyless',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode1/VideoEP1.mov',video:'https://side-ways.net/episode1/VideoEP1.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
