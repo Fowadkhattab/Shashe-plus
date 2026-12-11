@@ -592,7 +592,7 @@ function renderMediaLibraries(){
  function uniqueByUrl(items){
   var seen=new Set();
   return items.filter(function(x){
-   var url=x&&(x.url||x.video);
+   var url=x&&(x.url||x.video||(x.youtubePlaylistId?'youtube-playlist:'+x.youtubePlaylistId:''));
    if(!url||seen.has(url))return false;
    seen.add(url);return true;
   });
