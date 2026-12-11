@@ -170,13 +170,31 @@ class NativeIptvBridge(
     }
 
     private fun startPlayer(url: String, title: String, credit: String) {
-        if (!url.startsWith("https://", true) && !url.startsWith("http://", true)) return
+        val scheme = try { URL(url).protocol.lowercase() } catch (_: Exception) { "" }
+        if (scheme != "https" && scheme != "http") {
+            notifyPlayerLaunchError("رابط القناة غير صالح أو لا يستخدم HTTP/HTTPS.")
+            return
+        }
         activity.runOnUiThread {
-            activity.startActivity(
-                Intent(activity, PlayerActivity::class.java)
-                    .putExtra("url", url)
-                    .putExtra("title", title)
-                    .putExtra("credit", credit)
+            try {
+                activity.startActivity(
+                    Intent(activity, PlayerActivity::class.java)
+                        .putExtra("url", url)
+                        .putExtra("title", title)
+                        .putExtra("credit", credit)
+                )
+            } catch (_: Exception) {
+                notifyPlayerLaunchError("تعذر فتح مشغّل الفيديو. لم يتم إغلاق التطبيق؛ حاول مرة أخرى.")
+            }
+        }
+    }
+
+    private fun notifyPlayerLaunchError(message: String) {
+        activity.runOnUiThread {
+            webView.evaluateJavascript(
+                "window.onNativePlayerLaunchError && window.onNativePlayerLaunchError(" +
+                    "${JSONObject.quote(message)});",
+                null
             )
         }
     }
