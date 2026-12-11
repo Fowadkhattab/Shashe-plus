@@ -801,7 +801,7 @@ async function renderFavorites(){
 function openPlayer(item){
  var title=item.name||item.title||'شاشة بلس';
  var source=item.sourceUrl||item.archiveSource||'';
- var credit=item.source==='open-movie'?'المصدر: Blender Open Movies • النسبة: '+(item.description||'(CC) Blender Foundation | studio.blender.org')+' • الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+(item.licenseUrl||source):'المصدر: Internet Archive • '+(item.creator?'العمل: '+item.creator+' • ':'')+'الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+source;
+ var credit='المصدر: '+(item.creator||item.sourceName||(item.source==='open-movie'?'Blender Open Movies':'مصدر مفتوح'))+' • الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+(item.licenseUrl||item.sourceUrl||source);
  $('playerTitle').textContent=title;
  $('playerCredit').textContent=credit;
  // On Android use the native Media3 player for reliable MP4 playback and fullscreen controls.
@@ -996,11 +996,21 @@ var REMOTE_VOD_PLAYLISTS=[
  {kind:'movie',name:'أفلام حروب',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/war-movies.m3u'},
  {kind:'movie',name:'أفلام ويسترن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/western-movies.m3u'}
 ];
+var SIDEWAYS_OPEN_SERIES=[
+ {name:'Strictly Moneyless',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:1,episodeTitle:'Strictly Moneyless',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode1/VideoEP1.mov',video:'https://side-ways.net/episode1/VideoEP1.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:'Buy housing together',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:2,episodeTitle:'Buy housing together',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode2/VideoEP2.mov',video:'https://side-ways.net/episode2/VideoEP2.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:'Let Us Build Together',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:4,episodeTitle:'Let Us Build Together',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode4/VideoEP4.mov',video:'https://side-ways.net/episode4/VideoEP4.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:"Juan Anton’s Edible Forest",seriesName:'SideWays – An Alternative World',season:1,episodeNumber:5,episodeTitle:"Juan Anton’s Edible Forest",kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode5/VideoEP5.mov',video:'https://side-ways.net/episode5/VideoEP5.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:"Let’s create our life!",seriesName:'SideWays – An Alternative World',season:1,episodeNumber:6,episodeTitle:"Let’s create our life!",kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode6/VideoEP6.mov',video:'https://side-ways.net/episode6/VideoEP6.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:"Let’s replenish Tomorrow!",seriesName:'SideWays – An Alternative World',season:1,episodeNumber:7,episodeTitle:"Let’s replenish Tomorrow!",kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode7/Episode7_FINAL.mov',video:'https://side-ways.net/episode7/Episode7_FINAL.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:'Reinventing his work',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:8,episodeTitle:'Reinventing his work',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode8/Episode8_FINAL.mov',video:'https://side-ways.net/episode8/Episode8_FINAL.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
+ {name:'A shepherd on the outskirts of Paris',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:9,episodeTitle:'A shepherd on the outskirts of Paris',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode9/VideoEP9.mov',video:'https://side-ways.net/episode9/VideoEP9.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'}
+];
 async function refreshRemoteVodCatalog(force){
  if(!remoteVodMovies.some(function(x){return x.source==='open-movie';})){remoteVodMovies=OPEN_LICENSED_MOVIES.concat(remoteVodMovies);renderMediaLibraries();}
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v2')||0);
  if(!force&&remoteVodMovies.length+remoteVodSeries.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
- var movieRows=[],seriesRows=[],cursor=0,ok=0,failed=[];
+ var movieRows=[],seriesRows=SIDEWAYS_OPEN_SERIES.slice(),cursor=0,ok=0,failed=[];
  async function worker(){
   while(cursor<REMOTE_VOD_PLAYLISTS.length){
    var info=REMOTE_VOD_PLAYLISTS[cursor++];
@@ -1013,7 +1023,7 @@ async function refreshRemoteVodCatalog(force){
       var year=Number(item.year||0),url=String(item.url).toLowerCase();
       if(year&&year<2000)return false;
       if(!/^https?:\/\//i.test(item.url))return false;
-      if(!/\.(mp4|m3u8)(?:$|[?#])/i.test(url))return false;
+      if(!/\.(mp4|m3u8|webm)(?:$|[?#])/i.test(url))return false;
       return !!(item.license||item.attribution||item.legal);
      }).map(function(item){
       return {name:item.title||item.id,url:item.url,video:item.url,kind:'movie',year:item.year||'',group:item.group||'أفلام مفتوحة الترخيص',
@@ -1335,7 +1345,7 @@ async function openIptvSource(i){
 }
 async function playIptvItem(item){
  var url='';
- if(item.source==='archive'||item.source==='open-movie'){openPlayer(item);return;}
+ if(item.source==='archive'||item.source==='open-movie'||item.source==='remote-vod'){openPlayer(item);return;}
  if(item.source==='xtream'){
   var s=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;if(!s)return;
   var route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
