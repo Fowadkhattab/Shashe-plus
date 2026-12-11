@@ -979,6 +979,7 @@ var REMOTE_VOD_PLAYLISTS=[
  {kind:'movie',name:'أفلام ويسترن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/western-movies.m3u'}
 ];
 async function refreshRemoteVodCatalog(force){
+ if(!remoteVodMovies.some(function(x){return x.source==='open-movie';})){remoteVodMovies=OPEN_LICENSED_MOVIES.concat(remoteVodMovies);renderMediaLibraries();}
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated')||0);
  if(!force&&remoteVodMovies.length+remoteVodSeries.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
  var movieRows=[],seriesRows=[],cursor=0,ok=0,failed=[];
