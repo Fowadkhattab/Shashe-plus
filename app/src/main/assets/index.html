@@ -1008,8 +1008,12 @@ var SIDEWAYS_OPEN_SERIES=[
 ];
 async function refreshRemoteVodCatalog(force){
  if(!remoteVodMovies.some(function(x){return x.source==='open-movie';})){remoteVodMovies=OPEN_LICENSED_MOVIES.concat(remoteVodMovies);renderMediaLibraries();}
+ // Show the verified CC BY-SA series immediately; never make the series shelf wait
+ // for the many optional remote M3U catalogs to finish or time out.
+ if(!remoteVodSeries.length){remoteVodSeries=SIDEWAYS_OPEN_SERIES.slice();renderMediaLibraries();}
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v2')||0);
- if(!force&&remoteVodMovies.length+remoteVodSeries.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
+ // The arrays are memory-only, so a fresh app process must reload remote catalogs.
+ if(!force&&remoteVodMovies.length>OPEN_LICENSED_MOVIES.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
  var movieRows=[],seriesRows=SIDEWAYS_OPEN_SERIES.slice(),cursor=0,ok=0,failed=[];
  async function worker(){
   while(cursor<REMOTE_VOD_PLAYLISTS.length){
