@@ -543,7 +543,7 @@ function openMediaDetails(item,isSeries){
  play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً';
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
- play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive')openPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first)playIptvItem(first);}else playIptvItem(item);};
+ play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first)playIptvItem(first);}else playIptvItem(item);};
  if(isSeries){
   var bySeason=new Map();
   (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
@@ -800,8 +800,8 @@ async function renderFavorites(){
 }
 function openPlayer(item){
  var title=item.name||item.title||'شاشة بلس';
- var source=item.archiveSource||item.sourceUrl||'';
- var credit='المصدر: Internet Archive • '+(item.creator?'العمل: '+item.creator+' • ':'')+'الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+source;
+ var source=item.sourceUrl||item.archiveSource||'';
+ var credit=item.source==='open-movie'?'المصدر: Blender Open Movies • النسبة: '+(item.description||'(CC) Blender Foundation | studio.blender.org')+' • الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+(item.licenseUrl||source):'المصدر: Internet Archive • '+(item.creator?'العمل: '+item.creator+' • ':'')+'الترخيص: '+(item.license||'راجع صفحة الترخيص')+' • '+source;
  $('playerTitle').textContent=title;
  $('playerCredit').textContent=credit;
  // On Android use the native Media3 player for reliable MP4 playback and fullscreen controls.
@@ -948,6 +948,13 @@ function parseM3U(text){
  }
  return out;
 }
+var OPEN_LICENSED_MOVIES=[
+ {name:'Wing It!',year:'2023',creator:'Blender Foundation',group:'أفلام قصيرة • 2023',kind:'movie',source:'open-movie',sourceName:'Blender Open Movies',video:'https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4',url:'https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4',poster:'https://img.youtube.com/vi/u9lj-c29dxI/hqdefault.jpg',description:'فيلم رسوم متحركة قصير من Blender Studio. النسبة المطلوبة: (CC) Blender Foundation | studio.blender.org',license:'Creative Commons Attribution 4.0',licenseUrl:'https://studio.blender.org/projects/wing-it/pages/licensing/',sourceUrl:'https://studio.blender.org/projects/wing-it/'},
+ {name:'Charge',year:'2022',creator:'Blender Foundation',group:'أفلام قصيرة • 2022',kind:'movie',source:'open-movie',sourceName:'Blender Open Movies',video:'https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1080.mp4',url:'https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1080.mp4',poster:'https://img.youtube.com/vi/UXqq0ZvbOnk/hqdefault.jpg',description:'فيلم خيال علمي قصير من Blender Studio. النسبة المطلوبة: (CC) Blender Foundation | studio.blender.org',license:'Creative Commons Attribution 4.0',licenseUrl:'https://studio.blender.org/terms-and-conditions/',sourceUrl:'https://studio.blender.org/projects/charge/'},
+ {name:'Sprite Fright',year:'2021',creator:'Blender Foundation',group:'أفلام قصيرة • 2021',kind:'movie',source:'open-movie',sourceName:'Blender Open Movies',video:'https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4',url:'https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4',poster:'https://img.youtube.com/vi/_cMxraX_5RE/hqdefault.jpg',description:'كوميديا رعب قصيرة من Blender Studio. النسبة المطلوبة: (CC) Blender Foundation | studio.blender.org',license:'Creative Commons Attribution 1.0',licenseUrl:'https://studio.blender.org/projects/sprite-fright/pages/about/',sourceUrl:'https://studio.blender.org/projects/sprite-fright/'},
+ {name:'Coffee Run',year:'2020',creator:'Blender Foundation',group:'أفلام قصيرة • 2020',kind:'movie',source:'open-movie',sourceName:'Blender Open Movies',video:'https://video.blender.org/download/web-videos/7c0e0f6d-7f6d-4c0d-9f7d-4e5e6f4a8f4e-720.mp4',url:'https://video.blender.org/download/web-videos/7c0e0f6d-7f6d-4c0d-9f7d-4e5e6f4a8f4e-720.mp4',poster:'https://img.youtube.com/vi/PVGeM40dABA/hqdefault.jpg',description:'دراما رسوم متحركة قصيرة من Blender Studio. النسبة المطلوبة: (CC) Blender Foundation | studio.blender.org',license:'Creative Commons Attribution 4.0',licenseUrl:'https://studio.blender.org/projects/coffee-run/pages/licensing/',sourceUrl:'https://studio.blender.org/projects/coffee-run/'},
+ {name:'Spring',year:'2019',creator:'Blender Foundation',group:'أفلام قصيرة • 2019',kind:'movie',source:'open-movie',sourceName:'Blender Open Movies',video:'https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4',url:'https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4',poster:'https://img.youtube.com/vi/WhWc3b3KhnY/hqdefault.jpg',description:'فيلم فانتازيا قصير من Blender Animation Studio. النسبة المطلوبة: © Blender Foundation | cloud.blender.org/spring',license:'Creative Commons Attribution 4.0',licenseUrl:'https://studio.blender.org/projects/spring/pages/about/',sourceUrl:'https://studio.blender.org/projects/spring/'}
+];
 var REMOTE_VOD_PLAYLISTS=[
  {kind:'series',name:'المسلسلات الرائجة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/trending-series.m3u'},
  {kind:'movie',name:'أعلى أفلام IMDb 2024–2025',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/top-movies.m3u'},
@@ -996,14 +1003,14 @@ async function refreshRemoteVodCatalog(force){
  }
  await Promise.all([worker(),worker(),worker(),worker()]);
  var seen={};
- remoteVodMovies=movieRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
+ remoteVodMovies=OPEN_LICENSED_MOVIES.concat(movieRows).filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
  seen={};remoteVodSeries=seriesRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
  if(ok>0){try{localStorage.setItem('shashe_remote_vod_updated',String(Date.now()));}catch(e){}}
  renderMediaLibraries();
  if(!ok){
-  iptvStatus('لم تنجح أي قائمة VOD تلقائية ('+failed.length+' مصدر). لا توجد أفلام أو مسلسلات للعرض حتى يتوفر رابط VOD صالح أو حساب Xtream يحتويها.',true);
+  iptvStatus('تمت إضافة '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص من Blender. لم تنجح القوائم الخارجية ('+failed.length+' مصدر)، ولا يوجد حالياً مصدر مسلسلات VOD تلقائي.',false);
  }else{
-  iptvStatus('تم تحميل '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل من '+ok+' قائمة.'+(failed.length?' تعذر تحميل '+failed.length+' قوائم.':''));
+  iptvStatus('تم تحميل '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل، منها '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص.'+(failed.length?' تعذر تحميل '+failed.length+' قوائم.':''));
  }
 }
 var AUTO_COUNTRIES=[
@@ -1292,7 +1299,7 @@ async function openIptvSource(i){
 }
 async function playIptvItem(item){
  var url='';
- if(item.source==='archive'){openPlayer(item);return;}
+ if(item.source==='archive'||item.source==='open-movie'){openPlayer(item);return;}
  if(item.source==='xtream'){
   var s=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;if(!s)return;
   var route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
