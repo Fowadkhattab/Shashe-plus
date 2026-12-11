@@ -539,7 +539,7 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
- var canPlay=!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return ep.url||ep.video;})):!!(item.url||item.video));
+ var canPlay=!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return ep.url||ep.video||(ep.source==='xtream'&&ep.id&&ep._sourceId);})):!!(item.url||item.video));
  play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً';
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
@@ -1136,7 +1136,23 @@ $('choosePlaylistFile').addEventListener('click',function(){$('playlistFile').cl
 $('playlistFile').addEventListener('change',function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){importPlaylistText(String(reader.result||''),file.name.replace(/\.(m3u8?)$/i,'')||'قائمة من ملف').catch(function(e){$('playlistStatus').textContent=e.message;});};reader.onerror=function(){$('playlistStatus').textContent='تعذرت قراءة الملف.';};reader.readAsText(file);});
 $('importPlaylist').addEventListener('click',addM3uSource);
 
+var xtreamRequestSeq=0,xtreamPending={};
+window.onNativeXtreamLoaded=function(id,content,error){
+ var pending=xtreamPending[String(id)];if(!pending)return;
+ clearTimeout(pending.timer);delete xtreamPending[String(id)];
+ if(error){pending.reject(new Error(error));return;}
+ try{pending.resolve(JSON.parse(content||'null'));}catch(e){pending.reject(new Error('استجابة Xtream ليست JSON صالحاً.'));}
+};
 async function xtreamRequest(src,params){
+ if(window.AndroidIptv&&typeof window.AndroidIptv.xtreamRequest==='function'){
+  return await new Promise(function(resolve,reject){
+   var id=String(++xtreamRequestSeq);
+   var timer=setTimeout(function(){delete xtreamPending[id];reject(new Error('انتهت مهلة الاتصال بخادم Xtream.'));},30000);
+   xtreamPending[id]={resolve:resolve,reject:reject,timer:timer};
+   try{window.AndroidIptv.xtreamRequest(src.host,src.username,src.password,JSON.stringify(params||{}),id);}
+   catch(e){clearTimeout(timer);delete xtreamPending[id];reject(e);}
+  });
+ }
  var u=new URL(src.host+'/player_api.php');u.searchParams.set('username',src.username);u.searchParams.set('password',src.password);
  Object.keys(params||{}).forEach(function(k){u.searchParams.set(k,params[k]);});
  var res=await fetch(u.toString(),{headers:{'Accept':'application/json'}});
