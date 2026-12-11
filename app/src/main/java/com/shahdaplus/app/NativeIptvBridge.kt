@@ -90,6 +90,76 @@ class NativeIptvBridge(
     }
 
     @JavascriptInterface
+    fun xtreamRequest(host: String, username: String, password: String, paramsJson: String, requestId: String) {
+        Thread {
+            var connection: HttpURLConnection? = null
+            try {
+                val base = URL(host)
+                require(base.protocol.equals("https", true) || base.protocol.equals("http", true)) {
+                    "عنوان خادم Xtream يجب أن يستخدم HTTP أو HTTPS."
+                }
+                require(base.userInfo == null && base.host.isNotBlank()) {
+                    "عنوان خادم Xtream غير صالح."
+                }
+                val params = JSONObject(paramsJson)
+                val query = ArrayList<String>()
+                query.add("username=" + java.net.URLEncoder.encode(username, "UTF-8"))
+                query.add("password=" + java.net.URLEncoder.encode(password, "UTF-8"))
+                val keys = params.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    val value = params.opt(key)
+                    if (value != null && value != JSONObject.NULL) {
+                        query.add(java.net.URLEncoder.encode(key, "UTF-8") + "=" +
+                            java.net.URLEncoder.encode(value.toString(), "UTF-8"))
+                    }
+                }
+                val path = base.path.trimEnd('/') + "/player_api.php"
+                val endpoint = URL(base.protocol + "://" + base.authority + path + "?" + query.joinToString("&"))
+                connection = (endpoint.openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 20000
+                    instanceFollowRedirects = false
+                    requestMethod = "GET"
+                    setRequestProperty("Accept", "application/json")
+                    setRequestProperty("User-Agent", "ShashePlus/1.0")
+                }
+                val code = connection.responseCode
+                if (code !in 200..299) error("رفض خادم Xtream الطلب (HTTP $code).")
+                val output = java.io.ByteArrayOutputStream()
+                connection.inputStream.use { input ->
+                    val buffer = ByteArray(8192)
+                    var total = 0
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        total += count
+                        if (total > 8 * 1024 * 1024) error("استجابة Xtream أكبر من الحد المسموح.")
+                        output.write(buffer, 0, count)
+                    }
+                }
+                val content = output.toString(Charsets.UTF_8.name()).removePrefix("\uFEFF")
+                val parsed = org.json.JSONTokener(content).nextValue()
+                require(parsed is JSONObject || parsed is JSONArray) { "استجابة Xtream غير صالحة." }
+                activity.runOnUiThread {
+                    val js = "window.onNativeXtreamLoaded && window.onNativeXtreamLoaded(" +
+                        "${JSONObject.quote(requestId)}, ${JSONObject.quote(content)}, null);"
+                    webView.evaluateJavascript(js, null)
+                }
+            } catch (e: Exception) {
+                val message = e.message ?: "تعذر الاتصال بخادم Xtream."
+                activity.runOnUiThread {
+                    val js = "window.onNativeXtreamLoaded && window.onNativeXtreamLoaded(" +
+                        "${JSONObject.quote(requestId)}, null, ${JSONObject.quote(message)});"
+                    webView.evaluateJavascript(js, null)
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
+    }
+
+    @JavascriptInterface
     fun play(url: String, title: String) {
         startPlayer(url, title, "")
     }
