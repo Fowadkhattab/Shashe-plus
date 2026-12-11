@@ -574,11 +574,11 @@ function renderMediaCards(items,target,query){
   posterFor(item,img);
   var body=document.createElement('div');body.className='cardbody';
   var h=document.createElement('h3');h.textContent=item.name||'بدون عنوان';
-  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes.length+' حلقة'):(item.group||'متاح للمشاهدة');
+  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes?(item.episodes.length+' حلقة'):'عرض المواسم والحلقات'):(item.group||'متاح للمشاهدة');
   var actions=document.createElement('div');actions.className='actions';
   var play=document.createElement('button');play.textContent=isSeries?'التفاصيل والحلقات':'التفاصيل';
   play.addEventListener('click',function(){if(isSeries&&item.source==='xtream'&&!item.episodes)openXtreamSeriesDetails(item);else openMediaDetails(item,isSeries);});
-  card.addEventListener('click',function(e){if(!e.target.closest('button'))openMediaDetails(item,isSeries);});
+  card.addEventListener('click',function(e){if(!e.target.closest('button')){if(isSeries&&item.source==='xtream'&&!item.episodes)openXtreamSeriesDetails(item);else openMediaDetails(item,isSeries);}});
   actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
  });
 }
