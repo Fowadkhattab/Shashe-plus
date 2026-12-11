@@ -974,13 +974,13 @@ var REMOTE_VOD_PLAYLISTS=[
 async function refreshRemoteVodCatalog(force){
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated')||0);
  if(!force&&remoteVodMovies.length+remoteVodSeries.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
- var movieRows=[],seriesRows=[],cursor=0,ok=0;
+ var movieRows=[],seriesRows=[],cursor=0,ok=0,failed=[];
  async function worker(){
   while(cursor<REMOTE_VOD_PLAYLISTS.length){
    var info=REMOTE_VOD_PLAYLISTS[cursor++];
    try{
     var raw=await fetchM3uText(info.url);
-    if(!/^\s*#EXTM3U/i.test(raw))continue;
+    if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
     var rows=parseM3U(raw);
     rows.forEach(function(row){
      row.kind=info.kind;row.source='remote-vod';row.sourceName=info.name;
@@ -990,18 +990,21 @@ async function refreshRemoteVodCatalog(force){
       seriesRows.push(row);
      }else movieRows.push(row);
     });
-    if(rows.length)ok++;
-   }catch(e){}
+    if(rows.length)ok++;else failed.push(info.name+': القائمة فارغة');
+   }catch(e){failed.push(info.name+': '+(e.message||'تعذر التحميل'));}
   }
  }
  await Promise.all([worker(),worker(),worker(),worker()]);
  var seen={};
  remoteVodMovies=movieRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
  seen={};remoteVodSeries=seriesRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
- try{localStorage.setItem('shashe_remote_vod_updated',String(Date.now()));}catch(e){}
+ if(ok>0){try{localStorage.setItem('shashe_remote_vod_updated',String(Date.now()));}catch(e){}}
  renderMediaLibraries();
- if(!ok)iptvStatus('تعذر جلب قوائم VOD من المصدر حالياً؛ سيعيد التطبيق المحاولة لاحقاً.',true);
- else iptvStatus('تم تحديث مكتبة VOD: '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل من '+ok+' قائمة.');
+ if(!ok){
+  iptvStatus('لم تنجح أي قائمة VOD تلقائية ('+failed.length+' مصدر). لا توجد أفلام أو مسلسلات للعرض حتى يتوفر رابط VOD صالح أو حساب Xtream يحتويها.',true);
+ }else{
+  iptvStatus('تم تحميل '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل من '+ok+' قائمة.'+(failed.length?' تعذر تحميل '+failed.length+' قوائم.':''));
+ }
 }
 var AUTO_COUNTRIES=[
  {code:'sy',name:'سوريا'},{code:'eg',name:'مصر'},{code:'sa',name:'السعودية'},{code:'ae',name:'الإمارات'},
@@ -1105,10 +1108,11 @@ function renderSources(){
  });
 }
 var m3uRequestSeq=0,m3uPending={};
-window.onNativeM3uLoaded=function(id,content,error){var p=m3uPending[String(id)];if(!p)return;delete m3uPending[String(id)];if(error)p.reject(new Error(error));else p.resolve(content||'');};
+window.onNativeM3uLoaded=function(id,content,error){var p=m3uPending[String(id)];if(!p)return;clearTimeout(p.timer);delete m3uPending[String(id)];if(error)p.reject(new Error(error));else p.resolve(content||'');};
+window.onNativePlayerLaunchError=function(message){iptvStatus(message||'تعذر فتح مشغّل الفيديو.',true);};
 function fetchM3uText(url){
  if(window.AndroidIptv&&typeof window.AndroidIptv.fetchM3u==='function'){
-  return new Promise(function(resolve,reject){var id=String(++m3uRequestSeq);m3uPending[id]={resolve:resolve,reject:reject};window.AndroidIptv.fetchM3u(url,id);});
+  return new Promise(function(resolve,reject){var id=String(++m3uRequestSeq);var timer=setTimeout(function(){delete m3uPending[id];reject(new Error('انتهت مهلة تحميل قائمة M3U.'));},25000);m3uPending[id]={resolve:resolve,reject:reject,timer:timer};try{window.AndroidIptv.fetchM3u(url,id);}catch(e){clearTimeout(timer);delete m3uPending[id];reject(e);}});
  }
  return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('فشل تحميل القائمة ('+r.status+')');return r.text();});
 }
