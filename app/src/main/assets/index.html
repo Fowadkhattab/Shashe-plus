@@ -939,9 +939,21 @@ function parseM3U(text){
   if(line.indexOf('#EXTGRP:')===0){currentGroup=line.substring(8).trim();continue;}
   if(line.indexOf('#EXTINF:')===0){
    var title=line.substring(line.lastIndexOf(',')+1).trim(),group=m3uAttr(line,'group-title')||currentGroup||'غير مصنف',logo=m3uAttr(line,'tvg-logo'),tvg=m3uAttr(line,'tvg-name')||title;
-   meta={name:title||tvg,group:group,logo:logo,url:'',kind:'live'};
+   meta={name:title||tvg,group:group,logo:logo,poster:logo,url:'',kind:'live',
+    year:m3uAttr(line,'year')||'',tmdbId:m3uAttr(line,'tmdb-id')||'',imdbId:m3uAttr(line,'imdb-id')||'',
+    seriesName:m3uAttr(line,'series-name')||'',season:Number(m3uAttr(line,'season')||0),episodeNumber:Number(m3uAttr(line,'episode')||0),
+    license:m3uAttr(line,'license')||'',creator:m3uAttr(line,'creator')||'',description:m3uAttr(line,'description')||''};
+   var declaredType=(m3uAttr(line,'tvg-type')||'').toLowerCase();
+   if(declaredType==='movie')meta.kind='movie';
+   else if(declaredType==='series')meta.kind='series';
   }else if(line.charAt(0)!=='#'&&meta){
-   meta.url=line;meta.kind=classifyM3uKind(meta.group,meta.name,line);
+   meta.url=line;
+   if(meta.kind==='live')meta.kind=classifyM3uKind(meta.group,meta.name,line);
+   if(meta.kind==='series'){
+    var parts=episodeParts(meta);if(!meta.seriesName)meta.seriesName=parts.show;
+    if(!meta.season)meta.season=parts.season;if(!meta.episodeNumber)meta.episodeNumber=parts.episode;
+    meta.episodeTitle=meta.name;
+   }
    if(/^https?:\/\//i.test(line))out.push(meta);
    meta=null;currentGroup='';
   }
@@ -961,6 +973,7 @@ var OPEN_LICENSED_MOVIES=[
  {"name":"The Daily Dweebs","year":"2018","creator":"Blender Studio","group":"كوميديا • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","url":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","poster":"https://img.youtube.com/vi/RJnKaAtBPhA/hqdefault.jpg","description":"مواقف كوميدية قصيرة لعائلة صغيرة من الشخصيات الكرتونية.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"}
 ];
 var REMOTE_VOD_PLAYLISTS=[
+ {kind:'movie',name:'أفلام مفتوحة الترخيص — Legal Free IPTV',url:'https://biskyt.github.io/legalFreeIPTVplaylist/movies.m3u'},
  {kind:'series',name:'المسلسلات الرائجة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/trending-series.m3u'},
  {kind:'movie',name:'أعلى أفلام IMDb 2024–2025',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/top-movies.m3u'},
  {kind:'movie',name:'أفلام أكشن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/action-movies.m3u'},
