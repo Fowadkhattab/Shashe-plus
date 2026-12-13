@@ -1241,12 +1241,17 @@ async function xtreamRequest(src,params){
 async function addXtreamSource(){
  var host=normalizeHost($('xtHost').value),username=$('xtUser').value.trim(),password=$('xtPass').value;
  if(!/^https?:\/\//i.test(host)||!username||!password){iptvStatus('أدخل عنوان الخادم واسم المستخدم وكلمة المرور بشكل صحيح.',true);return;}
- var src={id:'xt_'+Date.now(),type:'xtream',name:$('xtName').value.trim()||'Xtream',host:host,username:username,password:password};
+ var src={id:'xt_'+Date.now(),type:'xtream',name:$('xtName').value.trim()||'Xtream',host:host,username:username,password:password,liveFormat:'ts'};
  try{
   iptvStatus('جارٍ التحقق من بيانات Xtream…');
   var data=await xtreamRequest(src,{});
   if(!data||(!data.user_info&&!data.server_info))throw new Error('لم يؤكد الخادم صحة بيانات الدخول.');
-  if(data.user_info&&data.user_info.auth===0)throw new Error('بيانات الدخول غير صحيحة أو الاشتراك غير فعال.');
+  var userInfo=data.user_info||{};
+  if(String(userInfo.auth)==='0')throw new Error('بيانات الدخول غير صحيحة أو الاشتراك غير فعال.');
+  var formats=Array.isArray(userInfo.allowed_output_formats)?userInfo.allowed_output_formats.map(function(x){return String(x).toLowerCase();}):[];
+  src.liveFormat=formats.indexOf('m3u8')>=0?'m3u8':'ts';
+  src.accountStatus=userInfo.status||'';
+  src.expiresAt=userInfo.exp_date||'';
   iptvSources.push(src);saveIptvSources();renderSources();iptvStatus('تم الاتصال بالمصدر وحفظه محلياً.');openIptvSource(iptvSources.length-1);
  }catch(e){iptvStatus(e.message||'تعذر الاتصال. قد لا يسمح مزود الخدمة بطلبات WebView (CORS).',true);}
 }
@@ -1275,12 +1280,19 @@ function showIptvItems(items){
   more.addEventListener('click',function(){iptvVisibleLimit+=160;showIptvItems(items);});root.appendChild(more);
  }
 }
+async function xtreamCategoryMap(src,kind){
+ var action=kind==='movie'?'get_vod_categories':kind==='series'?'get_series_categories':'get_live_categories';
+ var rows=await xtreamRequest(src,{action:action}),map={};
+ if(Array.isArray(rows))rows.forEach(function(row){var id=String(row.category_id||row.id||'');if(id)map[id]=row.category_name||row.name||'غير مصنف';});
+ return map;
+}
 async function loadXtreamKind(){
  var src=iptvCurrent,action=iptvKind==='live'?'get_live_streams':iptvKind==='movie'?'get_vod_streams':'get_series';
  iptvStatus('جارٍ تحميل '+(iptvKind==='live'?'القنوات':iptvKind==='movie'?'الأفلام':'المسلسلات')+' من المزود…');
  try{
+  var categoryMap={};try{categoryMap=await xtreamCategoryMap(src,iptvKind);}catch(categoryError){}
   var data=await xtreamRequest(src,{action:action});if(!Array.isArray(data))throw new Error('لم يرجع المزود قائمة صالحة.');
-  iptvItems=data.map(function(x){return {name:x.name||x.title||'بدون اسم',id:String(x.stream_id||x.series_id||''),logo:x.stream_icon||x.cover||'',group:x.category_name||'غير مصنف',kind:iptvKind,source:'xtream',_sourceId:src.id,container:x.container_extension||'m3u8'};});
+  iptvItems=data.map(function(x){return {name:x.name||x.title||'بدون اسم',id:String(x.stream_id||x.series_id||''),logo:x.stream_icon||x.cover||'',group:x.category_name||categoryMap[String(x.category_id||'')]||'غير مصنف',kind:iptvKind,source:'xtream',_sourceId:src.id,container:x.container_extension||'m3u8'};});
   if(iptvKind==='movie')xtreamMovies=iptvItems.map(function(x){var ext=x.container||'mp4';var url=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(x.id)+'.'+encodeURIComponent(ext);return Object.assign({},x,{url:url,video:url,poster:x.logo});});
   if(iptvKind==='series')xtreamSeries=iptvItems.slice();
   renderMediaLibraries();showIptvItems(iptvItems);iptvStatus('تم تحميل '+iptvItems.length+' عنصر.');
@@ -1336,21 +1348,24 @@ async function openXtreamSeriesDetails(item){
 async function loadSavedXtreamCatalog(){
  var sources=iptvSources.filter(function(src){return src.type==='xtream'&&src.host&&src.username&&src.password;});
  if(!sources.length)return;
+ xtreamMovies=[];xtreamSeries=[];
  await Promise.all(sources.map(async function(src){
   try{
+   var movieCategories=await xtreamCategoryMap(src,'movie');
    var data=await xtreamRequest(src,{action:'get_vod_streams'});
    if(Array.isArray(data))data.forEach(function(x){
     var id=String(x.stream_id||'');if(!id)return;
     var ext=x.container_extension||'mp4';
     var url=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(id)+'.'+encodeURIComponent(ext);
-    xtreamMovies.push({name:x.name||x.title||'بدون اسم',id:id,url:url,video:url,logo:x.stream_icon||'',poster:x.stream_icon||'',group:x.category_name||'أفلام',kind:'movie',source:'xtream',_sourceId:src.id,container:ext});
+    xtreamMovies.push({name:x.name||x.title||'بدون اسم',id:id,url:url,video:url,logo:x.stream_icon||'',poster:x.stream_icon||'',group:x.category_name||movieCategories[String(x.category_id||'')]||'أفلام',kind:'movie',source:'xtream',_sourceId:src.id,container:ext});
    });
   }catch(e){}
   try{
+   var seriesCategories=await xtreamCategoryMap(src,'series');
    var data2=await xtreamRequest(src,{action:'get_series'});
    if(Array.isArray(data2))data2.forEach(function(x){
     var id=String(x.series_id||x.id||'');if(!id)return;
-    xtreamSeries.push({name:x.name||x.title||'بدون اسم',id:id,logo:x.cover||x.stream_icon||'',poster:x.cover||x.stream_icon||'',group:x.category_name||'مسلسلات',kind:'series',source:'xtream',_sourceId:src.id});
+    xtreamSeries.push({name:x.name||x.title||'بدون اسم',id:id,logo:x.cover||x.stream_icon||'',poster:x.cover||x.stream_icon||'',group:x.category_name||seriesCategories[String(x.category_id||'')]||'مسلسلات',kind:'series',source:'xtream',_sourceId:src.id});
    });
   }catch(e){}
  }));
@@ -1371,7 +1386,8 @@ async function playIptvItem(item){
  if(item.source==='xtream'){
   var s=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;if(!s)return;
   var route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
-  url=s.host+'/'+route+'/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(item.id)+'.'+(item.kind==='live'?'m3u8':(item.container||'mkv'));
+  var extension=item.kind==='live'?(s.liveFormat||'ts'):(item.container||'mkv');
+  url=s.host+'/'+route+'/'+encodeURIComponent(s.username)+'/'+encodeURIComponent(s.password)+'/'+encodeURIComponent(item.id)+'.'+extension;
   $('playerTitle').textContent=item.name||'شاشة بلس';
  }else{url=item.url;$('playerTitle').textContent=item.name;}
  if(window.AndroidIptv&&typeof window.AndroidIptv.play==='function'){
