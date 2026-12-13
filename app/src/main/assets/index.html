@@ -933,13 +933,14 @@ function m3uAttr(line,key){
 function classifyM3uKind(group,title,url){
  var path=String(url||'').split('?')[0].toLowerCase();
  var groupText=String(group||''),nameText=String(title||'');
- var video=/\.(mp4|mkv|avi|mov|m4v|webm|m3u8)$/i.test(path);
+ // A .m3u8 URL is commonly a live channel. Never infer VOD from a Movies/Series
+ // category alone: IPTV-org category playlists contain linear TV channels.
+ var directVideoFile=/\.(mp4|mkv|avi|mov|m4v|webm)$/i.test(path);
  if(/\/series\//i.test(path))return 'series';
  if(/\/movie\//i.test(path))return 'movie';
- if(/series|مسلسل|حلقات/i.test(groupText)&&(/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(nameText)||/\/series\//i.test(path)))return 'series';
- if(/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(nameText))return 'series';
- if(/vod|video\s*on\s*demand|حسب\s*الطلب|movie|film|أفلام|فيلم/i.test(groupText)&&(video||/^https?:/i.test(path)))return 'movie';
- if(video&&/أفلام|فيلم|movie|film/i.test(nameText))return 'movie';
+ if(/s\d{1,2}e\d{1,2}|\d{1,2}x\d{1,2}|الحلقة\s*\d+/i.test(nameText)&&directVideoFile)return 'series';
+ if(/vod|video\s*on\s*demand|حسب\s*الطلب/i.test(groupText)&&directVideoFile)return 'movie';
+ if(directVideoFile&&/أفلام|فيلم|movie|film/i.test(groupText))return 'movie';
  return 'live';
 }
 function parseM3U(text){
@@ -982,30 +983,7 @@ var OPEN_LICENSED_MOVIES=[
  {"name":"Hero","year":"2018","creator":"Blender Studio","group":"أنيميشن • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4","url":"https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4","poster":"https://img.youtube.com/vi/pKmSdY56VtY/hqdefault.jpg","description":"فيلم رسوم متحركة ثنائي الأبعاد عن بطل يتدرب في مدينة مرسومة.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"},
  {"name":"The Daily Dweebs","year":"2018","creator":"Blender Studio","group":"كوميديا • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","url":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","poster":"https://img.youtube.com/vi/RJnKaAtBPhA/hqdefault.jpg","description":"مواقف كوميدية قصيرة لعائلة صغيرة من الشخصيات الكرتونية.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"}
 ];
-var REMOTE_VOD_PLAYLISTS=[
- {kind:'movie',format:'json-catalog',name:'أفلام مفتوحة الترخيص — Legal Free IPTV',url:'https://biskyt.github.io/legalFreeIPTVplaylist/catalog.json'},
- {kind:'series',name:'المسلسلات الرائجة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/trending-series.m3u'},
- {kind:'movie',name:'أعلى أفلام IMDb 2024–2025',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/top-movies.m3u'},
- {kind:'movie',name:'أفلام أكشن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/action-movies.m3u'},
- {kind:'movie',name:'أفلام مغامرات',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/adventure-movies.m3u'},
- {kind:'movie',name:'أفلام أنيميشن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/animation-movies.m3u'},
- {kind:'movie',name:'أفلام كوميديا',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/comedy-movies.m3u'},
- {kind:'movie',name:'أفلام جريمة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/crime-movies.m3u'},
- {kind:'movie',name:'أفلام وثائقية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/documentary-movies.m3u'},
- {kind:'movie',name:'أفلام دراما',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/drama-movies.m3u'},
- {kind:'movie',name:'أفلام عائلية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/family-movies.m3u'},
- {kind:'movie',name:'أفلام فانتازيا',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/fantasy-movies.m3u'},
- {kind:'movie',name:'أفلام تاريخية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/history-movies.m3u'},
- {kind:'movie',name:'أفلام رعب',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/horror-movies.m3u'},
- {kind:'movie',name:'أفلام موسيقية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/music-movies.m3u'},
- {kind:'movie',name:'أفلام غموض',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/mystery-movies.m3u'},
- {kind:'movie',name:'أفلام رومانسية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/romance-movies.m3u'},
- {kind:'movie',name:'أفلام خيال علمي',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/science-fiction-movies.m3u'},
- {kind:'movie',name:'أفلام تلفزيونية',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/tv-movies.m3u'},
- {kind:'movie',name:'أفلام إثارة',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/thriller-movies.m3u'},
- {kind:'movie',name:'أفلام حروب',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/war-movies.m3u'},
- {kind:'movie',name:'أفلام ويسترن',url:'https://aymrgknetzpucldhpkwm.supabase.co/storage/v1/object/public/tmdb/western-movies.m3u'}
-];
+var REMOTE_VOD_PLAYLISTS=[]; // External VOD lists stay disabled until their playback rights are independently verified.
 var KABAND_YOUTUBE_SERIES=[
  {name:'زقاق الجن',seriesName:'زقاق الجن',kind:'series',group:'دراما سورية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy04M27g-YFS0ts20uYcpKY7',youtubeVideoId:'Wjk1XvRXHPE',poster:'https://img.youtube.com/vi/Wjk1XvRXHPE/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/zuqaq-al-jinn',creator:'قبنض ميديا الرسمية',year:'2024'},
  {name:'البوابات السبع',seriesName:'البوابات السبع',kind:'series',group:'خيال وتشويق • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy0loN3M01k6f0Ggwp_rHPYx',youtubeVideoId:'h08zjk-KCEQ',poster:'https://img.youtube.com/vi/h08zjk-KCEQ/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/seven-gates',creator:'قبنض ميديا الرسمية',year:'2025'},
@@ -1026,8 +1004,7 @@ var SIDEWAYS_OPEN_SERIES=[
 ];
 async function refreshRemoteVodCatalog(force){
  if(!remoteVodMovies.some(function(x){return x.source==='open-movie';})){remoteVodMovies=OPEN_LICENSED_MOVIES.concat(remoteVodMovies);renderMediaLibraries();}
- // Show the verified CC BY-SA series immediately; never make the series shelf wait
- // for the many optional remote M3U catalogs to finish or time out.
+ // Show the reviewed open-license series immediately. Unverified third-party VOD playlists are disabled.
  if(!remoteVodSeries.length){remoteVodSeries=SIDEWAYS_OPEN_SERIES.slice();renderMediaLibraries();}
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v2')||0);
  // The arrays are memory-only, so a fresh app process must reload remote catalogs.
@@ -1076,7 +1053,7 @@ async function refreshRemoteVodCatalog(force){
  if(ok>0){try{localStorage.setItem('shashe_remote_vod_updated_v2',String(Date.now()));}catch(e){}}
  renderMediaLibraries();
  if(!ok){
-  iptvStatus('تمت إضافة '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص من Blender. لم تنجح القوائم الخارجية ('+failed.length+' مصدر)، ولا يوجد حالياً مصدر مسلسلات VOD تلقائي.',false);
+  iptvStatus('تمت إضافة '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص من Blender، مع مسلسلات من مصادر ناشرين رسميين ومفتوحة الترخيص. القوائم الخارجية غير الموثقة متوقفة لحين التحقق من حقوقها.',false);
  }else{
   iptvStatus('تم تحميل '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل، منها '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص.'+(failed.length?' تعذر تحميل '+failed.length+' قوائم.':''));
  }
