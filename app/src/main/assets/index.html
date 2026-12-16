@@ -481,6 +481,10 @@ var iptvSources=readIptvSources(),iptvCurrent=null,iptvKind='live',iptvItems=[],
 function readIptvSources(){try{return JSON.parse(localStorage.getItem('shashe_iptv_sources')||'[]');}catch(e){return [];}}
 function saveIptvSources(){try{localStorage.setItem('shashe_iptv_sources',JSON.stringify(iptvSources));}catch(e){$('iptvStatus').textContent='تعذر حفظ المصدر على الجهاز.';}}
 
+// Archive Watch public Xtream catalog (test integration; archive-hosted titles only).
+var ARCHIVEWATCH_SOURCE={id:'archivewatch_public_xtream',type:'xtream',name:'Archive Watch — أفلام ومسلسلات أرشيفية (اختبار)',host:'https://archivewatch-pulse.benwilkoff.workers.dev',username:'archivewatch',password:'archivewatch',liveFormat:'m3u8',builtIn:true};
+if(!iptvSources.some(function(src){return src.id===ARCHIVEWATCH_SOURCE.id;})){iptvSources.unshift(ARCHIVEWATCH_SOURCE);saveIptvSources();}
+
 function posterFor(item,img){
  var isMovie=item.kind==='movie'||item._mediaKind==='movie';
  var supplied=item.logo||item.poster||item.stream_icon||'';
@@ -1373,6 +1377,7 @@ async function loadSavedXtreamCatalog(){
 }
 async function openIptvSource(i){
  iptvCurrent=iptvSources[i];if(!iptvCurrent)return;
+ if(iptvCurrent.builtIn)iptvKind='movie';
  $('iptvBrowser').classList.remove('hidden');
  document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.classList.toggle('active',b.dataset.iptvKind===iptvKind);});
  if(iptvCurrent.type==='m3u'){
