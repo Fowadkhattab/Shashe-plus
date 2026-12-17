@@ -2,7 +2,7 @@ name: Build Shashe Plus APK
 
 on:
   push:
-    branches: [main, merge-abualkhair-iptv]
+    branches: [main, merge-abualkhair-iptv, vod-safety-classification]
   workflow_dispatch:
 
 permissions:
