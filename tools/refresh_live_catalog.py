@@ -17,8 +17,8 @@ SOURCES += [(name, BASE + f"categories/{slug}.m3u") for name, slug in [
     ("أخبار","news"),("رياضة","sports"),("أطفال","kids"),("وثائقي","documentary"),
     ("ترفيه","entertainment"),("موسيقى","music"),("أفلام","movies"),("مسلسلات","series")
 ]]
-BLOCK = re.compile(r"kurd|كورد|كردي|rudaw|kurdsat|iran|persian|farsi|ایران|فارسی|\\.ir\\b|press ?tv|irib|ifilm|manoto|gem tv|payam", re.I)
-ATTR = re.compile(r'''([\\w-]+)=(?:"([^"]*)"|'([^']*)'|([^\\s,]*))''')
+BLOCK = re.compile(r"kurd|كورد|كردي|rudaw|kurdsat|iran|persian|farsi|ایران|فارسی|\.ir\b|press ?tv|irib|ifilm|manoto|gem tv|payam", re.I)
+ATTR = re.compile(r'''([\w-]+)=(?:"([^"]*)"|'([^']*)'|([^\s,]*))''')
 
 def get(url):
     req = Request(url, headers={"User-Agent":"ShashePlus-Catalog/1.0","Accept":"audio/x-mpegurl, application/vnd.apple.mpegurl, text/plain, */*"})
@@ -64,7 +64,7 @@ def main():
                 failed.append({"source":name,"error":str(exc)[:180]})
     out={"schemaVersion":1,"generatedAt":int(time.time()),"sourcesChecked":len(SOURCES),"sourcesOk":good,"count":len(unique),"items":list(unique.values())[:5000],"failedSources":failed[:30]}
     path=Path("catalog/live-channels.json"); path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(out,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+    path.write_text(json.dumps(out,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(f"Generated {len(unique)} unique channels; {good}/{len(SOURCES)} sources available.")
     if not unique: raise SystemExit("No channels were collected; refusing to overwrite the previous catalogue.")
 
