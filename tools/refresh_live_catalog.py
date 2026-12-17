@@ -62,7 +62,8 @@ def main():
                 for item in items: unique.setdefault(item["url"],item)
             except Exception as exc:
                 failed.append({"source":name,"error":str(exc)[:180]})
-    items=list(unique.values())[:5000]\n    out={"schemaVersion":1,"generatedAt":int(time.time()),"sourcesChecked":len(SOURCES),"sourcesOk":good,"count":len(items),"items":items,"failedSources":failed[:30]}
+    items=list(unique.values())[:5000]
+    out={"schemaVersion":1,"generatedAt":int(time.time()),"sourcesChecked":len(SOURCES),"sourcesOk":good,"count":len(items),"items":items,"failedSources":failed[:30]}
     path=Path("catalog/live-channels.json"); path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(out,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(f"Generated {len(unique)} unique channels; {good}/{len(SOURCES)} sources available.")
