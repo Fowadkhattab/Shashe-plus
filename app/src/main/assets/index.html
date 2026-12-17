@@ -568,7 +568,8 @@ function renderMediaCards(items,target,query){
  var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var filtered=source.filter(function(x){return !q||String(x.name||'').toLowerCase().includes(q);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
- filtered.forEach(function(item){
+ var limit=mediaRenderLimits[target]||120;
+ filtered.slice(0,limit).forEach(function(item){
   var card=document.createElement('article');card.className='card media-card';
   var img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt=item.name||'';
   posterFor(item,img);
@@ -581,6 +582,12 @@ function renderMediaCards(items,target,query){
   card.addEventListener('click',function(e){if(!e.target.closest('button')){if(isSeries&&item.source==='xtream'&&!item.episodes)openXtreamSeriesDetails(item);else openMediaDetails(item,isSeries);}});
   actions.appendChild(play);body.append(h,meta,actions);card.append(img,body);root.appendChild(card);
  });
+ if(filtered.length>limit&&target!=='homeMovieCards'&&target!=='homeSeriesCards'){
+  var more=document.createElement('button');more.type='button';more.className='iptv-load-more';
+  more.textContent='تحميل المزيد ('+(filtered.length-limit)+')';
+  more.addEventListener('click',function(){mediaRenderLimits[target]=limit+120;renderMediaCards(items,target,query);});
+  root.appendChild(more);
+ }
 }
 function renderMediaLibraries(){
  /* Build the in-app VOD shelf from imported M3U entries as well as configured catalogs.
@@ -637,6 +644,7 @@ window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
 };
 var cache={movies:[],series:[]};
+var mediaRenderLimits={movieCards:120,seriesCards:120,homeMovieCards:20,homeSeriesCards:20};
 var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],xtreamMovies=[],xtreamSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
@@ -1006,7 +1014,7 @@ async function refreshRemoteVodCatalog(force){
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v3')||0);
  if(!force&&remoteVodMovies.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
  try{
-  var response=await fetch('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/main/catalog/vod-catalog.json?refresh='+Date.now(),{headers:{'Accept':'application/json'},cache:'no-store'});
+  var response=await fetch('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/main/catalog/vod-catalog.json',{headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('HTTP '+response.status);
   var catalog=await response.json();
   function normalize(item,kind){
