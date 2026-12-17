@@ -51,9 +51,9 @@ def main():
     unique={}
     good=0; failed=[]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        jobs={pool.submit(get,url):(name,url) for name,url in SOURCES}
-        for job in as_completed(jobs):
-            name,url=jobs[job]
+        jobs=[(name,url,pool.submit(get,url)) for name,url in SOURCES]
+        # Consume results in configured source order so Arabic playlists are retained first.
+        for name,url,job in jobs:
             try:
                 raw=job.result()
                 if not raw.lstrip().upper().startswith("#EXTM3U"): raise ValueError("not M3U")
