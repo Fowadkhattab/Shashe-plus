@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "tools/refresh_live_catalog.py"
+      - "tools/refresh_vod_catalog.py"
       - ".github/workflows/catalog-refresh.yml"
   schedule:
     - cron: "17 */6 * * *"
@@ -30,11 +31,13 @@ jobs:
           python-version: "3.12"
       - name: Collect and validate playlists
         run: python tools/refresh_live_catalog.py
-      - name: Commit updated catalogue
+      - name: Collect and verify movie and series catalogue
+        run: python tools/refresh_vod_catalog.py
+      - name: Commit updated catalogues
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/live-channels.json
+          git add catalog/live-channels.json catalog/vod-catalog.json
           if git diff --cached --quiet; then
             echo "Catalogue unchanged; no commit needed."
           else
