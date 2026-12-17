@@ -162,34 +162,41 @@ object Repo {
     private const val REMOTE_CATALOG =
         "https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/main/catalog/live-channels.json"
 
-    private fun fetchRemoteCatalog(): List<Ch> = try {
-        val connection = (URL(REMOTE_CATALOG).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 10000
-            readTimeout = 20000
-            instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "ShashePlus/1.0")
-            setRequestProperty("Accept", "application/json")
-        }
-        try {
-            if (connection.responseCode !in 200..299) return emptyList()
-            val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val items = org.json.JSONObject(body).optJSONArray("items") ?: return emptyList()
-            val result = ArrayList<Ch>()
-            for (i in 0 until items.length()) {
-                val item = items.optJSONObject(i) ?: continue
-                val url = item.optString("url")
-                if (!url.startsWith("https://") && !url.startsWith("http://")) continue
-                val name = item.optString("name").ifBlank { "بث مباشر" }
-                val group = item.optString("group").ifBlank { "قنوات متنوعة" }
-                val logo = item.optString("logo")
-                result.add(Ch("قنوات مباشرة • $group", name, url, logo))
+    private fun fetchRemoteCatalog(): List<Ch> {
+        return try {
+            val connection = (URL(REMOTE_CATALOG).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 10000
+                readTimeout = 20000
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", "ShashePlus/1.0")
+                setRequestProperty("Accept", "application/json")
             }
-            result
-        } finally {
-            connection.disconnect()
+            try {
+                if (connection.responseCode !in 200..299) {
+                    emptyList()
+                } else {
+                    val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    val items = org.json.JSONObject(body).optJSONArray("items")
+                    val result = ArrayList<Ch>()
+                    if (items != null) {
+                        for (i in 0 until items.length()) {
+                            val item = items.optJSONObject(i) ?: continue
+                            val url = item.optString("url")
+                            if (!url.startsWith("https://") && !url.startsWith("http://")) continue
+                            val name = item.optString("name").ifBlank { "بث مباشر" }
+                            val group = item.optString("group").ifBlank { "قنوات متنوعة" }
+                            val logo = item.optString("logo")
+                            result.add(Ch("قنوات مباشرة • $group", name, url, logo))
+                        }
+                    }
+                    result
+                }
+            } finally {
+                connection.disconnect()
+            }
+        } catch (_: Exception) {
+            emptyList()
         }
-    } catch (_: Exception) {
-        emptyList()
     }
 
     fun refresh(context: Context): List<String> {
@@ -200,9 +207,9 @@ object Repo {
         val remote = fetchRemoteCatalog().distinctBy { it.url }.take(5000)
         if (remote.isNotEmpty()) {
             dataFile(context).writeText(
-                remote.joinToString("\\n") {
-                    listOf(it.cat, it.name.replace("\\t", " "), it.url, it.logo.replace("\\t", " "))
-                        .joinToString("\\t")
+                remote.joinToString("\n") {
+                    listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "))
+                        .joinToString("\t")
                 }
             )
             if (oldUrls.isEmpty()) return emptyList()
@@ -233,9 +240,9 @@ object Repo {
         }
         if (unique.isEmpty()) return emptyList()
         dataFile(context).writeText(
-            unique.values.joinToString("\\n") {
-                listOf(it.cat, it.name.replace("\\t", " "), it.url, it.logo.replace("\\t", " "))
-                    .joinToString("\\t")
+            unique.values.joinToString("\n") {
+                listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "))
+                    .joinToString("\t")
             }
         )
         if (oldUrls.isEmpty()) return emptyList()
