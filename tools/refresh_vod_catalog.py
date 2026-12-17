@@ -75,7 +75,7 @@ def verify(doc, kind):
         encoded_file = "/".join(quote(part, safe="") for part in filename.split("/"))
         video = "https://archive.org/download/" + quote(ident, safe="") + "/" + encoded_file
         return {
-            "id": ident, "name": title, "title": title, "kind": kind[:-1] if kind.endswith("s") else kind,
+            "id": ident, "name": title, "title": title, "kind": "movie" if kind == "movies" else "series",
             "url": video, "video": video, "poster": "https://archive.org/services/img/" + quote(ident, safe=""),
             "logo": "https://archive.org/services/img/" + quote(ident, safe=""),
             "description": text(md.get("description") or md.get("abstract") or md.get("notes"))[:1800],
