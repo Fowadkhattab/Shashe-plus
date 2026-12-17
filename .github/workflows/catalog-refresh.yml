@@ -2,6 +2,11 @@ name: Refresh Shashe Plus live catalogue
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/refresh_live_catalog.py"
+      - ".github/workflows/catalog-refresh.yml"
   schedule:
     - cron: "17 */6 * * *"
 
