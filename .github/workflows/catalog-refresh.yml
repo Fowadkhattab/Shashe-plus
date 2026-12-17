@@ -41,6 +41,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Catalogue unchanged; no commit needed."
           else
-            git commit -m "Refresh automatic live TV catalogue"
+            git commit -m "Refresh automatic live TV and VOD catalogues"
+            git pull --rebase origin main
             git push
           fi
