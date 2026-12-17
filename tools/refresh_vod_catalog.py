@@ -41,7 +41,14 @@ def from_nexus():
         if not url.startswith(("https://", "http://")): continue
         lic = item.get("license") or {}
         title = str(item.get("title") or item.get("id") or "").strip()
-        if not title: continue
+        year = str(item.get("year") or "")
+        license_url = str(lic.get("url") or "")
+        source_url = str(item.get("source_url") or "")
+        metadata_text = " ".join(str(item.get(k) or "") for k in ("description", "creator", "categories"))
+        if not title or not allowed_license(license_url) or not modern_year(year): continue
+        if PROMO.search(title) or BLOCK.search(metadata_text): continue
+        if not source_url.startswith("https://archive.org/details/"): continue
+        if "archive.org/download/" not in url: continue
         movies.append({
             "id": str(item.get("id") or url), "name": title, "title": title, "kind": "movie",
             "url": url, "video": url, "poster": item.get("poster") or "", "logo": item.get("poster") or "",
@@ -59,7 +66,12 @@ def from_nexus():
         lic = show.get("license") or {}
         poster = show.get("poster") or ""
         year = str(show.get("year") or "")
-        source_url = show.get("source_url") or ""
+        source_url = str(show.get("source_url") or "")
+        license_url = str(lic.get("url") or "")
+        metadata_text = " ".join(str(show.get(k) or "") for k in ("description", "creator", "categories"))
+        if not allowed_license(license_url) or not modern_year(year): continue
+        if PROMO.search(show_name) or BLOCK.search(metadata_text): continue
+        if not source_url.startswith("https://archive.org/details/"): continue
         for idx, ep in enumerate(show.get("episodes") or [], 1):
             url = str(ep.get("url") or "")
             if not url.startswith(("https://", "http://")): continue
@@ -77,8 +89,9 @@ def from_nexus():
                 "episodeNumber": int(ep.get("episode") or idx), "episodeTitle": ep_title,
                 "runtime": ep.get("runtime") or 0
             })
-    movies.sort(key=lambda x: (int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
-    episodes.sort(key=lambda x: (int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
+    syrian = re.compile(r"syria|syrian|سوري|سوريا|دمشق|حلب", re.I)
+    movies.sort(key=lambda x: (bool(syrian.search(" ".join((x["name"], x["description"], x["creator"], x["group"])))), int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
+    episodes.sort(key=lambda x: (bool(syrian.search(" ".join((x["name"], x["seriesName"], x["description"], x["creator"])))), int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
     counts = data.get("counts") or {}
     return {
         "schemaVersion": 1, "generatedAt": int(time.time()),
