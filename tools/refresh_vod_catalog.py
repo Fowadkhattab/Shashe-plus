@@ -1,31 +1,92 @@
 #!/usr/bin/env python3
-"""Refresh a small, verified Internet Archive VOD catalogue for Shashe Plus."""
+"""Build Shashe Plus VOD feed from the maintained IPTV Nexus VOD API."""
 import json, re, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
+UPSTREAM = "https://dearbulut.github.io/iptv/api/v1/vod.json"
 API = "https://archive.org/advancedsearch.php"
-FIELDS = ["identifier","title","year","creator","language","licenseurl","publicdate","subject","collection","series_title","series","show","program_title","season","season_number","episode","episode_number","episode_title"]
+FIELDS = ["identifier","title","year","date","creator","language","licenseurl","publicdate","subject","collection","series_title","series","show","program_title","season","season_number","episode","episode_number","episode_title"]
 QUERIES = {
     "movies": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
     "series": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:television OR collection:tvseries OR collection:community_tv) AND licenseurl:http*',
 }
 OUT = Path("catalog/vod-catalog.json")
 BLOCK = re.compile(r"iran|iranian|persian|farsi|kurdish|kurdistan|إيران|ايران|ایرانی|فارسی|فارسي|كردي|کردی", re.I)
+PROMO = re.compile(r"promo|teaser|trailer|countdown|continuity|commercial|advert|intro|opening theme|theme song|clip|preview|bumper|tv spot|vhs rip|compilation|behind the scenes", re.I)
 
-def request_json(url, timeout=25):
-    req = Request(url, headers={"User-Agent":"ShashePlus-VOD-Catalog/1.0 (metadata catalogue)","Accept":"application/json"})
+def request_json(url, timeout=35, max_bytes=45*1024*1024):
+    req = Request(url, headers={"User-Agent":"ShashePlus-VOD-Catalog/1.0","Accept":"application/json"})
     with urlopen(req, timeout=timeout) as response:
         if response.status != 200: raise RuntimeError(f"HTTP {response.status}")
-        return json.loads(response.read(15 * 1024 * 1024).decode("utf-8"))
+        raw = response.read(max_bytes + 1)
+        if len(raw) > max_bytes: raise RuntimeError("response too large")
+        return json.loads(raw.decode("utf-8"))
 
-def search(query):
-    params = [("q", query), ("rows", "100"), ("page", "1"), ("output", "json"), ("sort[]", "-publicdate")]
-    params += [("fl[]", field) for field in FIELDS]
-    data = request_json(API + "?" + urlencode(params))
-    return data.get("response", {}).get("docs", [])
+def write_catalog(payload):
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+def from_nexus():
+    data = request_json(UPSTREAM, timeout=50)
+    raw_movies = data.get("movies") or []
+    raw_series = data.get("series") or []
+    if not isinstance(raw_movies, list) or not isinstance(raw_series, list) or not raw_movies:
+        raise ValueError("upstream VOD feed has no catalogue")
+    movies = []
+    for item in raw_movies:
+        url = str(item.get("url") or "")
+        if not url.startswith(("https://", "http://")): continue
+        lic = item.get("license") or {}
+        title = str(item.get("title") or item.get("id") or "").strip()
+        if not title: continue
+        movies.append({
+            "id": str(item.get("id") or url), "name": title, "title": title, "kind": "movie",
+            "url": url, "video": url, "poster": item.get("poster") or "", "logo": item.get("poster") or "",
+            "description": item.get("description") or "", "year": str(item.get("year") or ""),
+            "creator": item.get("creator") or "", "license": lic.get("label") or "",
+            "licenseUrl": lic.get("url") or "", "source": "archive", "sourceName": "IPTV Nexus VOD",
+            "sourceUrl": item.get("source_url") or "", "archiveSource": item.get("source_url") or "",
+            "group": " • ".join(item.get("categories") or ["أفلام"]),
+            "runtime": item.get("runtime") or 0
+        })
+    episodes = []
+    for show in raw_series:
+        show_name = str(show.get("title") or show.get("id") or "").strip()
+        if not show_name: continue
+        lic = show.get("license") or {}
+        poster = show.get("poster") or ""
+        year = str(show.get("year") or "")
+        source_url = show.get("source_url") or ""
+        for idx, ep in enumerate(show.get("episodes") or [], 1):
+            url = str(ep.get("url") or "")
+            if not url.startswith(("https://", "http://")): continue
+            ep_title = str(ep.get("title") or f"الحلقة {ep.get('episode') or idx}")
+            episodes.append({
+                "id": str(ep.get("id") or f"{show.get('id')}-e{idx}"),
+                "name": ep_title, "title": ep_title, "kind": "series",
+                "url": url, "video": url, "poster": poster, "logo": poster,
+                "description": show.get("description") or "", "year": year,
+                "creator": show.get("creator") or "", "license": lic.get("label") or "",
+                "licenseUrl": lic.get("url") or "", "source": "archive",
+                "sourceName": "IPTV Nexus VOD", "sourceUrl": source_url,
+                "archiveSource": source_url, "group": "مسلسلات",
+                "seriesName": show_name, "season": int(ep.get("season") or 1),
+                "episodeNumber": int(ep.get("episode") or idx), "episodeTitle": ep_title,
+                "runtime": ep.get("runtime") or 0
+            })
+    movies.sort(key=lambda x: (int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
+    episodes.sort(key=lambda x: (int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
+    counts = data.get("counts") or {}
+    return {
+        "schemaVersion": 1, "generatedAt": int(time.time()),
+        "provider": "IPTV Nexus VOD API", "upstreamGeneratedAt": data.get("generated_at"),
+        "stats": {"upstream": counts, "movies": {"published": len(movies)}, "series": {"published": len(episodes)}},
+        "movieCount": len(movies), "seriesEpisodeCount": len(episodes),
+        "movies": movies, "series": episodes
+    }
 
 def text(value):
     if isinstance(value, list): return " ".join(str(x) for x in value if x is not None)
@@ -61,17 +122,23 @@ def verify(doc, kind):
         record = request_json("https://archive.org/metadata/" + quote(ident, safe=""))
         md = record.get("metadata") or {}
         if not allowed_license(md.get("licenseurl")): return None
-        if not modern_year(md.get("year") or doc.get("year")): return None
+        title = text(md.get("title") or doc.get("title") or ident)
+        if PROMO.search(title): return None
+        title_year = re.search(r"\b(?:19|20)\d{2}\b", title)
+        if title_year and int(title_year.group(0)) < 2015: return None
+        if not modern_year(md.get("year") or md.get("date") or doc.get("year")): return None
         if md.get("access-restricted-item") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","country","coverage","region","place","location","subject"))): return None
         tags = " ".join(text(md.get(k)) for k in ("subject","collection","type")).lower()
         is_series = bool(re.search(r"television|classic_tv|classic tv|tv series|tv show|web series|serial|episodes|tvarchive|tvseries|community_tv", tags))
         if (kind == "series") != is_series: return None
         filename = choose_video(record.get("files"))
         if not filename: return None
-        title = text(md.get("title") or doc.get("title") or ident)
         series_name = text(md.get("series_title") or md.get("series") or md.get("show") or md.get("program_title"))
-        season = int(text(md.get("season_number") or md.get("season") or "0")) if text(md.get("season_number") or md.get("season") or "0").isdigit() else 0
-        episode = int(text(md.get("episode_number") or md.get("episode") or "0")) if text(md.get("episode_number") or md.get("episode") or "0").isdigit() else 0
+        season_raw = text(md.get("season_number") or md.get("season") or "")
+        episode_raw = text(md.get("episode_number") or md.get("episode") or "")
+        if kind == "series" and (not series_name or not (season_raw.isdigit() or episode_raw.isdigit())): return None
+        season = int(season_raw) if season_raw.isdigit() else 1
+        episode = int(episode_raw) if episode_raw.isdigit() else 1
         encoded_file = "/".join(quote(part, safe="") for part in filename.split("/"))
         video = "https://archive.org/download/" + quote(ident, safe="") + "/" + encoded_file
         return {
@@ -79,28 +146,25 @@ def verify(doc, kind):
             "url": video, "video": video, "poster": "https://archive.org/services/img/" + quote(ident, safe=""),
             "logo": "https://archive.org/services/img/" + quote(ident, safe=""),
             "description": text(md.get("description") or md.get("abstract") or md.get("notes"))[:1800],
-            "year": text(md.get("year") or doc.get("year")), "creator": text(md.get("creator") or doc.get("creator")),
+            "year": text(md.get("year") or md.get("date") or doc.get("year")), "creator": text(md.get("creator") or doc.get("creator")),
             "license": text(md.get("licenseurl")), "licenseUrl": text(md.get("licenseurl")),
             "source": "archive", "sourceName": "Internet Archive",
             "sourceUrl": "https://archive.org/details/" + quote(ident, safe=""),
             "archiveSource": "https://archive.org/details/" + quote(ident, safe=""),
             "group": "مسلسلات" if kind == "series" else "أفلام",
-            "seriesName": series_name or (title if kind == "series" else ""),
-            "season": season or 1, "episodeNumber": episode or 1,
+            "seriesName": series_name, "season": season, "episodeNumber": episode,
             "episodeTitle": text(md.get("episode_title") or title),
         }
     except Exception:
         return None
 
-def main():
-    old = {"movies": [], "series": []}
-    if OUT.exists():
-        try: old = json.loads(OUT.read_text(encoding="utf-8"))
-        except Exception: pass
+def fallback_archive():
     results = {"movies": [], "series": []}
     stats = {}
     for kind, query in QUERIES.items():
-        docs = search(query)
+        params = [("q", query), ("rows", "100"), ("page", "1"), ("output", "json"), ("sort[]", "-publicdate")]
+        params += [("fl[]", field) for field in FIELDS]
+        docs = request_json(API + "?" + urlencode(params)).get("response", {}).get("docs", [])
         found = []
         with ThreadPoolExecutor(max_workers=10) as pool:
             futures = [pool.submit(verify, doc, kind) for doc in docs]
@@ -108,18 +172,23 @@ def main():
                 item = future.result()
                 if item: found.append(item)
         found.sort(key=lambda x: (x.get("year",""), x.get("name","")), reverse=True)
-        limit = 80 if kind == "movies" else 160
-        merged = {}
-        for item in found[:limit] + (old.get(kind, []) if not found else []):
-            merged.setdefault(item.get("id") or item.get("url"), item)
-        results[kind] = list(merged.values())[:limit]
+        results[kind] = found[:80 if kind == "movies" else 160]
         stats[kind] = {"searched": len(docs), "verified": len(found), "published": len(results[kind])}
-    if not results["movies"] and not results["series"] and (old.get("movies") or old.get("series")):
-        results = {"movies": old["movies"], "series": old["series"]}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"schemaVersion": 1, "generatedAt": int(time.time()), "provider": "Internet Archive", "stats": stats, "movieCount": len(results["movies"]), "seriesEpisodeCount": len(results["series"]), "movies": results["movies"], "series": results["series"]}
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print("VOD catalogue:", json.dumps(stats, ensure_ascii=False))
+    return {
+        "schemaVersion": 1, "generatedAt": int(time.time()), "provider": "Internet Archive fallback",
+        "stats": stats, "movieCount": len(results["movies"]), "seriesEpisodeCount": len(results["series"]),
+        "movies": results["movies"], "series": results["series"]
+    }
+
+def main():
+    try:
+        payload = from_nexus()
+        print("Using maintained IPTV Nexus VOD feed.")
+    except Exception as exc:
+        print("Upstream VOD feed unavailable; using filtered Archive fallback:", str(exc)[:240])
+        payload = fallback_archive()
+    write_catalog(payload)
+    print("VOD catalogue:", json.dumps(payload.get("stats", {}), ensure_ascii=False))
     print("Published", payload["movieCount"], "movies and", payload["seriesEpisodeCount"], "series episodes")
 
 if __name__ == "__main__":
