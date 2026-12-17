@@ -6,6 +6,8 @@ on:
     branches: [ main, master ]
     paths:
       - 'app/**'
+      - 'catalog/**'
+      - 'tools/refresh_vod_catalog.py'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/**'
