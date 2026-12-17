@@ -1003,59 +1003,43 @@ var SIDEWAYS_OPEN_SERIES=[
  {name:'A shepherd on the outskirts of Paris',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:9,episodeTitle:'A shepherd on the outskirts of Paris',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode9/VideoEP9.mov',video:'https://side-ways.net/episode9/VideoEP9.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'}
 ];
 async function refreshRemoteVodCatalog(force){
- if(!remoteVodMovies.some(function(x){return x.source==='open-movie';})){remoteVodMovies=OPEN_LICENSED_MOVIES.concat(remoteVodMovies);renderMediaLibraries();}
- // Show the reviewed open-license series immediately. Unverified third-party VOD playlists are disabled.
- if(!remoteVodSeries.length){remoteVodSeries=SIDEWAYS_OPEN_SERIES.slice();renderMediaLibraries();}
- var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v2')||0);
- // The arrays are memory-only, so a fresh app process must reload remote catalogs.
- if(!force&&remoteVodMovies.length>OPEN_LICENSED_MOVIES.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
- var movieRows=[],seriesRows=SIDEWAYS_OPEN_SERIES.slice(),cursor=0,ok=0,failed=[];
- async function worker(){
-  while(cursor<REMOTE_VOD_PLAYLISTS.length){
-   var info=REMOTE_VOD_PLAYLISTS[cursor++];
-   try{
-    var raw=await fetchM3uText(info.url),rows=[];
-    if(info.format==='json-catalog'){
-     var catalog=JSON.parse(raw),items=Array.isArray(catalog.items)?catalog.items:[];
-     rows=items.filter(function(item){
-      if(item.kind!=='movie'||!item.url)return false;
-      var year=Number(item.year||0),url=String(item.url).toLowerCase();
-      if(year&&year<2000)return false;
-      if(!/^https?:\/\//i.test(item.url))return false;
-      if(!/\.(mp4|m3u8|webm)(?:$|[?#])/i.test(url))return false;
-      return !!(item.license||item.attribution||item.legal);
-     }).map(function(item){
-      return {name:item.title||item.id,url:item.url,video:item.url,kind:'movie',year:item.year||'',group:item.group||'أفلام مفتوحة الترخيص',
-       logo:item.logo||'',poster:item.logo||'',description:item.description||'',license:item.license||'ترخيص موثق في صفحة المصدر',
-       creator:item.attribution||item.source||'',licenseUrl:(item.legal&&item.legal.terms&&item.legal.terms[0])||item.page||'',
-       sourceUrl:item.page||'',source:'remote-vod'};
-     });
-    }else{
-     if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الملف ليس M3U صالحاً');
-     rows=parseM3U(raw);
-    }
-    rows.forEach(function(row){
-     row.kind=info.kind;row.source='remote-vod';row.sourceName=info.name;
-     row.poster=row.logo||'';row.video=row.url;row.group=info.name;
-     if(info.kind==='series'){
-      var parts=episodeParts(row);row.seriesName=parts.show;row.season=parts.season;row.episodeNumber=parts.episode;row.episodeTitle=row.name;
-      seriesRows.push(row);
-     }else movieRows.push(row);
-    });
-    if(rows.length)ok++;else failed.push(info.name+': القائمة فارغة');
-   }catch(e){failed.push(info.name+': '+(e.message||'تعذر التحميل'));}
+ var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v3')||0);
+ if(!force&&remoteVodMovies.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
+ try{
+  var response=await fetch('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/main/catalog/vod-catalog.json?refresh='+Date.now(),{headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  var catalog=await response.json();
+  function normalize(item,kind){
+   var video=item.video||item.url||'';
+   if(!/^https?:\\/\\//i.test(video))return null;
+   return {
+    id:item.id||item.url,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
+    url:video,video:video,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',
+    description:item.description||'',year:item.year||'',creator:item.creator||'',
+    license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
+    source:'archive',sourceName:item.sourceName||'Internet Archive',
+    sourceUrl:item.sourceUrl||item.archiveSource||'',archiveSource:item.archiveSource||item.sourceUrl||'',
+    kind:kind,group:item.group||(kind==='series'?'مسلسلات':'أفلام'),
+    seriesName:item.seriesName||'',season:Number(item.season||1),
+    episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||''
+   };
   }
- }
- await Promise.all([worker(),worker(),worker(),worker()]);
- var seen={};
- remoteVodMovies=OPEN_LICENSED_MOVIES.concat(movieRows).filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
- seen={};remoteVodSeries=seriesRows.filter(function(x){var k=x.url;if(!k||seen[k])return false;seen[k]=true;return true;});
- if(ok>0){try{localStorage.setItem('shashe_remote_vod_updated_v2',String(Date.now()));}catch(e){}}
- renderMediaLibraries();
- if(!ok){
-  iptvStatus('تمت إضافة '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص من Blender، مع مسلسلات من مصادر ناشرين رسميين ومفتوحة الترخيص. القوائم الخارجية غير الموثقة متوقفة لحين التحقق من حقوقها.',false);
- }else{
-  iptvStatus('تم تحميل '+remoteVodMovies.length+' فيلم و'+groupSeries(remoteVodSeries).length+' مسلسل، منها '+OPEN_LICENSED_MOVIES.length+' أفلام قصيرة مفتوحة الترخيص.'+(failed.length?' تعذر تحميل '+failed.length+' قوائم.':''));
+  var movies=(Array.isArray(catalog.movies)?catalog.movies:[]).map(function(x){return normalize(x,'movie');}).filter(Boolean);
+  var episodes=(Array.isArray(catalog.series)?catalog.series:[]).map(function(x){return normalize(x,'series');}).filter(Boolean);
+  function unique(items){
+   var seen=new Set();return items.filter(function(x){var k=x.id||x.url;if(!k||seen.has(k))return false;seen.add(k);return true;});
+  }
+  remoteVodMovies=unique(OPEN_LICENSED_MOVIES.concat(movies));
+  remoteVodSeries=unique(SIDEWAYS_OPEN_SERIES.concat(episodes));
+  localStorage.setItem('shashe_remote_vod_updated_v3',String(Date.now()));
+  renderMediaLibraries();
+  var seriesCount=groupSeries(remoteVodSeries.concat(KABAND_YOUTUBE_SERIES)).length;
+  iptvStatus('تم تحديث مكتبة الأفلام والمسلسلات تلقائياً: '+remoteVodMovies.length+' فيلم و'+seriesCount+' مسلسل، مع ترتيب الحلقات حسب الموسم ورقم الحلقة.');
+ }catch(error){
+  if(!remoteVodMovies.length)remoteVodMovies=OPEN_LICENSED_MOVIES.slice();
+  if(!remoteVodSeries.length)remoteVodSeries=SIDEWAYS_OPEN_SERIES.slice();
+  renderMediaLibraries();
+  iptvStatus('تعذر تحديث كتالوج الأفلام والمسلسلات السحابي حالياً. نعرض العناصر المحفوظة داخل التطبيق حتى عودة الاتصال.');
  }
 }
 var AUTO_COUNTRIES=[
