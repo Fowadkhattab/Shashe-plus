@@ -1011,7 +1011,7 @@ async function refreshRemoteVodCatalog(force){
   var catalog=await response.json();
   function normalize(item,kind){
    var video=item.video||item.url||'';
-   if(!/^https?:\\/\\//i.test(video))return null;
+   if(!(video.indexOf('https://')===0||video.indexOf('http://')===0))return null;
    return {
     id:item.id||item.url,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
     url:video,video:video,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',
