@@ -575,7 +575,7 @@ function renderMediaCards(items,target,query){
   posterFor(item,img);
   var body=document.createElement('div');body.className='cardbody';
   var h=document.createElement('h3');h.textContent=item.name||'بدون عنوان';
-  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes?(item.episodes.length+' حلقة'):'عرض المواسم والحلقات'):(item.group||'متاح للمشاهدة');
+  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?(item.episodes?(item.episodes.length+' حلقة'):'عرض المواسم والحلقات'):([item.year,item.group].filter(Boolean).join(' • ')||'متاح للمشاهدة');
   var actions=document.createElement('div');actions.className='actions';
   var play=document.createElement('button');play.textContent=isSeries?'التفاصيل والحلقات':'التفاصيل';
   play.addEventListener('click',function(){if(isSeries&&item.source==='xtream'&&!item.episodes)openXtreamSeriesDetails(item);else openMediaDetails(item,isSeries);});
@@ -605,7 +605,7 @@ function renderMediaLibraries(){
   });
  }
  var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
- var series=uniqueByUrl(archiveSeries.concat(remoteVodSeries,KABAND_YOUTUBE_SERIES,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
+ var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,remoteVodSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
@@ -1027,7 +1027,10 @@ async function refreshRemoteVodCatalog(force){
     license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
     source:'archive',sourceName:item.sourceName||'Internet Archive',
     sourceUrl:item.sourceUrl||item.archiveSource||'',archiveSource:item.archiveSource||item.sourceUrl||'',
-    kind:kind,group:item.group||(kind==='series'?'مسلسلات':'أفلام'),
+    kind:kind,group:(function(){
+     var labels={'Movies':'أفلام','Feature Films':'أفلام روائية','Sci-Fi & Horror':'خيال علمي ورعب','Comedy':'كوميديا','Silent Films':'أفلام صامتة','Animation':'رسوم متحركة','Open Movies':'أفلام مفتوحة','Film Noir':'أفلام الجريمة','Classic TV':'مسلسلات كلاسيكية'};
+     return String(item.group||(kind==='series'?'مسلسلات':'أفلام')).split(' • ').map(function(x){return labels[x]||x;}).join(' • ');
+    })(),
     seriesName:item.seriesName||'',season:Number(item.season||1),
     episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||''
    };
