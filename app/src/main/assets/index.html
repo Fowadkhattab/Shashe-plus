@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07110d"><title>شاشة بلس</title>
 <style>:root{color-scheme:dark;--bg:#090d16;--line:#263954;--accent:#2788f5;--txt:#f2f6fc;--muted:#9aabc2}html,body{background:var(--bg);color:var(--txt);font-family:Arial,Tahoma,sans-serif}body{background:radial-gradient(ellipse at 50% -30%,#18385d 0,transparent 45%),var(--bg)}.topbar{height:68px;padding:8px 26px;background:#0b1220f2;border-bottom:1px solid var(--line);gap:18px}.topbar .logo,.side-brand .logo{color:#fff;font-size:25px}.topbar .tag,.side-brand .tag{color:var(--muted)}.topbar .pill{background:#132a46;border-color:#28578b;color:#b9ddff}.menu-toggle{background:#14243a;border-color:#2b4668}.side-menu{top:68px;width:238px;background:#0d1523;border-left:1px solid var(--line);padding:20px 13px;gap:20px}.side-brand{border-color:var(--line);padding:8px 13px 20px}.side-label{color:#6f88a7}.side-link{border-radius:9px;color:#bdcbe0;padding:13px 14px}.side-link.active,.side-link:hover{background:linear-gradient(100deg,#174d83,#15365b);border-color:#286bb0;color:#fff}.side-footer{border-color:var(--line);color:#8295af}main{margin-right:238px;padding:28px clamp(18px,3vw,46px) 60px}.hero,#latestMovies,#latestSeries{display:none!important}.section{margin:18px 0 30px}.section h2{font-size:21px;margin:0 0 18px}.section h2:before{background:var(--accent);height:22px}#iptvSection>h2{font-size:26px;margin:0 0 20px}#iptvSection>h2:after{content:"";display:block;width:52px;height:3px;background:var(--accent);border-radius:4px;margin-top:12px}.notice{background:#111e30;border:1px solid #263d5b;color:#b8c8dd;border-radius:12px;padding:14px 16px}.iptv-panel{background:linear-gradient(145deg,#121f32,#0e1726);border:1px solid #2a4262;border-radius:16px;padding:20px;margin:16px 0}.iptv-panel h3{font-size:17px;margin:0 0 14px}button{background:#172a43;border:1px solid #345477;border-radius:9px;color:#f2f7ff;padding:11px 16px}button:hover{background:#1d4772;border-color:#3989d8}input,select,textarea{background:#0b1422;border:1px solid #304762;color:#fff;border-radius:9px;padding:12px 13px}input:focus,select:focus,textarea:focus{outline:2px solid #2788f5;outline-offset:1px}.iptv-tabs{gap:8px;margin:16px 0}.iptv-tabs button{border-radius:8px;padding:10px 18px}.iptv-tabs button.active{background:#237fe0;border-color:#3997f7;color:#fff}.iptv-source label,.iptv-panel label{color:#b6c8df}.iptv-item{background:#14243a;border:1px solid #2c4665;border-radius:11px}.iptv-channel{background:#111e30;border:1px solid #263d59;border-radius:10px;text-align:right}.iptv-channel:hover{background:#172e4b;border-color:#3989d8}.iptv-channel img{background:#0b1422;border:1px solid #243b58}.iptv-empty{background:#101b2b;border:1px dashed #38516f;border-radius:12px;color:#9eb0c8;padding:22px;text-align:center}.status{color:#91a5bf}.modal{background:#02060def}.modalbox{background:#0e1929;border:1px solid #355477;border-radius:16px}.modalhead{padding-bottom:10px;border-bottom:1px solid #263d59}footer{margin-right:238px;border-color:var(--line);color:#7186a1}.hidden{display:none!important}@media(max-width:800px){.topbar{height:60px;padding:8px 12px}.side-menu{top:0;width:min(290px,84vw)}main{margin:0;padding:18px 14px 45px}footer{margin:0}.topbar .logo{font-size:22px}}@media(min-width:801px){.menu-toggle{display:none}}
+.category-block{display:grid;gap:8px;margin:12px 0 20px;padding:14px;background:linear-gradient(145deg,#101d1a,#101827);border:1px solid #244438;border-radius:14px}.category-caption{font-size:12px;font-weight:700;color:#91b5a3;margin-top:3px}.category-tabs{display:flex;flex-wrap:wrap;gap:8px}.category-tab{border:1px solid #29483b!important;background:#0d1919!important;color:#c7d9d0!important;border-radius:22px!important;padding:8px 13px!important;font-size:12px!important}.category-tab.active{background:#176b49!important;border-color:#36b77c!important;color:#fff!important;box-shadow:0 3px 12px #0a6a4433}.category-tab .count{opacity:.72;margin-right:5px;font-variant-numeric:tabular-nums}
 /* Shashe Plus full interface refresh */
 :root{--bg:#070b12;--panel:#101a29;--panel2:#142237;--line:#253b56;--accent:#24a06b;--accent2:#39c78a;--txt:#f5f8fc;--muted:#9aabc0}
 html,body{min-height:100%;background:#070b12!important;color:var(--txt)!important}
@@ -326,10 +327,10 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <h2>أحدث 5 مسلسلات</h2><div class="grid" id="latestSeriesGrid"></div><div class="status" id="latestSeriesStatus">جارٍ تحميل أحدث المسلسلات…</div>
 </section>
 <section class="section" id="moviesSection">
-<h2>الأفلام</h2><div class="toolbar"><input id="movieSearch" type="search" placeholder="ابحث عن فيلم"><button id="movieSearchBtn">بحث</button></div><div class="grid" id="movieCards"></div><div class="status" id="movieStatus">جارٍ تحميل مكتبة الأفلام تلقائياً…</div>
+<h2>الأفلام</h2><div class="toolbar"><input id="movieSearch" type="search" placeholder="ابحث عن فيلم"><button id="movieSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">تصفّح حسب النوع</div><div class="category-tabs" id="movieGenreTabs"></div><div class="category-caption">تصفّح حسب البلد</div><div class="category-tabs" id="movieCountryTabs"></div></div><div class="grid" id="movieCards"></div><div class="status" id="movieStatus">جارٍ تحميل مكتبة الأفلام تلقائياً…</div>
 </section>
 <section class="section hidden" id="seriesSection">
-<h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
+<h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">تصفّح حسب النوع</div><div class="category-tabs" id="seriesGenreTabs"></div><div class="category-caption">تصفّح حسب البلد</div><div class="category-tabs" id="seriesCountryTabs"></div></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
 </section>
 <section class="section" id="home">
 <h2 id="heading">اكتشف الأفلام والمسلسلات</h2>
@@ -531,14 +532,20 @@ function groupSeries(items){
  items.forEach(function(item){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
-  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||'',episodes:[]});
-  var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;
-  
+  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',episodes:[]});
+  var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
+  if(!g.description&&item.description)g.description=item.description;
+  if(!g.creator&&item.creator)g.creator=item.creator;
+  if(!g.year&&item.year)g.year=item.year;
+  if(!g.group&&item.group)g.group=item.group;
+  if(!g.country&&item.country)g.country=item.country;
+  if(!g.genre&&item.genre)g.genre=item.genre;
   g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
  });
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
  return Array.from(groups.values());
 }
+
 function openSeriesDetails(series){openMediaDetails(series,true);}
 function openMediaDetails(item,isSeries){
  var root=$('mediaDetailsEpisodes');root.innerHTML='';
@@ -570,12 +577,95 @@ function openMediaDetails(item,isSeries){
  }
  $('mediaDetailsModal').classList.remove('hidden');document.body.style.overflow='hidden';$('closeMediaDetails').focus();
 }
+var mediaCategoryFilters={movie:{genre:'الكل',country:'الكل'},series:{genre:'الكل',country:'الكل'}};
+var MEDIA_GENRES=[
+ {name:'أكشن',keys:['action','أكشن','قتال','مغامرة حركية']},
+ {name:'كلاسيكي',keys:['classic','classical','كلاسيكي','كلاسيك']},
+ {name:'رومانسي',keys:['romance','romantic','رومانسي','حب','عاطفي']},
+ {name:'دراما',keys:['drama','دراما','اجتماعي']},
+ {name:'كوميدي',keys:['comedy',' كوميديا','كوميدي','ضحك']},
+ {name:'رعب',keys:['horror','رعب','مرعب']},
+ {name:'تشويق وغموض',keys:['thriller','mystery','suspense','تشويق','غموض','جريمة','crime']},
+ {name:'خيال علمي',keys:['sci-fi','science fiction','خيال علمي']},
+ {name:'تاريخي',keys:['historical','history','تاريخي','تاريخ']},
+ {name:'حربي',keys:['war','حربي','حرب']},
+ {name:'وثائقي',keys:['documentary','وثائقي','وثائقية']},
+ {name:'عائلي وأطفال',keys:['family','children','kids','animation','animated','عائلي','أطفال','كرتون','رسوم متحركة']},
+ {name:'موسيقي',keys:['music','musical','موسيقي','غنائي']}
+];
+var MEDIA_COUNTRIES=[
+ ['سوري',['syria','syrian','سوريا','سوري','دمشق','حلب']],
+ ['مصري',['egypt','egyptian','مصر','مصري','القاهرة']],
+ ['لبناني',['lebanon','lebanese','لبنان','لبناني']],
+ ['خليجي',['gulf','saudi','saudi arabia','kuwait','kuwaiti','uae','emirati','qatar','qatari','bahrain','oman','السعودية','سعودي','الكويت','كويتي','الإمارات','اماراتي','قطر','قطري','البحرين','عمان','خليجي']],
+ ['أردني',['jordan','jordanian','الأردن','اردني','أردني']],
+ ['فلسطيني',['palestine','palestinian','فلسطين','فلسطيني']],
+ ['عراقي',['iraq','iraqi','العراق','عراقي']],
+ ['تركي',['turkey','turkish','تركي','تركيا']],
+ ['هندي',['india','indian','hindi','هندي','الهند']],
+ ['أمريكي',['usa','united states','american','امريكي','أمريكي']],
+ ['بريطاني',['britain','british','uk','بريطاني','بريطانيا']],
+ ['فرنسي',['france','french','فرنسي','فرنسا']],
+ ['كوري',['korea','korean','كوري','كوريا']],
+ ['ياباني',['japan','japanese','ياباني','اليابان']],
+ ['صيني',['china','chinese','صيني','الصين']],
+ ['إيراني',['iran','iranian','إيراني','ايراني','إيران']],
+ ['إسباني',['spain','spanish','إسباني','اسبانيا']],
+ ['إيطالي',['italy','italian','إيطالي','إيطاليا']],
+ ['ألماني',['germany','german','ألماني','ألمانيا']],
+ ['مكسيكي',['mexico','mexican','مكسيكي','المكسيك']]
+];
+function mediaText(item){
+ return [item.name,item.title,item.seriesName,item.description,item.creator,item.group,item.country,item.genre].filter(Boolean).join(' ').toLowerCase();
+}
+function mediaGenre(item){
+ var t=mediaText(item);
+ for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(function(k){return t.indexOf(k.toLowerCase())>=0;}))return MEDIA_GENRES[i].name;
+ var y=Number(item.year||0);
+ if(y&&y<1980)return 'كلاسيكي';
+ return '';
+}
+function mediaCountry(item){
+ if(item.country)return item.country;
+ var t=mediaText(item);
+ for(var i=0;i<MEDIA_COUNTRIES.length;i++)if(MEDIA_COUNTRIES[i][1].some(function(k){return t.indexOf(k.toLowerCase())>=0;}))return MEDIA_COUNTRIES[i][0];
+ return '';
+}
+function renderCategoryTabs(kind,items){
+ var prefix=kind==='movie'?'movie':'series',state=mediaCategoryFilters[kind];
+ function fill(id,values,key){
+  var root=$(id);if(!root)return;root.innerHTML='';
+  var all=[{name:'الكل',count:items.length}].concat(values);
+  all.forEach(function(entry){
+   var b=document.createElement('button');b.type='button';b.className='category-tab'+(state[key]===entry.name?' active':'');
+   b.textContent=entry.name;
+   var count=document.createElement('span');count.className='count';count.textContent=entry.count;
+   b.appendChild(count);
+   b.addEventListener('click',function(){
+    state[key]=entry.name;
+    renderCategoryTabs(kind,items);
+    renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards',$(kind==='movie'?'movieSearch':'seriesSearch').value);
+   });
+   root.appendChild(b);
+  });
+ }
+ var genreCounts=new Map(),countryCounts=new Map();
+ items.forEach(function(item){
+  var g=mediaGenre(item),c=mediaCountry(item);
+  if(g)genreCounts.set(g,(genreCounts.get(g)||0)+1);
+  if(c)countryCounts.set(c,(countryCounts.get(c)||0)+1);
+ });
+ fill(prefix+'GenreTabs',Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;}),'genre');
+ fill(prefix+'CountryTabs',Array.from(countryCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;}),'country');
+}
+var currentMovieItems=[],currentSeriesItems=[];
 function renderMediaCards(items,target,query){
  var root=$(target);root.innerHTML='';
  var q=String(query||'').trim().toLowerCase();
  var isSeries=target==='seriesCards'||target==='homeSeriesCards';
  var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
- var filtered=source.filter(function(x){return !q||String(x.name||'').toLowerCase().includes(q);});
+ var state=mediaCategoryFilters[isSeries?'series':'movie'];
+ var filtered=source.filter(function(x){var genre=mediaGenre(x),country=mediaCountry(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||genre===state.genre)&&(state.country==='الكل'||country===state.country)):true);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
  var limit=mediaRenderLimits[target]||120;
  filtered.slice(0,limit).forEach(function(item){
@@ -615,6 +705,8 @@ function renderMediaLibraries(){
  }
  var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
  var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,remoteVodSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
+ currentMovieItems=movies;currentSeriesItems=series;
+ renderCategoryTabs('movie',movies);renderCategoryTabs('series',groupSeries(series));
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
