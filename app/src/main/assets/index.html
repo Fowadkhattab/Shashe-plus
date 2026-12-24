@@ -636,7 +636,10 @@ function mediaGenres(item){
  return found;
 }
 function mediaCountry(item){
- var raw=item.productionCountries||item.originCountry||item.countries||item.country||'';
+ var raw=item.productionCountries;
+ if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.originCountry;
+ if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.countries;
+ if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.country||'';
  var tokens=[];[].concat(raw).forEach(function(v){String(v||'').split(/[;,|/]/).forEach(function(x){var t=x.trim().toLowerCase();if(t)tokens.push(t);});});
  for(var i=0;i<MEDIA_COUNTRIES.length;i++)if(MEDIA_COUNTRIES[i][1].some(function(k){return tokens.indexOf(k.toLowerCase())>=0;}))return MEDIA_COUNTRIES[i][0];
  return '';
