@@ -10,7 +10,7 @@ UPSTREAM = "https://dearbulut.github.io/iptv/api/v1/vod.json"
 API = "https://archive.org/advancedsearch.php"
 FIELDS = ["identifier","title","year","date","creator","language","licenseurl","publicdate","subject","collection","series_title","series","show","program_title","season","season_number","episode","episode_number","episode_title"]
 QUERIES = {
-    "movies": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
+    "movies": 'mediatype:movies AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
     "series": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:television OR collection:tvseries OR collection:community_tv) AND licenseurl:http*',
 }
 OUT = Path("catalog/vod-catalog.json")
@@ -41,9 +41,7 @@ def confirmed_release_year(item, title=None):
     return int(match.group(1)) if match else 0
 
 def valid_movie_candidate(item, title, metadata_text, categories):
-    year = confirmed_release_year(item, title)
-    if year < 1991 or year > time.gmtime().tm_year + 1:
-        return False
+    # Release year is optional metadata, never an eligibility gate for films.
     combined = " ".join((title, metadata_text, text(categories)))
     if NON_FEATURE.search(combined) or PROMO.search(title) or BLOCK.search(combined):
         return False
@@ -173,7 +171,7 @@ def verify(doc, kind):
         if PROMO.search(title): return None
         title_year = re.search(r"\b(?:19|20)\d{2}\b", title)
         release_year = confirmed_release_year(md, title)
-        if kind == "movies" and not (1991 <= release_year <= time.gmtime().tm_year + 1): return None
+        # Movies from every era are eligible; year is metadata only.
         if kind == "series" and not modern_year(md.get("year") or doc.get("year")): return None
         if md.get("access-restricted-item") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","country","coverage","region","place","location","subject"))): return None
         tags = " ".join(text(md.get(k)) for k in ("subject","collection","type")).lower()
