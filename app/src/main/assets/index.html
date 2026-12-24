@@ -138,7 +138,7 @@ main{padding-top:10px!important}
 </style>
 
 <style id="tv-independent-windows">
-#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#platformContentSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
+#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
  position:fixed!important;top:74px!important;right:0!important;bottom:0!important;left:0!important;
  width:100%!important;height:auto!important;max-height:none!important;overflow:auto!important;
  margin:0!important;padding:24px clamp(16px,3vw,42px) 42px!important;
@@ -154,7 +154,7 @@ main{padding-top:10px!important}
 #playerModal #video{width:100%!important;max-height:calc(100dvh - 130px)!important;flex:1 1 auto;object-fit:contain}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #65efae!important;outline-offset:3px!important;box-shadow:0 0 0 5px #1c8b5a55!important}
 .side-link{min-height:54px!important}
-@media(max-width:800px){#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#platformContentSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{top:62px!important;padding:18px 14px 34px!important}}
+@media(max-width:800px){#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{top:62px!important;padding:18px 14px 34px!important}}
 @media(min-width:801px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,220px))!important}#moviesSection,#seriesSection{padding-top:22px!important}}
 </style>
 
@@ -535,14 +535,14 @@ function groupSeries(items){
  items.forEach(function(item){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
-  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',episodes:[]});
+  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',episodes:[]});
   var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
   if(!g.description&&item.description)g.description=item.description;
   if(!g.creator&&item.creator)g.creator=item.creator;
   if(!g.year&&item.year)g.year=item.year;
   if(!g.group&&item.group)g.group=item.group;
   if(!g.country&&item.country)g.country=item.country;
-  if(!g.genre&&item.genre)g.genre=item.genre;
+  if(!g.genre&&item.genre)g.genre=item.genre;if((!g.genres||!g.genres.length)&&item.genres)g.genres=item.genres;if((!g.productionCountries||!g.productionCountries.length)&&item.productionCountries)g.productionCountries=item.productionCountries;if(!g.originCountry&&item.originCountry)g.originCountry=item.originCountry;
   g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
  });
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
@@ -585,7 +585,7 @@ var MEDIA_GENRES=[
  {name:'أكشن',keys:['action','أكشن','قتال','مغامرة حركية']},
  {name:'كلاسيكي',keys:['classic','classical','كلاسيكي','كلاسيك']},
  {name:'رومانسي',keys:['romance','romantic','رومانسي','حب','عاطفي']},
- {name:'دراما',keys:['drama','دراما','اجتماعي']},
+ {name:'دراما',keys:['drama','social','دراما','اجتماعي']},
  {name:'كوميدي',keys:['comedy',' كوميديا','كوميدي','ضحك']},
  {name:'رعب',keys:['horror','رعب','مرعب']},
  {name:'تشويق وغموض',keys:['thriller','mystery','suspense','تشويق','غموض','جريمة','crime']},
