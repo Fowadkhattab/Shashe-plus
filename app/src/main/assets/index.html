@@ -597,7 +597,14 @@ var MEDIA_COUNTRIES=[
  ['سوري',['syria','syrian','سوريا','سوري','دمشق','حلب']],
  ['مصري',['egypt','egyptian','مصر','مصري','القاهرة']],
  ['لبناني',['lebanon','lebanese','لبنان','لبناني']],
- ['خليجي',['gulf','saudi','saudi arabia','kuwait','kuwaiti','uae','emirati','qatar','qatari','bahrain','oman','السعودية','سعودي','الكويت','كويتي','الإمارات','اماراتي','قطر','قطري','البحرين','عمان','خليجي']],
+ ['سعودي',['saudi','saudi arabia','السعودية','سعودي']],
+ ['إماراتي',['uae','emirati','الإمارات','الامارات','إماراتي','اماراتي']],
+ ['كويتي',['kuwait','kuwaiti','الكويت','كويتي']],
+ ['قطري',['qatar','qatari','قطر','قطري']],
+ ['بحريني',['bahrain','bahraini','البحرين','بحريني']],
+ ['عُماني',['oman','omani','عمان','عُماني']],
+ ['يمني',['yemen','yemeni','اليمن','يمني']],
+ ['خليجي',['gulf','خليجي']],
  ['أردني',['jordan','jordanian','الأردن','اردني','أردني']],
  ['فلسطيني',['palestine','palestinian','فلسطين','فلسطيني']],
  ['عراقي',['iraq','iraqi','العراق','عراقي']],
@@ -618,12 +625,12 @@ var MEDIA_COUNTRIES=[
 function mediaText(item){
  return [item.name,item.title,item.seriesName,item.description,item.creator,item.group,item.country,item.genre].filter(Boolean).join(' ').toLowerCase();
 }
-function mediaGenre(item){
- var t=mediaText(item);
- for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(function(k){return t.indexOf(k.toLowerCase())>=0;}))return MEDIA_GENRES[i].name;
+function mediaGenres(item){
+ var t=mediaText(item),found=[];
+ for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(function(k){return t.indexOf(k.toLowerCase())>=0;}))found.push(MEDIA_GENRES[i].name);
  var y=Number(item.year||0);
- if(y&&y<1980)return 'كلاسيكي';
- return '';
+ if(y&&y<2000&&found.indexOf('كلاسيكي')<0)found.push('كلاسيكي');
+ return found;
 }
 function mediaCountry(item){
  if(item.country)return item.country;
@@ -651,8 +658,8 @@ function renderCategoryTabs(kind,items){
  }
  var genreCounts=new Map(),countryCounts=new Map();
  items.forEach(function(item){
-  var g=mediaGenre(item),c=mediaCountry(item);
-  if(g)genreCounts.set(g,(genreCounts.get(g)||0)+1);
+  var gs=mediaGenres(item),c=mediaCountry(item);
+  gs.forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);});
   if(c)countryCounts.set(c,(countryCounts.get(c)||0)+1);
  });
  fill(prefix+'GenreTabs',Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;}),'genre');
@@ -665,7 +672,7 @@ function renderMediaCards(items,target,query){
  var isSeries=target==='seriesCards'||target==='homeSeriesCards';
  var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var state=mediaCategoryFilters[isSeries?'series':'movie'];
- var filtered=source.filter(function(x){var genre=mediaGenre(x),country=mediaCountry(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||genre===state.genre)&&(state.country==='الكل'||country===state.country)):true);});
+ var filtered=source.filter(function(x){var genre=mediaGenre(x),country=mediaCountry(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||mediaGenres(x).indexOf(state.genre)>=0)&&(state.country==='الكل'||country===state.country)):true);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
  var limit=mediaRenderLimits[target]||120;
  filtered.slice(0,limit).forEach(function(item){
