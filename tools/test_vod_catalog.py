@@ -1,5 +1,5 @@
 import unittest
-from refresh_vod_catalog import confirmed_release_year, valid_movie_candidate, allowed_license
+from refresh_vod_catalog import confirmed_release_year, valid_movie_candidate, valid_series_year, allowed_license
 
 class VodSafetyTests(unittest.TestCase):
     def test_title_year_is_used_not_archive_upload_year(self):
@@ -27,6 +27,12 @@ class VodSafetyTests(unittest.TestCase):
     def test_feature_film_with_permitted_category_is_accepted(self):
         item={"release_year":"2022"}
         self.assertTrue(valid_movie_candidate(item, "Example Feature Film (2022)", "A drama film", ["Feature Films"]))
+
+    def test_series_from_any_era_are_allowed(self):
+        self.assertTrue(valid_series_year("1978"))
+        self.assertTrue(valid_series_year("2004"))
+        self.assertTrue(valid_series_year("2026"))
+        self.assertTrue(valid_series_year(""))
 
     def test_only_cc_public_domain_or_by_licenses_are_allowed(self):
         self.assertTrue(allowed_license("https://creativecommons.org/licenses/by/4.0/"))
