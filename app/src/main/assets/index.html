@@ -327,10 +327,10 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <h2>أحدث 5 مسلسلات</h2><div class="grid" id="latestSeriesGrid"></div><div class="status" id="latestSeriesStatus">جارٍ تحميل أحدث المسلسلات…</div>
 </section>
 <section class="section" id="moviesSection">
-<h2>الأفلام</h2><div class="toolbar"><input id="movieSearch" type="search" placeholder="ابحث عن فيلم"><button id="movieSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">تصفّح حسب النوع</div><div class="category-tabs" id="movieGenreTabs"></div><div class="category-caption">تصفّح حسب البلد</div><div class="category-tabs" id="movieCountryTabs"></div></div><div class="grid" id="movieCards"></div><div class="status" id="movieStatus">جارٍ تحميل مكتبة الأفلام تلقائياً…</div>
+<h2>الأفلام</h2><div class="toolbar"><input id="movieSearch" type="search" placeholder="ابحث عن فيلم"><button id="movieSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">اختر تصنيف الأفلام</div><div class="library-category-grid" id="movieGenreTabs"></div><div class="category-caption">حسب بلد الإنتاج</div><div class="library-category-grid" id="movieCountryTabs"></div></div><div class="grid" id="movieCards"></div><div class="status" id="movieStatus">جارٍ تحميل مكتبة الأفلام تلقائياً…</div>
 </section>
 <section class="section hidden" id="seriesSection">
-<h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">تصفّح حسب النوع</div><div class="category-tabs" id="seriesGenreTabs"></div><div class="category-caption">تصفّح حسب البلد</div><div class="category-tabs" id="seriesCountryTabs"></div></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
+<h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">اختر تصنيف المسلسلات</div><div class="library-category-grid" id="seriesGenreTabs"></div><div class="category-caption">حسب بلد الإنتاج</div><div class="library-category-grid" id="seriesCountryTabs"></div></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
 </section>
 <section class="section" id="home">
 <h2 id="heading">اكتشف الأفلام والمسلسلات</h2>
@@ -646,32 +646,59 @@ function mediaCountry(item){
  for(var i=0;i<MEDIA_COUNTRIES.length;i++)if(MEDIA_COUNTRIES[i][1].some(function(k){return tokens.indexOf(k.toLowerCase())>=0;}))return MEDIA_COUNTRIES[i][0];
  return '';
 }
+var mediaCategoryView={movie:'categories',series:'categories'};
+function ensureCategoryBackButton(kind){
+ var section=$(kind==='movie'?'moviesSection':'seriesSection'),heading=section.querySelector('h2');
+ var id=kind==='movie'?'movieCategoryBack':'seriesCategoryBack',button=$(id);
+ if(!button){button=document.createElement('button');button.id=id;button.type='button';button.className='category-window-back';button.textContent='← رجوع إلى تصنيفات '+(kind==='movie'?'الأفلام':'المسلسلات');heading.insertAdjacentElement('afterend',button);}
+ button.onclick=function(){mediaCategoryView[kind]='categories';mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');};
+ return button;
+}
+function syncMediaCategoryView(kind){
+ var section=$(kind==='movie'?'moviesSection':'seriesSection'),grid=$(kind==='movie'?'movieCards':'seriesCards'),heading=section.querySelector('h2'),back=ensureCategoryBackButton(kind);
+ var selected=selectedMediaCategory[kind];
+ if(mediaCategoryView[kind]==='items'&&selected){
+  section.classList.add('category-items-view');back.style.display='inline-flex';
+  heading.textContent=(kind==='movie'?'الأفلام':'المسلسلات')+' • '+selected.label;
+  grid.style.display='grid';
+ }else{
+  section.classList.remove('category-items-view');back.style.display='none';
+  heading.textContent=kind==='movie'?'الأفلام':'المسلسلات';
+  grid.style.display='none';
+ }
+}
+var selectedMediaCategory={movie:null,series:null};
+function openMediaCategory(kind,type,value,label){
+ mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};
+ if(type==='genre')mediaCategoryFilters[kind].genre=value;
+ if(type==='country')mediaCategoryFilters[kind].country=value;
+ selectedMediaCategory[kind]={type:type,value:value,label:label};
+ mediaCategoryView[kind]='items';
+ syncMediaCategoryView(kind);
+ renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards',$(kind==='movie'?'movieSearch':'seriesSearch').value);
+}
 function renderCategoryTabs(kind,items){
- var prefix=kind==='movie'?'movie':'series',state=mediaCategoryFilters[kind];
- function fill(id,values,key){
+ var prefix=kind==='movie'?'movie':'series';
+ function fill(id,entries,type){
   var root=$(id);if(!root)return;root.innerHTML='';
-  var all=[{name:'الكل',count:items.length}].concat(values);
-  all.forEach(function(entry){
-   var b=document.createElement('button');b.type='button';b.className='category-tab'+(state[key]===entry.name?' active':'');
-   b.textContent=entry.name;
-   var count=document.createElement('span');count.className='count';count.textContent=entry.count;
-   b.appendChild(count);
-   b.addEventListener('click',function(){
-    state[key]=entry.name;
-    renderCategoryTabs(kind,items);
-    renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards',$(kind==='movie'?'movieSearch':'seriesSearch').value);
-   });
+  entries.forEach(function(entry){
+   var b=document.createElement('button');b.type='button';b.className='library-category-card';
+   var strong=document.createElement('strong');strong.textContent=entry.name;
+   var small=document.createElement('small');small.textContent=entry.count+' '+(kind==='movie'?'فيلم':'مسلسل');
+   b.append(strong,small);
+   b.addEventListener('click',function(){openMediaCategory(kind,type,entry.name,entry.name);});
    root.appendChild(b);
   });
  }
  var genreCounts=new Map(),countryCounts=new Map();
  items.forEach(function(item){
-  var gs=mediaGenres(item),c=mediaCountry(item);
-  gs.forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);});
-  if(c)countryCounts.set(c,(countryCounts.get(c)||0)+1);
+  mediaGenres(item).forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);});
+  var c=mediaCountry(item);if(c)countryCounts.set(c,(countryCounts.get(c)||0)+1);
  });
- fill(prefix+'GenreTabs',Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;}),'genre');
+ var total=items.length;
+ fill(prefix+'GenreTabs',[{name:'كل '+(kind==='movie'?'الأفلام':'المسلسلات'),count:total}].concat(Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;})),'genre');
  fill(prefix+'CountryTabs',Array.from(countryCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;}),'country');
+ syncMediaCategoryView(kind);
 }
 var currentMovieItems=[],currentSeriesItems=[];
 function renderMediaCards(items,target,query){
@@ -723,6 +750,7 @@ function renderMediaLibraries(){
  currentMovieItems=movies;currentSeriesItems=series;
  renderCategoryTabs('movie',movies);renderCategoryTabs('series',groupSeries(series));
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
+ syncMediaCategoryView('movie');syncMediaCategoryView('series');
  renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
  $('seriesStatus').textContent=series.length?'تم تحميل '+groupSeries(series).length+' مسلسلاً داخل المكتبة.':'لا توجد حلقات مسلسلات في المصادر المستوردة حالياً.';
@@ -987,8 +1015,10 @@ document.querySelectorAll('#sideMenu [data-type]').forEach(function(b){b.addEven
  }else if(t==='favorites'){
   renderFavorites();
  }else if(t==='movies'){
+  selectedMediaCategory.movie=null;mediaCategoryView.movie='categories';mediaCategoryFilters.movie={genre:'الكل',country:'الكل'};
   $('moviesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('movies',false);
  }else if(t==='series'){
+  selectedMediaCategory.series=null;mediaCategoryView.series='categories';mediaCategoryFilters.series={genre:'الكل',country:'الكل'};
   $('seriesSection').classList.remove('hidden');renderMediaLibraries();loadArchiveCatalog('series',false);
  }else if(t==='shahid'){
   $('shahidSection').classList.remove('hidden');
@@ -1013,6 +1043,12 @@ window.shasheHandleBack=function(){
  if(!$('mediaDetailsModal').classList.contains('hidden')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if(!$('seriesDetailsModal').classList.contains('hidden')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if($('sideMenu').classList.contains('open')){closeDrawer();return true;}
+ if((activeType==='movies'||activeType==='series')&&mediaCategoryView[activeType==='movies'?'movie':'series']==='items'){
+  var kind=activeType==='movies'?'movie':'series';
+  mediaCategoryView[kind]='categories';selectedMediaCategory[kind]=null;mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};
+  syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');
+  return true;
+ }
  if(sectionHistory.length){
   var previous=sectionHistory.pop();
   activeType=previous;
