@@ -1,0 +1,25 @@
+name: VOD catalogue tests
+
+on:
+  pull_request:
+    paths:
+      - "tools/refresh_vod_catalog.py"
+      - "tools/test_vod_catalog.py"
+      - ".github/workflows/vod-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/refresh_vod_catalog.py"
+      - "tools/test_vod_catalog.py"
+      - ".github/workflows/vod-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run catalogue safety tests
+        run: python -m unittest discover -s tools -p 'test_*.py'
