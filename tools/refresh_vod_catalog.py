@@ -19,7 +19,7 @@ PROMO = re.compile(r"promo|teaser|trailer|countdown|continuity|commercial|advert
 NON_FEATURE = re.compile(
     r"tutorial|how[- ]to|software|release notes|new features|workflow|live session|"
     r"developers? ask|ask me anything|sculpting|rendering in|polishing|official overview|"
-    r"supernanny|full episode|children.?s tv collection|volume\\s*\\d+|"
+    r"supernanny|full episode|children.?s tv collection|volume\s*\d+|"
     r"vhs|dvd|blu[ -]?ray|remaster|colori[sz]ed|compilation|behind the scenes",
     re.I,
 )
@@ -32,12 +32,12 @@ FEATURE_CATEGORIES = re.compile(
 def confirmed_release_year(item, title=None):
     """Use a year in the work title or an explicitly named release-year field only."""
     title = text(title if title is not None else item.get("title") or item.get("name"))
-    match = re.search(r"(?<!\\d)((?:19|20)\\d{2})(?!\\d)", title)
+    match = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", title)
     if match:
         return int(match.group(1))
     explicit = text(item.get("release_year") or item.get("original_release_year") or
                     item.get("releaseYear") or item.get("originalReleaseYear"))
-    match = re.search(r"(?<!\\d)((?:19|20)\\d{2})(?!\\d)", explicit)
+    match = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", explicit)
     return int(match.group(1)) if match else 0
 
 def valid_movie_candidate(item, title, metadata_text, categories):
