@@ -16,6 +16,38 @@ QUERIES = {
 OUT = Path("catalog/vod-catalog.json")
 BLOCK = re.compile(r"iran|iranian|persian|farsi|kurdish|kurdistan|إيران|ايران|ایرانی|فارسی|فارسي|كردي|کردی", re.I)
 PROMO = re.compile(r"promo|teaser|trailer|countdown|continuity|commercial|advert|intro|opening theme|theme song|clip|preview|bumper|tv spot|vhs rip|compilation|behind the scenes", re.I)
+NON_FEATURE = re.compile(
+    r"tutorial|how[- ]to|software|release notes|new features|workflow|live session|"
+    r"developers? ask|ask me anything|sculpting|rendering in|polishing|official overview|"
+    r"supernanny|full episode|children.?s tv collection|volume\\s*\\d+|"
+    r"vhs|dvd|blu[ -]?ray|remaster|colori[sz]ed|compilation|behind the scenes",
+    re.I,
+)
+FEATURE_CATEGORIES = re.compile(
+    r"feature films?|open movies?|animation|film noir|movies?|comedy|"
+    r"sci.?fi|horror|documentar(?:y|ies)|short films?|independent films?",
+    re.I,
+)
+
+def confirmed_release_year(item, title=None):
+    """Use a year in the work title or an explicitly named release-year field only."""
+    title = text(title if title is not None else item.get("title") or item.get("name"))
+    match = re.search(r"(?<!\\d)((?:19|20)\\d{2})(?!\\d)", title)
+    if match:
+        return int(match.group(1))
+    explicit = text(item.get("release_year") or item.get("original_release_year") or
+                    item.get("releaseYear") or item.get("originalReleaseYear"))
+    match = re.search(r"(?<!\\d)((?:19|20)\\d{2})(?!\\d)", explicit)
+    return int(match.group(1)) if match else 0
+
+def valid_movie_candidate(item, title, metadata_text, categories):
+    year = confirmed_release_year(item, title)
+    if year < 1991 or year > time.gmtime().tm_year + 1:
+        return False
+    combined = " ".join((title, metadata_text, text(categories)))
+    if NON_FEATURE.search(combined) or PROMO.search(title) or BLOCK.search(combined):
+        return False
+    return bool(FEATURE_CATEGORIES.search(text(categories)))
 
 def request_json(url, timeout=35, max_bytes=45*1024*1024):
     req = Request(url, headers={"User-Agent":"ShashePlus-VOD-Catalog/1.0","Accept":"application/json"})
@@ -45,14 +77,16 @@ def from_nexus():
         license_url = str(lic.get("url") or "")
         source_url = str(item.get("source_url") or "")
         metadata_text = " ".join(str(item.get(k) or "") for k in ("description", "creator", "categories"))
-        if not title or not allowed_license(license_url) or not modern_year(year): continue
-        if PROMO.search(title) or BLOCK.search(metadata_text): continue
+        categories = item.get("categories") or []
+        release_year = confirmed_release_year(item, title)
+        if not title or not allowed_license(license_url): continue
+        if not valid_movie_candidate(item, title, metadata_text, categories): continue
         if not source_url.startswith("https://archive.org/details/"): continue
         if "archive.org/download/" not in url: continue
         movies.append({
             "id": str(item.get("id") or url), "name": title, "title": title, "kind": "movie",
             "url": url, "video": url, "poster": item.get("poster") or "", "logo": item.get("poster") or "",
-            "description": item.get("description") or "", "year": str(item.get("year") or ""),
+            "description": item.get("description") or "", "year": str(release_year), "releaseYear": release_year,
             "creator": item.get("creator") or "", "license": lic.get("label") or "",
             "licenseUrl": lic.get("url") or "", "source": "archive", "sourceName": "IPTV Nexus VOD",
             "sourceUrl": item.get("source_url") or "", "archiveSource": item.get("source_url") or "",
@@ -138,8 +172,9 @@ def verify(doc, kind):
         title = text(md.get("title") or doc.get("title") or ident)
         if PROMO.search(title): return None
         title_year = re.search(r"\b(?:19|20)\d{2}\b", title)
-        if title_year and int(title_year.group(0)) < 2015: return None
-        if not modern_year(md.get("year") or md.get("date") or doc.get("year")): return None
+        release_year = confirmed_release_year(md, title)
+        if kind == "movies" and not (1991 <= release_year <= time.gmtime().tm_year + 1): return None
+        if kind == "series" and not modern_year(md.get("year") or doc.get("year")): return None
         if md.get("access-restricted-item") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","country","coverage","region","place","location","subject"))): return None
         tags = " ".join(text(md.get(k)) for k in ("subject","collection","type")).lower()
         is_series = bool(re.search(r"television|classic_tv|classic tv|tv series|tv show|web series|serial|episodes|tvarchive|tvseries|community_tv", tags))
@@ -159,7 +194,7 @@ def verify(doc, kind):
             "url": video, "video": video, "poster": "https://archive.org/services/img/" + quote(ident, safe=""),
             "logo": "https://archive.org/services/img/" + quote(ident, safe=""),
             "description": text(md.get("description") or md.get("abstract") or md.get("notes"))[:1800],
-            "year": text(md.get("year") or md.get("date") or doc.get("year")), "creator": text(md.get("creator") or doc.get("creator")),
+            "year": str(release_year) if kind == "movies" else text(md.get("year") or md.get("date") or doc.get("year")), "releaseYear": release_year if kind == "movies" else None, "creator": text(md.get("creator") or doc.get("creator")),
             "license": text(md.get("licenseurl")), "licenseUrl": text(md.get("licenseurl")),
             "source": "archive", "sourceName": "Internet Archive",
             "sourceUrl": "https://archive.org/details/" + quote(ident, safe=""),
