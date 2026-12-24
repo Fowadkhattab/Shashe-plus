@@ -1,4 +1,4 @@
-name: Refresh Shashe Plus live catalogue
+name: Refresh Shashe Plus media catalogue
 
 on:
   workflow_dispatch:
@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Run VOD catalogue safety tests
+        run: python -m unittest discover -s tools -p 'test_*.py'
       - name: Collect and validate playlists
         run: python tools/refresh_live_catalog.py
       - name: Collect and verify movie and series catalogue
