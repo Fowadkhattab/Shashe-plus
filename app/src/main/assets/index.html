@@ -1016,20 +1016,9 @@ var SIDEWAYS_OPEN_SERIES=[
  {name:'Reinventing his work',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:8,episodeTitle:'Reinventing his work',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode8/Episode8_FINAL.mov',video:'https://side-ways.net/episode8/Episode8_FINAL.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'},
  {name:'A shepherd on the outskirts of Paris',seriesName:'SideWays – An Alternative World',season:1,episodeNumber:9,episodeTitle:'A shepherd on the outskirts of Paris',kind:'series',group:'سلسلة وثائقية • SideWays',url:'https://side-ways.net/episode9/VideoEP9.mov',video:'https://side-ways.net/episode9/VideoEP9.mov',creator:'SideWays, Roving WebSeries',license:'Creative Commons CC BY-SA',licenseUrl:'https://side-ways.net/en/webseries/',sourceUrl:'https://side-ways.net/en/webseries/',source:'remote-vod'}
 ];
-function movieReleaseYear(item){
- var title=String(item.title||item.name||'').trim();
- // A year attached to a VHS/DVD/remaster/collection is not reliable proof of the film's original release.
- if(/\b(vhs|dvd|blu[\s-]?ray|remaster(?:ed)?|colorized|computer-colorized|volume\s+\d+|collection|compilation)\b/i.test(title))return 0;
- var titleMatch=title.match(/(?:^|[^\d])((?:19|20)\d{2})(?=$|[^\d])/);
- if(titleMatch)return Number(titleMatch[1]);
- // The Archive.org "year" field can be an upload/cataloguing year. Do not treat it as a release year.
- var verified=item.releaseYear||item.originalReleaseYear||(item.source==='open-movie'?item.year:'');
- var match=String(verified||'').match(/(?:19|20)\d{2}/);
- return match?Number(match[0]):0;
-}
 function isAllowedMovieRelease(item){
- var year=movieReleaseYear(item);
- return year>=1991&&year<=new Date().getFullYear()+1;
+ // Film release year is display metadata only; never filter the movie catalogue by year.
+ return true;
 }
 async function refreshRemoteVodCatalog(force){
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v3')||0);
