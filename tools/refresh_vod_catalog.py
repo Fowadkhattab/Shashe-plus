@@ -41,9 +41,7 @@ def confirmed_release_year(item, title=None):
     return int(match.group(1)) if match else 0
 
 def valid_movie_candidate(item, title, metadata_text, categories):
-    year = confirmed_release_year(item, title)
-    if year < 1991 or year > time.gmtime().tm_year + 1:
-        return False
+    # Release year is optional metadata, never an eligibility gate for films.
     combined = " ".join((title, metadata_text, text(categories)))
     if NON_FEATURE.search(combined) or PROMO.search(title) or BLOCK.search(combined):
         return False
