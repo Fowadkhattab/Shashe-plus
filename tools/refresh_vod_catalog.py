@@ -11,7 +11,7 @@ API = "https://archive.org/advancedsearch.php"
 FIELDS = ["identifier","title","year","date","creator","language","licenseurl","publicdate","subject","collection","series_title","series","show","program_title","season","season_number","episode","episode_number","episode_title"]
 QUERIES = {
     "movies": 'mediatype:movies AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
-    "series": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:television OR collection:tvseries OR collection:community_tv) AND licenseurl:http*',
+    "series": 'mediatype:movies AND (collection:television OR collection:tvseries OR collection:community_tv OR collection:classic_tv) AND licenseurl:http*',
 }
 OUT = Path("catalog/vod-catalog.json")
 BLOCK = re.compile(r"iran|iranian|persian|farsi|kurdish|kurdistan|إيران|ايران|ایرانی|فارسی|فارسي|كردي|کردی", re.I)
@@ -101,7 +101,7 @@ def from_nexus():
         source_url = str(show.get("source_url") or "")
         license_url = str(lic.get("url") or "")
         metadata_text = " ".join(str(show.get(k) or "") for k in ("description", "creator", "categories"))
-        if not allowed_license(license_url) or not modern_year(year): continue
+        if not allowed_license(license_url) or not valid_series_year(year): continue
         if PROMO.search(show_name) or BLOCK.search(metadata_text): continue
         if not source_url.startswith("https://archive.org/details/"): continue
         for idx, ep in enumerate(show.get("episodes") or [], 1):
@@ -145,9 +145,9 @@ def allowed_license(value):
         re.search(r"creativecommons\.org/licenses/(?:by|by-sa)/(?:1\.0|2\.[05]|3\.0|4\.0)/?(?:$|[?#])", u) is not None
     )
 
-def modern_year(value):
-    m = re.search(r"(?:19|20)\d{2}", text(value))
-    return bool(m and int(m.group(0)) >= 2015)
+def valid_series_year(value):
+    # Satellite-broadcast series from every era are eligible; year is metadata only.
+    return True
 
 def choose_video(files):
     choices = []
@@ -172,7 +172,7 @@ def verify(doc, kind):
         title_year = re.search(r"\b(?:19|20)\d{2}\b", title)
         release_year = confirmed_release_year(md, title)
         # Movies from every era are eligible; year is metadata only.
-        if kind == "series" and not modern_year(md.get("year") or doc.get("year")): return None
+        if kind == "series" and not valid_series_year(md.get("year") or doc.get("year")): return None
         if md.get("access-restricted-item") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","country","coverage","region","place","location","subject"))): return None
         tags = " ".join(text(md.get(k)) for k in ("subject","collection","type")).lower()
         is_series = bool(re.search(r"television|classic_tv|classic tv|tv series|tv show|web series|serial|episodes|tvarchive|tvseries|community_tv", tags))
