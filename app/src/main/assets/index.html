@@ -138,7 +138,7 @@ main{padding-top:10px!important}
 </style>
 
 <style id="tv-independent-windows">
-#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
+#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#platformContentSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
  position:fixed!important;top:74px!important;right:0!important;bottom:0!important;left:0!important;
  width:100%!important;height:auto!important;max-height:none!important;overflow:auto!important;
  margin:0!important;padding:24px clamp(16px,3vw,42px) 42px!important;
@@ -154,7 +154,7 @@ main{padding-top:10px!important}
 #playerModal #video{width:100%!important;max-height:calc(100dvh - 130px)!important;flex:1 1 auto;object-fit:contain}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #65efae!important;outline-offset:3px!important;box-shadow:0 0 0 5px #1c8b5a55!important}
 .side-link{min-height:54px!important}
-@media(max-width:800px){#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{top:62px!important;padding:18px 14px 34px!important}}
+@media(max-width:800px){#moviesSection,#seriesSection,#favoritesSection,#platformsSection,#platformContentSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{top:62px!important;padding:18px 14px 34px!important}}
 @media(min-width:801px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,220px))!important}#moviesSection,#seriesSection{padding-top:22px!important}}
 </style>
 
@@ -427,6 +427,19 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
  <article class="card"><div class="cardbody"><h3>Pluto TV</h3><div class="meta">قنوات FAST وأفلام حسب الطلب في البلدان المدعومة؛ المشاهدة عبر الخدمة الرسمية فقط.</div><div class="actions"><button type="button" data-open-platform="https://pluto.tv/">زيارة Pluto TV الرسمية</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>ADMN — أبوظبي للإعلام</h3><div class="meta">تضم قنوات أبوظبي وأفلاماً ومسلسلات عربية وخليجية وتركية وأجنبية. انتقلت من تطبيق ADtv إلى قسم داخل STARZPLAY في نوفمبر 2025؛ وبسبب استثناء سوريا في شروط STARZPLAY نعرض معلوماتها الرسمية فقط ولا نعدّها مصدراً متاحاً داخل سوريا.</div><div class="actions"><button type="button" data-open-platform="https://www.admn.ae/ar/brand/4570490/adtv-app">موقع ADMN الرسمي</button></div></div></article>
  <article class="card"><div class="cardbody"><h3>STARZPLAY</h3><div class="meta">لديها باقة مجانية وقنوات مباشرة، لكن شروطها الحالية تستثني سوريا صراحةً وتحظر نسخ المحتوى أو إعادة توزيعه؛ لذلك لا نعتبرها مصدراً متاحاً أو قابلاً للدمج في شاشة بلس.</div><div class="actions"><button type="button" data-open-platform="https://starzplay.com/ar/termsandconditions">قراءة شروط الخدمة</button></div></div></article>
+</div>
+</section>
+
+<section class="section hidden" id="platformContentSection">
+<h2>محتوى المنصات — أعمال وحلقات</h2>
+<div class="notice">هذا القسم يعرض عناوين فعلية من كتالوجات المنصات وروابط مشاهدة رسمية عندما تكون الحلقة منشورة علناً. المحتوى الذي يتطلب اشتراكاً أو غير متاح في بلدك يبقى على منصة صاحبه؛ لا نعرضه كأنه تشغيل مجاني داخل شاشة بلس.</div>
+<div class="grid" style="margin-top:16px">
+ <article class="card"><div class="cardbody"><h3>فريق الظل — الحلقة الأولى</h3><div class="meta">مسلسل تركي • أكشن وتشويق • منصة tabii / TRT • رابط منشور من القناة الرسمية.</div><div class="actions"><button type="button" data-open-platform="https://www.youtube.com/watch?v=WKojFWq7t38">فتح الحلقة الرسمية</button><button type="button" data-open-platform="https://www.tabii.com/">صفحة tabii الرسمية</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>الأبرياء — الحلقة الأولى</h3><div class="meta">مسلسل تركي • دراما • منصة tabii / TRT • رابط منشور من القناة الرسمية.</div><div class="actions"><button type="button" data-open-platform="https://www.youtube.com/watch?v=yBSLX0Z-VGo">فتح الحلقة الرسمية</button><button type="button" data-open-platform="https://www.tabii.com/">صفحة tabii الرسمية</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>أسطورة الشجرة السوداء — الحلقة الأولى</h3><div class="meta">مسلسل تركي • دراما • منصة tabii / TRT • حلقة منشورة على القناة الرسمية.</div><div class="actions"><button type="button" data-open-platform="https://www.youtube.com/watch?v=gQnH0mSo5-s">فتح الحلقة الرسمية</button><button type="button" data-open-platform="https://www.youtube.com/@tabii">قناة tabii الرسمية</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>عبد الحميد — حلقات ومواسم</h3><div class="meta">مسلسل تاريخي تركي • دراما • إنتاج ES Film • متاح عبر كتالوج tabii؛ قد يتطلب اشتراكاً حسب البلد.</div><div class="actions"><button type="button" data-open-platform="https://www.youtube.com/@tabii">استعراض الحلقات الرسمية</button><button type="button" data-open-platform="https://www.tabii.com/">فتح tabii</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>الرومي</h3><div class="meta">مسلسل تاريخي وسيرة • إنتاج tabii الأصلي • لغات متعددة تشمل العربية بحسب العنوان والمنطقة.</div><div class="actions"><button type="button" data-open-platform="https://www.tabii.com/">مشاهدة عبر tabii</button><button type="button" data-open-platform="https://www.youtube.com/@tabii">مواد tabii الرسمية</button></div></div></article>
+ <article class="card"><div class="cardbody"><h3>جون ويك</h3><div class="meta">فيلم • أكشن • مدرج ضمن مكتبة أفلام tabii الرسمية؛ الإتاحة والاشتراك يحددهما الناشر.</div><div class="actions"><button type="button" data-open-platform="https://www.tabii.com/">التحقق من توفر الفيلم على tabii</button></div></div></article>
 </div>
 </section>
 
