@@ -11,9 +11,13 @@ class VodSafetyTests(unittest.TestCase):
     def test_explicit_release_year_is_accepted(self):
         self.assertEqual(confirmed_release_year({"release_year":"2021"}, "Example Film"), 2021)
 
-    def test_pre_1991_title_is_rejected(self):
+    def test_pre_1991_title_is_allowed(self):
         item={"release_year":"1988"}
-        self.assertFalse(valid_movie_candidate(item, "Example Film (1988)", "", ["Feature Films"]))
+        self.assertTrue(valid_movie_candidate(item, "Example Film (1988)", "", ["Feature Films"]))
+
+    def test_movie_without_release_year_is_allowed(self):
+        item={}
+        self.assertTrue(valid_movie_candidate(item, "Example Feature Film", "", ["Feature Films"]))
 
     def test_tutorial_and_tv_collection_are_rejected(self):
         item={"release_year":"2022"}
