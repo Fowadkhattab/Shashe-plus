@@ -1043,6 +1043,12 @@ window.shasheHandleBack=function(){
  if(!$('mediaDetailsModal').classList.contains('hidden')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if(!$('seriesDetailsModal').classList.contains('hidden')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if($('sideMenu').classList.contains('open')){closeDrawer();return true;}
+ if((activeType==='movies'||activeType==='series')&&mediaCategoryView[activeType==='movies'?'movie':'series']==='items'){
+  var kind=activeType==='movies'?'movie':'series';
+  mediaCategoryView[kind]='categories';selectedMediaCategory[kind]=null;mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};
+  syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');
+  return true;
+ }
  if(sectionHistory.length){
   var previous=sectionHistory.pop();
   activeType=previous;
