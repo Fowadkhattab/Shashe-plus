@@ -10,7 +10,7 @@ UPSTREAM = "https://dearbulut.github.io/iptv/api/v1/vod.json"
 API = "https://archive.org/advancedsearch.php"
 FIELDS = ["identifier","title","year","date","creator","language","licenseurl","publicdate","subject","collection","series_title","series","show","program_title","season","season_number","episode","episode_number","episode_title"]
 QUERIES = {
-    "movies": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
+    "movies": 'mediatype:movies AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
     "series": 'mediatype:movies AND year:[2015 TO 9999] AND (collection:television OR collection:tvseries OR collection:community_tv) AND licenseurl:http*',
 }
 OUT = Path("catalog/vod-catalog.json")
