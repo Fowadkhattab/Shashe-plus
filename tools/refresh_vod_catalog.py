@@ -132,8 +132,8 @@ def from_nexus():
                 "runtime": ep.get("runtime") or 0
             })
     syrian = re.compile(r"syria|syrian|سوري|سوريا|دمشق|حلب", re.I)
-    movies.sort(key=lambda x: (bool(syrian.search(" ".join((x["name"], x["description"], x["creator"], x["group"])))), int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
-    episodes.sort(key=lambda x: (bool(syrian.search(" ".join((x["name"], x["seriesName"], x["description"], x["creator"])))), int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
+    movies.sort(key=lambda x: (str(x.get("addedAt") or ""), bool(syrian.search(" ".join((x["name"], x["description"], x["creator"], x["group"])))), int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
+    episodes.sort(key=lambda x: (str(x.get("addedAt") or ""), bool(syrian.search(" ".join((x["name"], x["seriesName"], x["description"], x["creator"])))), int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
     counts = data.get("counts") or {}
     return {
         "schemaVersion": 1, "generatedAt": int(time.time()),
