@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "purpose": "internal-discovery-taxonomy",
+  "displaySourceNamesToUsers": false,
+  "playbackPolicy": "Only publish playable URLs when redistribution or embedding permission is documented for the specific work.",
+  "source": {
+    "name": "Movizland",
+    "url": "https://movizland.show/",
+    "role": "discovery-only",
+    "categories": [
+      {
+        "id": "arabic",
+        "label": "أفلام عربية",
+        "type": "movie",
+        "language": "ar"
+      },
+      {
+        "id": "foreign",
+        "label": "أفلام أجنبية",
+        "type": "movie",
+        "language": "multiple"
+      },
+      {
+        "id": "turkish",
+        "label": "أفلام تركية",
+        "type": "movie",
+        "language": "tr"
+      },
+      {
+        "id": "indian",
+        "label": "أفلام هندية",
+        "type": "movie",
+        "language": "hi"
+      },
+      {
+        "id": "asian",
+        "label": "أفلام آسيوية",
+        "type": "movie",
+        "language": "multiple"
+      },
+      {
+        "id": "korean",
+        "label": "أفلام كورية",
+        "type": "movie",
+        "language": "ko"
+      },
+      {
+        "id": "japanese",
+        "label": "أفلام يابانية",
+        "type": "movie",
+        "language": "ja"
+      },
+      {
+        "id": "arabic-series",
+        "label": "مسلسلات عربية",
+        "type": "series",
+        "language": "ar"
+      },
+      {
+        "id": "turkish-series",
+        "label": "مسلسلات تركية",
+        "type": "series",
+        "language": "tr"
+      },
+      {
+        "id": "foreign-series",
+        "label": "مسلسلات أجنبية",
+        "type": "series",
+        "language": "multiple"
+      },
+      {
+        "id": "indian-series",
+        "label": "مسلسلات هندية",
+        "type": "series",
+        "language": "hi"
+      },
+      {
+        "id": "asian-series",
+        "label": "مسلسلات آسيوية",
+        "type": "series",
+        "language": "multiple"
+      },
+      {
+        "id": "anime",
+        "label": "أنمي",
+        "type": "anime",
+        "language": "multiple"
+      },
+      {
+        "id": "cartoons",
+        "label": "كرتون وأطفال",
+        "type": "kids",
+        "language": "multiple"
+      }
+    ],
+    "languages": [
+      "عربي",
+      "مترجم",
+      "مدبلج"
+    ],
+    "contentOrganization": {
+      "seasonsAndEpisodesNestedUnderSeries": true,
+      "latestAdditionsOnHome": true,
+      "sourceNamesAreNotUserFacingCategories": true
+    }
+  }
+}
