@@ -650,6 +650,7 @@ function mediaGenres(item){
  return found;
 }
 function mediaPrimaryGenre(item){var genres=mediaGenres(item);return genres.length?genres[0]:'غير مصنف';}
+function mediaMatchesGenre(item,genre){return genre==='الكل'||(genre==='غير مصنف'?!mediaGenres(item).length:mediaGenres(item).indexOf(genre)>=0);}
 function mediaCountry(item){
  var raw=item.productionCountries;
  if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.originCountry;
@@ -712,8 +713,9 @@ function renderCategoryTabs(kind,items){
  }
  var genreCounts=new Map(),countryCounts=new Map(),genrePosters=new Map(),countryPosters=new Map();
  items.forEach(function(item){
-  var g=mediaPrimaryGenre(item),c=mediaCountry(item)||"غير محدد",poster=item.poster||item.logo||'';
-  genreCounts.set(g,(genreCounts.get(g)||0)+1);if(poster&&!genrePosters.has(g))genrePosters.set(g,poster);
+  var genres=mediaGenres(item),c=mediaCountry(item)||"غير محدد",poster=item.poster||item.logo||'';
+  if(!genres.length)genres=['غير مصنف'];
+  genres.forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);if(poster&&!genrePosters.has(g))genrePosters.set(g,poster);});
   countryCounts.set(c,(countryCounts.get(c)||0)+1);if(poster&&!countryPosters.has(c))countryPosters.set(c,poster);
  });
  var total=items.length;
@@ -728,10 +730,10 @@ function renderMediaCards(items,target,query){
  var isSeries=target==='seriesCards'||target==='homeSeriesCards';
  var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var state=mediaCategoryFilters[isSeries?'series':'movie'];
- var filtered=source.filter(function(x){var country=mediaCountry(x),genre=mediaPrimaryGenre(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||state.genre===genre)&&(state.country==='الكل'||(state.country==='غير محدد'?!country:country===state.country))):true);});
+ var filtered=source.filter(function(x){var country=mediaCountry(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((mediaMatchesGenre(x,state.genre))&&(state.country==='الكل'||(state.country==='غير محدد'?!country:country===state.country))):true);});
  function addedAtScore(item){var raw=item.addedAt||item.dateAdded||item.publicDate||'',n=Number(raw);if(Number.isFinite(n)&&n>0)return n<1000000000000?n*1000:n;var parsed=Date.parse(raw);return Number.isFinite(parsed)?parsed:0;}
  filtered.sort(function(a,b){return addedAtScore(b)-addedAtScore(a);});
- if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
+ if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد مسلسلات ضمن هذا التصنيف حالياً.':'لا توجد أفلام ضمن هذا التصنيف حالياً.')+'</div>';return;}
  var limit=mediaRenderLimits[target]||120;
  filtered.slice(0,limit).forEach(function(item){
   var card=document.createElement('article');card.className='card media-card';
