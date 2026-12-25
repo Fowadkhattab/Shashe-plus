@@ -279,6 +279,17 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
   grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:20px!important;
  }
 }
+
+/* Category choices use poster artwork rather than plain text buttons. */
+.library-category-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.library-category-card{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:stretch!important;min-height:158px!important;aspect-ratio:3/4;padding:0!important;overflow:hidden!important;border:1px solid #365447!important;border-radius:13px!important;background:linear-gradient(160deg,#244b3b,#101827)!important;color:#fff!important;text-align:right!important;box-shadow:0 5px 16px #0006!important}
+.library-category-card .library-category-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;transition:transform .2s ease}
+.library-category-card:active .library-category-poster{transform:scale(1.05)}
+.library-category-card .library-category-shade{position:absolute;inset:25% 0 0;background:linear-gradient(180deg,transparent,#05090de8)}
+.library-category-card strong,.library-category-card small{position:relative;z-index:1;padding:0 9px}
+.library-category-card strong{font-size:14px;line-height:1.35;text-shadow:0 1px 3px #000}
+.library-category-card small{font-size:11px;color:#d7e8df;padding-bottom:10px;margin-top:3px}
+.category-window-back{margin:8px 0 12px}
 </style>
 </head>
 <body>
@@ -625,6 +636,7 @@ function mediaGenres(item){
  for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(function(k){var key=k.toLowerCase();return tokens.indexOf(key)>=0||groupText.split(/[•|/;,]/).some(function(part){return part.trim().indexOf(key)>=0;});}))found.push(MEDIA_GENRES[i].name);
  return found;
 }
+function mediaPrimaryGenre(item){var genres=mediaGenres(item);return genres.length?genres[0]:'غير مصنف';}
 function mediaCountry(item){
  var raw=item.productionCountries;
  if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.originCountry;
@@ -644,14 +656,16 @@ function ensureCategoryBackButton(kind){
 }
 function syncMediaCategoryView(kind){
  var section=$(kind==='movie'?'moviesSection':'seriesSection'),grid=$(kind==='movie'?'movieCards':'seriesCards'),heading=section.querySelector('h2'),back=ensureCategoryBackButton(kind);
- var selected=selectedMediaCategory[kind];
+ var selected=selectedMediaCategory[kind],categoryBlock=section.querySelector('.category-block');
  if(mediaCategoryView[kind]==='items'&&selected){
-  section.classList.add('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع إلى تصنيفات '+(kind==='movie'?'الأفلام':'المسلسلات');
+  section.classList.add('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع إلى التصنيفات';
   heading.textContent=(kind==='movie'?'الأفلام':'المسلسلات')+' • '+selected.label;
+  if(categoryBlock)categoryBlock.style.display='none';
   grid.style.display='grid';
  }else{
   section.classList.remove('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع للرئيسية';
   heading.textContent=kind==='movie'?'الأفلام':'المسلسلات';
+  if(categoryBlock)categoryBlock.style.display='grid';
   grid.style.display='none';
  }
 }
@@ -671,21 +685,25 @@ function renderCategoryTabs(kind,items){
   var root=$(id);if(!root)return;root.innerHTML='';
   entries.forEach(function(entry){
    var b=document.createElement('button');b.type='button';b.className='library-category-card';
+   var img=document.createElement('img');img.className='library-category-poster';img.loading='lazy';img.alt='';
+   if(entry.poster)img.src=entry.poster;
+   var shade=document.createElement('span');shade.className='library-category-shade';
    var strong=document.createElement('strong');strong.textContent=entry.name;
    var small=document.createElement('small');small.textContent=entry.count+' '+(kind==='movie'?'فيلم':'مسلسل');
-   b.append(strong,small);
+   b.append(img,shade,strong,small);
    b.addEventListener('click',function(){openMediaCategory(kind,type,entry.name,entry.name);});
    root.appendChild(b);
   });
  }
- var genreCounts=new Map(),countryCounts=new Map();
+ var genreCounts=new Map(),countryCounts=new Map(),genrePosters=new Map(),countryPosters=new Map();
  items.forEach(function(item){
-  var genres=mediaGenres(item);if(genres.length)genres.forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);});else genreCounts.set("غير مصنف",(genreCounts.get("غير مصنف")||0)+1);
-  var c=mediaCountry(item)||"غير محدد";countryCounts.set(c,(countryCounts.get(c)||0)+1);
+  var g=mediaPrimaryGenre(item),c=mediaCountry(item)||"غير محدد",poster=item.poster||item.logo||'';
+  genreCounts.set(g,(genreCounts.get(g)||0)+1);if(poster&&!genrePosters.has(g))genrePosters.set(g,poster);
+  countryCounts.set(c,(countryCounts.get(c)||0)+1);if(poster&&!countryPosters.has(c))countryPosters.set(c,poster);
  });
  var total=items.length;
- fill(prefix+'GenreTabs',[{name:'كل '+(kind==='movie'?'الأفلام':'المسلسلات'),count:total}].concat(Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;})),'genre');
- fill(prefix+'CountryTabs',Array.from(countryCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;}),'country');
+ fill(prefix+'GenreTabs',[{name:'كل '+(kind==='movie'?'الأفلام':'المسلسلات'),count:total,poster:(items.find(function(x){return x.poster||x.logo;})||{}).poster||''}].concat(Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1],poster:genrePosters.get(x[0])||''};}).sort(function(a,b){return b.count-a.count;})),'genre');
+ fill(prefix+'CountryTabs',Array.from(countryCounts.entries()).map(function(x){return {name:x[0],count:x[1],poster:countryPosters.get(x[0])||''};}).sort(function(a,b){return b.count-a.count;}),'country');
  syncMediaCategoryView(kind);
 }
 var currentMovieItems=[],currentSeriesItems=[];
@@ -695,7 +713,9 @@ function renderMediaCards(items,target,query){
  var isSeries=target==='seriesCards'||target==='homeSeriesCards';
  var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var state=mediaCategoryFilters[isSeries?'series':'movie'];
- var filtered=source.filter(function(x){var country=mediaCountry(x),genres=mediaGenres(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||(state.genre==='غير مصنف'?!genres.length:genres.indexOf(state.genre)>=0))&&(state.country==='الكل'||(state.country==='غير محدد'?!country:country===state.country))):true);});
+ var filtered=source.filter(function(x){var country=mediaCountry(x),genre=mediaPrimaryGenre(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||state.genre===genre)&&(state.country==='الكل'||(state.country==='غير محدد'?!country:country===state.country))):true);});
+ function addedAtScore(item){var raw=item.addedAt||item.dateAdded||item.publicDate||'',n=Number(raw);if(Number.isFinite(n)&&n>0)return n<1000000000000?n*1000:n;var parsed=Date.parse(raw);return Number.isFinite(parsed)?parsed:0;}
+ filtered.sort(function(a,b){return addedAtScore(b)-addedAtScore(a);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
  var limit=mediaRenderLimits[target]||120;
  filtered.slice(0,limit).forEach(function(item){
@@ -740,7 +760,7 @@ function renderMediaLibraries(){
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  syncMediaCategoryView('movie');syncMediaCategoryView('series');
  mediaRenderLimits.homeMovieCards=5;mediaRenderLimits.homeSeriesCards=5;
- function latestScore(item){var date=Date.parse(item.addedAt||item.publicDate||item.dateAdded||'');return Number.isFinite(date)?date:(Number(item.year)?Date.UTC(Number(item.year),0,1):0);}
+ function latestScore(item){var raw=item.addedAt||item.dateAdded||item.publicDate||'',n=Number(raw);if(Number.isFinite(n)&&n>0)return n<1000000000000?n*1000:n;var date=Date.parse(raw);return Number.isFinite(date)?date:0;}
  var latestMovies=movies.slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).slice(0,5);
  renderMediaCards(latestMovies,'homeMovieCards','');
  var seenLatestSeries=new Set();
