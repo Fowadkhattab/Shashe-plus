@@ -767,8 +767,8 @@ function renderMediaLibraries(){
    seen.add(url);return true;
   });
  }
- var movies=uniqueByUrl(archiveMovies.concat(OFFICIAL_YOUTUBE_MOVIES,remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
- var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,OFFICIAL_YOUTUBE_SERIES,remoteVodSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
+ var movies=uniqueByUrl(archiveMovies.concat(OFFICIAL_YOUTUBE_MOVIES,remoteVodMovies,movizlandMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
+ var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,OFFICIAL_YOUTUBE_SERIES,remoteVodSeries,movizlandSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
  currentMovieItems=movies;currentSeriesItems=series;
  renderCategoryTabs('movie',movies);renderCategoryTabs('series',groupSeries(series));
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
