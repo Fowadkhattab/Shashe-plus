@@ -523,14 +523,14 @@ function groupSeries(items){
  items.forEach(function(item){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
-  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',episodes:[]});
+  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',episodes:[]});
   var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
   if(!g.description&&item.description)g.description=item.description;
   if(!g.creator&&item.creator)g.creator=item.creator;
   if(!g.year&&item.year)g.year=item.year;
   if(!g.group&&item.group)g.group=item.group;
   if(!g.country&&item.country)g.country=item.country;
-  if(!g.genre&&item.genre)g.genre=item.genre;if((!g.genres||!g.genres.length)&&item.genres)g.genres=item.genres;if((!g.productionCountries||!g.productionCountries.length)&&item.productionCountries)g.productionCountries=item.productionCountries;if(!g.originCountry&&item.originCountry)g.originCountry=item.originCountry;
+  if(!g.genre&&item.genre)g.genre=item.genre;if((!g.genres||!g.genres.length)&&item.genres)g.genres=item.genres;if((!g.productionCountries||!g.productionCountries.length)&&item.productionCountries)g.productionCountries=item.productionCountries;if(!g.originCountry&&item.originCountry)g.originCountry=item.originCountry;if(!g.addedAt&&item.addedAt)g.addedAt=item.addedAt;
   g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
  });
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
@@ -740,8 +740,10 @@ function renderMediaLibraries(){
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  syncMediaCategoryView('movie');syncMediaCategoryView('series');
  mediaRenderLimits.homeMovieCards=5;mediaRenderLimits.homeSeriesCards=5;
- renderMediaCards(movies.slice(0,5),'homeMovieCards','');
- var latestSeries=groupSeries(series).slice().sort(function(a,b){return (Number(b.year)||0)-(Number(a.year)||0);}).slice(0,5);
+ function latestScore(item){var date=Date.parse(item.addedAt||item.publicDate||item.dateAdded||'');return Number.isFinite(date)?date:(Number(item.year)?Date.UTC(Number(item.year),0,1):0);}
+ var latestMovies=movies.slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).slice(0,5);
+ renderMediaCards(latestMovies,'homeMovieCards','');
+ var latestSeries=groupSeries(series).slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).slice(0,5);
  renderMediaCards(latestSeries,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
  $('seriesStatus').textContent=series.length?'تم تحميل '+groupSeries(series).length+' مسلسلاً داخل المكتبة.':'لا توجد حلقات مسلسلات في المصادر المستوردة حالياً.';
@@ -1149,7 +1151,7 @@ var OPEN_LICENSED_MOVIES=[
  {"name":"The Daily Dweebs","year":"2018","creator":"Blender Studio","group":"كوميديا • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","url":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","poster":"https://img.youtube.com/vi/RJnKaAtBPhA/hqdefault.jpg","description":"مواقف كوميدية قصيرة لعائلة صغيرة من الشخصيات الكرتونية.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"}
 ];
 var OFFICIAL_YOUTUBE_MOVIES=[
- {name:'تتح',title:'تتح',kind:'movie',source:'youtube-official',sourceName:'Rotana Cinema — القناة الرسمية',youtubeVideoId:'14K1-yJlTTc',poster:'https://img.youtube.com/vi/14K1-yJlTTc/hqdefault.jpg',year:'2013',genre:['Comedy'],genres:['Comedy'],productionCountries:['Egypt'],description:'فيلم كوميدي مصري بطولة محمد سعد. يُشغّل من فيديو منشور على قناة روتانا سينما الرسمية.',creator:'Rotana Cinema — القناة الرسمية',sourceUrl:'https://www.youtube.com/watch?v=14K1-yJlTTc'}
+ {name:'تتح',title:'تتح',kind:'movie',source:'youtube-official',sourceName:'Rotana Cinema — القناة الرسمية',youtubeVideoId:'14K1-yJlTTc',poster:'https://img.youtube.com/vi/14K1-yJlTTc/hqdefault.jpg',year:'2013',genre:['Comedy'],genres:['Comedy'],productionCountries:['Egypt'],description:'فيلم كوميدي مصري بطولة محمد سعد. يُشغّل من فيديو منشور على قناة روتانا سينما الرسمية.',creator:'Rotana Cinema — القناة الرسمية',addedAt:'2026-12-25T00:00:00Z',sourceUrl:'https://www.youtube.com/watch?v=14K1-yJlTTc'}
 ];
 var REMOTE_VOD_PLAYLISTS=[]; // External VOD lists stay disabled until their playback rights are independently verified.
 var OFFICIAL_YOUTUBE_SERIES=[
@@ -1157,7 +1159,7 @@ var OFFICIAL_YOUTUBE_SERIES=[
  {name:'الاجتياح',seriesName:'الاجتياح',kind:'series',group:'دراما اجتماعية وسياسية',country:'Jordan',genre:['Drama','Social'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما اجتماعية وسياسية عن أحداث الاجتياح الإسرائيلي ومصير العائلات في فلسطين.',youtubeVideoId:'ykLSMAdF5aQ',poster:'https://img.youtube.com/vi/ykLSMAdF5aQ/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=ykLSMAdF5aQ',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'},
  {name:'زمان الوصل',seriesName:'زمان الوصل',kind:'series',group:'دراما تاريخية',country:'Jordan',genre:['Drama','Historical','Thriller','Romance'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما تاريخية تدور أحداثها في الأندلس وتتناول التحديات السياسية والاجتماعية في تلك الحقبة.',youtubeVideoId:'factlIKUVgo',poster:'https://img.youtube.com/vi/factlIKUVgo/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=factlIKUVgo',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'},
  {name:'وضحا وابن عجلان',seriesName:'وضحا وابن عجلان',kind:'series',group:'دراما بدوية',country:'Jordan',genre:['Drama','Bedouin','Thriller','Romance'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما بدوية عن صراع القبائل والعادات والعلاقات في بيئة البادية.',youtubeVideoId:'BnRu7qG1lMQ',poster:'https://img.youtube.com/vi/BnRu7qG1lMQ/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=BnRu7qG1lMQ',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'},
- {name:'سندس وأخواتها',seriesName:'سندس وأخواتها',kind:'series',group:'دراما اجتماعية',genre:['Drama'],genres:['Drama'],season:1,episodeNumber:9,episodeTitle:'الحلقة التاسعة',description:'حلقة كاملة منشورة على القناة الرسمية لشبكة ART. المعروض حالياً الحلقة التاسعة فقط، ولا يعني ذلك توفر بقية الحلقات.',youtubeVideoId:'GXJ5980vGcs',poster:'https://img.youtube.com/vi/GXJ5980vGcs/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=GXJ5980vGcs',creator:'ART TV Network — القناة الرسمية'}
+ {name:'سندس وأخواتها',seriesName:'سندس وأخواتها',kind:'series',group:'دراما اجتماعية',genre:['Drama'],genres:['Drama'],season:1,episodeNumber:9,episodeTitle:'الحلقة التاسعة',description:'حلقة كاملة منشورة على القناة الرسمية لشبكة ART. المعروض حالياً الحلقة التاسعة فقط، ولا يعني ذلك توفر بقية الحلقات.',youtubeVideoId:'GXJ5980vGcs',poster:'https://img.youtube.com/vi/GXJ5980vGcs/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=GXJ5980vGcs',creator:'ART TV Network — القناة الرسمية',addedAt:'2026-12-25T00:00:00Z'}
 ];
 var KABAND_YOUTUBE_SERIES=[
  {name:'زقاق الجن',seriesName:'زقاق الجن',kind:'series',group:'دراما سورية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy04M27g-YFS0ts20uYcpKY7',youtubeVideoId:'Wjk1XvRXHPE',poster:'https://img.youtube.com/vi/Wjk1XvRXHPE/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/zuqaq-al-jinn',creator:'قبنض ميديا الرسمية',year:'2024'},
@@ -1204,6 +1206,7 @@ async function refreshRemoteVodCatalog(force){
     })(),
     seriesName:item.seriesName||'',season:Number(item.season||1),
     episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||'',
+    addedAt:item.addedAt||item.publicDate||item.dateAdded||'',
     genres:item.genres||item.categories||item.genre||[],genre:item.genre||'',
     productionCountries:item.productionCountries||item.production_countries||[],
     originCountry:item.originCountry||item.origin_country||'',countries:item.countries||[],
