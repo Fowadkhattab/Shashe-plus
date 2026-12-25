@@ -819,7 +819,7 @@ window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
 };
 var cache={movies:[],series:[]};
-var mediaRenderLimits={movieCards:120,seriesCards:120,homeMovieCards:20,homeSeriesCards:20};
+var mediaRenderLimits={movieCards:3000,seriesCards:5000,homeMovieCards:20,homeSeriesCards:20};
 var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],movizlandMovies=[],movizlandSeries=[],xtreamMovies=[],xtreamSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
