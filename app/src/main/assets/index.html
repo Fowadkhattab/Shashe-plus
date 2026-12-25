@@ -324,6 +324,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <h2 id="heading">آخر ما أُضيف إلى شاشة بلس</h2>
 <div class="home-shelf"><div class="home-shelf-head"><h2>أحدث الأفلام المضافة</h2><button type="button" class="shelf-more" data-open-section="movies">كل الأفلام ←</button></div><div class="home-row" id="homeMovieCards"></div></div>
 <div class="home-shelf"><div class="home-shelf-head"><h2>أحدث المسلسلات المضافة</h2><button type="button" class="shelf-more" data-open-section="series">كل المسلسلات ←</button></div><div class="home-row" id="homeSeriesCards"></div></div>
+<div class="status" id="status" aria-live="polite" hidden></div><div class="grid" id="results" hidden></div>
 </section>
 <section class="section hidden" id="liveSection">
 <h2>البث المباشر الرسمي والمجاني</h2>
@@ -657,7 +658,7 @@ function syncMediaCategoryView(kind){
 var selectedMediaCategory={movie:null,series:null};
 function openMediaCategory(kind,type,value,label){
  mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};
- if(type==='genre')mediaCategoryFilters[kind].genre=value;
+ if(type==='genre')mediaCategoryFilters[kind].genre=value.indexOf('كل ')===0?'الكل':value;
  if(type==='country')mediaCategoryFilters[kind].country=value;
  selectedMediaCategory[kind]={type:type,value:value,label:label};
  mediaCategoryView[kind]='items';
@@ -980,9 +981,10 @@ function openPlayer(item){
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
 }
 function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}var frame=$('youtubePlayerFrame');if(frame){frame.src='about:blank';frame.style.display='none';}var v=$('video');v.style.display='';v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
-$('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
-$('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
-$('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
+/* Home hero actions were removed; keep optional bindings safe for older layouts. */
+if($('heroMovies'))$('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
+if($('heroSeries'))$('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
+if($('heroLive'))$('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
 $('closeSeriesDetails').addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';});
 $('closeMediaDetails').addEventListener('click',function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';});
 $('mediaDetailsModal').addEventListener('click',function(e){if(e.target===$('mediaDetailsModal')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';}});
