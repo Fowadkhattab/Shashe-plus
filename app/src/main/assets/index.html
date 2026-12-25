@@ -81,7 +81,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 }
 @media(min-width:801px){.menu-toggle{display:none}}
 /* Independent Shashe Plus library layout */
-#movieCards,#seriesCards{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:14px;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+#movieCards,#seriesCards{display:none!important;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:14px;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 #movieCards .media-card,#seriesCards .media-card{flex:0 0 176px;max-width:176px;scroll-snap-align:start}
 #movieCards::-webkit-scrollbar,#seriesCards::-webkit-scrollbar{height:5px}
 #movieCards::-webkit-scrollbar-thumb,#seriesCards::-webkit-scrollbar-thumb{background:#286448;border-radius:8px}
@@ -290,6 +290,19 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 .library-category-card strong{font-size:14px;line-height:1.35;text-shadow:0 1px 3px #000}
 .library-category-card small{font-size:11px;color:#d7e8df;padding-bottom:10px;margin-top:3px}
 .category-window-back{margin:8px 0 12px}
+</style>
+<style id="category-poster-only-fix">
+/* Category windows show poster categories only; media appears only after a category is selected. */
+#moviesSection.category-catalog-view .toolbar,
+#seriesSection.category-catalog-view .toolbar,
+#moviesSection.category-catalog-view #movieStatus,
+#seriesSection.category-catalog-view #seriesStatus{display:none!important}
+#moviesSection.category-catalog-view #movieCards,
+#seriesSection.category-catalog-view #seriesCards{display:none!important}
+#moviesSection.category-items-view #movieCards,
+#seriesSection.category-items-view #seriesCards{display:grid!important}
+#moviesSection.category-items-view .category-block,
+#seriesSection.category-items-view .category-block{display:none!important}
 </style>
 </head>
 <body>
@@ -658,12 +671,14 @@ function syncMediaCategoryView(kind){
  var section=$(kind==='movie'?'moviesSection':'seriesSection'),grid=$(kind==='movie'?'movieCards':'seriesCards'),heading=section.querySelector('h2'),back=ensureCategoryBackButton(kind);
  var selected=selectedMediaCategory[kind],categoryBlock=section.querySelector('.category-block');
  if(mediaCategoryView[kind]==='items'&&selected){
-  section.classList.add('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع إلى التصنيفات';
+  section.classList.add('category-items-view');section.classList.remove('category-catalog-view');
+  back.style.display='inline-flex';back.textContent='← رجوع إلى التصنيفات';
   heading.textContent=(kind==='movie'?'الأفلام':'المسلسلات')+' • '+selected.label;
   if(categoryBlock)categoryBlock.style.display='none';
   grid.style.display='grid';
  }else{
-  section.classList.remove('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع للرئيسية';
+  section.classList.remove('category-items-view');section.classList.add('category-catalog-view');
+  back.style.display='inline-flex';back.textContent='← رجوع للرئيسية';
   heading.textContent=kind==='movie'?'الأفلام':'المسلسلات';
   if(categoryBlock)categoryBlock.style.display='grid';
   grid.style.display='none';
