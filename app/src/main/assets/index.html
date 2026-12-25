@@ -308,10 +308,10 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 </aside>
 <main>
 
-<section class="section" id="latestMovies">
+<section class="section hidden" id="latestMovies">
 <h2>أحدث 5 أفلام</h2><div class="grid" id="latestMoviesGrid"></div><div class="status" id="latestMoviesStatus">جارٍ تحميل أحدث الأفلام…</div>
 </section>
-<section class="section" id="latestSeries">
+<section class="section hidden" id="latestSeries">
 <h2>أحدث 5 مسلسلات</h2><div class="grid" id="latestSeriesGrid"></div><div class="status" id="latestSeriesStatus">جارٍ تحميل أحدث المسلسلات…</div>
 </section>
 <section class="section" id="moviesSection">
@@ -1197,7 +1197,11 @@ async function refreshRemoteVodCatalog(force){
      return String(item.group||(kind==='series'?'مسلسلات':'أفلام')).split(' • ').map(function(x){return labels[x]||x;}).join(' • ');
     })(),
     seriesName:item.seriesName||'',season:Number(item.season||1),
-    episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||''
+    episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||'',
+    genres:item.genres||item.categories||item.genre||[],genre:item.genre||'',
+    productionCountries:item.productionCountries||item.production_countries||[],
+    originCountry:item.originCountry||item.origin_country||'',countries:item.countries||[],
+    country:item.country||''
    };
   }
   var movies=(Array.isArray(catalog.movies)?catalog.movies:[]).map(function(x){return normalize(x,'movie');}).filter(Boolean).filter(isAllowedMovieRelease);
