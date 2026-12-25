@@ -89,6 +89,10 @@ def from_nexus():
             "licenseUrl": lic.get("url") or "", "source": "archive", "sourceName": "IPTV Nexus VOD",
             "sourceUrl": item.get("source_url") or "", "archiveSource": item.get("source_url") or "",
             "group": " • ".join(item.get("categories") or ["أفلام"]),
+            "genres": item.get("genres") or item.get("genre") or item.get("categories") or [],
+            "productionCountries": item.get("productionCountries") or item.get("production_countries") or item.get("countries") or [],
+            "originCountry": item.get("originCountry") or item.get("origin_country") or "",
+            "country": item.get("country") or "",
             "runtime": item.get("runtime") or 0
         })
     episodes = []
@@ -117,6 +121,10 @@ def from_nexus():
                 "licenseUrl": lic.get("url") or "", "source": "archive",
                 "sourceName": "IPTV Nexus VOD", "sourceUrl": source_url,
                 "archiveSource": source_url, "group": "مسلسلات",
+                "genres": ep.get("genres") or show.get("genres") or show.get("genre") or show.get("categories") or [],
+                "productionCountries": ep.get("productionCountries") or show.get("productionCountries") or show.get("production_countries") or show.get("countries") or [],
+                "originCountry": ep.get("originCountry") or show.get("originCountry") or show.get("origin_country") or "",
+                "country": ep.get("country") or show.get("country") or "",
                 "seriesName": show_name, "season": int(ep.get("season") or 1),
                 "episodeNumber": int(ep.get("episode") or idx), "episodeTitle": ep_title,
                 "runtime": ep.get("runtime") or 0
