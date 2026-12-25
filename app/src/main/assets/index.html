@@ -1352,22 +1352,39 @@ async function refreshAutomaticSources(force){
  iptvStatus('تم تحديث '+clean.length+' قناة من '+ok+' مصدراً عربياً وعالمياً'+(failed?' • تعذر تحميل '+failed+' مصادر':'')+'. التحديث التلقائي كل 6 ساعات.');
  if(activeType==='channels')showAutomaticChannels();
 }
-async function refreshM3uSource(src){
+async function refreshM3uSource(src,quiet){
  try{
   if(!src||!src.url)throw new Error('هذا المصدر مستورد من ملف أو نص ولا يملك رابط تحديث.');
   var raw=await fetchM3uText(src.url);
   if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الرابط لم يُرجع قائمة M3U صالحة.');
   var items=parseM3U(raw);if(!items.length)throw new Error('لم يتم العثور على عناصر قابلة للاستيراد.');
-  src.items=items;src.updatedAt=Date.now();saveIptvSources();renderSources();renderMediaLibraries();
-  iptvStatus('تم تحديث '+src.name+' بنجاح: '+items.length+' عنصر.');
- }catch(e){iptvStatus(e.message||'تعذر تحديث المصدر.',true);}
+  /* Replace a source only after a complete, valid response; keep the last good copy on failure. */
+  src.items=items;src.updatedAt=Date.now();src.lastRefreshError='';saveIptvSources();renderSources();renderMediaLibraries();
+  if(!quiet)iptvStatus('تم تحديث '+src.name+' بنجاح: '+items.length+' عنصر.');
+  return true;
+ }catch(e){
+  if(src){src.lastRefreshError=String(e&&e.message||'تعذر التحديث');saveIptvSources();renderSources();}
+  if(!quiet)iptvStatus((e.message||'تعذر تحديث المصدر.')+' • احتفظنا بآخر نسخة محفوظة.',true);
+  return false;
+ }
+}
+var m3uRefreshRunning=false;
+async function refreshAllM3uSources(){
+ if(m3uRefreshRunning)return;
+ m3uRefreshRunning=true;
+ try{
+  var sources=iptvSources.filter(function(src){return src.type==='m3u'&&!src.native&&src.url;});
+  var ok=0,failed=0;
+  for(var i=0;i<sources.length;i++){if(await refreshM3uSource(sources[i],true))ok++;else failed++;}
+  if(sources.length){iptvStatus('تحديث قوائم M3U: نجح '+ok+' من '+sources.length+(failed?' • تعذر '+failed+'، وتم الاحتفاظ بآخر نسخة':'')+'.');}
+ }finally{m3uRefreshRunning=false;}
 }
 function renderSources(){
  var root=$('savedSources');root.innerHTML='';
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
  iptvSources.forEach(function(src,i){
   var row=document.createElement('div');row.className='iptv-item';var name=document.createElement('strong');name.textContent=src.name;
-  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');
+  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');if(src.updatedAt)type.textContent+=' • آخر تحديث '+new Date(src.updatedAt).toLocaleString('ar');if(src.lastRefreshError)type.textContent+=' • آخر محاولة لم تنجح؛ النسخة السابقة محفوظة';
   var open=document.createElement('button');open.textContent='فتح المصدر';open.addEventListener('click',function(){openIptvSource(i);});
   row.append(name,type,open);
   if(src.type==='m3u'&&src.url){var refresh=document.createElement('button');refresh.textContent='تحديث';refresh.addEventListener('click',function(){refreshM3uSource(src);});row.appendChild(refresh);}
@@ -1538,31 +1555,50 @@ async function openXtreamSeriesDetails(item){
   openMediaDetails(details,true);
  }catch(e){iptvStatus(e.message||'تعذر تحميل حلقات المسلسل.',true);}
 }
+var xtreamRefreshRunning=false;
 async function loadSavedXtreamCatalog(){
+ if(xtreamRefreshRunning)return;
  var sources=iptvSources.filter(function(src){return src.type==='xtream'&&src.host&&src.username&&src.password;});
  if(!sources.length)return;
- xtreamMovies=[];xtreamSeries=[];
- await Promise.all(sources.map(async function(src){
-  try{
-   var movieCategories=await xtreamCategoryMap(src,'movie');
-   var data=await xtreamRequest(src,{action:'get_vod_streams'});
-   if(Array.isArray(data))data.forEach(function(x){
-    var id=String(x.stream_id||'');if(!id)return;
-    var ext=x.container_extension||'mp4';
-    var url=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(id)+'.'+encodeURIComponent(ext);
-    xtreamMovies.push({name:x.name||x.title||'بدون اسم',id:id,url:url,video:url,logo:x.stream_icon||'',poster:x.stream_icon||'',group:x.category_name||movieCategories[String(x.category_id||'')]||'أفلام',kind:'movie',source:'xtream',_sourceId:src.id,container:ext});
-   });
-  }catch(e){}
-  try{
-   var seriesCategories=await xtreamCategoryMap(src,'series');
-   var data2=await xtreamRequest(src,{action:'get_series'});
-   if(Array.isArray(data2))data2.forEach(function(x){
-    var id=String(x.series_id||x.id||'');if(!id)return;
-    xtreamSeries.push({name:x.name||x.title||'بدون اسم',id:id,logo:x.cover||x.stream_icon||'',poster:x.cover||x.stream_icon||'',group:x.category_name||seriesCategories[String(x.category_id||'')]||'مسلسلات',kind:'series',source:'xtream',_sourceId:src.id});
-   });
-  }catch(e){}
- }));
- renderMediaLibraries();
+ xtreamRefreshRunning=true;
+ try{
+  var updates=await Promise.all(sources.map(async function(src){
+   var result={id:src.id,movieOk:false,seriesOk:false,movies:[],series:[]};
+   try{
+    var movieCategories=await xtreamCategoryMap(src,'movie');
+    var data=await xtreamRequest(src,{action:'get_vod_streams'});
+    if(Array.isArray(data)){
+     result.movieOk=true;
+     result.movies=data.map(function(x){
+      var id=String(x.stream_id||'');if(!id)return null;
+      var ext=x.container_extension||'mp4';
+      var url=src.host+'/movie/'+encodeURIComponent(src.username)+'/'+encodeURIComponent(src.password)+'/'+encodeURIComponent(id)+'.'+encodeURIComponent(ext);
+      return {name:x.name||x.title||'بدون اسم',id:id,url:url,video:url,logo:x.stream_icon||'',poster:x.stream_icon||'',group:x.category_name||movieCategories[String(x.category_id||'')]||'أفلام',kind:'movie',source:'xtream',_sourceId:src.id,container:ext};
+     }).filter(Boolean);
+    }
+   }catch(e){result.movieError=String(e&&e.message||e);}
+   try{
+    var seriesCategories=await xtreamCategoryMap(src,'series');
+    var data2=await xtreamRequest(src,{action:'get_series'});
+    if(Array.isArray(data2)){
+     result.seriesOk=true;
+     result.series=data2.map(function(x){
+      var id=String(x.series_id||x.id||'');if(!id)return null;
+      return {name:x.name||x.title||'بدون اسم',id:id,logo:x.cover||x.stream_icon||'',poster:x.cover||x.stream_icon||'',group:x.category_name||seriesCategories[String(x.category_id||'')]||'مسلسلات',kind:'series',source:'xtream',_sourceId:src.id};
+     }).filter(Boolean);
+    }
+   }catch(e){result.seriesError=String(e&&e.message||e);}
+   return result;
+  }));
+  var successfulMovies=0,successfulSeries=0;
+  updates.forEach(function(update){
+   if(update.movieOk){xtreamMovies=xtreamMovies.filter(function(x){return x._sourceId!==update.id;}).concat(update.movies);successfulMovies++;}
+   if(update.seriesOk){xtreamSeries=xtreamSeries.filter(function(x){return x._sourceId!==update.id;}).concat(update.series);successfulSeries++;}
+  });
+  renderMediaLibraries();
+  var failed=updates.filter(function(x){return !x.movieOk||!x.seriesOk;}).length;
+  iptvStatus('تحديث Xtream: '+successfulMovies+' مصدر أفلام و'+successfulSeries+' مصدر مسلسلات تم تحديثهما'+(failed?' • تعذر تحديث بعض الأقسام، وتم الاحتفاظ بآخر نسخة':'')+'.');
+ }finally{xtreamRefreshRunning=false;}
 }
 async function openIptvSource(i){
  iptvCurrent=iptvSources[i];if(!iptvCurrent)return;
@@ -1601,13 +1637,16 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false),loadSavedXtreamCatalog()];
+var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false),loadSavedXtreamCatalog(),refreshAllM3uSources()];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 var automaticRefreshJob=refreshAutomaticSources(false);
 window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();
 Promise.all(startupJobs.concat([automaticRefreshJob])).finally(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
+/* Refresh every remote source family independently; local file/pasted M3U imports remain unchanged. */
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
+window.setInterval(function(){refreshAllM3uSources();},AUTO_REFRESH_MS);
+window.setInterval(function(){loadSavedXtreamCatalog();},AUTO_REFRESH_MS);
 window.setInterval(function(){refreshRemoteVodCatalog(true);},6*60*60*1000);
 
 
