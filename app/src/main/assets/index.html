@@ -307,23 +307,11 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
   <div class="side-footer">شاشة بلس<br><small>تجربة مشاهدة متكاملة</small></div>
 </aside>
 <main>
-<section class="hero" aria-label="ترحيب شاشة بلس">
- <div class="hero-content">
-  <div class="hero-kicker">مرحباً بك في عالم الترفيه</div>
-  <h1>كل ما تحب مشاهدته<br>بواجهة أوضح وأجمل</h1>
-  <p>تصفّح مكتبة الأفلام والمسلسلات، وانتقل إلى البث المباشر من مكان واحد. اختر القسم وابدأ رحلتك.</p>
-  <div class="hero-actions">
-   <button class="primary" id="heroMovies">استكشف الأفلام</button>
-   <button class="secondary" id="heroSeries">المسلسلات</button>
-   <button class="secondary" id="heroLive">البث المباشر</button>
-  </div>
- </div>
- <div class="hero-mark" aria-hidden="true">+</div>
-</section>
-<section class="section" id="latestMovies">
+
+<section class="section hidden" id="latestMovies">
 <h2>أحدث 5 أفلام</h2><div class="grid" id="latestMoviesGrid"></div><div class="status" id="latestMoviesStatus">جارٍ تحميل أحدث الأفلام…</div>
 </section>
-<section class="section" id="latestSeries">
+<section class="section hidden" id="latestSeries">
 <h2>أحدث 5 مسلسلات</h2><div class="grid" id="latestSeriesGrid"></div><div class="status" id="latestSeriesStatus">جارٍ تحميل أحدث المسلسلات…</div>
 </section>
 <section class="section" id="moviesSection">
@@ -333,10 +321,10 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <h2>المسلسلات</h2><div class="toolbar"><input id="seriesSearch" type="search" placeholder="ابحث عن مسلسل"><button id="seriesSearchBtn">بحث</button></div><div class="category-block"><div class="category-caption">اختر تصنيف المسلسلات</div><div class="library-category-grid" id="seriesGenreTabs"></div><div class="category-caption">حسب بلد الإنتاج</div><div class="library-category-grid" id="seriesCountryTabs"></div></div><div class="grid" id="seriesCards"></div><div class="status" id="seriesStatus">جارٍ تحميل مكتبة المسلسلات تلقائياً…</div>
 </section>
 <section class="section" id="home">
-<h2 id="heading">اكتشف الأفلام والمسلسلات</h2>
-<div class="home-shelf"><div class="home-shelf-head"><h2>أحدث الأفلام</h2><button type="button" class="shelf-more" data-open-section="movies">عرض الكل ←</button></div><div class="home-row" id="homeMovieCards"></div></div>
-<div class="home-shelf"><div class="home-shelf-head"><h2>أحدث المسلسلات</h2><button type="button" class="shelf-more" data-open-section="series">عرض الكل ←</button></div><div class="home-row" id="homeSeriesCards"></div></div>
-<div class="status" id="status" aria-live="polite"></div><div class="grid" id="results"></div>
+<h2 id="heading">آخر ما أُضيف إلى شاشة بلس</h2>
+<div class="home-shelf"><div class="home-shelf-head"><h2>أحدث الأفلام المضافة</h2><button type="button" class="shelf-more" data-open-section="movies">كل الأفلام ←</button></div><div class="home-row" id="homeMovieCards"></div></div>
+<div class="home-shelf"><div class="home-shelf-head"><h2>أحدث المسلسلات المضافة</h2><button type="button" class="shelf-more" data-open-section="series">كل المسلسلات ←</button></div><div class="home-row" id="homeSeriesCards"></div></div>
+<div class="status" id="status" aria-live="polite" hidden></div><div class="grid" id="results" hidden></div>
 </section>
 <section class="section hidden" id="liveSection">
 <h2>البث المباشر الرسمي والمجاني</h2>
@@ -535,14 +523,14 @@ function groupSeries(items){
  items.forEach(function(item){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
-  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',episodes:[]});
+  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',episodes:[]});
   var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
   if(!g.description&&item.description)g.description=item.description;
   if(!g.creator&&item.creator)g.creator=item.creator;
   if(!g.year&&item.year)g.year=item.year;
   if(!g.group&&item.group)g.group=item.group;
   if(!g.country&&item.country)g.country=item.country;
-  if(!g.genre&&item.genre)g.genre=item.genre;if((!g.genres||!g.genres.length)&&item.genres)g.genres=item.genres;if((!g.productionCountries||!g.productionCountries.length)&&item.productionCountries)g.productionCountries=item.productionCountries;if(!g.originCountry&&item.originCountry)g.originCountry=item.originCountry;
+  if(!g.genre&&item.genre)g.genre=item.genre;if((!g.genres||!g.genres.length)&&item.genres)g.genres=item.genres;if((!g.productionCountries||!g.productionCountries.length)&&item.productionCountries)g.productionCountries=item.productionCountries;if(!g.originCountry&&item.originCountry)g.originCountry=item.originCountry;if(!g.addedAt&&item.addedAt)g.addedAt=item.addedAt;
   g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
  });
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
@@ -631,10 +619,10 @@ function mediaText(item){
  return [item.name,item.title,item.seriesName,item.description,item.creator,item.group,item.country,item.genre].filter(Boolean).join(' ').toLowerCase();
 }
 function mediaGenres(item){
- var raw=[].concat(item.genres||[],item.genre||[]),tokens=[];
+ var raw=[].concat(item.genres||[],item.genre||[]),tokens=[],groupText=String(item.group||"").toLowerCase();
  raw.forEach(function(v){String(v||'').split(/[;,|\/]/).forEach(function(x){var t=x.trim().toLowerCase();if(t)tokens.push(t);});});
  var found=[];
- for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(function(k){return tokens.indexOf(k.toLowerCase())>=0;}))found.push(MEDIA_GENRES[i].name);
+ for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(function(k){var key=k.toLowerCase();return tokens.indexOf(key)>=0||groupText.split(/[•|/;,]/).some(function(part){return part.trim().indexOf(key)>=0;});}))found.push(MEDIA_GENRES[i].name);
  return found;
 }
 function mediaCountry(item){
@@ -651,18 +639,18 @@ function ensureCategoryBackButton(kind){
  var section=$(kind==='movie'?'moviesSection':'seriesSection'),heading=section.querySelector('h2');
  var id=kind==='movie'?'movieCategoryBack':'seriesCategoryBack',button=$(id);
  if(!button){button=document.createElement('button');button.id=id;button.type='button';button.className='category-window-back';button.textContent='← رجوع إلى تصنيفات '+(kind==='movie'?'الأفلام':'المسلسلات');heading.insertAdjacentElement('afterend',button);}
- button.onclick=function(){mediaCategoryView[kind]='categories';mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');};
+ button.onclick=function(){if(mediaCategoryView[kind]==='items'){mediaCategoryView[kind]='categories';selectedMediaCategory[kind]=null;mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');}else if(typeof window.shasheHandleBack==='function'){window.shasheHandleBack();}};
  return button;
 }
 function syncMediaCategoryView(kind){
  var section=$(kind==='movie'?'moviesSection':'seriesSection'),grid=$(kind==='movie'?'movieCards':'seriesCards'),heading=section.querySelector('h2'),back=ensureCategoryBackButton(kind);
  var selected=selectedMediaCategory[kind];
  if(mediaCategoryView[kind]==='items'&&selected){
-  section.classList.add('category-items-view');back.style.display='inline-flex';
+  section.classList.add('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع إلى تصنيفات '+(kind==='movie'?'الأفلام':'المسلسلات');
   heading.textContent=(kind==='movie'?'الأفلام':'المسلسلات')+' • '+selected.label;
   grid.style.display='grid';
  }else{
-  section.classList.remove('category-items-view');back.style.display='none';
+  section.classList.remove('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع للرئيسية';
   heading.textContent=kind==='movie'?'الأفلام':'المسلسلات';
   grid.style.display='none';
  }
@@ -670,7 +658,7 @@ function syncMediaCategoryView(kind){
 var selectedMediaCategory={movie:null,series:null};
 function openMediaCategory(kind,type,value,label){
  mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};
- if(type==='genre')mediaCategoryFilters[kind].genre=value;
+ if(type==='genre')mediaCategoryFilters[kind].genre=value.indexOf('كل ')===0?'الكل':value;
  if(type==='country')mediaCategoryFilters[kind].country=value;
  selectedMediaCategory[kind]={type:type,value:value,label:label};
  mediaCategoryView[kind]='items';
@@ -692,8 +680,8 @@ function renderCategoryTabs(kind,items){
  }
  var genreCounts=new Map(),countryCounts=new Map();
  items.forEach(function(item){
-  mediaGenres(item).forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);});
-  var c=mediaCountry(item);if(c)countryCounts.set(c,(countryCounts.get(c)||0)+1);
+  var genres=mediaGenres(item);if(genres.length)genres.forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);});else genreCounts.set("غير مصنف",(genreCounts.get("غير مصنف")||0)+1);
+  var c=mediaCountry(item)||"غير محدد";countryCounts.set(c,(countryCounts.get(c)||0)+1);
  });
  var total=items.length;
  fill(prefix+'GenreTabs',[{name:'كل '+(kind==='movie'?'الأفلام':'المسلسلات'),count:total}].concat(Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1]};}).sort(function(a,b){return b.count-a.count;})),'genre');
@@ -707,7 +695,7 @@ function renderMediaCards(items,target,query){
  var isSeries=target==='seriesCards'||target==='homeSeriesCards';
  var source=isSeries?items.filter(function(x){return x.source==='xtream'&&!x.episodes;}).concat(groupSeries(items.filter(function(x){return !(x.source==='xtream'&&!x.episodes);}))) :items.map(function(x){return Object.assign({},x,{_mediaKind:'movie'});});
  var state=mediaCategoryFilters[isSeries?'series':'movie'];
- var filtered=source.filter(function(x){var country=mediaCountry(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||mediaGenres(x).indexOf(state.genre)>=0)&&(state.country==='الكل'||country===state.country)):true);});
+ var filtered=source.filter(function(x){var country=mediaCountry(x),genres=mediaGenres(x);return (!q||String(x.name||'').toLowerCase().includes(q))&&(target==='movieCards'||target==='seriesCards'?((state.genre==='الكل'||(state.genre==='غير مصنف'?!genres.length:genres.indexOf(state.genre)>=0))&&(state.country==='الكل'||(state.country==='غير محدد'?!country:country===state.country))):true);});
  if(!filtered.length){root.innerHTML='<div class="iptv-empty">'+(isSeries?'لا توجد حلقات قابلة للتشغيل حالياً.':'لا توجد أفلام قابلة للتشغيل حالياً.')+' لم يتم ربط مصدر فيديو عند الطلب بعد.</div>';return;}
  var limit=mediaRenderLimits[target]||120;
  filtered.slice(0,limit).forEach(function(item){
@@ -745,13 +733,19 @@ function renderMediaLibraries(){
    seen.add(url);return true;
   });
  }
- var movies=uniqueByUrl(archiveMovies.concat(remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
+ var movies=uniqueByUrl(archiveMovies.concat(OFFICIAL_YOUTUBE_MOVIES,remoteVodMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
  var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,OFFICIAL_YOUTUBE_SERIES,remoteVodSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
  currentMovieItems=movies;currentSeriesItems=series;
  renderCategoryTabs('movie',movies);renderCategoryTabs('series',groupSeries(series));
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
  syncMediaCategoryView('movie');syncMediaCategoryView('series');
- renderMediaCards(movies,'homeMovieCards','');renderMediaCards(series,'homeSeriesCards','');
+ mediaRenderLimits.homeMovieCards=5;mediaRenderLimits.homeSeriesCards=5;
+ function latestScore(item){var date=Date.parse(item.addedAt||item.publicDate||item.dateAdded||'');return Number.isFinite(date)?date:(Number(item.year)?Date.UTC(Number(item.year),0,1):0);}
+ var latestMovies=movies.slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).slice(0,5);
+ renderMediaCards(latestMovies,'homeMovieCards','');
+ var seenLatestSeries=new Set();
+ var latestSeriesItems=series.slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).filter(function(item){var name=String(item.seriesName||episodeParts(item).show||item.name||'').trim().toLowerCase();if(!name||seenLatestSeries.has(name))return false;seenLatestSeries.add(name);return true;}).slice(0,5);
+ renderMediaCards(latestSeriesItems,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
  $('seriesStatus').textContent=series.length?'تم تحميل '+groupSeries(series).length+' مسلسلاً داخل المكتبة.':'لا توجد حلقات مسلسلات في المصادر المستوردة حالياً.';
 }
@@ -990,9 +984,10 @@ function openPlayer(item){
  var promise=v.play();if(promise&&promise.catch)promise.catch(function(){});
 }
 function closePlayer(){if(window.shasheHls){window.shasheHls.destroy();window.shasheHls=null;}var frame=$('youtubePlayerFrame');if(frame){frame.src='about:blank';frame.style.display='none';}var v=$('video');v.style.display='';v.pause();v.removeAttribute('src');v.load();$('playerModal').classList.add('hidden');}
-$('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
-$('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
-$('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
+/* Home hero actions were removed; keep optional bindings safe for older layouts. */
+if($('heroMovies'))$('heroMovies').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="movies"]').click();});
+if($('heroSeries'))$('heroSeries').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="series"]').click();});
+if($('heroLive'))$('heroLive').addEventListener('click',function(){document.querySelector('#sideMenu [data-type="live"]').click();});
 $('closeSeriesDetails').addEventListener('click',function(){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';});
 $('closeMediaDetails').addEventListener('click',function(){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';});
 $('mediaDetailsModal').addEventListener('click',function(e){if(e.target===$('mediaDetailsModal')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';}});
@@ -1156,12 +1151,17 @@ var OPEN_LICENSED_MOVIES=[
  {"name":"Hero","year":"2018","creator":"Blender Studio","group":"أنيميشن • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4","url":"https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4","poster":"https://img.youtube.com/vi/pKmSdY56VtY/hqdefault.jpg","description":"فيلم رسوم متحركة ثنائي الأبعاد عن بطل يتدرب في مدينة مرسومة.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"},
  {"name":"The Daily Dweebs","year":"2018","creator":"Blender Studio","group":"كوميديا • 2018","kind":"movie","source":"open-movie","sourceName":"Blender Open Movies","video":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","url":"https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4","poster":"https://img.youtube.com/vi/RJnKaAtBPhA/hqdefault.jpg","description":"مواقف كوميدية قصيرة لعائلة صغيرة من الشخصيات الكرتونية.","license":"Creative Commons Attribution 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","sourceUrl":"https://www.thestudio.io/osvideo/"}
 ];
+var OFFICIAL_YOUTUBE_MOVIES=[
+ {name:'تتح',title:'تتح',kind:'movie',source:'youtube-official',sourceName:'Rotana Cinema — القناة الرسمية',youtubeVideoId:'14K1-yJlTTc',poster:'https://img.youtube.com/vi/14K1-yJlTTc/hqdefault.jpg',year:'2013',genre:['Comedy'],genres:['Comedy'],productionCountries:['Egypt'],description:'فيلم كوميدي مصري بطولة محمد سعد. يُشغّل من فيديو منشور على قناة روتانا سينما الرسمية.',creator:'Rotana Cinema — القناة الرسمية',addedAt:'2026-12-25T00:00:00Z',sourceUrl:'https://www.youtube.com/watch?v=14K1-yJlTTc'}
+];
 var REMOTE_VOD_PLAYLISTS=[]; // External VOD lists stay disabled until their playback rights are independently verified.
 var OFFICIAL_YOUTUBE_SERIES=[
  {name:'مالك بن الريب',seriesName:'مالك بن الريب',kind:'series',group:'دراما تاريخية',country:'Jordan',genre:['Drama','Historical','Biography'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'مسلسل تاريخي يتناول سيرة الشاعر مالك بن الريب والمرحلة التي عاشها.',youtubeVideoId:'pgY6LiPmu00',poster:'https://img.youtube.com/vi/pgY6LiPmu00/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=pgY6LiPmu00',creator:'Arab Telemedia Group — القناة الرسمية',year:'2016'},
  {name:'الاجتياح',seriesName:'الاجتياح',kind:'series',group:'دراما اجتماعية وسياسية',country:'Jordan',genre:['Drama','Social'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما اجتماعية وسياسية عن أحداث الاجتياح الإسرائيلي ومصير العائلات في فلسطين.',youtubeVideoId:'ykLSMAdF5aQ',poster:'https://img.youtube.com/vi/ykLSMAdF5aQ/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=ykLSMAdF5aQ',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'},
  {name:'زمان الوصل',seriesName:'زمان الوصل',kind:'series',group:'دراما تاريخية',country:'Jordan',genre:['Drama','Historical','Thriller','Romance'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما تاريخية تدور أحداثها في الأندلس وتتناول التحديات السياسية والاجتماعية في تلك الحقبة.',youtubeVideoId:'factlIKUVgo',poster:'https://img.youtube.com/vi/factlIKUVgo/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=factlIKUVgo',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'},
- {name:'وضحا وابن عجلان',seriesName:'وضحا وابن عجلان',kind:'series',group:'دراما بدوية',country:'Jordan',genre:['Drama','Bedouin','Thriller','Romance'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما بدوية عن صراع القبائل والعادات والعلاقات في بيئة البادية.',youtubeVideoId:'BnRu7qG1lMQ',poster:'https://img.youtube.com/vi/BnRu7qG1lMQ/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=BnRu7qG1lMQ',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'}
+ {name:'وضحا وابن عجلان',seriesName:'وضحا وابن عجلان',kind:'series',group:'دراما بدوية',country:'Jordan',genre:['Drama','Bedouin','Thriller','Romance'],productionCountries:['Jordan'],season:1,episodeNumber:1,episodeTitle:'الحلقة الأولى',description:'دراما بدوية عن صراع القبائل والعادات والعلاقات في بيئة البادية.',youtubeVideoId:'BnRu7qG1lMQ',poster:'https://img.youtube.com/vi/BnRu7qG1lMQ/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=BnRu7qG1lMQ',creator:'Arab Telemedia Group — القناة الرسمية',year:'2015'},
+ {name:'سندس وأخواتها',seriesName:'سندس وأخواتها',kind:'series',group:'دراما اجتماعية',genre:['Drama'],genres:['Drama'],season:1,episodeNumber:9,episodeTitle:'الحلقة التاسعة',description:'حلقة كاملة منشورة على القناة الرسمية لشبكة ART. المعروض حالياً الحلقة التاسعة فقط، ولا يعني ذلك توفر بقية الحلقات.',youtubeVideoId:'GXJ5980vGcs',poster:'https://img.youtube.com/vi/GXJ5980vGcs/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=GXJ5980vGcs',creator:'ART TV Network — القناة الرسمية',addedAt:'2026-12-25T00:00:00Z'},
+ {name:'عابر سبيل',seriesName:'عابر سبيل',kind:'series',group:'دراما مصرية',genre:['Drama'],genres:['Drama'],productionCountries:['Egypt'],season:1,episodeNumber:15,episodeTitle:'الحلقة الخامسة عشرة والأخيرة',description:'الحلقة الأخيرة كاملة منشورة على القناة الرسمية لشبكة ART. هذه الحلقة وحدها متاحة في الكتالوج حالياً.',youtubeVideoId:'eDWLDZzn2Sc',poster:'https://img.youtube.com/vi/eDWLDZzn2Sc/hqdefault.jpg',source:'youtube-official',sourceUrl:'https://www.youtube.com/watch?v=eDWLDZzn2Sc',creator:'ART TV Network — القناة الرسمية',addedAt:'2026-12-25T00:00:00Z'}
 ];
 var KABAND_YOUTUBE_SERIES=[
  {name:'زقاق الجن',seriesName:'زقاق الجن',kind:'series',group:'دراما سورية • قبنض ميديا',season:1,episodeNumber:1,episodeTitle:'قائمة الحلقات الرسمية',youtubePlaylistId:'PL_d_O8mnxAy04M27g-YFS0ts20uYcpKY7',youtubeVideoId:'Wjk1XvRXHPE',poster:'https://img.youtube.com/vi/Wjk1XvRXHPE/hqdefault.jpg',source:'youtube-playlist',sourceUrl:'https://www.kaband.ae/works/zuqaq-al-jinn',creator:'قبنض ميديا الرسمية',year:'2024'},
@@ -1207,7 +1207,12 @@ async function refreshRemoteVodCatalog(force){
      return String(item.group||(kind==='series'?'مسلسلات':'أفلام')).split(' • ').map(function(x){return labels[x]||x;}).join(' • ');
     })(),
     seriesName:item.seriesName||'',season:Number(item.season||1),
-    episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||''
+    episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||'',
+    addedAt:item.addedAt||item.publicDate||item.dateAdded||'',
+    genres:item.genres||item.categories||item.genre||[],genre:item.genre||'',
+    productionCountries:item.productionCountries||item.production_countries||[],
+    originCountry:item.originCountry||item.origin_country||'',countries:item.countries||[],
+    country:item.country||''
    };
   }
   var movies=(Array.isArray(catalog.movies)?catalog.movies:[]).map(function(x){return normalize(x,'movie');}).filter(Boolean).filter(isAllowedMovieRelease);

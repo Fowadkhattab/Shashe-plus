@@ -89,6 +89,11 @@ def from_nexus():
             "licenseUrl": lic.get("url") or "", "source": "archive", "sourceName": "IPTV Nexus VOD",
             "sourceUrl": item.get("source_url") or "", "archiveSource": item.get("source_url") or "",
             "group": " • ".join(item.get("categories") or ["أفلام"]),
+            "genres": item.get("genres") or item.get("genre") or item.get("categories") or [],
+            "productionCountries": item.get("productionCountries") or item.get("production_countries") or item.get("countries") or [],
+            "originCountry": item.get("originCountry") or item.get("origin_country") or "",
+            "country": item.get("country") or "",
+            "addedAt": item.get("addedAt") or item.get("publicdate") or item.get("date_added") or item.get("date") or "",
             "runtime": item.get("runtime") or 0
         })
     episodes = []
@@ -117,13 +122,18 @@ def from_nexus():
                 "licenseUrl": lic.get("url") or "", "source": "archive",
                 "sourceName": "IPTV Nexus VOD", "sourceUrl": source_url,
                 "archiveSource": source_url, "group": "مسلسلات",
+                "genres": ep.get("genres") or show.get("genres") or show.get("genre") or show.get("categories") or [],
+                "productionCountries": ep.get("productionCountries") or show.get("productionCountries") or show.get("production_countries") or show.get("countries") or [],
+                "originCountry": ep.get("originCountry") or show.get("originCountry") or show.get("origin_country") or "",
+                "country": ep.get("country") or show.get("country") or "",
+                "addedAt": ep.get("addedAt") or ep.get("publicdate") or show.get("addedAt") or show.get("publicdate") or show.get("date_added") or show.get("date") or "",
                 "seriesName": show_name, "season": int(ep.get("season") or 1),
                 "episodeNumber": int(ep.get("episode") or idx), "episodeTitle": ep_title,
                 "runtime": ep.get("runtime") or 0
             })
     syrian = re.compile(r"syria|syrian|سوري|سوريا|دمشق|حلب", re.I)
-    movies.sort(key=lambda x: (bool(syrian.search(" ".join((x["name"], x["description"], x["creator"], x["group"])))), int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
-    episodes.sort(key=lambda x: (bool(syrian.search(" ".join((x["name"], x["seriesName"], x["description"], x["creator"])))), int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
+    movies.sort(key=lambda x: (str(x.get("addedAt") or ""), bool(syrian.search(" ".join((x["name"], x["description"], x["creator"], x["group"])))), int(x["year"]) if x["year"].isdigit() else 0, x["name"].lower()), reverse=True)
+    episodes.sort(key=lambda x: (str(x.get("addedAt") or ""), bool(syrian.search(" ".join((x["name"], x["seriesName"], x["description"], x["creator"])))), int(x["year"]) if x["year"].isdigit() else 0, x["seriesName"].lower(), x["season"], x["episodeNumber"]), reverse=True)
     counts = data.get("counts") or {}
     return {
         "schemaVersion": 1, "generatedAt": int(time.time()),
@@ -198,6 +208,7 @@ def verify(doc, kind):
             "sourceUrl": "https://archive.org/details/" + quote(ident, safe=""),
             "archiveSource": "https://archive.org/details/" + quote(ident, safe=""),
             "group": "مسلسلات" if kind == "series" else "أفلام",
+            "addedAt": md.get("publicdate") or doc.get("publicdate") or md.get("date") or "",
             "seriesName": series_name, "season": season, "episodeNumber": episode,
             "episodeTitle": text(md.get("episode_title") or title),
         }
