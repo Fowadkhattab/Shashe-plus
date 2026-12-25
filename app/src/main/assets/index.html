@@ -1356,7 +1356,7 @@ async function refreshM3uSource(src,quiet){
  try{
   if(!src||!src.url)throw new Error('هذا المصدر مستورد من ملف أو نص ولا يملك رابط تحديث.');
   var raw=await fetchM3uText(src.url);
-  if(!/^\\s*#EXTM3U/i.test(raw))throw new Error('الرابط لم يُرجع قائمة M3U صالحة.');
+  if(!/^\s*#EXTM3U/i.test(raw))throw new Error('الرابط لم يُرجع قائمة M3U صالحة.');
   var items=parseM3U(raw);if(!items.length)throw new Error('لم يتم العثور على عناصر قابلة للاستيراد.');
   /* Replace a source only after a complete, valid response; keep the last good copy on failure. */
   src.items=items;src.updatedAt=Date.now();src.lastRefreshError='';saveIptvSources();renderSources();renderMediaLibraries();
@@ -1384,7 +1384,7 @@ function renderSources(){
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
  iptvSources.forEach(function(src,i){
   var row=document.createElement('div');row.className='iptv-item';var name=document.createElement('strong');name.textContent=src.name;
-  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');
+  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');if(src.updatedAt)type.textContent+=' • آخر تحديث '+new Date(src.updatedAt).toLocaleString('ar');if(src.lastRefreshError)type.textContent+=' • آخر محاولة لم تنجح؛ النسخة السابقة محفوظة';
   var open=document.createElement('button');open.textContent='فتح المصدر';open.addEventListener('click',function(){openIptvSource(i);});
   row.append(name,type,open);
   if(src.type==='m3u'&&src.url){var refresh=document.createElement('button');refresh.textContent='تحديث';refresh.addEventListener('click',function(){refreshM3uSource(src);});row.appendChild(refresh);}
@@ -1637,7 +1637,7 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false),loadSavedXtreamCatalog()];
+var startupJobs=[loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false),loadSavedXtreamCatalog(),refreshAllM3uSources()];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 var automaticRefreshJob=refreshAutomaticSources(false);
