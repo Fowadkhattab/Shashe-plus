@@ -93,6 +93,7 @@ def from_nexus():
             "productionCountries": item.get("productionCountries") or item.get("production_countries") or item.get("countries") or [],
             "originCountry": item.get("originCountry") or item.get("origin_country") or "",
             "country": item.get("country") or "",
+            "addedAt": item.get("addedAt") or item.get("publicdate") or item.get("date_added") or item.get("date") or "",
             "runtime": item.get("runtime") or 0
         })
     episodes = []
@@ -125,6 +126,7 @@ def from_nexus():
                 "productionCountries": ep.get("productionCountries") or show.get("productionCountries") or show.get("production_countries") or show.get("countries") or [],
                 "originCountry": ep.get("originCountry") or show.get("originCountry") or show.get("origin_country") or "",
                 "country": ep.get("country") or show.get("country") or "",
+                "addedAt": ep.get("addedAt") or ep.get("publicdate") or show.get("addedAt") or show.get("publicdate") or show.get("date_added") or show.get("date") or "",
                 "seriesName": show_name, "season": int(ep.get("season") or 1),
                 "episodeNumber": int(ep.get("episode") or idx), "episodeTitle": ep_title,
                 "runtime": ep.get("runtime") or 0
@@ -206,6 +208,7 @@ def verify(doc, kind):
             "sourceUrl": "https://archive.org/details/" + quote(ident, safe=""),
             "archiveSource": "https://archive.org/details/" + quote(ident, safe=""),
             "group": "مسلسلات" if kind == "series" else "أفلام",
+            "addedAt": md.get("publicdate") or doc.get("publicdate") or md.get("date") or "",
             "seriesName": series_name, "season": season, "episodeNumber": episode,
             "episodeTitle": text(md.get("episode_title") or title),
         }
