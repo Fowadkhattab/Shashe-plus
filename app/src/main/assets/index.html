@@ -639,18 +639,18 @@ function ensureCategoryBackButton(kind){
  var section=$(kind==='movie'?'moviesSection':'seriesSection'),heading=section.querySelector('h2');
  var id=kind==='movie'?'movieCategoryBack':'seriesCategoryBack',button=$(id);
  if(!button){button=document.createElement('button');button.id=id;button.type='button';button.className='category-window-back';button.textContent='← رجوع إلى تصنيفات '+(kind==='movie'?'الأفلام':'المسلسلات');heading.insertAdjacentElement('afterend',button);}
- button.onclick=function(){mediaCategoryView[kind]='categories';mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');};
+ button.onclick=function(){if(mediaCategoryView[kind]==='items'){mediaCategoryView[kind]='categories';selectedMediaCategory[kind]=null;mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};syncMediaCategoryView(kind);renderMediaCards(kind==='movie'?currentMovieItems:currentSeriesItems,kind==='movie'?'movieCards':'seriesCards','');}else if(typeof window.shasheHandleBack==='function'){window.shasheHandleBack();}};
  return button;
 }
 function syncMediaCategoryView(kind){
  var section=$(kind==='movie'?'moviesSection':'seriesSection'),grid=$(kind==='movie'?'movieCards':'seriesCards'),heading=section.querySelector('h2'),back=ensureCategoryBackButton(kind);
  var selected=selectedMediaCategory[kind];
  if(mediaCategoryView[kind]==='items'&&selected){
-  section.classList.add('category-items-view');back.style.display='inline-flex';
+  section.classList.add('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع إلى تصنيفات '+(kind==='movie'?'الأفلام':'المسلسلات');
   heading.textContent=(kind==='movie'?'الأفلام':'المسلسلات')+' • '+selected.label;
   grid.style.display='grid';
  }else{
-  section.classList.remove('category-items-view');back.style.display='none';
+  section.classList.remove('category-items-view');back.style.display='inline-flex';back.textContent='← رجوع للرئيسية';
   heading.textContent=kind==='movie'?'الأفلام':'المسلسلات';
   grid.style.display='none';
  }
