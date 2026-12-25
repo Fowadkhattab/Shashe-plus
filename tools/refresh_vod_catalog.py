@@ -56,6 +56,25 @@ def request_json(url, timeout=35, max_bytes=45*1024*1024):
         return json.loads(raw.decode("utf-8"))
 
 def write_catalog(payload):
+    # Keep the first date each item entered the Shashe Plus catalogue.
+    # New IDs receive the current import time; existing IDs retain their date
+    # across scheduled refreshes so the app can sort by actual catalogue arrival.
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    previous = {}
+    if OUT.exists():
+        try:
+            old_payload = json.loads(OUT.read_text(encoding="utf-8"))
+            for key in ("movies", "series"):
+                for item in old_payload.get(key, []) or []:
+                    identity = str(item.get("id") or item.get("url") or "")
+                    if identity:
+                        previous[identity] = item.get("addedAt") or now
+        except (OSError, ValueError, TypeError):
+            previous = {}
+    for key in ("movies", "series"):
+        for item in payload.get(key, []) or []:
+            identity = str(item.get("id") or item.get("url") or "")
+            item["addedAt"] = previous.get(identity, now)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
