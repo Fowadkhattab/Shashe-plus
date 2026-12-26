@@ -160,6 +160,78 @@ class NativeIptvBridge(
     }
 
     @JavascriptInterface
+    fun stalkerRequest(endpoint: String, mac: String, token: String, paramsJson: String, requestId: String) {
+        Thread {
+            var connection: HttpURLConnection? = null
+            try {
+                require(endpoint.startsWith("https://", true) || endpoint.startsWith("http://", true)) {
+                    "رابط بوابة Stalker يجب أن يستخدم HTTP أو HTTPS."
+                }
+                require(Regex("^(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$").matches(mac)) {
+                    "صيغة MAC غير صحيحة."
+                }
+                val params = JSONObject(paramsJson)
+                val query = ArrayList<String>()
+                val keys = params.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    val value = params.opt(key)
+                    if (value != null && value != JSONObject.NULL) {
+                        query.add(java.net.URLEncoder.encode(key, "UTF-8") + "=" +
+                            java.net.URLEncoder.encode(value.toString(), "UTF-8"))
+                    }
+                }
+                val separator = if (endpoint.contains("?")) "&" else "?"
+                val requestUrl = URL(endpoint + separator + query.joinToString("&"))
+                connection = (requestUrl.openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 25000
+                    instanceFollowRedirects = true
+                    requestMethod = "GET"
+                    setRequestProperty("Accept", "application/json, text/plain, */*")
+                    setRequestProperty("User-Agent", "Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 MAG254 stbapp")
+                    setRequestProperty("X-User-Agent", "Model: MAG254; Link: Ethernet")
+                    setRequestProperty("Cookie", "mac=" + mac + "; stb_lang=ara; timezone=Asia%2FDamascus")
+                    setRequestProperty("Referer", endpoint.substringBeforeLast("/") + "/c/")
+                    if (token.isNotBlank()) setRequestProperty("Authorization", "Bearer " + token)
+                }
+                val code = connection.responseCode
+                val stream = if (code in 200..299) connection.inputStream else connection.errorStream
+                val output = java.io.ByteArrayOutputStream()
+                stream?.use { input ->
+                    val buffer = ByteArray(8192)
+                    var total = 0
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        total += count
+                        if (total > 8 * 1024 * 1024) error("استجابة بوابة Stalker أكبر من الحد المسموح.")
+                        output.write(buffer, 0, count)
+                    }
+                }
+                val content = output.toString(Charsets.UTF_8.name()).removePrefix("\uFEFF")
+                if (code !in 200..299) error("رفضت بوابة Stalker الطلب (HTTP " + code + ").")
+                val parsed = org.json.JSONTokener(content).nextValue()
+                require(parsed is JSONObject || parsed is JSONArray) { "استجابة بوابة Stalker ليست JSON صالحاً." }
+                activity.runOnUiThread {
+                    val js = "window.onNativeStalkerLoaded && window.onNativeStalkerLoaded(" +
+                        "${JSONObject.quote(requestId)}, ${JSONObject.quote(content)}, null);"
+                    webView.evaluateJavascript(js, null)
+                }
+            } catch (e: Exception) {
+                val message = e.message ?: "تعذر الاتصال ببوابة Stalker."
+                activity.runOnUiThread {
+                    val js = "window.onNativeStalkerLoaded && window.onNativeStalkerLoaded(" +
+                        "${JSONObject.quote(requestId)}, null, ${JSONObject.quote(message)});"
+                    webView.evaluateJavascript(js, null)
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
+    }
+
+    @JavascriptInterface
     fun play(url: String, title: String) {
         startPlayer(url, title, "")
     }
