@@ -42,7 +42,7 @@ def parse(text, source):
         elif not line or line.startswith("#"):
             continue
         elif meta:
-            if line.startswith(("https://","http://")) and not BLOCK.search(meta+" "+line) and not re.search(r"/(?:movie|series)/|s\\d{1,2}e\\d{1,3}", meta+" "+line, re.I):
+            if line.startswith(("https://","http://")) and not BLOCK.search(meta+" "+line) and not re.search(r"/(?:movie|series)/|s\d{1,2}e\d{1,3}", meta+" "+line, re.I):
                 attrs={k:(a or b or c or "") for k,a,b,c in ATTR.findall(meta)}
                 name=attrs.get("tvg-name") or meta.split(",",1)[-1].strip() or "بث مباشر"
                 group=attrs.get("group-title") or extgrp or source
