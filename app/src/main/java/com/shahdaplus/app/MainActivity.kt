@@ -84,6 +84,7 @@ class MainActivity : Activity() {
         setContentView(web)
 
         UpdateWorker.schedule(this)
+        UpdateWorker.refreshNow(this)
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
