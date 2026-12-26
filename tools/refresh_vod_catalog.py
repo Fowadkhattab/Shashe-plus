@@ -373,7 +373,7 @@ def main():
         open_movie = video.startswith("https://video.blender.org/") and (
             source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"
         ) and ("creativecommons.org/licenses/by/" in license_url or "studio.blender.org/" in license_url)
-        official_youtube = youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema"
+        official_youtube = (youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema") or (youtube_id in {"YE7VzlLtp-4", "eRsGyueVLvQ"} and source == "https://www.youtube.com/@Blender")
         if open_movie or official_youtube:
             movies.append(item)
     for item in seed.get("series", []):
@@ -382,7 +382,7 @@ def main():
         source = text(item.get("sourceUrl"))
         license_url = text(item.get("licenseUrl"))
         open_episode = video.startswith("https://side-ways.net/") and source.startswith("https://side-ways.net/") and license_url.startswith("https://side-ways.net/")
-        official_episode = youtube_id == "1OKV_6fwXS4" and source == "https://www.youtube.com/watch?v=1OKV_6fwXS4"
+        official_episode = (youtube_id == "1OKV_6fwXS4" and source == "https://www.youtube.com/watch?v=1OKV_6fwXS4") or (youtube_id in {"clxxwDhKm7I", "UlIrn7rWKWQ", "Wr_D3Id9BUg"} and source == "https://www.youtube.com/@KabandMedia")
         if open_episode or official_episode:
             episodes.append(item)
     payload = {
@@ -391,8 +391,8 @@ def main():
         "provider": "Shashe Plus curated open-license catalogue",
         "note": "Only publisher-hosted works with documented open licences are included.",
         "stats": {
-            "movies": {"published": len(movies), "source": "Blender Open Movies"},
-            "series": {"published": len(episodes), "source": "SideWays"}
+            "movies": {"published": len(movies), "source": "Blender Open Movies and official Rotana Cinema uploads"},
+            "series": {"published": len(episodes), "source": "SideWays and official broadcaster uploads"}
         },
         "movieCount": len(movies),
         "seriesEpisodeCount": len(episodes),
