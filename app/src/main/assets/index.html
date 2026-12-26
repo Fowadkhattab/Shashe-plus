@@ -1670,10 +1670,10 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadMovizlandCatalog(false),loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(false),loadSavedXtreamCatalog(),refreshAllM3uSources()];
+var startupJobs=[loadMovizlandCatalog(false),loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(true),loadSavedXtreamCatalog(),refreshAllM3uSources()];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
-var automaticRefreshJob=refreshAutomaticSources(false);
+var automaticRefreshJob=refreshAutomaticSources(true);
 window.requestNativeIptvRefresh&&window.requestNativeIptvRefresh();
 Promise.all(startupJobs.concat([automaticRefreshJob])).finally(function(){var bar=$('silentProgress');if(bar)bar.classList.add('done');});
 /* Refresh every remote source family independently; local file/pasted M3U imports remain unchanged. */
