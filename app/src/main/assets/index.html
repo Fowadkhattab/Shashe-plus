@@ -567,11 +567,11 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
- var canPlay=!!item.externalUrl||(!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return !ep.catalogOnly&&(ep.playbackVerified===true||ep.youtubePlaylistId||ep.youtubeVideoId||(ep.source==='xtream'&&ep.id&&ep._sourceId));})):!!(item.url||item.video||item.youtubeVideoId)));
- play.textContent=item.externalUrl?'فتح صفحة العمل على Movizland':(canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً');
+ var canPlay=!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return !ep.catalogOnly&&!ep.externalUrl&&(ep.playbackVerified===true||ep.youtubePlaylistId||ep.youtubeVideoId||(ep.source==='xtream'&&ep.id&&ep._sourceId)||(ep.source==='archive'&&ep.url));})):!!(item.playbackVerified===true||item.youtubeVideoId||((item.source==='archive'||item.source==='open-movie')&&(item.url||item.video))||(item.source==='xtream'&&item.id&&item._sourceId)));
+ play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير متاحة داخل التطبيق حالياً';
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
- play.onclick=function(){if(item.externalUrl){window.location.href=item.externalUrl;return;}if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}}else playIptvItem(item);};
+ play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}}else playIptvItem(item);};
  if(isSeries){
   var bySeason=new Map();
   (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
@@ -580,8 +580,8 @@ function openMediaDetails(item,isSeries){
    var heading=document.createElement('h3');heading.className='season-heading';heading.textContent='الموسم '+season+' • '+bySeason.get(season).length+' حلقة';
    var list=document.createElement('div');list.className='season-episode-list';
    bySeason.get(season).forEach(function(ep){
-    var b=document.createElement('button');b.className='episode-row';b.type='button';b.textContent='▶  '+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name));
-    b.addEventListener('click',function(){if(ep.externalUrl){window.location.href=ep.externalUrl;return;}$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
+    var b=document.createElement('button');b.className='episode-row';b.type='button';var episodePlayable=!ep.catalogOnly&&!ep.externalUrl&&(ep.playbackVerified===true||ep.youtubePlaylistId||ep.youtubeVideoId||(ep.source==='archive'&&ep.url)||(ep.source==='xtream'&&ep.id&&ep._sourceId));b.textContent=(episodePlayable?'▶  ':'ℹ  ')+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name));b.disabled=!episodePlayable;b.title=episodePlayable?'تشغيل داخل التطبيق':'بيانات الحلقة متاحة، لكن رابط التشغيل غير متحقق';
+    b.addEventListener('click',function(){if(!episodePlayable)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
     list.appendChild(b);
    });
    block.append(heading,list);root.appendChild(block);
