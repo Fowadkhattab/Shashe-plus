@@ -1889,8 +1889,7 @@ async function playIptvItem(item){
  }else{v.src=url;v.load();}
  var p=v.play();if(p&&p.catch)p.catch(function(){});
 }
-$('modeM3u').addEventListener('click',function(){$('m3uForm').classList.remove('hidden');$('xtreamForm').classList.add('hidden');$('stalkerForm').classList.add('hidden');$('modeM3u').classList.add('active');$('modeXtream').classList.remove('active');$('modeStalker').classList.remove('active');});
-$('modeStalker').addEventListener('click',function(){$('stalkerForm').classList.remove('hidden');$('m3uForm').classList.add('hidden');$('xtreamForm').classList.add('hidden');$('modeStalker').classList.add('active');$('modeM3u').classList.remove('active');$('modeXtream').classList.remove('active');});
+$('modeM3u').addEventListener('click',function(){$('m3uForm').classList.remove('hidden');$('xtreamForm').classList.add('hidden');$('stalkerForm').classList.add('hidden');$('modeM3u').classList.add('active');$('modeXtream').classList.remove('active');});
 $('modeXtream').addEventListener('click',function(){$('xtreamForm').classList.remove('hidden');$('m3uForm').classList.add('hidden');$('stalkerForm').classList.add('hidden');$('modeXtream').classList.add('active');$('modeM3u').classList.remove('active');$('modeStalker').classList.remove('active');});
 $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListener('click',addXtreamSource);$('addStalker').addEventListener('click',addStalkerSource);
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
