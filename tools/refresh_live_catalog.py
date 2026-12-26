@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 BASE = "https://iptv-org.github.io/iptv/"
-COUNTRIES = ["sy","eg","sa","ae","lb","jo","iq","ps","qa","kw","bh","om","ye","ma","dz","tn","ly","sd","mr","so","dj","km"]
+COUNTRIES = ["sy","eg","sa","ae","lb","jo","iq","ps","qa","kw","bh","om","ye","ma","dz","tn","ly","sd","mr","so","dj","km","us","gb","de"]
 SOURCES = [
     ("القنوات العربية", BASE + "languages/ara.m3u"),
     ("قنوات عالمية مجانية", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
