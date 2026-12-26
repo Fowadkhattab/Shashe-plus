@@ -445,10 +445,19 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <section class="section hidden" id="iptvSection">
 <h2>القنوات</h2>
 <div class="notice">تُحمّل شاشة بلس قوائم البث العامة ومكتبات القنوات تلقائياً عند التشغيل، وتحدّثها دورياً. لا تحتاج إلى إدخال رابط أو اختيار ملف. قد يختلف المحتوى المتاح بحسب المصادر العامة واتصال الإنترنت.</div><div class="status auto-library-status" id="autoLibraryStatus" aria-live="polite">جارٍ تحميل المكتبة تلقائياً…</div>
-<div class="iptv-panel" id="playlistImport"><h3>استيراد قوائم التشغيل</h3><p class="meta">يدعم M3U/M3U8 وXSPF وPLS، ويحوّلها إلى مكتبة موحدة داخل شاشة بلس.</p><div class="iptv-source"><label>رابط القائمة<input id="playlistUrl" type="url" placeholder="https://.../playlist.m3u أو .xspf أو .pls"></label><label>أو الصق محتوى القائمة<textarea id="playlistText" rows="4" placeholder="#EXTM3U أو محتوى XSPF / PLS"></textarea></label></div><div class="import-actions"><button id="choosePlaylistFile" type="button">اختيار ملف قائمة</button><button id="importPlaylist" type="button">استيراد المكتبة</button><input id="playlistFile" type="file" accept=".m3u,.m3u8,.xspf,.pls,audio/x-mpegurl,application/vnd.apple.mpegurl,application/xml,text/xml,text/plain"></div><div class="status" id="playlistStatus" aria-live="polite"></div><hr><h3>دليل البرامج الإلكتروني XMLTV</h3><p class="meta">اربط ملف XMLTV بالقنوات التي تحمل tvg-id لعرض البرنامج الحالي والتالي.</p><div class="iptv-source"><label>رابط XMLTV<input id="xmltvUrl" type="url" placeholder="https://example.com/guide.xml"></label><label>أو اختر ملف XMLTV<input id="xmltvFile" type="file" accept=".xml,.xmltv,text/xml,application/xml"></label></div><button id="importXmltv" type="button">تحميل دليل البرامج</button><div class="status" id="xmltvStatus" aria-live="polite"></div></div><div class="iptv-panel" id="sourceAdminPanel">
+<div class="iptv-panel" id="playlistImport"><h3>استيراد قوائم التشغيل</h3><p class="meta">يدعم M3U/M3U8 وXSPF وPLS، ويحوّلها إلى مكتبة موحدة داخل شاشة بلس.</p><div class="iptv-source"><label>رابط القائمة<input id="playlistUrl" type="url" placeholder="https://.../playlist.m3u أو .xspf أو .pls"></label><label>أو الصق محتوى القائمة<textarea id="playlistText" rows="4" placeholder="#EXTM3U أو محتوى XSPF / PLS"></textarea></label></div><div class="import-actions"><button id="choosePlaylistFile" type="button">اختيار ملف قائمة</button><button id="importPlaylist" type="button">استيراد المكتبة</button><input id="playlistFile" type="file" accept=".m3u,.m3u8,.xspf,.pls,audio/x-mpegurl,application/vnd.apple.mpegurl,application/xml,text/xml,text/plain"></div><div class="status" id="playlistStatus" aria-live="polite"></div><hr><h3>دليل البرامج الإلكتروني XMLTV</h3><p class="meta">اربط ملف XMLTV بالقنوات التي تحمل tvg-id لعرض البرنامج الحالي والتالي.</p><div class="iptv-source"><label>رابط XMLTV<input id="xmltvUrl" type="url" placeholder="https://example.com/guide.xml"></label><label>أو اختر ملف XMLTV<input id="xmltvFile" type="file" accept=".xml,.xmltv,text/xml,application/xml"></label></div><button id="importXmltv" type="button">تحميل دليل البرامج</button><div class="status" id="xmltvStatus" aria-live="polite"></div></div><div class="iptv-panel" id="stalkerForm">
+<div class="iptv-source">
+<label>اسم المصدر<input id="stalkerName" placeholder="بوابة اشتراكي"></label>
+<label>رابط Portal<input id="stalkerPortal" placeholder="http://provider.example/stalker_portal أو /c/"></label>
+<label>MAC المخصص من مزوّد الخدمة<input id="stalkerMac" placeholder="00:1A:79:XX:XX:XX" autocomplete="off"></label>
+</div>
+<p class="meta">أدخل عنوان البوابة وMAC الذي خصصه لك مزوّد الاشتراك فقط. لن ينشئ التطبيق MAC من تلقاء نفسه أو يستخدم MAC هاتفك.</p>
+<button id="addStalker" type="button">اتصال ببوابة Stalker</button>
+<div class="status" id="stalkerStatus" aria-live="polite"></div>
+</div><div class="iptv-panel" id="sourceAdminPanel">
 <h3>إعدادات المصادر</h3>
 <div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
-<div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button><button id="modeStalker">Stalker Portal</button></div>
+<div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button></div>
 <div id="m3uForm">
 <div class="iptv-source">
 <label>اسم القائمة<input id="m3uName" placeholder="قائمتي"></label>
@@ -466,16 +475,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 </div>
 <button id="addXtream">اتصال بمزوّد Xtream</button>
 </div>
-<div id="stalkerForm" class="hidden">
-<div class="iptv-source">
-<label>اسم المصدر<input id="stalkerName" placeholder="بوابة اشتراكي"></label>
-<label>رابط Portal<input id="stalkerPortal" placeholder="http://provider.example/stalker_portal أو /c/"></label>
-<label>MAC المخصص من مزوّد الخدمة<input id="stalkerMac" placeholder="00:1A:79:XX:XX:XX" autocomplete="off"></label>
-</div>
-<p class="meta">أدخل عنوان البوابة وMAC الذي خصصه لك مزوّد الاشتراك فقط. لن ينشئ التطبيق MAC من تلقاء نفسه أو يستخدم MAC هاتفك.</p>
-<button id="addStalker" type="button">اتصال ببوابة Stalker</button>
-<div class="status" id="stalkerStatus" aria-live="polite"></div>
-</div>
+
 <div class="status" id="iptvStatus" aria-live="polite">جارٍ تجهيز المصادر التلقائية…</div>
 <div id="savedSources"></div>
 </div>
@@ -1603,12 +1603,12 @@ async function stalkerRequest(src,params,token){
  });
 }
 function stalkerCandidates(portal){
- var u=new URL(portal),path=u.pathname.replace(/\\/+$/,'');
- if(/\\/(server\\/load\\.php|portal\\.php)$/i.test(path))return [u.toString()];
- var base=u.origin+path.replace(/\\/c$/i,'').replace(/\\/stalker_portal$/i,'/stalker_portal');
+ var u=new URL(portal),path=u.pathname.replace(/\/+$/,'');
+ if(/\/(server\/load\.php|portal\.php)$/i.test(path))return [u.toString()];
+ var base=u.origin+path.replace(/\/c$/i,'').replace(/\/stalker_portal$/i,'/stalker_portal');
  var candidates=[];
- if(/\\/c$/i.test(path)){var parent=u.origin+path.replace(/\\/c$/i,'');candidates.push(parent+'/server/load.php',parent+'/portal.php');}
- else if(/\\/stalker_portal$/i.test(path)){candidates.push(base+'/server/load.php',base+'/portal.php',u.origin+'/server/load.php',u.origin+'/portal.php');}
+ if(/\/c$/i.test(path)){var parent=u.origin+path.replace(/\/c$/i,'');candidates.push(parent+'/server/load.php',parent+'/portal.php');}
+ else if(/\/stalker_portal$/i.test(path)){candidates.push(base+'/server/load.php',base+'/portal.php',u.origin+'/server/load.php',u.origin+'/portal.php');}
  else{candidates.push(base+'/server/load.php',base+'/stalker_portal/server/load.php',base+'/portal.php');}
  return Array.from(new Set(candidates));
 }
@@ -1660,7 +1660,7 @@ async function loadStalkerChannels(src){
 async function addStalkerSource(){
  try{
   var portal=$('stalkerPortal').value.trim(),mac=$('stalkerMac').value.trim().toUpperCase().replace(/-/g,':');
-  if(!/^https?:\\/\\//i.test(portal))throw new Error('أدخل رابط Portal يبدأ بـ HTTP أو HTTPS.');
+  if(!/^https?:\/\//i.test(portal))throw new Error('أدخل رابط Portal يبدأ بـ HTTP أو HTTPS.');
   if(!/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac))throw new Error('صيغة MAC غير صحيحة. استخدم MAC الذي أعطاك إياه مزوّد الخدمة.');
   var src={id:'stalker_'+Date.now(),type:'stalker',name:$('stalkerName').value.trim()||'Stalker Portal',portal:portal,mac:mac,candidates:stalkerCandidates(portal),items:[]};
   iptvStatus('جارٍ الاتصال ببوابة Stalker…');
@@ -1865,8 +1865,8 @@ async function playIptvItem(item){
    var sess=await stalkerConnect(stalkerSrc);
    var linked=await stalkerRequest(stalkerSrc,{type:'itv',action:'create_link',cmd:item.cmd,forced_storage:'undefined',disable_ad:'0',JsHttpRequest:'1-xml'},sess.token);
    var stream=String(linked&&linked.js&&(linked.js.cmd||linked.js.url||linked.js.link)||'').trim();
-   stream=stream.replace(/^(?:ffmpeg|auto|ffrt)\\s+/i,'');
-   if(!/^https?:\\/\\//i.test(stream)&&!/^rtmp:\\/\\//i.test(stream))throw new Error((linked&&linked.js&&(linked.js.error||linked.js.msg))||'البوابة لم تُرجع رابط بث صالحاً.');
+   stream=stream.replace(/^(?:ffmpeg|auto|ffrt)\s+/i,'');
+   if(!/^https?:\/\//i.test(stream)&&!/^rtmp:\/\//i.test(stream))throw new Error((linked&&linked.js&&(linked.js.error||linked.js.msg))||'البوابة لم تُرجع رابط بث صالحاً.');
    if(window.AndroidIptv&&typeof window.AndroidIptv.play==='function'){window.AndroidIptv.play(stream,item.name||'شاشة بلس');return;}
    throw new Error('مشغّل التطبيق الأصلي غير متاح.');
   }catch(e){iptvStatus(e.message||'تعذر تشغيل القناة من بوابة Stalker.',true);return;}
