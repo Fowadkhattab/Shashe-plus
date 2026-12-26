@@ -1161,10 +1161,12 @@ function parseM3U(text){
   if(line.indexOf('#EXTINF:')===0){
    var title=line.substring(line.lastIndexOf(',')+1).trim(),group=m3uAttr(line,'group-title')||currentGroup||'غير مصنف',logo=m3uAttr(line,'tvg-logo'),tvg=m3uAttr(line,'tvg-name')||title;
    meta={name:title||tvg,group:group,logo:logo,poster:logo,url:'',kind:'live',
-    year:m3uAttr(line,'year')||'',tmdbId:m3uAttr(line,'tmdb-id')||'',imdbId:m3uAttr(line,'imdb-id')||'',
+    year:m3uAttr(line,'year')||m3uAttr(line,'x-year')||'',tmdbId:m3uAttr(line,'tmdb-id')||'',imdbId:m3uAttr(line,'imdb-id')||'',
     seriesName:m3uAttr(line,'series-name')||'',season:Number(m3uAttr(line,'season')||0),episodeNumber:Number(m3uAttr(line,'episode')||0),
-    license:m3uAttr(line,'license')||'',creator:m3uAttr(line,'creator')||'',description:m3uAttr(line,'description')||''};
-   var declaredType=(m3uAttr(line,'tvg-type')||'').toLowerCase();
+    license:m3uAttr(line,'license')||m3uAttr(line,'x-licence')||'',creator:m3uAttr(line,'creator')||'',
+    description:m3uAttr(line,'description')||'',sourceUrl:m3uAttr(line,'x-source')||'',
+    country:m3uAttr(line,'tvg-country')||'',language:m3uAttr(line,'tvg-language')||'',tvgId:m3uAttr(line,'tvg-id')||''};
+   var declaredType=(m3uAttr(line,'tvg-type')||m3uAttr(line,'x-type')||'').toLowerCase();
    if(declaredType==='movie')meta.kind='movie';
    else if(declaredType==='series')meta.kind='series';
   }else if(line.charAt(0)!=='#'&&meta){
@@ -1312,9 +1314,11 @@ var AUTO_COUNTRIES=[
  {code:'qa',name:'قطر'},{code:'kw',name:'الكويت'},{code:'bh',name:'البحرين'},{code:'om',name:'عُمان'},
  {code:'ye',name:'اليمن'},{code:'ma',name:'المغرب'},{code:'dz',name:'الجزائر'},{code:'tn',name:'تونس'},{code:'ly',name:'ليبيا'},
  {code:'sd',name:'السودان'},{code:'mr',name:'موريتانيا'},{code:'so',name:'الصومال'},{code:'dj',name:'جيبوتي'},{code:'km',name:'جزر القمر'},
- {code:'us',name:'الولايات المتحدة'},{code:'gb',name:'المملكة المتحدة'},{code:'de',name:'ألمانيا'}
+ {code:'tr',name:'تركيا'},{code:'us',name:'الولايات المتحدة'},{code:'uk',name:'المملكة المتحدة'},{code:'de',name:'ألمانيا'}
 ];
 var AUTO_EXTRA_SOURCES=[
+ {name:'قنوات مجانية موثّقة من دول العالم — Nexonic Verified',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u'},
+ {name:'قنوات IPTV-org من جميع الدول',url:'https://iptv-org.github.io/iptv/index.m3u'},
  {name:'القنوات الناطقة بالعربية — IPTV-org',url:'https://iptv-org.github.io/iptv/languages/ara.m3u'},
  {name:'القنوات العالمية المجانية — Free-TV',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8'},
  {name:'قنوات الأخبار — IPTV-org',url:'https://iptv-org.github.io/iptv/categories/news.m3u'},
@@ -1359,9 +1363,9 @@ function showAutomaticChannels(){
 async function refreshAutomaticSources(force){
  var stamp=Number(localStorage.getItem('shashe_auto_m3u_updated')||0),existing=iptvSources.find(function(x){return x.id===AUTO_SOURCE_ID;});
  if(!force&&existing&&Date.now()-stamp<AUTO_REFRESH_MS){iptvStatus('المصادر العربية التلقائية جاهزة • آخر تحديث '+new Date(stamp).toLocaleString('ar'));if(activeType==='channels')showAutomaticChannels();return;}
- iptvStatus('جارٍ تحديث القنوات العربية والعالمية تلقائياً من المصادر العامة…');
+ iptvStatus('جارٍ تحديث قنوات العالم تلقائياً من المصادر العامة…');
  var all=[],ok=0,failed=0;
- var sources=AUTO_COUNTRIES.map(function(country){return {name:country.name,url:'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/'+country.code+'.m3u'};}).concat(AUTO_EXTRA_SOURCES);
+ var sources=AUTO_EXTRA_SOURCES.concat(AUTO_COUNTRIES.map(function(country){return {name:country.name,url:'https://iptv-org.github.io/iptv/countries/'+country.code+'.m3u'};}));
  var cursor=0;
  async function sourceWorker(){
   while(cursor<sources.length){
@@ -1377,9 +1381,9 @@ async function refreshAutomaticSources(force){
  }
  await Promise.all(Array.from({length:6},sourceWorker));
  var unique={},clean=[];
- all.forEach(function(item){var key=(item.url||'').trim();if(key&&!unique[key]&&clean.length<3000){unique[key]=true;clean.push(item);}});
+ all.forEach(function(item){var key=(item.url||'').trim();if(key&&!unique[key]&&clean.length<5000){unique[key]=true;clean.push(item);}});
  if(!clean.length){iptvStatus('تعذر جلب القوائم العامة الآن. سيعيد التطبيق المحاولة عند فتحه أو عند الضغط على تحديث.',true);return;}
- var source={id:AUTO_SOURCE_ID,type:'m3u',name:'القنوات العربية والعالمية — تحديث تلقائي',auto:true,updatedAt:Date.now(),items:clean};
+ var source={id:AUTO_SOURCE_ID,type:'m3u',name:'القنوات العالمية والعربية — تحديث تلقائي',auto:true,updatedAt:Date.now(),items:clean};
  var index=iptvSources.findIndex(function(x){return x.id===AUTO_SOURCE_ID;});if(index>=0)iptvSources[index]=source;else iptvSources.unshift(source);
  saveIptvSources();localStorage.setItem('shashe_auto_m3u_updated',String(Date.now()));renderSources();
  iptvStatus('تم تحديث '+clean.length+' قناة من '+ok+' مصدراً عربياً وعالمياً'+(failed?' • تعذر تحميل '+failed+' مصادر':'')+'. التحديث التلقائي كل 6 ساعات.');
