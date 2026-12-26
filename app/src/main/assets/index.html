@@ -1318,6 +1318,7 @@ var AUTO_COUNTRIES=[
 ];
 var AUTO_EXTRA_SOURCES=[
  {name:'قنوات مجانية موثّقة من دول العالم — Nexonic Verified',url:'https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u'},
+ {name:'قنوات مباشرة عبر Xtream العام — Nexonic',url:'https://nexonic-iptv.shahrukhalid.workers.dev/get.php?username=nexonic&password=free&type=m3u_plus'},
  {name:'قنوات IPTV-org من جميع الدول',url:'https://iptv-org.github.io/iptv/index.m3u'},
  {name:'القنوات الناطقة بالعربية — IPTV-org',url:'https://iptv-org.github.io/iptv/languages/ara.m3u'},
  {name:'القنوات العالمية المجانية — Free-TV',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8'},
@@ -1373,7 +1374,7 @@ async function refreshAutomaticSources(force){
    try{
     var raw=await fetchM3uText(sourceInfo.url);
     if(!/^\s*#EXTM3U/i.test(raw))throw new Error('قائمة M3U غير صالحة');
-    var items=parseM3U(raw);
+    var items=parseM3U(raw).filter(function(item){return item.kind==='live';});
     items.forEach(function(item){item.group=sourceInfo.name+' • '+(item.group&&item.group!=='غير مصنف'?item.group:'قنوات');item.kind='live';item.source='auto';});
     if(items.length){ok++;all=all.concat(items);}else failed++;
    }catch(e){failed++;}
