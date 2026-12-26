@@ -9,6 +9,7 @@ BASE = "https://iptv-org.github.io/iptv/"
 COUNTRIES = ["sy","eg","sa","ae","lb","jo","iq","ps","qa","kw","bh","om","ye","ma","dz","tn","ly","sd","mr","so","dj","km","tr","us","uk","de"]
 SOURCES = [
     ("Nexonic Verified — قنوات مجانية عالمية", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u"),
+    ("Nexonic Xtream العام — قنوات مباشرة فقط", "https://nexonic-iptv.shahrukhalid.workers.dev/get.php?username=nexonic&password=free&type=m3u_plus"),
     ("IPTV-org — جميع دول العالم", BASE + "index.m3u"),
     ("القنوات العربية", BASE + "languages/ara.m3u"),
     ("قنوات عالمية مجانية", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
@@ -41,7 +42,7 @@ def parse(text, source):
         elif not line or line.startswith("#"):
             continue
         elif meta:
-            if line.startswith(("https://","http://")) and not BLOCK.search(meta+" "+line):
+            if line.startswith(("https://","http://")) and not BLOCK.search(meta+" "+line) and not re.search(r"/(?:movie|series)/|s\\d{1,2}e\\d{1,3}", meta+" "+line, re.I):
                 attrs={k:(a or b or c or "") for k,a,b,c in ATTR.findall(meta)}
                 name=attrs.get("tvg-name") or meta.split(",",1)[-1].strip() or "بث مباشر"
                 group=attrs.get("group-title") or extgrp or source
