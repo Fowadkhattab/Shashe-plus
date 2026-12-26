@@ -360,17 +360,28 @@ def from_nexonic():
     }
 
 def main():
-    try:
-        payload = from_nexonic()
-        if not payload.get("movieCount") and not payload.get("seriesEpisodeCount"):
-            raise ValueError("No VOD entries passed Internet Archive metadata verification")
-        print("Using Nexonic VOD candidates after Internet Archive metadata verification.")
-    except Exception as exc:
-        print("Verified Nexonic VOD unavailable; using filtered Archive fallback:", str(exc)[:240])
-        payload = fallback_archive()
+    # Do not publish third-party Archive.org uploads based only on uploader-supplied
+    # licence metadata or playlist labels. Those fields do not prove that the uploader
+    # owns the broadcast/movie rights. The app keeps its separately curated official
+    # Blender and rights-holder YouTube entries in index.html until a source provides
+    # independently verifiable permission for each complete work.
+    payload = {
+        "schemaVersion": 1,
+        "generatedAt": int(time.time()),
+        "provider": "Shashe Plus curated rights-holder catalogue",
+        "note": "Unverified third-party VOD uploads are withheld; only independently verified rights-holder sources are published.",
+        "stats": {
+            "movies": {"published": 0, "withheld": "third-party rights not independently confirmed"},
+            "series": {"published": 0, "withheld": "no approved broadcaster catch-up feed"}
+        },
+        "movieCount": 0,
+        "seriesEpisodeCount": 0,
+        "movies": [],
+        "series": []
+    }
     write_catalog(payload)
+    print("Published only independently rights-holder-verified VOD entries.")
     print("VOD catalogue:", json.dumps(payload.get("stats", {}), ensure_ascii=False))
-    print("Published", payload["movieCount"], "movies and", payload["seriesEpisodeCount"], "series episodes")
 
 if __name__ == "__main__":
     main()
