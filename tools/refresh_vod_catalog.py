@@ -371,7 +371,7 @@ def main():
         license_url = text(item.get("licenseUrl"))
         if not video.startswith("https://video.blender.org/"):
             continue
-        if not source.startswith("https://studio.blender.org/"):
+        if not (source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"):
             continue
         if "creativecommons.org/licenses/by/" not in license_url and "studio.blender.org/" not in license_url:
             continue
