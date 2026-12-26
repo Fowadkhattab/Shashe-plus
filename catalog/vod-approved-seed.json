@@ -348,6 +348,31 @@
       "country": "هولندا",
       "addedAt": "2026-12-27T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "tears-of-steel",
+      "name": "Tears of Steel",
+      "title": "Tears of Steel",
+      "kind": "movie",
+      "youtubeVideoId": "41hv2tW5Lc4",
+      "poster": "https://img.youtube.com/vi/41hv2tW5Lc4/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/41hv2tW5Lc4/hqdefault.jpg",
+      "description": "فيلم خيال علمي قصير كامل من Blender Foundation؛ يذكر الوصف الرسمي أن الفيلم متاح تحت رخصة Creative Commons Attribution.",
+      "year": "2012",
+      "creator": "Blender Foundation / Ian Hubert",
+      "license": "Creative Commons Attribution 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "youtube-official",
+      "sourceName": "Blender",
+      "sourceUrl": "https://www.youtube.com/@Blender",
+      "group": "خيال علمي، دراما",
+      "genres": [
+        "خيال علمي",
+        "دراما"
+      ],
+      "country": "هولندا",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
