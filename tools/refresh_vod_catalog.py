@@ -360,28 +360,47 @@ def from_nexonic():
     }
 
 def main():
-    # Do not publish third-party Archive.org uploads based only on uploader-supplied
-    # licence metadata or playlist labels. Those fields do not prove that the uploader
-    # owns the broadcast/movie rights. The app keeps its separately curated official
-    # Blender and rights-holder YouTube entries in index.html until a source provides
-    # independently verifiable permission for each complete work.
+    # Publish only the small, manually curated catalogue whose playback and
+    # redistribution permissions are documented by the work's publisher.
+    seed_path = Path(__file__).resolve().parents[1] / "catalog" / "vod-approved-seed.json"
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    movies, episodes = [], []
+    for item in seed.get("movies", []):
+        video = text(item.get("video") or item.get("url"))
+        source = text(item.get("sourceUrl"))
+        license_url = text(item.get("licenseUrl"))
+        if not video.startswith("https://video.blender.org/"):
+            continue
+        if not source.startswith("https://studio.blender.org/"):
+            continue
+        if "creativecommons.org/licenses/by/" not in license_url and "studio.blender.org/" not in license_url:
+            continue
+        movies.append(item)
+    for item in seed.get("series", []):
+        video = text(item.get("video") or item.get("url"))
+        source = text(item.get("sourceUrl"))
+        license_url = text(item.get("licenseUrl"))
+        if not video.startswith("https://side-ways.net/"):
+            continue
+        if not source.startswith("https://side-ways.net/") or not license_url.startswith("https://side-ways.net/"):
+            continue
+        episodes.append(item)
     payload = {
         "schemaVersion": 1,
         "generatedAt": int(time.time()),
-        "provider": "Shashe Plus curated rights-holder catalogue",
-        "note": "Unverified third-party VOD uploads are withheld; only independently verified rights-holder sources are published.",
+        "provider": "Shashe Plus curated open-license catalogue",
+        "note": "Only publisher-hosted works with documented open licences are included.",
         "stats": {
-            "movies": {"published": 0, "withheld": "third-party rights not independently confirmed"},
-            "series": {"published": 0, "withheld": "no approved broadcaster catch-up feed"}
+            "movies": {"published": len(movies), "source": "Blender Open Movies"},
+            "series": {"published": len(episodes), "source": "SideWays"}
         },
-        "movieCount": 0,
-        "seriesEpisodeCount": 0,
-        "movies": [],
-        "series": []
+        "movieCount": len(movies),
+        "seriesEpisodeCount": len(episodes),
+        "movies": movies,
+        "series": episodes
     }
     write_catalog(payload)
-    print("Published only independently rights-holder-verified VOD entries.")
-    print("VOD catalogue:", json.dumps(payload.get("stats", {}), ensure_ascii=False))
+    print("Published curated VOD catalogue:", json.dumps(payload["stats"], ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
