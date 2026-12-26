@@ -252,6 +252,50 @@
         "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "tattah-rotana",
+      "name": "تتح",
+      "title": "تتح",
+      "kind": "movie",
+      "youtubeVideoId": "14K1-yJlTTc",
+      "poster": "https://img.youtube.com/vi/14K1-yJlTTc/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/14K1-yJlTTc/hqdefault.jpg",
+      "description": "فيلم كامل منشور على القناة الرسمية لروتانا سينما.",
+      "year": "2013",
+      "creator": "Rotana Cinema",
+      "source": "youtube-official",
+      "sourceName": "Rotana Cinema",
+      "sourceUrl": "https://www.youtube.com/@RotanaCinema",
+      "group": "كوميديا، عربي",
+      "genres": [
+        "كوميديا"
+      ],
+      "country": "مصر",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "tita-raheeba-rotana",
+      "name": "تيتة رهيبة",
+      "title": "تيتة رهيبة",
+      "kind": "movie",
+      "youtubeVideoId": "ODqIMm7Z1NM",
+      "poster": "https://img.youtube.com/vi/ODqIMm7Z1NM/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/ODqIMm7Z1NM/hqdefault.jpg",
+      "description": "فيلم كامل منشور على القناة الرسمية لروتانا سينما.",
+      "year": "2013",
+      "creator": "Rotana Cinema",
+      "source": "youtube-official",
+      "sourceName": "Rotana Cinema",
+      "sourceUrl": "https://www.youtube.com/@RotanaCinema",
+      "group": "كوميديا، عربي",
+      "genres": [
+        "كوميديا"
+      ],
+      "country": "مصر",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
@@ -486,6 +530,32 @@
       "episodeNumber": 9,
       "episodeTitle": "A shepherd on the outskirts of Paris",
       "addedAt": "2026-12-27T00:00:00Z"
+    },
+    {
+      "id": "raaft-al-haggan-s1e1",
+      "name": "رأفت الهجان – الحلقة 1",
+      "title": "رأفت الهجان – الحلقة 1",
+      "kind": "series",
+      "youtubeVideoId": "1OKV_6fwXS4",
+      "poster": "https://img.youtube.com/vi/1OKV_6fwXS4/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/1OKV_6fwXS4/hqdefault.jpg",
+      "description": "الحلقة الأولى منشورة على قناة الهيئة الوطنية للإعلام.",
+      "creator": "الهيئة الوطنية للإعلام – ماسبيرو",
+      "source": "youtube-official",
+      "sourceName": "Maspero",
+      "sourceUrl": "https://www.youtube.com/watch?v=1OKV_6fwXS4",
+      "group": "دراما، تاريخي",
+      "genres": [
+        "دراما",
+        "تاريخي"
+      ],
+      "country": "مصر",
+      "seriesName": "رأفت الهجان",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "الحلقة 1",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ]
 }
