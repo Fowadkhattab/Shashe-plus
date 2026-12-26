@@ -3,7 +3,7 @@
 import json, re, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 UPSTREAM = "https://dearbulut.github.io/iptv/api/v1/vod.json"
@@ -204,6 +204,10 @@ def verify(doc, kind):
         if kind == "series" and not valid_series_year(md.get("year") or doc.get("year")): return None
         if md.get("access-restricted-item") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","country","coverage","region","place","location","subject"))): return None
         tags = " ".join(text(md.get(k)) for k in ("subject","collection","type")).lower()
+        if kind == "movies":
+            categories = [doc.get("group", ""), md.get("subject", []), md.get("collection", [])]
+            metadata_text = " ".join(text(md.get(k)) for k in ("description", "creator", "notes", "abstract"))
+            if not valid_movie_candidate(md, title, metadata_text, categories): return None
         is_series = bool(re.search(r"television|classic_tv|classic tv|tv series|tv show|web series|serial|episodes|tvarchive|tvseries|community_tv", tags))
         if (kind == "series") != is_series: return None
         filename = choose_video(record.get("files"))
@@ -256,12 +260,113 @@ def fallback_archive():
         "movies": results["movies"], "series": results["series"]
     }
 
+
+
+NEXONIC_VOD_PLAYLISTS = {
+    "movies": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/vod/movies.m3u",
+    "series": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/vod/series.m3u",
+}
+M3U_ATTR = re.compile(r'''([\\w-]+)=(?:"([^"]*)"|'([^']*)'|([^\\s,]*))''')
+
+def request_text(url, timeout=50, max_bytes=40*1024*1024):
+    req = Request(url, headers={"User-Agent":"ShashePlus-VOD-Catalog/1.0","Accept":"audio/x-mpegurl, text/plain, */*"})
+    with urlopen(req, timeout=timeout) as response:
+        if response.status != 200: raise RuntimeError(f"HTTP {response.status}")
+        raw = response.read(max_bytes + 1)
+        if len(raw) > max_bytes: raise RuntimeError("playlist too large")
+        return raw.decode("utf-8-sig", errors="replace")
+
+def parse_nexonic_playlist(raw, kind):
+    docs = []
+    meta = None
+    for line in raw.splitlines():
+        line = line.strip()
+        if line.startswith("#EXTINF:"):
+            attrs = {k:(a or b or c or "") for k,a,b,c in M3U_ATTR.findall(line)}
+            display = line.rsplit(",", 1)[-1].strip()
+            meta = {
+                "identifier": "",
+                "title": attrs.get("tvg-name") or display,
+                "year": attrs.get("x-year") or "",
+                "creator": attrs.get("creator") or "",
+                "publicdate": attrs.get("publicdate") or "",
+                "group": attrs.get("group-title") or "",
+                "license_hint": attrs.get("x-licence") or "",
+                "source_url": attrs.get("x-source") or "",
+                "episode_number": "",
+                "season_number": "1",
+            }
+            source = urlparse(meta["source_url"])
+            if source.netloc.lower() not in ("archive.org", "www.archive.org") or not source.path.startswith("/details/"):
+                meta = None
+                continue
+            meta["identifier"] = source.path.split("/details/", 1)[1].split("/", 1)[0]
+            if kind == "series":
+                title = meta["title"]
+                match = re.search(r"(?i)\\bs(\\d{1,2})\\s*e(\\d{1,3})\\b|\\b(\\d{1,2})x(\\d{1,3})\\b|(?:episode|ep\\.?|الحلقة)\\s*#?\\s*(\\d{1,3})", title)
+                if match:
+                    if match.group(1):
+                        meta["season_number"], meta["episode_number"] = match.group(1), match.group(2)
+                    elif match.group(3):
+                        meta["season_number"], meta["episode_number"] = match.group(3), match.group(4)
+                    else:
+                        meta["episode_number"] = match.group(5)
+                else:
+                    meta = None
+                    continue
+                meta["series_title"] = meta["group"] or title
+        elif line.startswith("http://") or line.startswith("https://"):
+            if meta:
+                docs.append(meta)
+            meta = None
+    return docs
+
+def from_nexonic():
+    candidates = {"movies": [], "series": []}
+    for kind, url in NEXONIC_VOD_PLAYLISTS.items():
+        raw = request_text(url)
+        if not raw.lstrip().upper().startswith("#EXTM3U"):
+            raise ValueError(f"Nexonic {kind} feed is not M3U")
+        parsed = parse_nexonic_playlist(raw, kind)
+        # Keep a bounded, newest-first candidate set; each item is checked against
+        # Internet Archive's own metadata before it can enter the app catalogue.
+        parsed.sort(key=lambda x: (str(x.get("year") or ""), x["title"].lower()), reverse=True)
+        candidates[kind] = parsed[:350 if kind == "movies" else 800]
+    results = {"movies": [], "series": []}
+    stats = {}
+    for kind in ("movies", "series"):
+        found = []
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            futures = [pool.submit(verify, doc, kind) for doc in candidates[kind]]
+            for future in as_completed(futures):
+                item = future.result()
+                if item:
+                    item["sourceName"] = "Nexonic VOD • Internet Archive metadata verified"
+                    found.append(item)
+        seen = set()
+        for item in found:
+            key = item.get("id") or item.get("url")
+            if key and key not in seen:
+                seen.add(key)
+                results[kind].append(item)
+        results[kind].sort(key=lambda x: (str(x.get("addedAt") or ""), str(x.get("year") or ""), x.get("name", "").lower()), reverse=True)
+        stats[kind] = {"candidates": len(candidates[kind]), "metadataVerified": len(results[kind]), "published": len(results[kind])}
+    return {
+        "schemaVersion": 1, "generatedAt": int(time.time()),
+        "provider": "Nexonic public VOD playlists + Internet Archive metadata verification",
+        "stats": stats, "movieCount": len(results["movies"]),
+        "seriesEpisodeCount": len(results["series"]),
+        "movies": results["movies"], "series": results["series"]
+    }
+
 def main():
     try:
-        payload = from_nexus()
-        print("Using maintained IPTV Nexus VOD feed.")
+        payload = from_nexonic()
+        if not payload.get("movieCount") and not payload.get("seriesEpisodeCount"):
+            raise ValueError("No VOD entries passed Internet Archive metadata verification")
+        print("Using Nexonic VOD candidates after Internet Archive metadata verification.")
     except Exception as exc:
-        print("Upstream VOD feed unavailable; using filtered Archive fallback:", str(exc)[:240])
+        print("Verified Nexonic VOD unavailable; using filtered Archive fallback:", str(exc)[:240])
         payload = fallback_archive()
     write_catalog(payload)
     print("VOD catalogue:", json.dumps(payload.get("stats", {}), ensure_ascii=False))
