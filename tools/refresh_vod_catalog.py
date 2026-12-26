@@ -367,24 +367,24 @@ def main():
     movies, episodes = [], []
     for item in seed.get("movies", []):
         video = text(item.get("video") or item.get("url"))
+        youtube_id = text(item.get("youtubeVideoId"))
         source = text(item.get("sourceUrl"))
         license_url = text(item.get("licenseUrl"))
-        if not video.startswith("https://video.blender.org/"):
-            continue
-        if not (source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"):
-            continue
-        if "creativecommons.org/licenses/by/" not in license_url and "studio.blender.org/" not in license_url:
-            continue
-        movies.append(item)
+        open_movie = video.startswith("https://video.blender.org/") and (
+            source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"
+        ) and ("creativecommons.org/licenses/by/" in license_url or "studio.blender.org/" in license_url)
+        official_youtube = youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema"
+        if open_movie or official_youtube:
+            movies.append(item)
     for item in seed.get("series", []):
         video = text(item.get("video") or item.get("url"))
+        youtube_id = text(item.get("youtubeVideoId"))
         source = text(item.get("sourceUrl"))
         license_url = text(item.get("licenseUrl"))
-        if not video.startswith("https://side-ways.net/"):
-            continue
-        if not source.startswith("https://side-ways.net/") or not license_url.startswith("https://side-ways.net/"):
-            continue
-        episodes.append(item)
+        open_episode = video.startswith("https://side-ways.net/") and source.startswith("https://side-ways.net/") and license_url.startswith("https://side-ways.net/")
+        official_episode = youtube_id == "1OKV_6fwXS4" and source == "https://www.youtube.com/watch?v=1OKV_6fwXS4"
+        if open_episode or official_episode:
+            episodes.append(item)
     payload = {
         "schemaVersion": 1,
         "generatedAt": int(time.time()),
