@@ -266,7 +266,7 @@ NEXONIC_VOD_PLAYLISTS = {
     "movies": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/vod/movies.m3u",
     "series": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/vod/series.m3u",
 }
-M3U_ATTR = re.compile(r'''([\\w-]+)=(?:"([^"]*)"|'([^']*)'|([^\\s,]*))''')
+M3U_ATTR = re.compile(r'''([\w-]+)=(?:"([^"]*)"|'([^']*)'|([^\s,]*))''')
 
 def request_text(url, timeout=50, max_bytes=40*1024*1024):
     req = Request(url, headers={"User-Agent":"ShashePlus-VOD-Catalog/1.0","Accept":"audio/x-mpegurl, text/plain, */*"})
@@ -303,7 +303,7 @@ def parse_nexonic_playlist(raw, kind):
             meta["identifier"] = source.path.split("/details/", 1)[1].split("/", 1)[0]
             if kind == "series":
                 title = meta["title"]
-                match = re.search(r"(?i)\\bs(\\d{1,2})\\s*e(\\d{1,3})\\b|\\b(\\d{1,2})x(\\d{1,3})\\b|(?:episode|ep\\.?|الحلقة)\\s*#?\\s*(\\d{1,3})", title)
+                match = re.search(r"(?i)\bs(\d{1,2})\s*e(\d{1,3})\b|\b(\d{1,2})x(\d{1,3})\b|(?:episode|ep\\.?|الحلقة)\s*#?\s*(\d{1,3})", title)
                 if match:
                     if match.group(1):
                         meta["season_number"], meta["episode_number"] = match.group(1), match.group(2)
