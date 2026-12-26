@@ -2,6 +2,12 @@ name: Refresh Shashe Plus VOD catalogue
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/vod-approved-seed.json'
+      - 'tools/refresh_vod_catalog.py'
+      - '.github/workflows/refresh-vod-catalog.yml'
 
 permissions:
   contents: write
