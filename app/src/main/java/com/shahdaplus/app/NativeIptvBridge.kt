@@ -171,7 +171,7 @@ class NativeIptvBridge(
 
     private fun startPlayer(url: String, title: String, credit: String) {
         val scheme = try { URL(url).protocol.lowercase() } catch (_: Exception) { "" }
-        if (scheme != "https" && scheme != "http") {
+        if (scheme != "https" && scheme != "http" && scheme != "rtmp") {
             notifyPlayerLaunchError("رابط القناة غير صالح أو لا يستخدم HTTP/HTTPS.")
             return
         }
