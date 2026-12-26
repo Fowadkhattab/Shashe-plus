@@ -23,7 +23,7 @@
       "group": "رسوم متحركة، مغامرة",
       "genres": [
         "رسوم متحركة",
-        " مغامرة"
+        "مغامرة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -48,7 +48,7 @@
       "group": "خيال علمي، رسوم متحركة",
       "genres": [
         "خيال علمي",
-        " رسوم متحركة"
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -73,8 +73,8 @@
       "group": "رعب، كوميديا، رسوم متحركة",
       "genres": [
         "رعب",
-        " كوميديا",
-        " رسوم متحركة"
+        "كوميديا",
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -99,7 +99,7 @@
       "group": "دراما، رسوم متحركة",
       "genres": [
         "دراما",
-        " رسوم متحركة"
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -124,7 +124,7 @@
       "group": "فانتازيا، رسوم متحركة",
       "genres": [
         "فانتازيا",
-        " رسوم متحركة"
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -144,12 +144,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "source": "open-movie",
       "sourceName": "Blender Open Movies",
-      "sourceUrl": "https://studio.blender.org/projects/cosmos-laundromat/",
-      "archiveSource": "https://studio.blender.org/projects/cosmos-laundromat/",
+      "sourceUrl": "https://www.thestudio.io/osvideo/",
+      "archiveSource": "https://www.thestudio.io/osvideo/",
       "group": "خيال علمي، رسوم متحركة",
       "genres": [
         "خيال علمي",
-        " رسوم متحركة"
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -169,12 +169,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "source": "open-movie",
       "sourceName": "Blender Open Movies",
-      "sourceUrl": "https://studio.blender.org/projects/glass-half/",
-      "archiveSource": "https://studio.blender.org/projects/glass-half/",
+      "sourceUrl": "https://www.thestudio.io/osvideo/",
+      "archiveSource": "https://www.thestudio.io/osvideo/",
       "group": "كوميديا، رسوم متحركة",
       "genres": [
         "كوميديا",
-        " رسوم متحركة"
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -194,12 +194,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "source": "open-movie",
       "sourceName": "Blender Open Movies",
-      "sourceUrl": "https://studio.blender.org/projects/agent-327/",
-      "archiveSource": "https://studio.blender.org/projects/agent-327/",
+      "sourceUrl": "https://www.thestudio.io/osvideo/",
+      "archiveSource": "https://www.thestudio.io/osvideo/",
       "group": "مغامرة، كوميديا",
       "genres": [
         "مغامرة",
-        " كوميديا"
+        "كوميديا"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -219,12 +219,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "source": "open-movie",
       "sourceName": "Blender Open Movies",
-      "sourceUrl": "https://studio.blender.org/projects/hero/",
-      "archiveSource": "https://studio.blender.org/projects/hero/",
+      "sourceUrl": "https://www.thestudio.io/osvideo/",
+      "archiveSource": "https://www.thestudio.io/osvideo/",
       "group": "أنيميشن، مغامرة",
       "genres": [
         "أنيميشن",
-        " مغامرة"
+        "مغامرة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     },
@@ -244,12 +244,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "source": "open-movie",
       "sourceName": "Blender Open Movies",
-      "sourceUrl": "https://studio.blender.org/projects/the-daily-dweebs/",
-      "archiveSource": "https://studio.blender.org/projects/the-daily-dweebs/",
+      "sourceUrl": "https://www.thestudio.io/osvideo/",
+      "archiveSource": "https://www.thestudio.io/osvideo/",
       "group": "كوميديا، رسوم متحركة",
       "genres": [
         "كوميديا",
-        " رسوم متحركة"
+        "رسوم متحركة"
       ],
       "addedAt": "2026-12-27T00:00:00Z"
     }
