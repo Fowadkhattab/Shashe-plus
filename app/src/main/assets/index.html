@@ -567,7 +567,7 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
- var canPlay=!!item.externalUrl||(!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return ep.youtubePlaylistId||ep.youtubeVideoId||ep.url||ep.video||(ep.source==='xtream'&&ep.id&&ep._sourceId);})):!!(item.url||item.video||item.youtubeVideoId)));
+ var canPlay=!!item.externalUrl||(!item.catalogOnly&&(isSeries?!!(item.episodes&&item.episodes.some(function(ep){return !ep.catalogOnly&&(ep.playbackVerified===true||ep.youtubePlaylistId||ep.youtubeVideoId||(ep.source==='xtream'&&ep.id&&ep._sourceId));})):!!(item.url||item.video||item.youtubeVideoId)));
  play.textContent=item.externalUrl?'فتح صفحة العمل على Movizland':(canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير مفعّلة حالياً');
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
@@ -1253,7 +1253,7 @@ async function refreshRemoteVodCatalog(force){
    if(!(video.indexOf('https://')===0||video.indexOf('http://')===0))return null;
    return {
     id:item.id||item.url,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
-    url:video,video:video,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',
+    url:video,video:video,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:false,
     description:item.description||'',year:item.year||'',creator:item.creator||'',
     license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
     source:'archive',sourceName:item.sourceName||'Internet Archive',
