@@ -680,12 +680,11 @@ function mediaText(item){
 function mediaGenres(item){
  var raw=[].concat(item.genres||[],item.genre||[]),tokens=[];
  raw.forEach(function(v){String(v||'').split(/[;,|\\/]/).forEach(function(x){var t=x.trim().toLowerCase();if(t)tokens.push(t);});});
- var hay=mediaText(item),found=[];
+ var hay=mediaText(item),hayWords=hay.split(/[^a-z0-9\\u0600-\\u06ff]+/),found=[];
  function hasTerm(term){
   var k=String(term||'').toLowerCase().trim();if(!k)return false;
   if(tokens.indexOf(k)>=0)return true;
-  if(/[\\u0600-\\u06ff]/.test(k))return hay.indexOf(k)>=0;
-  return new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'([^a-z0-9]|$)','i').test(hay);
+  return hayWords.indexOf(k)>=0||(/[\\u0600-\\u06ff]/.test(k)&&hay.indexOf(k)>=0);
  }
  for(var i=0;i<MEDIA_GENRES.length;i++)if(MEDIA_GENRES[i].keys.some(hasTerm))found.push(MEDIA_GENRES[i].name);
  return found;
@@ -698,15 +697,14 @@ function mediaCountry(item){
  if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.countries;
  if(!raw||(Array.isArray(raw)&&!raw.length))raw=item.country||'';
  var tokens=[];[].concat(raw).forEach(function(v){String(v||'').split(/[;,|\\/]/).forEach(function(x){var t=x.trim().toLowerCase();if(t)tokens.push(t);});});
- var hay=mediaText(item);
+ var hay=mediaText(item),hayWords=hay.split(/[^a-z0-9\\u0600-\\u06ff]+/);
  for(var i=0;i<MEDIA_COUNTRIES.length;i++){
   var aliases=MEDIA_COUNTRIES[i][1];
   if(aliases.some(function(k){
    var key=String(k).toLowerCase();
    if(tokens.indexOf(key)>=0)return true;
    if(key.length<3)return false;
-   if(/[\\u0600-\\u06ff]/.test(key))return hay.indexOf(key)>=0;
-   return new RegExp('(^|[^a-z0-9])'+key.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'([^a-z0-9]|$)','i').test(hay);
+   return hayWords.indexOf(key)>=0||(/[\\u0600-\\u06ff]/.test(key)&&hay.indexOf(key)>=0);
   }))return MEDIA_COUNTRIES[i][0];
  }
  return '';
