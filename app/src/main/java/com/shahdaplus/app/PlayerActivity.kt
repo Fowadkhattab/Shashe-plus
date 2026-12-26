@@ -27,7 +27,8 @@ class PlayerActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val url = intent.getStringExtra("url").orEmpty()
-        if (!url.startsWith("https://", true) && !url.startsWith("http://", true)) {
+        val isRtmp = url.startsWith("rtmp://", true)
+        if (!url.startsWith("https://", true) && !url.startsWith("http://", true) && !isRtmp) {
             finish()
             return
         }
@@ -62,9 +63,14 @@ class PlayerActivity : Activity() {
                 .setConnectTimeoutMs(20000)
                 .setReadTimeoutMs(30000)
                 .setAllowCrossProtocolRedirects(true)
-            val dataSourceFactory = DefaultDataSource.Factory(this, httpFactory)
+            val mediaSourceFactory = if (isRtmp) {
+                DefaultMediaSourceFactory(androidx.media3.datasource.rtmp.RtmpDataSource.Factory())
+            } else {
+                val dataSourceFactory = DefaultDataSource.Factory(this, httpFactory)
+                DefaultMediaSourceFactory(dataSourceFactory)
+            }
             val exoPlayer = ExoPlayer.Builder(this)
-                .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
+                .setMediaSourceFactory(mediaSourceFactory)
                 .build()
             player = exoPlayer
             playerView.player = exoPlayer
