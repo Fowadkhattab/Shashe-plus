@@ -296,6 +296,58 @@
       "country": "مصر",
       "addedAt": "2026-12-27T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "big-buck-bunny",
+      "name": "Big Buck Bunny",
+      "title": "Big Buck Bunny",
+      "kind": "movie",
+      "youtubeVideoId": "YE7VzlLtp-4",
+      "poster": "https://img.youtube.com/vi/YE7VzlLtp-4/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/YE7VzlLtp-4/hqdefault.jpg",
+      "description": "فيلم رسوم متحركة كامل من Blender Foundation. مرخص Creative Commons Attribution؛ يجب إبقاء نسب العمل لصاحبه.",
+      "year": "2008",
+      "creator": "Blender Foundation / Sacha Goedegebeure",
+      "license": "Creative Commons Attribution 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "youtube-official",
+      "sourceName": "Blender",
+      "sourceUrl": "https://www.youtube.com/@Blender",
+      "group": "رسوم متحركة، كوميديا، عائلي",
+      "genres": [
+        "رسوم متحركة",
+        "كوميديا",
+        "عائلي"
+      ],
+      "country": "هولندا",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "title": "Sintel",
+      "kind": "movie",
+      "youtubeVideoId": "eRsGyueVLvQ",
+      "poster": "https://img.youtube.com/vi/eRsGyueVLvQ/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/eRsGyueVLvQ/hqdefault.jpg",
+      "description": "فيلم فانتازيا ومغامرة كامل من Blender Foundation. مرخص Creative Commons Attribution؛ يجب إبقاء نسب العمل لصاحبه.",
+      "year": "2010",
+      "creator": "Blender Foundation / Colin Levy",
+      "license": "Creative Commons Attribution 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "youtube-official",
+      "sourceName": "Blender",
+      "sourceUrl": "https://www.youtube.com/@Blender",
+      "group": "فانتازيا، مغامرة، رسوم متحركة",
+      "genres": [
+        "فانتازيا",
+        "مغامرة",
+        "رسوم متحركة"
+      ],
+      "country": "هولندا",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
