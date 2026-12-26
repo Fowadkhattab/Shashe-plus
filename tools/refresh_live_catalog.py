@@ -46,7 +46,7 @@ def parse(text, source):
                 attrs={k:(a or b or c or "") for k,a,b,c in ATTR.findall(meta)}
                 name=attrs.get("tvg-name") or meta.split(",",1)[-1].strip() or "بث مباشر"
                 group=attrs.get("group-title") or extgrp or source
-                rows.append({"name":name[:180],"group":group[:120],"url":line,"logo":attrs.get("tvg-logo","")[:1000],"country":attrs.get("tvg-country","")[:80],"language":attrs.get("tvg-language","")[:120],"tvgId":attrs.get("tvg-id","")[:180],"kind":"live","source":source})
+                rows.append({"name":name[:180],"group":group[:120],"url":line,"logo":attrs.get("tvg-logo","")[:1000],"country":(attrs.get("tvg-country","") or (group if "Xtream" in source else ""))[:80],"language":attrs.get("tvg-language","")[:120],"tvgId":attrs.get("tvg-id","")[:180],"kind":"live","source":source})
             meta=None; extgrp=""
     return rows
 
