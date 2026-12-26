@@ -1331,13 +1331,15 @@ async function refreshRemoteVodCatalog(force){
   var catalog=await response.json();
   function normalize(item,kind){
    var video=item.video||item.url||'';
-   if(!(video.indexOf('https://')===0||video.indexOf('http://')===0))return null;
+   var youtubeVideoId=item.youtubeVideoId||'';
+   var youtubePlaylistId=item.youtubePlaylistId||'';
+   if(!(video.indexOf('https://')===0||video.indexOf('http://')===0)&&!youtubeVideoId&&!youtubePlaylistId)return null;
    return {
-    id:item.id||item.url,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
-    url:video,video:video,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:false,
+    id:item.id||item.url||youtubeVideoId||youtubePlaylistId,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
+    url:video,video:video,youtubeVideoId:youtubeVideoId,youtubePlaylistId:youtubePlaylistId,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:false,
     description:item.description||'',year:item.year||'',creator:item.creator||'',
     license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
-    source:'archive',sourceName:item.sourceName||'Internet Archive',
+    source:item.source||'archive',sourceName:item.sourceName||'Internet Archive',
     sourceUrl:item.sourceUrl||item.archiveSource||'',archiveSource:item.archiveSource||item.sourceUrl||'',
     kind:kind,group:(function(){
      var labels={'Movies':'أفلام','Feature Films':'أفلام روائية','Sci-Fi & Horror':'خيال علمي ورعب','Comedy':'كوميديا','Silent Films':'أفلام صامتة','Animation':'رسوم متحركة','Open Movies':'أفلام مفتوحة','Film Noir':'أفلام الجريمة','Classic TV':'مسلسلات كلاسيكية'};
