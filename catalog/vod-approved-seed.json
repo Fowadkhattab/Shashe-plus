@@ -373,6 +373,31 @@
       "country": "هولندا",
       "addedAt": "2026-12-27T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "elephants-dream",
+      "name": "Elephants Dream",
+      "title": "Elephants Dream",
+      "kind": "movie",
+      "youtubeVideoId": "TLkA0RELQ1g",
+      "poster": "https://img.youtube.com/vi/TLkA0RELQ1g/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/TLkA0RELQ1g/hqdefault.jpg",
+      "description": "فيلم خيال علمي ورسوم متحركة كامل من Blender Foundation. رخصة CC BY 2.5 تسمح بإعادة التوزيع مع نسب العمل لصاحبه وإبقاء شارة الحقوق عند العرض الكامل.",
+      "year": "2006",
+      "creator": "Blender Foundation / Netherlands Media Art Institute / Orange Open Movie Team",
+      "license": "Creative Commons Attribution 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "source": "youtube-official",
+      "sourceName": "Blender",
+      "sourceUrl": "https://www.youtube.com/@Blender",
+      "group": "خيال علمي، رسوم متحركة",
+      "genres": [
+        "خيال علمي",
+        "رسوم متحركة"
+      ],
+      "country": "هولندا",
+      "addedAt": "2026-12-27T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
