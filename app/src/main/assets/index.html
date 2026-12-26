@@ -642,7 +642,37 @@ var MEDIA_COUNTRIES=[
  ['إسباني',['spain','spanish','إسباني','اسبانيا']],
  ['إيطالي',['italy','italian','إيطالي','إيطاليا']],
  ['ألماني',['germany','german','ألماني','ألمانيا']],
- ['مكسيكي',['mexico','mexican','مكسيكي','المكسيك']]
+ ['مكسيكي',['mexico','mexican','مكسيكي','المكسيك','mx']],
+ ['كندي',['canada','canadian','كندا','كندي','ca']],
+ ['برازيلي',['brazil','brazilian','البرازيل','برازيلي','br']],
+ ['أرجنتيني',['argentina','argentinian','الأرجنتين','أرجنتيني','ar']],
+ ['أسترالي',['australia','australian','أستراليا','أسترالي','au']],
+ ['نيوزيلندي',['new zealand','new zealander','نيوزيلندا','نيوزيلندي','nz']],
+ ['روسي',['russia','russian','روسيا','روسي','ru']],
+ ['سويدي',['sweden','swedish','السويد','سويدي','se']],
+ ['دنماركي',['denmark','danish','الدنمارك','دنماركي','dk']],
+ ['نرويجي',['norway','norwegian','النرويج','نرويجي','no']],
+ ['هولندي',['netherlands','dutch','هولندا','هولندي','nl']],
+ ['بلجيكي',['belgium','belgian','بلجيكا','بلجيكي','be']],
+ ['سويسري',['switzerland','swiss','سويسرا','سويسري','ch']],
+ ['نمساوي',['austria','austrian','النمسا','نمساوي','at']],
+ ['يوناني',['greece','greek','اليونان','يوناني','gr']],
+ ['برتغالي',['portugal','portuguese','البرتغال','برتغالي','pt']],
+ ['بولندي',['poland','polish','بولندا','بولندي','pl']],
+ ['روماني',['romania','romanian','رومانيا','روماني','ro']],
+ ['أوكراني',['ukraine','ukrainian','أوكرانيا','أوكراني','ua']],
+ ['تايلندي',['thailand','thai','تايلاند','تايلندي','th']],
+ ['إندونيسي',['indonesia','indonesian','إندونيسيا','إندونيسي','id']],
+ ['فلبيني',['philippines','filipino','الفلبين','فلبيني','ph']],
+ ['فيتنامي',['vietnam','vietnamese','فيتنام','فيتنامي','vn']],
+ ['باكستاني',['pakistan','pakistani','باكستان','باكستاني','pk']],
+ ['بنغلاديشي',['bangladesh','bangladeshi','بنغلاديش','بنغلاديشي','bd']],
+ ['نيجيري',['nigeria','nigerian','نيجيريا','نيجيري','ng']],
+ ['جنوب أفريقي',['south africa','south african','جنوب أفريقيا','جنوب افريقيا','za']],
+ ['كيني',['kenya','kenyan','كينيا','كيني','ke']],
+ ['مغربي',['morocco','moroccan','المغرب','مغربي','ma']],
+ ['جزائري',['algeria','algerian','الجزائر','جزائري','dz']],
+ ['تونسي',['tunisia','tunisian','تونس','تونسي','tn']]
 ];
 function mediaText(item){
  return [item.name,item.title,item.seriesName,item.description,item.creator,item.group,item.country,item.genre].filter(Boolean).join(' ').toLowerCase();
@@ -695,6 +725,7 @@ function openMediaCategory(kind,type,value,label){
  mediaCategoryFilters[kind]={genre:'الكل',country:'الكل'};
  if(type==='genre')mediaCategoryFilters[kind].genre=value.indexOf('كل ')===0?'الكل':value;
  if(type==='country')mediaCategoryFilters[kind].country=value;
+ if(type==='combo'){mediaCategoryFilters[kind].genre=value.genre;mediaCategoryFilters[kind].country=value.country;}
  selectedMediaCategory[kind]={type:type,value:value,label:label};
  mediaCategoryView[kind]='items';
  syncMediaCategoryView(kind);
@@ -712,19 +743,24 @@ function renderCategoryTabs(kind,items){
    var strong=document.createElement('strong');strong.textContent=entry.name;
    var small=document.createElement('small');small.textContent=entry.count+' '+(kind==='movie'?'فيلم':'مسلسل');
    b.append(img,shade,strong,small);
-   b.addEventListener('click',function(){openMediaCategory(kind,type,entry.name,entry.name);});
+   b.addEventListener('click',function(){if(entry.genre&&entry.country)openMediaCategory(kind,'combo',{genre:entry.genre,country:entry.country},entry.name);else openMediaCategory(kind,type,entry.name,entry.name);});
    root.appendChild(b);
   });
  }
- var genreCounts=new Map(),countryCounts=new Map(),genrePosters=new Map(),countryPosters=new Map();
+ var genreCounts=new Map(),countryCounts=new Map(),genrePosters=new Map(),countryPosters=new Map(),comboCounts=new Map(),comboPosters=new Map();
  items.forEach(function(item){
   var genres=mediaGenres(item),c=mediaCountry(item)||"غير محدد",poster=item.poster||item.logo||'';
   if(!genres.length)genres=['غير مصنف'];
-  genres.forEach(function(g){genreCounts.set(g,(genreCounts.get(g)||0)+1);if(poster&&!genrePosters.has(g))genrePosters.set(g,poster);});
+  genres.forEach(function(g){
+   genreCounts.set(g,(genreCounts.get(g)||0)+1);if(poster&&!genrePosters.has(g))genrePosters.set(g,poster);
+   if(c!=='غير محدد'){var key=g+'|'+c,entry=comboCounts.get(key)||{genre:g,country:c,name:g+' '+c,count:0,poster:poster};entry.count++;if(!entry.poster&&poster)entry.poster=poster;comboCounts.set(key,entry);}
+  });
   countryCounts.set(c,(countryCounts.get(c)||0)+1);if(poster&&!countryPosters.has(c))countryPosters.set(c,poster);
  });
  var total=items.length;
- fill(prefix+'GenreTabs',[{name:'كل '+(kind==='movie'?'الأفلام':'المسلسلات'),count:total,poster:(items.find(function(x){return x.poster||x.logo;})||{}).poster||''}].concat(Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1],poster:genrePosters.get(x[0])||''};}).sort(function(a,b){return b.count-a.count;})),'genre');
+ var genreEntries=[{name:'كل '+(kind==='movie'?'الأفلام':'المسلسلات'),count:total,poster:(items.find(function(x){return x.poster||x.logo;})||{}).poster||''}].concat(Array.from(genreCounts.entries()).map(function(x){return {name:x[0],count:x[1],poster:genrePosters.get(x[0])||''};}).sort(function(a,b){return b.count-a.count;}));
+ var comboEntries=Array.from(comboCounts.values()).sort(function(a,b){return b.count-a.count;});
+ fill(prefix+'GenreTabs',genreEntries.concat(comboEntries),'genre');
  fill(prefix+'CountryTabs',Array.from(countryCounts.entries()).map(function(x){return {name:x[0],count:x[1],poster:countryPosters.get(x[0])||''};}).sort(function(a,b){return b.count-a.count;}),'country');
  syncMediaCategoryView(kind);
 }
@@ -1165,7 +1201,9 @@ function parseM3U(text){
     seriesName:m3uAttr(line,'series-name')||'',season:Number(m3uAttr(line,'season')||0),episodeNumber:Number(m3uAttr(line,'episode')||0),
     license:m3uAttr(line,'license')||m3uAttr(line,'x-licence')||'',creator:m3uAttr(line,'creator')||'',
     description:m3uAttr(line,'description')||'',sourceUrl:m3uAttr(line,'x-source')||'',
-    country:m3uAttr(line,'tvg-country')||'',language:m3uAttr(line,'tvg-language')||'',tvgId:m3uAttr(line,'tvg-id')||''};
+    country:m3uAttr(line,'tvg-country')||m3uAttr(line,'country')||'',language:m3uAttr(line,'tvg-language')||'',tvgId:m3uAttr(line,'tvg-id')||'',
+    genre:m3uAttr(line,'x-genre')||m3uAttr(line,'genre')||'',genres:(m3uAttr(line,'x-genres')||m3uAttr(line,'genres')||'').split(/[;,|]/).filter(Boolean),
+    productionCountries:(m3uAttr(line,'x-country')||m3uAttr(line,'production-country')||'').split(/[;,|]/).filter(Boolean)};
    var declaredType=(m3uAttr(line,'tvg-type')||m3uAttr(line,'x-type')||'').toLowerCase();
    if(declaredType==='movie')meta.kind='movie';
    else if(declaredType==='series')meta.kind='series';
