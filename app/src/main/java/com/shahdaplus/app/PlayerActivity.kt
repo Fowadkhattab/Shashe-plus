@@ -80,7 +80,18 @@ class PlayerActivity : Activity() {
                     showMessage("تعذر تشغيل هذا البث. قد يكون الرابط متوقفاً أو يحتاج بيانات دخول أو صيغة غير مدعومة. ارجع للتطبيق وحاول بمصدر آخر.")
                 }
             })
-            exoPlayer.setMediaItem(MediaItem.fromUri(Uri.parse(url)))
+            val uri = Uri.parse(url)
+            val lowerPath = (uri.path ?: "").lowercase()
+            val mediaItem = when {
+                lowerPath.endsWith(".mpd") -> MediaItem.Builder().setUri(uri)
+                    .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_MPD).build()
+                lowerPath.endsWith(".ts") -> MediaItem.Builder().setUri(uri)
+                    .setMimeType(androidx.media3.common.MimeTypes.VIDEO_MP2T).build()
+                lowerPath.endsWith(".m3u8") -> MediaItem.Builder().setUri(uri)
+                    .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8).build()
+                else -> MediaItem.fromUri(uri)
+            }
+            exoPlayer.setMediaItem(mediaItem)
             exoPlayer.prepare()
             exoPlayer.playWhenReady = true
         } catch (_: Exception) {
