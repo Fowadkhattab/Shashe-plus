@@ -1413,11 +1413,12 @@ var AUTO_EXTRA_SOURCES=[
  {name:'قنوات الموسيقى — M3U.CL',url:'https://m3u.cl/lista/musica.m3u'},
  {name:'القنوات الدينية — M3U.CL',url:'https://m3u.cl/lista/religiosos.m3u'}
 ];
+var stalkerChannels=[];
 var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=6*60*60*1000;
 function showAutomaticChannels(){
  var auto=iptvSources.find(function(x){return x.id===AUTO_SOURCE_ID;}),native=iptvSources.find(function(x){return x.id==='tvplus_native_channels';});
- var all=(native&&native.items||nativeChannels||[]).concat(auto&&auto.items||[]),seen={},items=[];
- all.forEach(function(x){var url=String(x.url||'').trim();if(url&&!seen[url]){seen[url]=true;items.push(Object.assign({},x,{kind:'live'}));}});
+ var all=(native&&native.items||nativeChannels||[]).concat(auto&&auto.items||[]).concat(stalkerChannels),seen={},items=[];
+ all.forEach(function(x){var url=String(x.url||'').trim(),key=url||(x.source==='stalker'?'stalker:'+x._sourceId+':'+(x.id||x.cmd):'');if(key&&!seen[key]){seen[key]=true;items.push(Object.assign({},x,{kind:'live'}));}});
  iptvCurrent={id:'shashe_all_auto_channels',type:'m3u',name:'القنوات المجانية — جميع المصادر التلقائية',auto:true,items:items};
  iptvKind='live';iptvItems=items;showIptvItems(iptvItems);
  if(!items.length)iptvStatus('جارٍ جلب القنوات تلقائياً…');
@@ -1635,7 +1636,7 @@ async function stalkerConnect(src){
  src.endpoint=session.endpoint;src.profile=session.profile;
  return session;
 }
-async function loadStalkerChannels(src){
+async function loadStalkerChannels(src,quiet){
  iptvStatus('جارٍ التحقق من البوابة وتحميل القنوات…');
  var session=await stalkerConnect(src);
  var result=await stalkerRequest(src,{type:'itv',action:'get_all_channels',JsHttpRequest:'1-xml'},session.token);
@@ -1653,9 +1654,15 @@ async function loadStalkerChannels(src){
   return {name:x.name||x.title||('قناة '+id),id:id,cmd:cmd,logo:x.logo||x.icon||x.screenshot_uri||'',group:genre,kind:'live',source:'stalker',_sourceId:src.id};
  }).filter(Boolean);
  if(!items.length)throw new Error('اتصلت البوابة لكن لم أجد قنوات بروابط تشغيل.');
- src.items=items;src.updatedAt=Date.now();saveIptvSources();renderSources();
- iptvCurrent=src;iptvKind='live';iptvItems=items;showIptvItems(items);
- iptvStatus('تم الاتصال بنجاح وتحميل '+items.length+' قناة. تشغيل القناة يمر عبر create_link من البوابة.');
+ src.items=items;src.updatedAt=Date.now();
+ stalkerChannels=stalkerChannels.filter(function(x){return x._sourceId!==src.id;}).concat(items);
+ saveIptvSources();renderSources();
+ if(!quiet){iptvCurrent=src;iptvKind='live';iptvItems=items;showIptvItems(items);iptvStatus('تم الاتصال بنجاح وتحميل '+items.length+' قناة. تشغيل القناة يمر عبر create_link من البوابة.');}
+ else if(activeType==='channels'){showAutomaticChannels();}
+}
+async function loadSavedStalkerCatalog(){
+ var sources=iptvSources.filter(function(x){return x.type==='stalker'&&x.portal&&x.mac;});
+ for(var i=0;i<sources.length;i++){try{sources[i].candidates=sources[i].candidates||stalkerCandidates(sources[i].portal);await loadStalkerChannels(sources[i],true);}catch(e){sources[i].lastRefreshError=String(e&&e.message||e);}}
 }
 async function addStalkerSource(){
  try{
@@ -1896,7 +1903,7 @@ document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventList
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadMovizlandCatalog(false),loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(true),loadSavedXtreamCatalog(),refreshAllM3uSources()];
+var startupJobs=[loadMovizlandCatalog(false),loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(true),loadSavedXtreamCatalog(),loadSavedStalkerCatalog(),refreshAllM3uSources()];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 var automaticRefreshJob=refreshAutomaticSources(true);
@@ -1906,6 +1913,7 @@ Promise.all(startupJobs.concat([automaticRefreshJob])).finally(function(){var ba
 window.setInterval(function(){refreshAutomaticSources(false);},AUTO_REFRESH_MS);
 window.setInterval(function(){refreshAllM3uSources();},AUTO_REFRESH_MS);
 window.setInterval(function(){loadSavedXtreamCatalog();},AUTO_REFRESH_MS);
+window.setInterval(function(){loadSavedStalkerCatalog();},AUTO_REFRESH_MS);
 window.setInterval(function(){refreshRemoteVodCatalog(true);},6*60*60*1000);
 
 
