@@ -1474,7 +1474,7 @@ function renderSources(){
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
  iptvSources.forEach(function(src,i){
   var row=document.createElement('div');row.className='iptv-item';var name=document.createElement('strong');name.textContent=src.name;
-  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':'M3U / M3U8');if(src.updatedAt)type.textContent+=' • آخر تحديث '+new Date(src.updatedAt).toLocaleString('ar');if(src.lastRefreshError)type.textContent+=' • آخر محاولة لم تنجح؛ النسخة السابقة محفوظة';
+  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':(src.name&&/xspf/i.test(src.name)?'XSPF':src.name&&/pls/i.test(src.name)?'PLS':'قائمة تشغيل'));if(src.updatedAt)type.textContent+=' • آخر تحديث '+new Date(src.updatedAt).toLocaleString('ar');if(src.lastRefreshError)type.textContent+=' • آخر محاولة لم تنجح؛ النسخة السابقة محفوظة';
   var open=document.createElement('button');open.textContent='فتح المصدر';open.addEventListener('click',function(){openIptvSource(i);});
   row.append(name,type,open);
   if(src.type==='m3u'&&src.url){var refresh=document.createElement('button');refresh.textContent='تحديث';refresh.addEventListener('click',function(){refreshM3uSource(src);});row.appendChild(refresh);}
@@ -1628,7 +1628,9 @@ function showIptvItems(items){
  filtered.slice(0,iptvVisibleLimit).forEach(function(item){
   var b=document.createElement('button');b.className='iptv-channel';b.type='button';
   if(item.logo){var im=document.createElement('img');im.loading='lazy';im.src=item.logo;im.onerror=function(){this.remove();};b.appendChild(im);}
-  var sp=document.createElement('span');sp.textContent=item.name;var sm=document.createElement('small');sm.textContent=item.group||'غير مصنف';sp.appendChild(sm);b.appendChild(sp);
+  var sp=document.createElement('span');sp.textContent=item.name;var sm=document.createElement('small');sm.textContent=item.group||'غير مصنف';sp.appendChild(sm);
+  if(item.tvgId){try{var guide=JSON.parse(localStorage.getItem('shashe_xmltv_guide')||'null');var now=Date.now();var slots=guide&&guide.programmes?guide.programmes.filter(function(p){return p.channel===item.tvgId&&p.stop>now;}).slice(0,2):[];if(slots.length){var epg=document.createElement('small');epg.textContent=(slots[0].start<=now?'الآن: ':'التالي: ')+slots[0].title+(slots[1]?' • التالي: '+slots[1].title:'');epg.className='epg-line';sp.appendChild(epg);}}catch(e){}}
+  b.appendChild(sp);
   b.addEventListener('click',function(){
    if(item.source==='xtream'&&item.kind==='series'){openXtreamSeriesDetails(item);return;}
    if(item.source==='xtream'&&item.kind==='movie'){openXtreamMovieDetails(item);return;}
