@@ -448,7 +448,7 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <div class="iptv-panel" id="playlistImport"><h3>استيراد قوائم التشغيل</h3><p class="meta">يدعم M3U/M3U8 وXSPF وPLS، ويحوّلها إلى مكتبة موحدة داخل شاشة بلس.</p><div class="iptv-source"><label>رابط القائمة<input id="playlistUrl" type="url" placeholder="https://.../playlist.m3u أو .xspf أو .pls"></label><label>أو الصق محتوى القائمة<textarea id="playlistText" rows="4" placeholder="#EXTM3U أو محتوى XSPF / PLS"></textarea></label></div><div class="import-actions"><button id="choosePlaylistFile" type="button">اختيار ملف قائمة</button><button id="importPlaylist" type="button">استيراد المكتبة</button><input id="playlistFile" type="file" accept=".m3u,.m3u8,.xspf,.pls,audio/x-mpegurl,application/vnd.apple.mpegurl,application/xml,text/xml,text/plain"></div><div class="status" id="playlistStatus" aria-live="polite"></div><hr><h3>دليل البرامج الإلكتروني XMLTV</h3><p class="meta">اربط ملف XMLTV بالقنوات التي تحمل tvg-id لعرض البرنامج الحالي والتالي.</p><div class="iptv-source"><label>رابط XMLTV<input id="xmltvUrl" type="url" placeholder="https://example.com/guide.xml"></label><label>أو اختر ملف XMLTV<input id="xmltvFile" type="file" accept=".xml,.xmltv,text/xml,application/xml"></label></div><button id="importXmltv" type="button">تحميل دليل البرامج</button><div class="status" id="xmltvStatus" aria-live="polite"></div></div><div class="iptv-panel" id="sourceAdminPanel">
 <h3>إعدادات المصادر</h3>
 <div class="iptv-item"><strong>القنوات العربية العامة</strong><span class="meta">تحميل وتحديث تلقائي</span><button id="refreshAutoSources" type="button">تحديث المصادر الآن</button></div>
-<div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button></div>
+<div class="iptv-tabs"><button id="modeM3u" class="active">رابط / ملف M3U</button><button id="modeXtream">Xtream Codes</button><button id="modeStalker">Stalker Portal</button></div>
 <div id="m3uForm">
 <div class="iptv-source">
 <label>اسم القائمة<input id="m3uName" placeholder="قائمتي"></label>
@@ -465,6 +465,16 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <label>كلمة المرور<input id="xtPass" type="password" autocomplete="current-password"></label>
 </div>
 <button id="addXtream">اتصال بمزوّد Xtream</button>
+</div>
+<div id="stalkerForm" class="hidden">
+<div class="iptv-source">
+<label>اسم المصدر<input id="stalkerName" placeholder="بوابة اشتراكي"></label>
+<label>رابط Portal<input id="stalkerPortal" placeholder="http://provider.example/stalker_portal أو /c/"></label>
+<label>MAC المخصص من مزوّد الخدمة<input id="stalkerMac" placeholder="00:1A:79:XX:XX:XX" autocomplete="off"></label>
+</div>
+<p class="meta">أدخل عنوان البوابة وMAC الذي خصصه لك مزوّد الاشتراك فقط. لن ينشئ التطبيق MAC من تلقاء نفسه أو يستخدم MAC هاتفك.</p>
+<button id="addStalker" type="button">اتصال ببوابة Stalker</button>
+<div class="status" id="stalkerStatus" aria-live="polite"></div>
 </div>
 <div class="status" id="iptvStatus" aria-live="polite">جارٍ تجهيز المصادر التلقائية…</div>
 <div id="savedSources"></div>
@@ -1474,7 +1484,7 @@ function renderSources(){
  if(!iptvSources.length){root.innerHTML='<div class="iptv-empty">لم تضف أي مصدر بعد.</div>';return;}
  iptvSources.forEach(function(src,i){
   var row=document.createElement('div');row.className='iptv-item';var name=document.createElement('strong');name.textContent=src.name;
-  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='xtream'?'Xtream Codes':(src.name&&/xspf/i.test(src.name)?'XSPF':src.name&&/pls/i.test(src.name)?'PLS':'قائمة تشغيل'));if(src.updatedAt)type.textContent+=' • آخر تحديث '+new Date(src.updatedAt).toLocaleString('ar');if(src.lastRefreshError)type.textContent+=' • آخر محاولة لم تنجح؛ النسخة السابقة محفوظة';
+  var type=document.createElement('div');type.className='meta';type.textContent=src.native?'📡 قنوات تلقائية':(src.type==='stalker'?'Stalker Portal':(src.type==='xtream'?'Xtream Codes':(src.name&&/xspf/i.test(src.name)?'XSPF':src.name&&/pls/i.test(src.name)?'PLS':'قائمة تشغيل')));if(src.updatedAt)type.textContent+=' • آخر تحديث '+new Date(src.updatedAt).toLocaleString('ar');if(src.lastRefreshError)type.textContent+=' • آخر محاولة لم تنجح؛ النسخة السابقة محفوظة';
   var open=document.createElement('button');open.textContent='فتح المصدر';open.addEventListener('click',function(){openIptvSource(i);});
   row.append(name,type,open);
   if(src.type==='m3u'&&src.url){var refresh=document.createElement('button');refresh.textContent='تحديث';refresh.addEventListener('click',function(){refreshM3uSource(src);});row.appendChild(refresh);}
@@ -1575,6 +1585,90 @@ $('importXmltv').addEventListener('click',async function(){
   await importXmltvText(raw);
  }catch(e){$('xmltvStatus').textContent=e.message||'تعذر تحميل الدليل.';}
 });
+var stalkerRequestSeq=0,stalkerPending={};
+window.onNativeStalkerLoaded=function(id,content,error){
+ var pending=stalkerPending[String(id)];if(!pending)return;
+ clearTimeout(pending.timer);delete stalkerPending[String(id)];
+ if(error){pending.reject(new Error(error));return;}
+ try{pending.resolve(JSON.parse(content||'null'));}catch(e){pending.reject(new Error('استجابة Stalker ليست JSON صالحاً.'));}
+};
+async function stalkerRequest(src,params,token){
+ if(!window.AndroidIptv||typeof window.AndroidIptv.stalkerRequest!=='function')throw new Error('يتطلب Stalker تشغيل التطبيق الأصلي.');
+ return await new Promise(function(resolve,reject){
+  var id=String(++stalkerRequestSeq);
+  var timer=setTimeout(function(){delete stalkerPending[id];reject(new Error('انتهت مهلة الاتصال ببوابة Stalker.'));},30000);
+  stalkerPending[id]={resolve:resolve,reject:reject,timer:timer};
+  try{window.AndroidIptv.stalkerRequest(src.endpoint,src.mac,token||'',JSON.stringify(params||{}),id);}
+  catch(e){clearTimeout(timer);delete stalkerPending[id];reject(e);}
+ });
+}
+function stalkerCandidates(portal){
+ var u=new URL(portal),path=u.pathname.replace(/\\/+$/,'');
+ if(/\\/(server\\/load\\.php|portal\\.php)$/i.test(path))return [u.toString()];
+ var base=u.origin+path.replace(/\\/c$/i,'').replace(/\\/stalker_portal$/i,'/stalker_portal');
+ var candidates=[];
+ if(/\\/c$/i.test(path)){var parent=u.origin+path.replace(/\\/c$/i,'');candidates.push(parent+'/server/load.php',parent+'/portal.php');}
+ else if(/\\/stalker_portal$/i.test(path)){candidates.push(base+'/server/load.php',base+'/portal.php',u.origin+'/server/load.php',u.origin+'/portal.php');}
+ else{candidates.push(base+'/server/load.php',base+'/stalker_portal/server/load.php',base+'/portal.php');}
+ return Array.from(new Set(candidates));
+}
+async function stalkerConnect(src){
+ var lastError=null,session=null;
+ for(var i=0;i<src.candidates.length;i++){
+  var endpoint=src.candidates[i];
+  try{
+   var hs=await stalkerRequest(Object.assign({},src,{endpoint:endpoint}),{type:'stb',action:'handshake',token:'',JsHttpRequest:'1-xml'},'');
+   var token=hs&&hs.js&&hs.js.token;
+   if(!token)throw new Error((hs&&hs.js&&(hs.js.error||hs.js.msg))||'لم تُرجع البوابة رمز جلسة.');
+   var profile=await stalkerRequest(Object.assign({},src,{endpoint:endpoint}),{
+    type:'stb',action:'get_profile',hd:'1',
+    ver:'ImageDescription: 0.2.18-r14-pub-250; PORTAL version: 5.0.0; API Version: JS API version: 328; STB API version: 134',
+    stb_type:'MAG254',image_version:'218',auth_second_step:'0',num_banks:'1',
+    not_valid_token:'0',JsHttpRequest:'1-xml'
+   },token);
+   if(profile&&profile.js&&(profile.js.error||profile.js.msg)&&!profile.js.mac)throw new Error(profile.js.error||profile.js.msg);
+   session={endpoint:endpoint,token:token,profile:profile.js||{}};
+   break;
+  }catch(e){lastError=e;}
+ }
+ if(!session)throw lastError||new Error('تعذر العثور على واجهة Stalker متوافقة.');
+ src.endpoint=session.endpoint;src.profile=session.profile;
+ return session;
+}
+async function loadStalkerChannels(src){
+ iptvStatus('جارٍ التحقق من البوابة وتحميل القنوات…');
+ var session=await stalkerConnect(src);
+ var result=await stalkerRequest(src,{type:'itv',action:'get_all_channels',JsHttpRequest:'1-xml'},session.token);
+ var rows=result&&result.js&&(result.js.data||result.js.channels||result.js);
+ if(!Array.isArray(rows))throw new Error((result&&result.js&&(result.js.error||result.js.msg))||'البوابة لم تُرجع قائمة قنوات صالحة.');
+ var genres={};
+ try{
+  var gr=await stalkerRequest(src,{type:'itv',action:'get_genres',JsHttpRequest:'1-xml'},session.token);
+  var grRows=gr&&gr.js&&(gr.js.data||gr.js);if(Array.isArray(grRows))grRows.forEach(function(g){genres[String(g.id||g.tv_genre_id||'')]=g.title||g.name||g.genre||'قنوات';});
+ }catch(e){}
+ var items=rows.map(function(x){
+  var cmd=String(x.cmd||x.url||'').trim(),id=String(x.id||x.ch_id||'');
+  if(!cmd)return null;
+  var genre=genres[String(x.tv_genre_id||x.genre_id||'')]||x.tv_genre_title||x.genre||'قنوات مباشرة';
+  return {name:x.name||x.title||('قناة '+id),id:id,cmd:cmd,logo:x.logo||x.icon||x.screenshot_uri||'',group:genre,kind:'live',source:'stalker',_sourceId:src.id};
+ }).filter(Boolean);
+ if(!items.length)throw new Error('اتصلت البوابة لكن لم أجد قنوات بروابط تشغيل.');
+ src.items=items;src.updatedAt=Date.now();saveIptvSources();renderSources();
+ iptvCurrent=src;iptvKind='live';iptvItems=items;showIptvItems(items);
+ iptvStatus('تم الاتصال بنجاح وتحميل '+items.length+' قناة. تشغيل القناة يمر عبر create_link من البوابة.');
+}
+async function addStalkerSource(){
+ try{
+  var portal=$('stalkerPortal').value.trim(),mac=$('stalkerMac').value.trim().toUpperCase().replace(/-/g,':');
+  if(!/^https?:\\/\\//i.test(portal))throw new Error('أدخل رابط Portal يبدأ بـ HTTP أو HTTPS.');
+  if(!/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac))throw new Error('صيغة MAC غير صحيحة. استخدم MAC الذي أعطاك إياه مزوّد الخدمة.');
+  var src={id:'stalker_'+Date.now(),type:'stalker',name:$('stalkerName').value.trim()||'Stalker Portal',portal:portal,mac:mac,candidates:stalkerCandidates(portal),items:[]};
+  iptvStatus('جارٍ الاتصال ببوابة Stalker…');
+  await loadStalkerChannels(src);
+  iptvSources.push(src);saveIptvSources();renderSources();
+  $('stalkerStatus').textContent='تم ربط البوابة وحفظ إعداداتها على هذا الجهاز.';
+ }catch(e){$('stalkerStatus').textContent=e.message||'تعذر الاتصال ببوابة Stalker.';iptvStatus(e.message||'تعذر الاتصال ببوابة Stalker.',true);}
+}
 var xtreamRequestSeq=0,xtreamPending={};
 window.onNativeXtreamLoaded=function(id,content,error){
  var pending=xtreamPending[String(id)];if(!pending)return;
@@ -1756,7 +1850,8 @@ async function openIptvSource(i){
  iptvCurrent=iptvSources[i];if(!iptvCurrent)return;
  $('iptvBrowser').classList.remove('hidden');
  document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.classList.toggle('active',b.dataset.iptvKind===iptvKind);});
- if(iptvCurrent.type==='m3u'){
+ if(iptvCurrent.type==='stalker'){await loadStalkerChannels(iptvCurrent);}
+ else if(iptvCurrent.type==='m3u'){
   iptvItems=(iptvCurrent.items||[]).filter(function(x){return x.kind===iptvKind;});showIptvItems(iptvItems);
   iptvStatus('تم عرض '+iptvItems.length+' عنصر من المكتبة المحفوظة.');
  }else{await loadXtreamKind();}
@@ -1764,6 +1859,18 @@ async function openIptvSource(i){
 async function playIptvItem(item){
  var url='';
  if(item.source==='archive'||item.source==='open-movie'||item.source==='remote-vod'){openPlayer(item);return;}
+ if(item.source==='stalker'){
+  var stalkerSrc=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;
+  try{
+   var sess=await stalkerConnect(stalkerSrc);
+   var linked=await stalkerRequest(stalkerSrc,{type:'itv',action:'create_link',cmd:item.cmd,forced_storage:'undefined',disable_ad:'0',JsHttpRequest:'1-xml'},sess.token);
+   var stream=String(linked&&linked.js&&(linked.js.cmd||linked.js.url||linked.js.link)||'').trim();
+   stream=stream.replace(/^(?:ffmpeg|auto|ffrt)\\s+/i,'');
+   if(!/^https?:\\/\\//i.test(stream)&&!/^rtmp:\\/\\//i.test(stream))throw new Error((linked&&linked.js&&(linked.js.error||linked.js.msg))||'البوابة لم تُرجع رابط بث صالحاً.');
+   if(window.AndroidIptv&&typeof window.AndroidIptv.play==='function'){window.AndroidIptv.play(stream,item.name||'شاشة بلس');return;}
+   throw new Error('مشغّل التطبيق الأصلي غير متاح.');
+  }catch(e){iptvStatus(e.message||'تعذر تشغيل القناة من بوابة Stalker.',true);return;}
+ }
  if(item.source==='xtream'){
   var s=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;if(!s)return;
   var route=item.kind==='live'?'live':item.kind==='movie'?'movie':'series';
@@ -1782,9 +1889,10 @@ async function playIptvItem(item){
  }else{v.src=url;v.load();}
  var p=v.play();if(p&&p.catch)p.catch(function(){});
 }
-$('modeM3u').addEventListener('click',function(){$('m3uForm').classList.remove('hidden');$('xtreamForm').classList.add('hidden');$('modeM3u').classList.add('active');$('modeXtream').classList.remove('active');});
-$('modeXtream').addEventListener('click',function(){$('xtreamForm').classList.remove('hidden');$('m3uForm').classList.add('hidden');$('modeXtream').classList.add('active');$('modeM3u').classList.remove('active');});
-$('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListener('click',addXtreamSource);
+$('modeM3u').addEventListener('click',function(){$('m3uForm').classList.remove('hidden');$('xtreamForm').classList.add('hidden');$('stalkerForm').classList.add('hidden');$('modeM3u').classList.add('active');$('modeXtream').classList.remove('active');$('modeStalker').classList.remove('active');});
+$('modeStalker').addEventListener('click',function(){$('stalkerForm').classList.remove('hidden');$('m3uForm').classList.add('hidden');$('xtreamForm').classList.add('hidden');$('modeStalker').classList.add('active');$('modeM3u').classList.remove('active');$('modeXtream').classList.remove('active');});
+$('modeXtream').addEventListener('click',function(){$('xtreamForm').classList.remove('hidden');$('m3uForm').classList.add('hidden');$('stalkerForm').classList.add('hidden');$('modeXtream').classList.add('active');$('modeM3u').classList.remove('active');$('modeStalker').classList.remove('active');});
+$('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListener('click',addXtreamSource);$('addStalker').addEventListener('click',addStalkerSource);
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
 renderSources();
