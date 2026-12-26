@@ -373,7 +373,7 @@ def main():
         open_movie = video.startswith("https://video.blender.org/") and (
             source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"
         ) and ("creativecommons.org/licenses/by/" in license_url or "studio.blender.org/" in license_url)
-        official_youtube = (youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema") or (youtube_id in {"YE7VzlLtp-4", "eRsGyueVLvQ"} and source == "https://www.youtube.com/@Blender")
+        official_youtube = (youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema") or (youtube_id in {"YE7VzlLtp-4", "eRsGyueVLvQ", "41hv2tW5Lc4"} and source == "https://www.youtube.com/@Blender")
         if open_movie or official_youtube:
             movies.append(item)
     for item in seed.get("series", []):
