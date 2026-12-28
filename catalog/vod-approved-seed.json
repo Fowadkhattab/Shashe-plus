@@ -978,6 +978,56 @@
       "language": "Hindi dubbed (Tamil original)",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "adbhut-rg",
+      "name": "Adbhut",
+      "title": "Adbhut",
+      "kind": "movie",
+      "youtubeVideoId": "UBOKsj3Jx7E",
+      "poster": "https://img.youtube.com/vi/UBOKsj3Jx7E/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/UBOKsj3Jx7E/hqdefault.jpg",
+      "description": "فيلم هندي كامل من نوع الرعب والغموض، منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2024",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "رعب، غموض، تشويق",
+      "genres": [
+        "رعب",
+        "غموض",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "toxic-rg",
+      "name": "Toxic: A Fairy Tale for Grown-Ups",
+      "title": "Toxic: A Fairy Tale for Grown-Ups",
+      "kind": "movie",
+      "youtubeVideoId": "9L8qGIsB1bo",
+      "poster": "https://img.youtube.com/vi/9L8qGIsB1bo/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/9L8qGIsB1bo/hqdefault.jpg",
+      "description": "فيلم هندي من السينما الكانادية مدبلج إلى الهندية، منشور كاملاً على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2026",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، جريمة، تشويق",
+      "genres": [
+        "أكشن",
+        "جريمة",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi dubbed (Kannada original)",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
