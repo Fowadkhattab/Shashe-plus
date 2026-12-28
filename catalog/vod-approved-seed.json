@@ -2493,6 +2493,66 @@
       "language": "Arabic",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "maspero-wamada-omri",
+      "name": "ومضى عمري الأول",
+      "title": "ومضى عمري الأول",
+      "kind": "series",
+      "seriesName": "ومضى عمري الأول",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الحلقات الكاملة – 14 حلقة",
+      "youtubePlaylistId": "PL9KkecclNUBSvkLkaUgiM4UJmpjdyEaAQ",
+      "playlistStartVideoId": "Pgy7NvhEFPg",
+      "youtubeVideoId": "Pgy7NvhEFPg",
+      "poster": "https://img.youtube.com/vi/Pgy7NvhEFPg/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/Pgy7NvhEFPg/hqdefault.jpg",
+      "description": "مسلسل مصري كامل من 14 حلقة، منشور على قائمة القناة الرسمية ماسبيرو دراما التابعة للهيئة الوطنية للإعلام. إنتاج صوت القاهرة.",
+      "year": "2006",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام المصرية",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما مصرية، اجتماعي",
+      "genres": [
+        "دراما",
+        "اجتماعي"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "maspero-alwazir-alshaer",
+      "name": "الوزير الشاعر",
+      "title": "الوزير الشاعر",
+      "kind": "series",
+      "seriesName": "الوزير الشاعر",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الحلقات الكاملة – 30 حلقة",
+      "youtubePlaylistId": "PL9KkecclNUBTiQ44hatO1yeaq5ZrhwHwa",
+      "playlistStartVideoId": "cy9P3EZi3Cw",
+      "youtubeVideoId": "cy9P3EZi3Cw",
+      "poster": "https://img.youtube.com/vi/cy9P3EZi3Cw/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/cy9P3EZi3Cw/hqdefault.jpg",
+      "description": "مسلسل مصري كامل من 30 حلقة، منشور على قائمة القناة الرسمية ماسبيرو دراما التابعة للهيئة الوطنية للإعلام.",
+      "year": "2017",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام المصرية",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما مصرية، تاريخي",
+      "genres": [
+        "دراما",
+        "تاريخي"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
