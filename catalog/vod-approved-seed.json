@@ -1520,6 +1520,31 @@
       "language": "Hindi dubbed (Tamil original)",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "nai-umar-ki-nai-fasal-saregama",
+      "name": "Nai Umar Ki Nai Fasal",
+      "title": "Nai Umar Ki Nai Fasal",
+      "kind": "movie",
+      "youtubeVideoId": "JNBk58vrA44",
+      "poster": "https://img.youtube.com/vi/JNBk58vrA44/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/JNBk58vrA44/hqdefault.jpg",
+      "description": "فيلم هندي كلاسيكي كامل منشور على القناة الرسمية الموثقة Saregama Movies التابعة لشركة Saregama India.",
+      "year": "1966",
+      "creator": "Saregama India Ltd",
+      "source": "youtube-official",
+      "sourceName": "Saregama Movies",
+      "sourceUrl": "https://www.youtube.com/@saregamamovies",
+      "group": "دراما، موسيقي، رومانسي",
+      "genres": [
+        "دراما",
+        "موسيقي",
+        "رومانسي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
