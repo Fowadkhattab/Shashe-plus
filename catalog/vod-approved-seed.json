@@ -1703,6 +1703,63 @@
       "language": "Korean / English subtitles",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "maspero-al-thalab",
+      "name": "الثعلب",
+      "title": "الثعلب",
+      "kind": "series",
+      "seriesName": "الثعلب",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الحلقات الكاملة – 15 حلقة",
+      "youtubePlaylistId": "PL9KkecclNUBTvVintPEZP4fJjUSd6gXuM",
+      "youtubeVideoId": "CRO2s-GVa68",
+      "poster": "https://img.youtube.com/vi/CRO2s-GVa68/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/CRO2s-GVa68/hqdefault.jpg",
+      "description": "مسلسل مصري كامل من 15 حلقة، منشور على قائمة القناة الرسمية ماسبيرو دراما التابعة للهيئة الوطنية للإعلام.",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام المصرية",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما مصرية، تشويق، جريمة",
+      "genres": [
+        "دراما",
+        "تشويق",
+        "جريمة"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "maspero-wahazamatni-imraa",
+      "name": "وهزمتني امرأة",
+      "title": "وهزمتني امرأة",
+      "kind": "series",
+      "seriesName": "وهزمتني امرأة",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الحلقات الكاملة – 17 حلقة",
+      "youtubePlaylistId": "PLFlBXcpFzQf8",
+      "youtubeVideoId": "1URVed3V6SU",
+      "poster": "https://img.youtube.com/vi/1URVed3V6SU/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/1URVed3V6SU/hqdefault.jpg",
+      "description": "مسلسل مصري كامل من 17 حلقة، منشور على قائمة القناة الرسمية ماسبيرو دراما التابعة للهيئة الوطنية للإعلام.",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام المصرية",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما مصرية، اجتماعي",
+      "genres": [
+        "دراما",
+        "اجتماعي"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
