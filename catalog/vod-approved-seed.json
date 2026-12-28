@@ -1574,6 +1574,36 @@
       "language": "Turkish / English subtitles",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "kbs-you-are-the-best",
+      "name": "You Are the Best",
+      "title": "You Are the Best",
+      "kind": "series",
+      "seriesName": "You Are the Best",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الموسم الكامل – 50 حلقة",
+      "youtubePlaylistId": "PLMf7VY8La5RFvSlbp5Wg9fei9J9qwGNJ1",
+      "youtubeVideoId": "CPzdIHf-EQM",
+      "poster": "https://img.youtube.com/vi/CPzdIHf-EQM/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/CPzdIHf-EQM/hqdefault.jpg",
+      "description": "مسلسل كوري كامل؛ قائمة الموسم على قناة KBS World TV الرسمية تضم 50 حلقة مع ترجمة إنجليزية وصينية.",
+      "year": "2013",
+      "creator": "Korean Broadcasting System (KBS)",
+      "source": "youtube-playlist",
+      "sourceName": "KBS WORLD TV",
+      "sourceUrl": "https://www.youtube.com/@kbsworldtv",
+      "group": "دراما كورية، عائلي، رومانسي",
+      "genres": [
+        "دراما",
+        "عائلي",
+        "رومانسي"
+      ],
+      "country": "كوريا الجنوبية",
+      "language": "Korean / English subtitles",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
