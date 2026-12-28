@@ -608,6 +608,56 @@
       "country": "مصر",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "velle-rg",
+      "name": "Velle",
+      "title": "Velle",
+      "kind": "movie",
+      "youtubeVideoId": "IYMNvT31HjU",
+      "poster": "https://img.youtube.com/vi/IYMNvT31HjU/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/IYMNvT31HjU/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment، الموزع والناشر للفيلم على يوتيوب.",
+      "year": "2021",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "كوميديا، دراما، جريمة",
+      "genres": [
+        "كوميديا",
+        "دراما",
+        "جريمة"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "sikandar-rg",
+      "name": "Sikandar",
+      "title": "Sikandar",
+      "kind": "movie",
+      "youtubeVideoId": "uhje8iqh-7Y",
+      "poster": "https://img.youtube.com/vi/uhje8iqh-7Y/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/uhje8iqh-7Y/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2025",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، دراما، تشويق",
+      "genres": [
+        "أكشن",
+        "دراما",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
