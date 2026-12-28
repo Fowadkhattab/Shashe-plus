@@ -1989,6 +1989,68 @@
       "language": "Arabic",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "raafat-al-haggan-s2",
+      "name": "رأفت الهجان – الجزء الثاني",
+      "title": "رأفت الهجان – الجزء الثاني",
+      "kind": "series",
+      "seriesName": "رأفت الهجان",
+      "season": 2,
+      "episodeNumber": 1,
+      "episodeTitle": "الجزء الثاني – قائمة الحلقات (27 حلقة)",
+      "youtubePlaylistId": "PL9KkecclNUBSbU4bUUYvO565dWn5g5bxo",
+      "playlistStartVideoId": "mkK3mBC6QEM",
+      "youtubeVideoId": "mkK3mBC6QEM",
+      "poster": "https://img.youtube.com/vi/mkK3mBC6QEM/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/mkK3mBC6QEM/hqdefault.jpg",
+      "description": "الجزء الثاني من المسلسل المصري رأفت الهجان، منشور على قائمة القناة الرسمية ماسبيرو دراما. القائمة تضم حلقات الجزء الثاني.",
+      "year": "1990",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام المصرية",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما مصرية، تجسس، تاريخي",
+      "genres": [
+        "دراما",
+        "تجسس",
+        "تاريخي"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "raafat-al-haggan-s3",
+      "name": "رأفت الهجان – الجزء الثالث",
+      "title": "رأفت الهجان – الجزء الثالث",
+      "kind": "series",
+      "seriesName": "رأفت الهجان",
+      "season": 3,
+      "episodeNumber": 1,
+      "episodeTitle": "الجزء الثالث – قائمة الحلقات (14 حلقة)",
+      "youtubePlaylistId": "PL9KkecclNUBSCrvIV9QtZ9MOPiawTnn_7",
+      "playlistStartVideoId": "RnO2-IvnCY8",
+      "youtubeVideoId": "RnO2-IvnCY8",
+      "poster": "https://img.youtube.com/vi/RnO2-IvnCY8/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/RnO2-IvnCY8/hqdefault.jpg",
+      "description": "الجزء الثالث من المسلسل المصري رأفت الهجان، 14 حلقة منشورة على قائمة القناة الرسمية ماسبيرو دراما.",
+      "year": "1991",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام المصرية",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما مصرية، تجسس، تاريخي",
+      "genres": [
+        "دراما",
+        "تجسس",
+        "تاريخي"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
