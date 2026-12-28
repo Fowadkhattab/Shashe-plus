@@ -658,6 +658,78 @@
       "language": "Hindi",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "bharosa-saregama",
+      "name": "Bharosa",
+      "title": "Bharosa",
+      "kind": "movie",
+      "youtubeVideoId": "jdsJevbdxqA",
+      "poster": "https://img.youtube.com/vi/jdsJevbdxqA/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/jdsJevbdxqA/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية Saregama Movies، مع بيانات الفيلم الأصلية في وصف الناشر.",
+      "year": "1963",
+      "creator": "Saregama India Ltd",
+      "source": "youtube-official",
+      "sourceName": "Saregama Movies",
+      "sourceUrl": "https://www.youtube.com/@saregamamovies",
+      "group": "دراما، رومانسي",
+      "genres": [
+        "دراما",
+        "رومانسي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "jan-pehchan-saregama",
+      "name": "Jan Pehchan",
+      "title": "Jan Pehchan",
+      "kind": "movie",
+      "youtubeVideoId": "rsLXINc54Ro",
+      "poster": "https://img.youtube.com/vi/rsLXINc54Ro/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/rsLXINc54Ro/hqdefault.jpg",
+      "description": "فيلم هندي كامل من عام 1950 منشور على القناة الرسمية Saregama Movies.",
+      "year": "1950",
+      "creator": "Saregama India Ltd",
+      "source": "youtube-official",
+      "sourceName": "Saregama Movies",
+      "sourceUrl": "https://www.youtube.com/@saregamamovies",
+      "group": "دراما، رومانسي",
+      "genres": [
+        "دراما",
+        "رومانسي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "welcome-back-rg",
+      "name": "Welcome Back",
+      "title": "Welcome Back",
+      "kind": "movie",
+      "youtubeVideoId": "OaEFNtFflZY",
+      "poster": "https://img.youtube.com/vi/OaEFNtFflZY/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/OaEFNtFflZY/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment، وهي شركة إنتاج وتوزيع أفلام.",
+      "year": "2015",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "كوميديا، أكشن",
+      "genres": [
+        "كوميديا",
+        "أكشن"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
