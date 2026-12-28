@@ -1059,7 +1059,7 @@ function openYoutubeVideoPlayer(item){
 function openYoutubePlaylistPlayer(item){
  var box=$('playerModal').querySelector('.modalbox'),v=$('video');
  $('playerTitle').textContent=item.seriesName||item.name||'مشاهدة الحلقات';
- $('playerCredit').textContent='المصدر الرسمي: قبنض ميديا • التشغيل عبر مشغل YouTube المضمّن داخل شاشة بلس.';
+ $('playerCredit').textContent='المصدر الرسمي: '+(item.creator||item.sourceName||'الناشر الرسمي')+' • التشغيل عبر مشغل YouTube المضمّن داخل شاشة بلس.';
  v.pause();v.style.display='none';
  var frame=$('youtubePlayerFrame');
  if(!frame){frame=document.createElement('iframe');frame.id='youtubePlayerFrame';frame.title='مشغل YouTube داخل شاشة بلس';frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';v.parentNode.insertBefore(frame,v.nextSibling);}
