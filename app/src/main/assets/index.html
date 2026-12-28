@@ -1048,7 +1048,7 @@ async function renderFavorites(){
 }
 function openYoutubeVideoPlayer(item){
  var v=$('video');$('playerTitle').textContent=item.episodeTitle||item.name||item.title||'مشاهدة';
- $('playerCredit').textContent='المصدر الرسمي: '+(item.creator||'الناشر الرسمي')+' • التشغيل عبر مشغل YouTube المضمّن.';
+ $('playerCredit').textContent='المصدر الرسمي: '+(item.creator||item.sourceName||'الناشر الرسمي')+' • التشغيل عبر مشغل YouTube المضمّن.';
  v.pause();v.style.display='none';
  var frame=$('youtubePlayerFrame');
  if(!frame){frame=document.createElement('iframe');frame.id='youtubePlayerFrame';frame.title='مشغل YouTube داخل شاشة بلس';frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';v.parentNode.insertBefore(frame,v.nextSibling);}
