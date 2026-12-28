@@ -779,6 +779,56 @@
       "language": "Hindi",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "antim-rg",
+      "name": "Antim: The Final Truth",
+      "title": "Antim: The Final Truth",
+      "kind": "movie",
+      "youtubeVideoId": "PBIPgc-3Xdo",
+      "poster": "https://img.youtube.com/vi/PBIPgc-3Xdo/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/PBIPgc-3Xdo/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2021",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، جريمة، دراما",
+      "genres": [
+        "أكشن",
+        "جريمة",
+        "دراما"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "shiv-shastri-balboa-rg",
+      "name": "Shiv Shastri Balboa",
+      "title": "Shiv Shastri Balboa",
+      "kind": "movie",
+      "youtubeVideoId": "6CLgIMmUAwA",
+      "poster": "https://img.youtube.com/vi/6CLgIMmUAwA/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/6CLgIMmUAwA/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2022",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "كوميديا، دراما، عائلي",
+      "genres": [
+        "كوميديا",
+        "دراما",
+        "عائلي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
