@@ -1470,6 +1470,56 @@
       "language": "Hindi",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "beast-rg",
+      "name": "BEAST",
+      "title": "BEAST",
+      "kind": "movie",
+      "youtubeVideoId": "-rTYQpPcghI",
+      "poster": "https://img.youtube.com/vi/-rTYQpPcghI/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/-rTYQpPcghI/hqdefault.jpg",
+      "description": "فيلم هندي من السينما التاميلية مدبلج إلى الهندية، منشور كاملاً على القناة الرسمية الموثقة RG Entertainment.",
+      "year": "2022",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، كوميديا، تشويق",
+      "genres": [
+        "أكشن",
+        "كوميديا",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi dubbed (Tamil original)",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "valimai-rg",
+      "name": "Valimai",
+      "title": "Valimai",
+      "kind": "movie",
+      "youtubeVideoId": "zSHmr03lGjc",
+      "poster": "https://img.youtube.com/vi/zSHmr03lGjc/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/zSHmr03lGjc/hqdefault.jpg",
+      "description": "فيلم هندي من السينما التاميلية مدبلج إلى الهندية، منشور كاملاً على القناة الرسمية الموثقة RG Entertainment.",
+      "year": "2022",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، جريمة، تشويق",
+      "genres": [
+        "أكشن",
+        "جريمة",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi dubbed (Tamil original)",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
