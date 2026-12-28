@@ -1445,6 +1445,31 @@
       "country": "الهند",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "dulha-dulhan-saregama",
+      "name": "Dulha Dulhan",
+      "title": "Dulha Dulhan",
+      "kind": "movie",
+      "youtubeVideoId": "kpX4YRkZU74",
+      "poster": "https://img.youtube.com/vi/kpX4YRkZU74/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/kpX4YRkZU74/hqdefault.jpg",
+      "description": "فيلم هندي كلاسيكي كامل منشور على القناة الرسمية Saregama Movies.",
+      "year": "1964",
+      "creator": "Saregama India Ltd",
+      "source": "youtube-official",
+      "sourceName": "Saregama Movies",
+      "sourceUrl": "https://www.youtube.com/@saregamamovies",
+      "group": "رومانسي، دراما، موسيقي",
+      "genres": [
+        "رومانسي",
+        "دراما",
+        "موسيقي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
