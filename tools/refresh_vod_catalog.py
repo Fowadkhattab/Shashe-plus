@@ -373,7 +373,7 @@ def main():
         open_movie = video.startswith("https://video.blender.org/") and (
             source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"
         ) and ("creativecommons.org/licenses/by/" in license_url or "studio.blender.org/" in license_url)
-        official_youtube = (youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema") or (youtube_id in {"YE7VzlLtp-4", "eRsGyueVLvQ", "41hv2tW5Lc4", "TLkA0RELQ1g"} and source == "https://www.youtube.com/@Blender")
+        official_youtube = ((youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema") or (youtube_id in {"YE7VzlLtp-4", "eRsGyueVLvQ", "41hv2tW5Lc4", "TLkA0RELQ1g"} and source == "https://www.youtube.com/@Blender") or (youtube_id in {"RmxwBfVYiKs", "cqJGhgO1XCA"} and source == "https://www.youtube.com/channel/UCrequ3XGUiaAtpKCqrWHa5Q") or (youtube_id in {"ZVy56r6a-Fo", "M9dM0ZW9AXc"} and source == "https://www.youtube.com/@sobkyproductions") or (youtube_id == "GGMVkweqQSM" and source == "https://www.youtube.com/@MasperoZaman"))
         if open_movie or official_youtube:
             movies.append(item)
     for item in seed.get("series", []):
@@ -391,7 +391,7 @@ def main():
         "provider": "Shashe Plus curated open-license catalogue",
         "note": "Only publisher-hosted works with documented open licences are included.",
         "stats": {
-            "movies": {"published": len(movies), "source": "Blender Open Movies and official Rotana Cinema uploads"},
+            "movies": {"published": len(movies), "source": "Blender Open Movies and official Arabic rights-holder channels (Rotana, New Century, El Sobky, Maspero)"},
             "series": {"published": len(episodes), "source": "SideWays and official broadcaster uploads"}
         },
         "movieCount": len(movies),
