@@ -1867,6 +1867,7 @@ async function openIptvSource(i){
 }
 async function playIptvItem(item){
  var url='';
+ if(item.youtubeVideoId){openYoutubeVideoPlayer(item);return;}
  if(item.source==='archive'||item.source==='open-movie'||item.source==='remote-vod'){openPlayer(item);return;}
  if(item.source==='stalker'){
   var stalkerSrc=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;
