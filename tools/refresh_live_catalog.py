@@ -50,8 +50,35 @@ def parse(text, source):
             meta=None; extgrp=""
     return rows
 
+MANUAL_VERIFIED = [
+    {
+        "name": "Syria TV",
+        "group": "Syria",
+        "url": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8",
+        "country": "SY",
+        "language": "Arabic",
+        "tvgId": "SyriaTV.sy",
+        "kind": "live",
+        "source": "official-broadcaster-stream",
+        "sourceUrl": "https://www.syria.tv/"
+    },
+    {
+        "name": "الإخبارية السورية",
+        "group": "Syria",
+        "url": "https://www.youtube.com/live/COJXl4UYr8k",
+        "youtubeVideoId": "COJXl4UYr8k",
+        "country": "SY",
+        "language": "Arabic",
+        "tvgId": "Alikhbariah.sy",
+        "kind": "live",
+        "source": "official-broadcaster-youtube-live",
+        "sourceUrl": "https://alikhbariah.com/live/",
+        "sourceName": "قناة الإخبارية السورية"
+    }
+]
+
 def main():
-    unique={}
+    unique={item["url"]: item for item in MANUAL_VERIFIED}
     good=0; failed=[]
     with ThreadPoolExecutor(max_workers=8) as pool:
         jobs=[(name,url,pool.submit(get,url)) for name,url in SOURCES]
