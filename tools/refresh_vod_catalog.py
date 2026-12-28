@@ -74,7 +74,8 @@ def write_catalog(payload):
     for key in ("movies", "series"):
         for item in payload.get(key, []) or []:
             identity = str(item.get("id") or item.get("url") or "")
-            item["addedAt"] = previous.get(identity, now)
+            item["addedAt"] = previous.get(identity, item.get("addedAt") or now)
+        payload[key].sort(key=lambda item: str(item.get("addedAt") or ""), reverse=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
@@ -360,39 +361,42 @@ def from_nexonic():
     }
 
 def main():
-    # Publish only the small, manually curated catalogue whose playback and
-    # redistribution permissions are documented by the work's publisher.
+    # Keep manually approved publisher uploads and blend in additional public-domain /
+    # CC BY or CC BY-SA works only after checking each Internet Archive metadata record.
     seed_path = Path(__file__).resolve().parents[1] / "catalog" / "vod-approved-seed.json"
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
-    movies, episodes = [], []
-    for item in seed.get("movies", []):
-        video = text(item.get("video") or item.get("url"))
-        youtube_id = text(item.get("youtubeVideoId"))
-        source = text(item.get("sourceUrl"))
-        license_url = text(item.get("licenseUrl"))
-        open_movie = video.startswith("https://video.blender.org/") and (
-            source.startswith("https://studio.blender.org/") or source == "https://www.thestudio.io/osvideo/"
-        ) and ("creativecommons.org/licenses/by/" in license_url or "studio.blender.org/" in license_url)
-        official_youtube = ((youtube_id in {"14K1-yJlTTc", "ODqIMm7Z1NM"} and source == "https://www.youtube.com/@RotanaCinema") or (youtube_id in {"YE7VzlLtp-4", "eRsGyueVLvQ", "41hv2tW5Lc4", "TLkA0RELQ1g"} and source == "https://www.youtube.com/@Blender") or (youtube_id in {"RmxwBfVYiKs", "cqJGhgO1XCA"} and source == "https://www.youtube.com/channel/UCrequ3XGUiaAtpKCqrWHa5Q") or (youtube_id in {"ZVy56r6a-Fo", "M9dM0ZW9AXc"} and source == "https://www.youtube.com/@sobkyproductions") or (youtube_id == "GGMVkweqQSM" and source == "https://www.youtube.com/@MasperoZaman"))
-        if open_movie or official_youtube:
-            movies.append(item)
-    for item in seed.get("series", []):
-        video = text(item.get("video") or item.get("url"))
-        youtube_id = text(item.get("youtubeVideoId"))
-        source = text(item.get("sourceUrl"))
-        license_url = text(item.get("licenseUrl"))
-        open_episode = video.startswith("https://side-ways.net/") and source.startswith("https://side-ways.net/") and license_url.startswith("https://side-ways.net/")
-        official_episode = (youtube_id == "1OKV_6fwXS4" and source == "https://www.youtube.com/watch?v=1OKV_6fwXS4") or (youtube_id in {"clxxwDhKm7I", "UlIrn7rWKWQ", "Wr_D3Id9BUg"} and source == "https://www.youtube.com/@KabandMedia")
-        if open_episode or official_episode:
-            episodes.append(item)
+    movies = list(seed.get("movies", []))
+    episodes = list(seed.get("series", []))
+    dynamic_stats = {}
+    try:
+        dynamic = from_nexonic()
+        dynamic_stats = dynamic.get("stats") or {}
+        movies.extend(dynamic.get("movies") or [])
+        episodes.extend(dynamic.get("series") or [])
+    except Exception as exc:
+        # A temporary upstream outage must not remove the manually curated catalogue.
+        dynamic_stats = {"refreshError": str(exc)[:500]}
+
+    def unique(items):
+        result, seen = [], set()
+        for item in items:
+            key = text(item.get("id") or item.get("youtubeVideoId") or item.get("url"))
+            if key and key not in seen:
+                seen.add(key)
+                result.append(item)
+        return result
+
+    movies = unique(movies)
+    episodes = unique(episodes)
     payload = {
         "schemaVersion": 1,
         "generatedAt": int(time.time()),
-        "provider": "Shashe Plus curated open-license catalogue",
-        "note": "Only publisher-hosted works with documented open licences are included.",
+        "provider": "Shashe Plus curated official uploads + verified public-domain / CC VOD",
+        "note": "Official publisher uploads and Internet Archive works whose metadata confirms public-domain or CC BY/CC BY-SA licensing.",
         "stats": {
-            "movies": {"published": len(movies), "source": "Blender Open Movies and official Arabic rights-holder channels (Rotana, New Century, El Sobky, Maspero)"},
-            "series": {"published": len(episodes), "source": "SideWays and official broadcaster uploads"}
+            "movies": {"published": len(movies), "source": "Blender Open Movies, official Arabic rights-holder channels, verified Internet Archive"},
+            "series": {"published": len(episodes), "source": "SideWays, official broadcaster uploads, verified Internet Archive"},
+            "verifiedArchiveRefresh": dynamic_stats
         },
         "movieCount": len(movies),
         "seriesEpisodeCount": len(episodes),
@@ -400,7 +404,9 @@ def main():
         "series": episodes
     }
     write_catalog(payload)
-    print("Published curated VOD catalogue:", json.dumps(payload["stats"], ensure_ascii=False))
+    print("Published curated + verified VOD catalogue:", json.dumps(payload["stats"], ensure_ascii=False))
+
+
 
 if __name__ == "__main__":
     main()
