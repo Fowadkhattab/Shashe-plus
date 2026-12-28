@@ -1028,6 +1028,55 @@
       "language": "Hindi dubbed (Kannada original)",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "bajrangi-bhaijaan-rg",
+      "name": "Bajrangi Bhaijaan",
+      "title": "Bajrangi Bhaijaan",
+      "kind": "movie",
+      "youtubeVideoId": "7y3KbUHnee8",
+      "poster": "https://img.youtube.com/vi/7y3KbUHnee8/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/7y3KbUHnee8/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2015",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "دراما، مغامرة، عائلي",
+      "genres": [
+        "دراما",
+        "مغامرة",
+        "عائلي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "omg-rg",
+      "name": "OMG – Oh My God",
+      "title": "OMG – Oh My God",
+      "kind": "movie",
+      "youtubeVideoId": "MWxBbTtjmXg",
+      "poster": "https://img.youtube.com/vi/MWxBbTtjmXg/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/MWxBbTtjmXg/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2012",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "كوميديا، دراما",
+      "genres": [
+        "كوميديا",
+        "دراما"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
