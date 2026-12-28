@@ -2603,6 +2603,68 @@
       "language": "Arabic",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "kbs-my-golden-life",
+      "name": "My Golden Life",
+      "title": "My Golden Life",
+      "kind": "series",
+      "seriesName": "My Golden Life",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الموسم الكامل – 52 حلقة",
+      "youtubePlaylistId": "PLMf7VY8La5RHjwGnNaG3hVTWY7_le4upO",
+      "playlistStartVideoId": "AespNs0-l1g",
+      "youtubeVideoId": "AespNs0-l1g",
+      "poster": "https://img.youtube.com/vi/AespNs0-l1g/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/AespNs0-l1g/hqdefault.jpg",
+      "description": "مسلسل كوري كامل من 52 حلقة، منشور على قائمة KBS World TV الرسمية مع ترجمة إنجليزية وصينية وهندية.",
+      "year": "2017",
+      "creator": "Korean Broadcasting System (KBS)",
+      "source": "youtube-playlist",
+      "sourceName": "KBS WORLD TV",
+      "sourceUrl": "https://www.youtube.com/@kbsworldtv",
+      "group": "دراما كورية، عائلي، رومانسي",
+      "genres": [
+        "دراما",
+        "عائلي",
+        "رومانسي"
+      ],
+      "country": "كوريا الجنوبية",
+      "language": "Korean / English subtitles",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "kbs-gentlemen-wolgyesu",
+      "name": "The Gentlemen of Wolgyesu Tailor Shop",
+      "title": "The Gentlemen of Wolgyesu Tailor Shop",
+      "kind": "series",
+      "seriesName": "The Gentlemen of Wolgyesu Tailor Shop",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الموسم الكامل – 54 حلقة",
+      "youtubePlaylistId": "PLMf7VY8La5REd1OGxmXWukT5CMEEeq3sA",
+      "playlistStartVideoId": "0nDZMwWIECM",
+      "youtubeVideoId": "0nDZMwWIECM",
+      "poster": "https://img.youtube.com/vi/0nDZMwWIECM/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/0nDZMwWIECM/hqdefault.jpg",
+      "description": "مسلسل كوري كامل من 54 حلقة، منشور على قائمة KBS World TV الرسمية مع ترجمة إنجليزية.",
+      "year": "2016",
+      "creator": "Korean Broadcasting System (KBS)",
+      "source": "youtube-playlist",
+      "sourceName": "KBS WORLD TV",
+      "sourceUrl": "https://www.youtube.com/@kbsworldtv",
+      "group": "دراما كورية، عائلي، رومانسي",
+      "genres": [
+        "دراما",
+        "عائلي",
+        "رومانسي"
+      ],
+      "country": "كوريا الجنوبية",
+      "language": "Korean / English subtitles",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
