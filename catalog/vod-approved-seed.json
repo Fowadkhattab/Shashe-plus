@@ -879,6 +879,56 @@
       "language": "Hindi",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "leo-rg",
+      "name": "LEO",
+      "title": "LEO",
+      "kind": "movie",
+      "youtubeVideoId": "XNRiar5DOQQ",
+      "poster": "https://img.youtube.com/vi/XNRiar5DOQQ/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/XNRiar5DOQQ/hqdefault.jpg",
+      "description": "فيلم هندي من السينما التاميلية مدبلج إلى الهندية، منشور كاملاً على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2023",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، جريمة، تشويق",
+      "genres": [
+        "أكشن",
+        "جريمة",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi dubbed (Tamil original)",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "alappuzha-gymkhana-rg",
+      "name": "Alappuzha Gymkhana",
+      "title": "Alappuzha Gymkhana",
+      "kind": "movie",
+      "youtubeVideoId": "ANrgnvYzFGg",
+      "poster": "https://img.youtube.com/vi/ANrgnvYzFGg/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/ANrgnvYzFGg/hqdefault.jpg",
+      "description": "فيلم هندي من السينما المالايالامية مدبلج إلى الهندية، منشور كاملاً على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2025",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "رياضة، كوميديا، دراما",
+      "genres": [
+        "رياضة",
+        "كوميديا",
+        "دراما"
+      ],
+      "country": "الهند",
+      "language": "Hindi dubbed (Malayalam original)",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
