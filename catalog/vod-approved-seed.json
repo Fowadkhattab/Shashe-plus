@@ -1739,6 +1739,102 @@
       "language": "Tamil",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "solla-marandha-kadhai-pa",
+      "name": "Solla Marandha Kadhai",
+      "title": "Solla Marandha Kadhai",
+      "kind": "movie",
+      "youtubeVideoId": "KjhwsGWAeSE",
+      "year": "2002",
+      "genres": [
+        "دراما",
+        "اجتماعي"
+      ],
+      "group": "دراما، اجتماعي",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "poster": "https://img.youtube.com/vi/KjhwsGWAeSE/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/KjhwsGWAeSE/hqdefault.jpg",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "chinna-kannamma-pa",
+      "name": "Chinna Kannamma",
+      "title": "Chinna Kannamma",
+      "kind": "movie",
+      "youtubeVideoId": "oHO_VTzWrZQ",
+      "year": "1993",
+      "genres": [
+        "دراما",
+        "عائلي"
+      ],
+      "group": "دراما، عائلي",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "poster": "https://img.youtube.com/vi/oHO_VTzWrZQ/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/oHO_VTzWrZQ/hqdefault.jpg",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "kavalai-padathe-sagodhara-pa",
+      "name": "Kavalai Padathe Sagodhara",
+      "title": "Kavalai Padathe Sagodhara",
+      "kind": "movie",
+      "youtubeVideoId": "-sddlJLT2WU",
+      "year": "1998",
+      "genres": [
+        "كوميديا",
+        "دراما"
+      ],
+      "group": "كوميديا، دراما",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "poster": "https://img.youtube.com/vi/-sddlJLT2WU/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/-sddlJLT2WU/hqdefault.jpg",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "ullasa-paravaigal-pa",
+      "name": "Ullasa Paravaigal",
+      "title": "Ullasa Paravaigal",
+      "kind": "movie",
+      "youtubeVideoId": "CAuf_SKP5bs",
+      "year": "1980",
+      "genres": [
+        "رومانسي",
+        "دراما"
+      ],
+      "group": "رومانسي، دراما",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "poster": "https://img.youtube.com/vi/CAuf_SKP5bs/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/CAuf_SKP5bs/hqdefault.jpg",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
