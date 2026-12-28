@@ -1690,6 +1690,55 @@
       "language": "Tamil",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "thambikku-entha-ooru-pa",
+      "name": "Thambikku Entha Ooru",
+      "title": "Thambikku Entha Ooru",
+      "kind": "movie",
+      "youtubeVideoId": "URznxHP_gvg",
+      "poster": "https://img.youtube.com/vi/URznxHP_gvg/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/URznxHP_gvg/hqdefault.jpg",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "year": "1984",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "group": "كوميديا، رومانسي",
+      "genres": [
+        "كوميديا",
+        "رومانسي"
+      ],
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "kazhugu-pa",
+      "name": "Kazhugu",
+      "title": "Kazhugu",
+      "kind": "movie",
+      "youtubeVideoId": "m1r_xV1MnXs",
+      "poster": "https://img.youtube.com/vi/m1r_xV1MnXs/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/m1r_xV1MnXs/hqdefault.jpg",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "year": "1981",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "group": "أكشن، دراما، تشويق",
+      "genres": [
+        "أكشن",
+        "دراما",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
