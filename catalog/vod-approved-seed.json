@@ -514,6 +514,56 @@
       "country": "مصر",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "main-ladega-rg",
+      "name": "Main Ladega",
+      "title": "Main Ladega",
+      "kind": "movie",
+      "youtubeVideoId": "hVdAxKGNPtE",
+      "poster": "https://img.youtube.com/vi/hVdAxKGNPtE/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/hVdAxKGNPtE/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment، وهي شركة إنتاج وتوزيع واستحواذ سينمائي.",
+      "year": "2024",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "دراما، رياضة، أكشن",
+      "genres": [
+        "دراما",
+        "رياضة",
+        "أكشن"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "chain-kulii-saregama",
+      "name": "Chain Kulii Ki Main Kulii",
+      "title": "Chain Kulii Ki Main Kulii",
+      "kind": "movie",
+      "youtubeVideoId": "4SNmyd5svWU",
+      "poster": "https://img.youtube.com/vi/4SNmyd5svWU/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/4SNmyd5svWU/hqdefault.jpg",
+      "description": "فيلم هندي عائلي ورياضي كامل منشور على قناة Saregama Movies الرسمية التابعة لشركة Saregama India.",
+      "year": "2007",
+      "creator": "Saregama India Ltd",
+      "source": "youtube-official",
+      "sourceName": "Saregama Movies",
+      "sourceUrl": "https://www.youtube.com/@saregamamovies",
+      "group": "عائلي، رياضي، دراما",
+      "genres": [
+        "عائلي",
+        "رياضة",
+        "دراما"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
@@ -1209,6 +1259,36 @@
       "episodeTitle": "الحلقة 15",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "ertugrul-season-1-trt",
+      "name": "قيامة أرطغرل – الموسم الأول",
+      "title": "قيامة أرطغرل – الموسم الأول",
+      "kind": "series",
+      "seriesName": "قيامة أرطغرل",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "الموسم الأول – قائمة الحلقات الرسمية (76 فيديو)",
+      "youtubePlaylistId": "PLiS3bm5p47uRZQoxrGsVs_T0cr8pl4Zgp",
+      "youtubeVideoId": "5fJXATpIiUQ",
+      "poster": "https://img.youtube.com/vi/5fJXATpIiUQ/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/5fJXATpIiUQ/hqdefault.jpg",
+      "description": "الموسم الأول من المسلسل التركي قيامة أرطغرل، عبر قائمة حلقات منشورة على القناة الرسمية TRT Drama English التابعة للتلفزيون التركي TRT، مع ترجمة إنجليزية مدمجة أو متاحة حسب الحلقة.",
+      "year": "2014",
+      "creator": "TRT – Turkish Radio and Television Corporation",
+      "source": "youtube-playlist",
+      "sourceName": "TRT Drama English",
+      "sourceUrl": "https://www.youtube.com/@TRTDrama_en",
+      "group": "دراما تركية، تاريخي، أكشن",
+      "genres": [
+        "دراما",
+        "تاريخي",
+        "أكشن"
+      ],
+      "country": "تركيا",
+      "language": "Turkish / English subtitles",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
