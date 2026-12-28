@@ -829,6 +829,56 @@
       "language": "Hindi",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "trial-period-rg",
+      "name": "Trial Period",
+      "title": "Trial Period",
+      "kind": "movie",
+      "youtubeVideoId": "Wbp9qrzR4FU",
+      "poster": "https://img.youtube.com/vi/Wbp9qrzR4FU/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/Wbp9qrzR4FU/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2023",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "كوميديا، دراما، عائلي",
+      "genres": [
+        "كوميديا",
+        "دراما",
+        "عائلي"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "ae-watan-rg",
+      "name": "Ae Watan Mere Watan",
+      "title": "Ae Watan Mere Watan",
+      "kind": "movie",
+      "youtubeVideoId": "wtSLRl865RQ",
+      "poster": "https://img.youtube.com/vi/wtSLRl865RQ/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/wtSLRl865RQ/hqdefault.jpg",
+      "description": "فيلم هندي تاريخي ودرامي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2024",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "تاريخي، دراما، حرب",
+      "genres": [
+        "تاريخي",
+        "دراما",
+        "حرب"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
