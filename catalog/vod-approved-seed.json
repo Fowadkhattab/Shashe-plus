@@ -493,29 +493,6 @@
       "playbackMode": "youtube-embed"
     },
     {
-      "id": "al-mohimma-maspero",
-      "name": "المهمة",
-      "title": "المهمة",
-      "kind": "movie",
-      "youtubeVideoId": "GGMVkweqQSM",
-      "poster": "https://img.youtube.com/vi/GGMVkweqQSM/hqdefault.jpg",
-      "logo": "https://img.youtube.com/vi/GGMVkweqQSM/hqdefault.jpg",
-      "description": "فيلم عربي منشور على القناة الرسمية ماسبيرو زمان التابعة للهيئة الوطنية للإعلام المصرية.",
-      "creator": "ماسبيرو زمان / الهيئة الوطنية للإعلام",
-      "source": "youtube-official",
-      "sourceName": "ماسبيرو زمان",
-      "sourceUrl": "https://www.youtube.com/@MasperoZaman",
-      "group": "دراما، غموض، تشويق",
-      "genres": [
-        "دراما",
-        "غموض",
-        "تشويق"
-      ],
-      "country": "مصر",
-      "addedAt": "2026-12-29T00:00:00Z",
-      "playbackMode": "youtube-embed"
-    },
-    {
       "id": "main-ladega-rg",
       "name": "Main Ladega",
       "title": "Main Ladega",
@@ -562,6 +539,73 @@
       ],
       "country": "الهند",
       "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "el-tareeq-ila-eilat",
+      "name": "الطريق إلى إيلات",
+      "title": "الطريق إلى إيلات",
+      "kind": "movie",
+      "youtubeVideoId": "NgL1j83Lef4",
+      "poster": "https://img.youtube.com/vi/NgL1j83Lef4/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/NgL1j83Lef4/hqdefault.jpg",
+      "description": "فيلم مصري كامل من إنتاج قطاع الإنتاج، منشور على القناة الرسمية للتلفزيون المصري ماسبيرو دراما.",
+      "year": "1993",
+      "creator": "قطاع الإنتاج – اتحاد الإذاعة والتلفزيون المصري",
+      "source": "youtube-official",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "حرب، دراما، تاريخي",
+      "genres": [
+        "حرب",
+        "دراما",
+        "تاريخي"
+      ],
+      "country": "مصر",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "al-sor3a-la-tazeed",
+      "name": "السرعة لا تزيد عن صفر",
+      "title": "السرعة لا تزيد عن صفر",
+      "kind": "movie",
+      "youtubeVideoId": "CbSXVyGwGLo",
+      "poster": "https://img.youtube.com/vi/CbSXVyGwGLo/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/CbSXVyGwGLo/hqdefault.jpg",
+      "description": "فيلم تلفزيوني مصري منشور على القناة الرسمية للتلفزيون المصري ماسبيرو دراما، من إنتاج قطاع الإنتاج.",
+      "creator": "قطاع الإنتاج – اتحاد الإذاعة والتلفزيون المصري",
+      "source": "youtube-official",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما اجتماعية",
+      "genres": [
+        "دراما",
+        "اجتماعي"
+      ],
+      "country": "مصر",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "al-rajol-wal-qodban",
+      "name": "الرجل والقضبان",
+      "title": "الرجل والقضبان",
+      "kind": "movie",
+      "youtubeVideoId": "1uJ48Jv_7c4",
+      "poster": "https://img.youtube.com/vi/1uJ48Jv_7c4/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/1uJ48Jv_7c4/hqdefault.jpg",
+      "description": "فيلم تلفزيوني مصري منشور على القناة الرسمية للتلفزيون المصري ماسبيرو دراما.",
+      "creator": "التلفزيون المصري – ماسبيرو دراما",
+      "source": "youtube-official",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/@MasperoDrama",
+      "group": "دراما",
+      "genres": [
+        "دراما"
+      ],
+      "country": "مصر",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
     }
