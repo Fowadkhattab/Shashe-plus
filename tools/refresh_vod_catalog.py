@@ -74,7 +74,7 @@ def write_catalog(payload):
     for key in ("movies", "series"):
         for item in payload.get(key, []) or []:
             identity = str(item.get("id") or item.get("url") or "")
-            item["addedAt"] = previous.get(identity, item.get("addedAt") or now)
+            item["addedAt"] = previous.get(identity, now)
         payload[key].sort(key=lambda item: str(item.get("addedAt") or ""), reverse=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -361,21 +361,14 @@ def from_nexonic():
     }
 
 def main():
-    # Keep manually approved publisher uploads and blend in additional public-domain /
-    # CC BY or CC BY-SA works only after checking each Internet Archive metadata record.
+    # Publish only manually approved publisher-hosted uploads and open movies
+    # whose licensing and playback source were reviewed for this application.
+    # Community-uploaded Internet Archive entries are not trusted solely because
+    # an uploader self-selected a Creative Commons label.
     seed_path = Path(__file__).resolve().parents[1] / "catalog" / "vod-approved-seed.json"
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     movies = list(seed.get("movies", []))
     episodes = list(seed.get("series", []))
-    dynamic_stats = {}
-    try:
-        dynamic = from_nexonic()
-        dynamic_stats = dynamic.get("stats") or {}
-        movies.extend(dynamic.get("movies") or [])
-        episodes.extend(dynamic.get("series") or [])
-    except Exception as exc:
-        # A temporary upstream outage must not remove the manually curated catalogue.
-        dynamic_stats = {"refreshError": str(exc)[:500]}
 
     def unique(items):
         result, seen = [], set()
@@ -391,12 +384,11 @@ def main():
     payload = {
         "schemaVersion": 1,
         "generatedAt": int(time.time()),
-        "provider": "Shashe Plus curated official uploads + verified public-domain / CC VOD",
-        "note": "Official publisher uploads and Internet Archive works whose metadata confirms public-domain or CC BY/CC BY-SA licensing.",
+        "provider": "Shashe Plus reviewed official uploads + open-licensed works",
+        "note": "Only reviewed publisher uploads and works with a documented licence from the rights holder are included.",
         "stats": {
-            "movies": {"published": len(movies), "source": "Blender Open Movies, official Arabic rights-holder channels, verified Internet Archive"},
-            "series": {"published": len(episodes), "source": "SideWays, official broadcaster uploads, verified Internet Archive"},
-            "verifiedArchiveRefresh": dynamic_stats
+            "movies": {"published": len(movies), "source": "Blender Open Movies and official Arabic rights-holder channels"},
+            "series": {"published": len(episodes), "source": "SideWays and official broadcaster channels"}
         },
         "movieCount": len(movies),
         "seriesEpisodeCount": len(episodes),
@@ -404,7 +396,7 @@ def main():
         "series": episodes
     }
     write_catalog(payload)
-    print("Published curated + verified VOD catalogue:", json.dumps(payload["stats"], ensure_ascii=False))
+    print("Published reviewed VOD catalogue:", json.dumps(payload["stats"], ensure_ascii=False))
 
 
 
