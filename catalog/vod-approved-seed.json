@@ -730,6 +730,55 @@
       "language": "Hindi",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "baby-john-rg",
+      "name": "Baby John",
+      "title": "Baby John",
+      "kind": "movie",
+      "youtubeVideoId": "wDLaiK4-j20",
+      "poster": "https://img.youtube.com/vi/wDLaiK4-j20/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/wDLaiK4-j20/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2024",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "أكشن، جريمة، دراما",
+      "genres": [
+        "أكشن",
+        "جريمة",
+        "دراما"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "the-india-story-rg",
+      "name": "The India Story",
+      "title": "The India Story",
+      "kind": "movie",
+      "youtubeVideoId": "_7cF1sHGZ50",
+      "poster": "https://img.youtube.com/vi/_7cF1sHGZ50/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/_7cF1sHGZ50/hqdefault.jpg",
+      "description": "فيلم هندي كامل منشور على القناة الرسمية لشركة RG Entertainment.",
+      "year": "2026",
+      "creator": "RG Entertainment / Royal Gold Entertainment",
+      "source": "youtube-official",
+      "sourceName": "RG Entertainment",
+      "sourceUrl": "https://www.youtube.com/@RGEntertainmentIndia",
+      "group": "دراما، تشويق",
+      "genres": [
+        "دراما",
+        "تشويق"
+      ],
+      "country": "الهند",
+      "language": "Hindi",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
