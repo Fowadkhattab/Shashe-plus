@@ -3532,6 +3532,35 @@
       "language": "Arabic",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-playlist"
+    },
+    {
+      "id": "zekrayat-ahaleena",
+      "name": "أهالينا",
+      "title": "أهالينا",
+      "kind": "series",
+      "seriesName": "أهالينا",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الموسم الكامل – 20 حلقة",
+      "youtubePlaylistId": "PLaz3F4uY6n6Q",
+      "youtubeVideoId": "np62gs4dE28",
+      "poster": "https://img.youtube.com/vi/np62gs4dE28/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/np62gs4dE28/hqdefault.jpg",
+      "description": "مسلسل مصري كامل من 20 حلقة، منشور على قائمة القناة الرسمية ذكريات من عمر فات التابعة للتلفزيون المصري.",
+      "creator": "ذكريات من عمر فات – التلفزيون المصري",
+      "source": "youtube-playlist",
+      "sourceName": "ذكريات من عمر فات",
+      "sourceUrl": "https://www.youtube.com/@ZekRayat",
+      "group": "دراما مصرية، عائلي، اجتماعي",
+      "genres": [
+        "دراما",
+        "عائلي",
+        "اجتماعي"
+      ],
+      "country": "مصر",
+      "language": "Arabic",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-playlist"
     }
   ]
 }
