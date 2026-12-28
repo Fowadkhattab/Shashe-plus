@@ -1835,6 +1835,30 @@
       "language": "Tamil",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "veera-pa",
+      "name": "Veera",
+      "title": "Veera",
+      "kind": "movie",
+      "youtubeVideoId": "E4dqvVEiQJI",
+      "poster": "https://img.youtube.com/vi/E4dqvVEiQJI/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/E4dqvVEiQJI/hqdefault.jpg",
+      "description": "فيلم هندي كامل باللغة التاميلية منشور على القناة الرسمية الموثقة PA Art Productions.",
+      "year": "1994",
+      "creator": "PA Art Productions",
+      "source": "youtube-official",
+      "sourceName": "PA Arts Official",
+      "sourceUrl": "https://www.youtube.com/@PAArtsOfficial",
+      "group": "كوميديا، رومانسي",
+      "genres": [
+        "كوميديا",
+        "رومانسي"
+      ],
+      "country": "الهند",
+      "language": "Tamil",
+      "addedAt": "2026-12-29T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
