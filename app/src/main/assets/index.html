@@ -1064,7 +1064,7 @@ function openYoutubePlaylistPlayer(item){
  var frame=$('youtubePlayerFrame');
  if(!frame){frame=document.createElement('iframe');frame.id='youtubePlayerFrame';frame.title='مشغل YouTube داخل شاشة بلس';frame.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');frame.setAttribute('allowfullscreen','');frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';v.parentNode.insertBefore(frame,v.nextSibling);}
  frame.style.display='block';
- frame.src='https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(item.youtubePlaylistId)+'&playsinline=1&rel=0';
+ frame.src=item.playlistStartVideoId?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(item.playlistStartVideoId)+'?list='+encodeURIComponent(item.youtubePlaylistId)+'&playsinline=1&rel=0':'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(item.youtubePlaylistId)+'&playsinline=1&rel=0';
  $('playerModal').classList.remove('hidden');
 }
 function openPlayer(item){
