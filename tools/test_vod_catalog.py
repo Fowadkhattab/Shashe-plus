@@ -40,7 +40,7 @@ class VodSafetyTests(unittest.TestCase):
         xml = """<?xml version="1.0"?>
         <feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
           <entry><yt:videoId>abc12345678</yt:videoId><yt:position>2</yt:position>
-            <title>المسلسل الحلقة 02 من 30</title><published>2026-12-01T10:00:00+00:00</published></entry>
+            <title>المسلسل׃ الحلقة 02 من 30</title><published>2026-12-01T10:00:00+00:00</published></entry>
           <entry><yt:videoId>promo1234567</yt:videoId><yt:position>3</yt:position><title>إعلان المسلسل</title></entry>
         </feed>"""
         template = {"seriesName":"المسلسل","sourceName":"القناة الرسمية","sourceUrl":"https://www.youtube.com/@official","genres":["دراما"],"country":"مصر","language":"العربية"}
