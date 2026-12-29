@@ -243,7 +243,7 @@ def fallback_archive():
     results = {"movies": [], "series": []}
     stats = {}
     for kind, query in QUERIES.items():
-        params = [("q", query), ("rows", "100"), ("page", "1"), ("output", "json"), ("sort[]", "-publicdate")]
+        params = [("q", query), ("rows", "60"), ("page", "1"), ("output", "json"), ("sort[]", "-publicdate")]
         params += [("fl[]", field) for field in FIELDS]
         docs = request_json(API + "?" + urlencode(params)).get("response", {}).get("docs", [])
         found = []
@@ -332,7 +332,7 @@ def from_nexonic():
         # Keep a bounded, newest-first candidate set; each item is checked against
         # Internet Archive's own metadata before it can enter the app catalogue.
         parsed.sort(key=lambda x: (str(x.get("year") or ""), x["title"].lower()), reverse=True)
-        candidates[kind] = parsed[:350 if kind == "movies" else 800]
+        candidates[kind] = parsed[:350 if kind == "movies" else 100]
     results = {"movies": [], "series": []}
     stats = {}
     for kind in ("movies", "series"):
