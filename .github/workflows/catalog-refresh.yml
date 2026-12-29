@@ -7,6 +7,7 @@ on:
     paths:
       - "tools/refresh_live_catalog.py"
       - "tools/refresh_vod_catalog.py"
+      - "catalog/vod-approved-seed.json"
       - ".github/workflows/catalog-refresh.yml"
   schedule:
     - cron: "17 */6 * * *"
