@@ -4529,6 +4529,34 @@
       "episodeNumber": 6,
       "episodeTitle": "Episode 6",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "maspero-hag-metwally-playlist",
+      "name": "عائلة الحاج متولي",
+      "title": "عائلة الحاج متولي",
+      "kind": "series",
+      "youtubePlaylistId": "PL9KkecclNUBTV7wu4vxdM8X0TPVyyFdWt",
+      "youtubeVideoId": "t8Dk26img5U",
+      "poster": "https://img.youtube.com/vi/t8Dk26img5U/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/t8Dk26img5U/hqdefault.jpg",
+      "description": "المسلسل المصري الكامل من 34 حلقة على قائمة تشغيل القناة الرسمية لماسبيرو دراما. التشغيل من مشغل يوتيوب داخل التطبيق.",
+      "year": "2001",
+      "creator": "ماسبيرو دراما – الهيئة الوطنية للإعلام",
+      "source": "youtube-playlist",
+      "sourceName": "ماسبيرو دراما",
+      "sourceUrl": "https://www.youtube.com/playlist?list=PL9KkecclNUBTV7wu4vxdM8X0TPVyyFdWt",
+      "group": "دراما مصرية",
+      "genres": [
+        "دراما",
+        "اجتماعي"
+      ],
+      "country": "مصر",
+      "language": "العربية",
+      "seriesName": "عائلة الحاج متولي",
+      "season": 1,
+      "episodeNumber": 1,
+      "episodeTitle": "قائمة الحلقات الرسمية – 34 حلقة",
+      "playbackMode": "youtube-embed"
     }
   ]
 }
