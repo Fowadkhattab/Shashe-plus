@@ -381,7 +381,7 @@ def parse_youtube_playlist_feed(raw, playlist_id, template):
         if re.search(r"(?i)\b(shorts?|trailer|teaser|promo|clip|preview|مقطع|إعلان|اعلان|تتر|مقدمة)\b", title):
             continue
         position = text(entry.findtext(yt + "position"))
-        match = re.search(r"(?i)(?:الحلقة|episode|ep\.?|e)\s*#?\s*(\d{1,3})|\bs\d{1,2}\s*e(\d{1,3})\b", title)
+        match = re.search(r"(?i)(?:الحلقة|episode|ep\.?|e)[\s:#：׃\-–—]*#?\s*(\d{1,3})|\bs\d{1,2}\s*e(\d{1,3})\b", title)
         if match:
             episode_number = int(match.group(1) or match.group(2))
         elif position.isdigit():
