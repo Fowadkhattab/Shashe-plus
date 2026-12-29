@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Shashe Plus VOD feed from the maintained IPTV Nexus VOD API."""
+"""Build Shashe Plus VOD feed from curated public playlists and verified open archives."""
 import json, re, time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -434,8 +434,8 @@ def from_official_youtube_playlists(seed):
                 playlist_id = match.group(1)
         if not playlist_id:
             continue
-        # Only publisher-owned YouTube playlists already present in the reviewed seed
-        # are followed. No arbitrary sites, download endpoints, or protected streams.
+        # Only public YouTube playlists already listed in the reviewed seed are followed.
+        # No arbitrary sites, download endpoints, or protected streams.
         if not source_url.startswith("https://www.youtube.com/"):
             continue
         templates.setdefault(playlist_id, item)
@@ -466,7 +466,7 @@ def main():
 
     youtube_episodes, youtube_stats = from_official_youtube_playlists(seed)
     episodes.extend(youtube_episodes)
-    source_stats["Official YouTube playlists (public RSS; embedded playback)"] = {
+    source_stats["Curated YouTube playlists (public RSS; embedded playback)"] = {
         "movies": 0, "episodes": len(youtube_episodes), "playlists": youtube_stats["playlists"],
         "failed": youtube_stats["failed"], "status": "ok" if youtube_stats["playlists"] > youtube_stats["failed"] else "unavailable"
     }
