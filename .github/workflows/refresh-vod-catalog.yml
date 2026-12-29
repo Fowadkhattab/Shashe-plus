@@ -2,6 +2,8 @@ name: Refresh Shashe Plus VOD catalogue
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
   push:
     branches: [main]
     paths:
@@ -13,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: shashe-live-catalogue
+  group: shashe-vod-catalogue
   cancel-in-progress: false
 
 jobs:
