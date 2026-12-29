@@ -362,8 +362,8 @@ def from_nexonic():
 
 def main():
     # Keep reviewed publisher-hosted uploads and open movies in the seed, then
-    # expand automatically from feeds whose individual items are checked against
-    # Internet Archive's own CC BY / CC BY-SA / Public Domain metadata.
+    # expand only from feeds whose individual Archive.org records are checked
+    # directly for CC BY / CC BY-SA / Public Domain licensing.
     seed_path = Path(__file__).resolve().parents[1] / "catalog" / "vod-approved-seed.json"
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     movies = list(seed.get("movies", []))
@@ -371,8 +371,8 @@ def main():
     source_stats = {}
 
     collectors = (
-        ("IPTV Nexus VOD (licence checked)", from_nexus),
         ("Nexonic VOD (Archive metadata checked)", from_nexonic),
+        ("Internet Archive search (item metadata checked)", fallback_archive),
     )
     for source_name, collector in collectors:
         try:
@@ -415,11 +415,11 @@ def main():
         "schemaVersion": 1,
         "generatedAt": int(time.time()),
         "provider": "Shashe Plus reviewed official uploads + verified open-licence VOD feeds",
-        "note": "Publisher uploads are reviewed individually. Automatically discovered Archive items are included only after checking their item-level CC BY, CC BY-SA or Public Domain licence and playable media file.",
+        "note": "Publisher uploads are reviewed individually. Automatically discovered Archive items are included only after checking the individual Archive.org metadata for an allowed CC BY, CC BY-SA or Public Domain licence and a playable media file. Unverified upstream licence labels are not accepted.",
         "stats": {
             "sources": source_stats,
-            "movies": {"published": len(movies), "source": "Reviewed Arabic rights-holder uploads, Blender Open Movies and item-level licence-verified Archive feeds"},
-            "series": {"published": len(episodes), "source": "Official broadcaster uploads, SideWays and item-level licence-verified Archive feeds"}
+            "movies": {"published": len(movies), "source": "Reviewed Arabic rights-holder uploads, Blender Open Movies and Archive metadata-verified feeds"},
+            "series": {"published": len(episodes), "source": "Official broadcaster uploads, SideWays and Archive metadata-verified feeds"}
         },
         "movieCount": len(movies),
         "seriesEpisodeCount": len(episodes),
