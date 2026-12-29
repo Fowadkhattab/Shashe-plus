@@ -402,3 +402,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+# Publisher-approved YouTube embeds are maintained in catalog/vod-approved-seed.json.
