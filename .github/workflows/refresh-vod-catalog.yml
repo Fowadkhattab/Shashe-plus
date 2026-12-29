@@ -56,5 +56,6 @@ jobs:
             echo "Catalogue unchanged; no commit needed."
           else
             git commit -m "chore: refresh VOD catalogue"
+            git pull --rebase origin main
             git push
           fi
