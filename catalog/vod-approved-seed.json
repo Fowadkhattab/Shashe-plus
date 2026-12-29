@@ -1908,6 +1908,29 @@
       "language": "Tamil",
       "addedAt": "2026-12-29T00:00:00Z",
       "playbackMode": "youtube-embed"
+    },
+    {
+      "id": "rotana-karkar",
+      "name": "كركر",
+      "title": "كركر",
+      "kind": "movie",
+      "youtubeVideoId": "oSTslxAfJG4",
+      "genres": [
+        "كوميديا",
+        "دراما"
+      ],
+      "group": "كوميديا، دراما",
+      "description": "فيلم كامل منشور على قناة Rotana Studios الرسمية الموثقة؛ مدة النسخة المنشورة نحو ساعة و45 دقيقة.",
+      "poster": "https://img.youtube.com/vi/oSTslxAfJG4/hqdefault.jpg",
+      "logo": "https://img.youtube.com/vi/oSTslxAfJG4/hqdefault.jpg",
+      "creator": "Rotana Studios",
+      "source": "youtube-official",
+      "sourceName": "Rotana Studios",
+      "sourceUrl": "https://www.youtube.com/@RotanaStudios",
+      "country": "مصر",
+      "language": "العربية",
+      "addedAt": "2026-12-30T00:00:00Z",
+      "playbackMode": "youtube-embed"
     }
   ],
   "series": [
