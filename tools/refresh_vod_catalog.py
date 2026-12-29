@@ -361,22 +361,52 @@ def from_nexonic():
     }
 
 def main():
-    # Publish only manually approved publisher-hosted uploads and open movies
-    # whose licensing and playback source were reviewed for this application.
-    # Community-uploaded Internet Archive entries are not trusted solely because
-    # an uploader self-selected a Creative Commons label.
+    # Keep reviewed publisher-hosted uploads and open movies in the seed, then
+    # expand automatically from feeds whose individual items are checked against
+    # Internet Archive's own CC BY / CC BY-SA / Public Domain metadata.
     seed_path = Path(__file__).resolve().parents[1] / "catalog" / "vod-approved-seed.json"
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     movies = list(seed.get("movies", []))
     episodes = list(seed.get("series", []))
+    source_stats = {}
+
+    collectors = (
+        ("IPTV Nexus VOD (licence checked)", from_nexus),
+        ("Nexonic VOD (Archive metadata checked)", from_nexonic),
+    )
+    for source_name, collector in collectors:
+        try:
+            collected = collector()
+            new_movies = collected.get("movies", []) or []
+            new_episodes = collected.get("series", []) or []
+            movies.extend(new_movies)
+            episodes.extend(new_episodes)
+            source_stats[source_name] = {
+                "movies": len(new_movies),
+                "episodes": len(new_episodes),
+                "status": "ok",
+            }
+        except Exception as exc:
+            # A temporary upstream outage must not erase the last reviewed seed.
+            source_stats[source_name] = {
+                "movies": 0,
+                "episodes": 0,
+                "status": "unavailable",
+                "error": str(exc)[:240],
+            }
+            print("VOD source unavailable:", source_name, str(exc)[:240])
 
     def unique(items):
         result, seen = [], set()
         for item in items:
             key = text(item.get("id") or item.get("youtubeVideoId") or item.get("url"))
-            if key and key not in seen:
-                seen.add(key)
-                result.append(item)
+            video_key = text(item.get("youtubeVideoId") or item.get("url") or item.get("video"))
+            if not key or key in seen or (video_key and video_key in seen):
+                continue
+            seen.add(key)
+            if video_key:
+                seen.add(video_key)
+            result.append(item)
         return result
 
     movies = unique(movies)
@@ -384,11 +414,12 @@ def main():
     payload = {
         "schemaVersion": 1,
         "generatedAt": int(time.time()),
-        "provider": "Shashe Plus reviewed official uploads + open-licensed works",
-        "note": "Only reviewed publisher uploads and works with a documented licence from the rights holder are included.",
+        "provider": "Shashe Plus reviewed official uploads + verified open-licence VOD feeds",
+        "note": "Publisher uploads are reviewed individually. Automatically discovered Archive items are included only after checking their item-level CC BY, CC BY-SA or Public Domain licence and playable media file.",
         "stats": {
-            "movies": {"published": len(movies), "source": "Blender Open Movies and official Arabic rights-holder channels"},
-            "series": {"published": len(episodes), "source": "SideWays and official broadcaster channels"}
+            "sources": source_stats,
+            "movies": {"published": len(movies), "source": "Reviewed Arabic rights-holder uploads, Blender Open Movies and item-level licence-verified Archive feeds"},
+            "series": {"published": len(episodes), "source": "Official broadcaster uploads, SideWays and item-level licence-verified Archive feeds"}
         },
         "movieCount": len(movies),
         "seriesEpisodeCount": len(episodes),
