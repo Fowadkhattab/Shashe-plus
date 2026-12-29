@@ -1,4 +1,4 @@
-name: Refresh Shashe Plus media catalogue
+name: Refresh Shashe Plus live-channel catalogue
 
 on:
   workflow_dispatch:
@@ -6,8 +6,6 @@ on:
     branches: [main]
     paths:
       - "tools/refresh_live_catalog.py"
-      - "tools/refresh_vod_catalog.py"
-      - "catalog/vod-approved-seed.json"
       - ".github/workflows/catalog-refresh.yml"
   schedule:
     - cron: "17 */6 * * *"
@@ -30,21 +28,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run VOD catalogue safety tests
-        run: python -m unittest discover -s tools -p 'test_*.py'
       - name: Collect and validate playlists
         run: python tools/refresh_live_catalog.py
-      - name: Collect and verify movie and series catalogue
-        run: python tools/refresh_vod_catalog.py
       - name: Commit updated catalogues
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/live-channels.json catalog/vod-catalog.json
+          git add catalog/live-channels.json
           if git diff --cached --quiet; then
             echo "Catalogue unchanged; no commit needed."
           else
-            git commit -m "Refresh automatic live TV and VOD catalogues"
+            git commit -m "Refresh automatic live TV catalogue"
             git pull --rebase origin main
             git push
           fi
