@@ -378,10 +378,10 @@ def parse_youtube_playlist_feed(raw, playlist_id, template):
         title = text(entry.findtext(atom + "title"))
         if not video_id or not title or PROMO.search(title):
             continue
-        if re.search(r"(?i)\\b(shorts?|trailer|teaser|promo|clip|preview|مقطع|إعلان|اعلان|تتر|مقدمة)\\b", title):
+        if re.search(r"(?i)\b(shorts?|trailer|teaser|promo|clip|preview|مقطع|إعلان|اعلان|تتر|مقدمة)\b", title):
             continue
         position = text(entry.findtext(yt + "position"))
-        match = re.search(r"(?i)(?:الحلقة|episode|ep\\.?|e)\\s*#?\\s*(\\d{1,3})|\\bs\\d{1,2}\\s*e(\\d{1,3})\\b", title)
+        match = re.search(r"(?i)(?:الحلقة|episode|ep\.?|e)\s*#?\s*(\d{1,3})|\bs\d{1,2}\s*e(\d{1,3})\b", title)
         if match:
             episode_number = int(match.group(1) or match.group(2))
         elif position.isdigit():
@@ -428,6 +428,8 @@ def from_official_youtube_playlists(seed):
         playlist_id = text(item.get("youtubePlaylistId"))
         if not playlist_id:
             match = re.search(r"[?&]list=([A-Za-z0-9_-]+)", source_url)
+            if not match:
+                match = re.search(r"(?:^|[-_])(PL[A-Za-z0-9_-]+)", text(item.get("id")))
             if match:
                 playlist_id = match.group(1)
         if not playlist_id:
