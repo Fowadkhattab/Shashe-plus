@@ -49,15 +49,25 @@ jobs:
           print("Validated:", data["movieCount"], "movies,", data["seriesEpisodeCount"], "episodes")
           PY
 
-      - name: Commit refreshed catalogue
+      - name: Publish refreshed catalogue without overwriting concurrent updates
         run: |
+          cp catalog/vod-catalog.json /tmp/shashe-vod-catalog.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/vod-catalog.json
-          if git diff --cached --quiet; then
-            echo "Catalogue unchanged; no commit needed."
-          else
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/shashe-vod-catalog.json catalog/vod-catalog.json
+            git add catalog/vod-catalog.json
+            if git diff --cached --quiet; then
+              echo "Catalogue unchanged; no commit needed."
+              exit 0
+            fi
             git commit -m "chore: refresh VOD catalogue"
-            git pull --rebase origin main
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another workflow; retrying against latest main."
+          done
+          echo "Could not publish refreshed catalogue after three attempts."
+          exit 1
