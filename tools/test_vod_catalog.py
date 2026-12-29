@@ -34,6 +34,22 @@ class VodSafetyTests(unittest.TestCase):
         self.assertTrue(valid_series_year("2026"))
         self.assertTrue(valid_series_year(""))
 
+
+    def test_public_youtube_playlist_feed_extracts_full_episode_metadata(self):
+        from refresh_vod_catalog import parse_youtube_playlist_feed
+        xml = """<?xml version="1.0"?>
+        <feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+          <entry><yt:videoId>abc12345678</yt:videoId><yt:position>2</yt:position>
+            <title>المسلسل الحلقة 02 من 30</title><published>2026-12-01T10:00:00+00:00</published></entry>
+          <entry><yt:videoId>promo1234567</yt:videoId><yt:position>3</yt:position><title>إعلان المسلسل</title></entry>
+        </feed>"""
+        template = {"seriesName":"المسلسل","sourceName":"القناة الرسمية","sourceUrl":"https://www.youtube.com/@official","genres":["دراما"],"country":"مصر","language":"العربية"}
+        items = parse_youtube_playlist_feed(xml, "PLtest", template)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["youtubeVideoId"], "abc12345678")
+        self.assertEqual(items[0]["episodeNumber"], 2)
+        self.assertEqual(items[0]["playbackMode"], "youtube-embed")
+
     def test_only_cc_public_domain_or_by_licenses_are_allowed(self):
         self.assertTrue(allowed_license("https://creativecommons.org/licenses/by/4.0/"))
         self.assertTrue(allowed_license("https://creativecommons.org/publicdomain/mark/1.0/"))
