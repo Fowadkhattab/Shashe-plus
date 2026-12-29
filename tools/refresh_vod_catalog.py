@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build Shashe Plus VOD feed from the maintained IPTV Nexus VOD API."""
 import json, re, time
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlparse
@@ -360,6 +361,97 @@ def from_nexonic():
         "movies": results["movies"], "series": results["series"]
     }
 
+
+YOUTUBE_FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id="
+
+def parse_youtube_playlist_feed(raw, playlist_id, template):
+    """Turn a public publisher playlist Atom feed into in-app YouTube embeds."""
+    root = ET.fromstring(raw)
+    atom = "{http://www.w3.org/2005/Atom}"
+    yt = "{http://www.youtube.com/xml/schemas/2015}"
+    series_name = text(template.get("seriesName") or template.get("name") or template.get("title"))
+    if not series_name:
+        return []
+    output = []
+    for entry in root.findall(atom + "entry"):
+        video_id = text(entry.findtext(yt + "videoId"))
+        title = text(entry.findtext(atom + "title"))
+        if not video_id or not title or PROMO.search(title):
+            continue
+        if re.search(r"(?i)\\b(shorts?|trailer|teaser|promo|clip|preview|مقطع|إعلان|اعلان|تتر|مقدمة)\\b", title):
+            continue
+        position = text(entry.findtext(yt + "position"))
+        match = re.search(r"(?i)(?:الحلقة|episode|ep\\.?|e)\\s*#?\\s*(\\d{1,3})|\\bs\\d{1,2}\\s*e(\\d{1,3})\\b", title)
+        if match:
+            episode_number = int(match.group(1) or match.group(2))
+        elif position.isdigit():
+            episode_number = int(position)
+        else:
+            continue
+        season = int(template.get("season") or 1)
+        link = next((node.get("href") for node in entry.findall(atom + "link")
+                     if node.get("rel") == "alternate" and node.get("href")), "")
+        published = text(entry.findtext(atom + "published"))
+        output.append({
+            "id": "youtube-" + video_id,
+            "name": title,
+            "title": title,
+            "kind": "series",
+            "youtubeVideoId": video_id,
+            "poster": "https://img.youtube.com/vi/" + video_id + "/hqdefault.jpg",
+            "logo": "https://img.youtube.com/vi/" + video_id + "/hqdefault.jpg",
+            "description": text(template.get("description")),
+            "year": text(template.get("year")),
+            "creator": text(template.get("creator") or template.get("sourceName")),
+            "source": "youtube-official",
+            "sourceName": text(template.get("sourceName") or "Official YouTube playlist"),
+            "sourceUrl": "https://www.youtube.com/playlist?list=" + playlist_id,
+            "group": text(template.get("group") or "مسلسلات"),
+            "genres": template.get("genres") or ["دراما"],
+            "country": text(template.get("country")),
+            "language": text(template.get("language")),
+            "seriesName": series_name,
+            "season": season,
+            "episodeNumber": episode_number,
+            "episodeTitle": title,
+            "publishedAt": published,
+            "playbackMode": "youtube-embed",
+            "url": link or ("https://www.youtube.com/watch?v=" + video_id),
+        })
+    return output
+
+def from_official_youtube_playlists(seed):
+    """Discover episode entries from public playlists supplied by official publishers."""
+    templates = {}
+    for item in seed.get("series", []) or []:
+        source_url = text(item.get("sourceUrl"))
+        playlist_id = text(item.get("youtubePlaylistId"))
+        if not playlist_id:
+            match = re.search(r"[?&]list=([A-Za-z0-9_-]+)", source_url)
+            if match:
+                playlist_id = match.group(1)
+        if not playlist_id:
+            continue
+        # Only publisher-owned YouTube playlists already present in the reviewed seed
+        # are followed. No arbitrary sites, download endpoints, or protected streams.
+        if not source_url.startswith("https://www.youtube.com/"):
+            continue
+        templates.setdefault(playlist_id, item)
+    results, failures = [], 0
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {
+            pool.submit(request_text, YOUTUBE_FEED + playlist_id, 25, 3 * 1024 * 1024): (playlist_id, template)
+            for playlist_id, template in templates.items()
+        }
+        for future in as_completed(futures):
+            playlist_id, template = futures[future]
+            try:
+                results.extend(parse_youtube_playlist_feed(future.result(), playlist_id, template))
+            except Exception as exc:
+                failures += 1
+                print("Official YouTube playlist unavailable:", playlist_id, str(exc)[:160])
+    return results, {"playlists": len(templates), "episodesDiscovered": len(results), "failed": failures}
+
 def main():
     # Keep reviewed publisher-hosted uploads and open movies in the seed, then
     # expand only from feeds whose individual Archive.org records are checked
@@ -369,6 +461,13 @@ def main():
     movies = list(seed.get("movies", []))
     episodes = list(seed.get("series", []))
     source_stats = {}
+
+    youtube_episodes, youtube_stats = from_official_youtube_playlists(seed)
+    episodes.extend(youtube_episodes)
+    source_stats["Official YouTube playlists (public RSS; embedded playback)"] = {
+        "movies": 0, "episodes": len(youtube_episodes), "playlists": youtube_stats["playlists"],
+        "failed": youtube_stats["failed"], "status": "ok" if youtube_stats["playlists"] > youtube_stats["failed"] else "unavailable"
+    }
 
     collectors = (
         ("Nexonic VOD (Archive metadata checked)", from_nexonic),
