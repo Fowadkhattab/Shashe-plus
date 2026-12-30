@@ -84,6 +84,9 @@ class PlayerActivity : Activity() {
                         messageView.visibility = View.GONE
                     }
                 }
+                override fun onRenderedFirstFrame() {
+                    Log.i("ShashePlayback", "renderedFirstFrame host=${Uri.parse(url).host.orEmpty()}")
+                }
                 override fun onPlayerError(error: PlaybackException) {
                     Log.e("ShashePlayback", "error=${error.errorCodeName} message=${error.message}", error)
                     showMessage("تعذر تشغيل هذا البث. قد يكون الرابط متوقفاً أو يحتاج بيانات دخول أو صيغة غير مدعومة. ارجع للتطبيق وحاول بمصدر آخر.")
