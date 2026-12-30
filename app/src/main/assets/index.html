@@ -650,11 +650,21 @@ function openMediaDetails(item,isSeries){
    var heading=document.createElement('h3');heading.className='season-heading';
    heading.textContent='الموسم '+season+' • '+(episodes.length?(total>episodes.length?'عرض '+episodes.length+' من '+total+' حلقة':total+' حلقة'):(total+' حلقة • تفاصيل الحلقات غير متاحة'));
    var list=document.createElement('div');list.className='season-episode-list';
-   episodes.forEach(function(ep){
-    var b=document.createElement('button');b.className='episode-row';b.type='button';var episodePlayable=isPlayableInsideApp(ep);b.textContent=(episodePlayable?'▶  ':'ℹ  ')+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name))+(episodePlayable?'':' • التشغيل غير متاح حالياً');b.disabled=false;b.title=episodePlayable?'تشغيل داخل التطبيق':'الحلقة ظاهرة في المكتبة، لكن لا يوجد رابط تشغيل موثّق لها';
-    b.addEventListener('click',function(){if(!episodePlayable){iptvStatus('الحلقة موجودة ضمن الكتالوج، لكن مصدرها لا يوفر رابط تشغيل موثّقاً داخل التطبيق.');return;}$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='open-movie'||ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
-    list.appendChild(b);
-   });
+   var visibleEpisodeLimit=80;
+   function renderVisibleEpisodes(){
+    list.innerHTML='';
+    episodes.slice(0,visibleEpisodeLimit).forEach(function(ep){
+     var b=document.createElement('button');b.className='episode-row';b.type='button';var episodePlayable=isPlayableInsideApp(ep);b.textContent=(episodePlayable?'▶  ':'ℹ  ')+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name))+(episodePlayable?'':' • التشغيل غير متاح حالياً');b.disabled=false;b.title=episodePlayable?'تشغيل داخل التطبيق':'الحلقة ظاهرة في المكتبة، لكن لا يوجد رابط تشغيل موثّق لها';
+     b.addEventListener('click',function(){if(!episodePlayable){iptvStatus('الحلقة موجودة ضمن الكتالوج، لكن مصدرها لا يوفر رابط تشغيل موثّقاً داخل التطبيق.');return;}$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='open-movie'||ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
+     list.appendChild(b);
+    });
+    if(episodes.length>visibleEpisodeLimit){
+     var more=document.createElement('button');more.type='button';more.className='iptv-load-more';more.textContent='عرض المزيد من الحلقات ('+(episodes.length-visibleEpisodeLimit)+')';
+     more.addEventListener('click',function(){visibleEpisodeLimit+=80;renderVisibleEpisodes();});
+     list.appendChild(more);
+    }
+   }
+   renderVisibleEpisodes();
    block.append(heading,list);root.appendChild(block);
   });
  }
