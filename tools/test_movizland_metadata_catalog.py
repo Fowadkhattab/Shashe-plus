@@ -38,7 +38,9 @@ class MovizlandMetadataCatalogTests(unittest.TestCase):
                 episodes = season.get("episodes", [])
                 total_episodes += len(episodes)
                 if episodes:
-                    self.assertEqual(season.get("episodeCount"), len(episodes))
+                    self.assertGreaterEqual(season.get("episodeCount", 0), len(episodes))
+                    if not season.get("episodesTruncated"):
+                        self.assertEqual(season.get("episodeCount"), len(episodes))
                 for episode in episodes:
                     self.assertTrue(episode.get("name") or episode.get("episodeNumber"))
         self.assertGreater(total_episodes, 0, "No TMDB episode metadata was collected")
