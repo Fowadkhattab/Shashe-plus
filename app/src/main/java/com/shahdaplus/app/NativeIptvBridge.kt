@@ -246,6 +246,25 @@ class NativeIptvBridge(
     }
 
     @JavascriptInterface
+    fun openMovizlandSearch(query: String) {
+        val safeQuery = query.trim().take(180)
+        if (safeQuery.isBlank()) return
+        activity.runOnUiThread {
+            try {
+                activity.startActivity(
+                    Intent(activity, MovizlandActivity::class.java)
+                        .putExtra("query", safeQuery)
+                )
+            } catch (_: Exception) {
+                webView.evaluateJavascript(
+                    "window.onNativeMovizlandError && window.onNativeMovizlandError('تعذر فتح نافذة موفيز لاند.');",
+                    null
+                )
+            }
+        }
+    }
+
+    @JavascriptInterface
     fun play(url: String, title: String) {
         startPlayer(url, title, "")
     }
