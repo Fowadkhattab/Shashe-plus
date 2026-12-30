@@ -510,6 +510,79 @@ def from_wikimedia_commons():
             "movieCount":len(found),"seriesEpisodeCount":0,"movies":list(found.values()),"series":[]}
 
 
+
+def from_library_of_congress():
+    """Find digitized films with explicit public-domain/no-known-restrictions status."""
+    queries = ["documentary", "animation", "silent film"]
+    found = {}
+    for query in queries:
+        params = urlencode({"q":query,"fo":"json","c":"30","at":"results"})
+        try:
+            results = request_json("https://www.loc.gov/film-and-videos/?" + params, timeout=30).get("results", [])
+        except Exception as exc:
+            print("Library of Congress search unavailable:", str(exc)[:160])
+            continue
+        for summary in results:
+            item_url = text(summary.get("id") or "")
+            if not (item_url.startswith("http://www.loc.gov/item/") or item_url.startswith("https://www.loc.gov/item/")):
+                continue
+            try:
+                detail = request_json(item_url.replace("http://", "https://").rstrip("/") + "/?fo=json", timeout=30)
+            except Exception:
+                continue
+            md = detail.get("item") or {}
+            rights = " ".join(text(md.get(k)) for k in ("rights_advisory","rights","rights_information","access_advisory")).lower()
+            if not (("no known restrictions" in rights) or ("public domain" in rights) or ("no copyright" in rights)):
+                continue
+            if md.get("access_restricted") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","location","subject"))):
+                continue
+            title = text(md.get("title") or summary.get("title")).strip()
+            if not title or PROMO.search(title):
+                continue
+            resources = detail.get("resources") or []
+            candidates = []
+            def collect_video_urls(node):
+                if isinstance(node, dict):
+                    for key in ("video","video_stream","download","filename","url"):
+                        value = text(node.get(key))
+                        mime = text(node.get("mimetype") or node.get("mime_type")).lower()
+                        if value.startswith("https://") and (key in ("video","video_stream") or "video" in mime):
+                            candidates.append(value)
+                    for value in node.values():
+                        if isinstance(value, (dict,list)):
+                            collect_video_urls(value)
+                elif isinstance(node, list):
+                    for value in node:
+                        collect_video_urls(value)
+            collect_video_urls(resources)
+            candidates = list(dict.fromkeys(u for u in candidates if "tile.loc.gov" in u or "loc.gov" in u))
+            if not candidates:
+                continue
+            video = next((u for u in candidates if u.lower().endswith((".mp4",".m4v"))), candidates[0])
+            poster_value = md.get("image_url") or ""
+            poster = text(poster_value[0] if isinstance(poster_value,list) and poster_value else poster_value)
+            ident = re.search(r"/item/([^/?]+)", item_url)
+            if not ident:
+                continue
+            release_year = confirmed_release_year(md,title)
+            found[ident.group(1)] = {
+                "id":"loc-" + ident.group(1),"name":title,"title":title,"kind":"movie",
+                "url":video,"video":video,"poster":poster,"logo":poster,
+                "description":text(md.get("summary") or md.get("description"))[:1800],
+                "year":str(release_year) if release_year else "",
+                "creator":text(md.get("contributors") or md.get("creator")),
+                "license":"Library of Congress: No known restrictions / public domain",
+                "licenseUrl":item_url.replace("http://","https://"),
+                "source":"library-of-congress","sourceName":"Library of Congress",
+                "sourceUrl":item_url.replace("http://","https://"),
+                "group":"أفلام ووثائقيات","genres":["وثائقي"],
+                "country":"الولايات المتحدة"
+            }
+    return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"Library of Congress digitized films",
+            "stats":{"movies":{"searchedQueries":len(queries),"published":len(found)}},
+            "movieCount":len(found),"seriesEpisodeCount":0,"movies":list(found.values()),"series":[]}
+
+
 def from_nasa_media():
     """Collect long-form videos from NASA's public media library, excluding short clips."""
     queries = ["NASA documentary", "Apollo documentary", "space documentary film",
@@ -545,9 +618,9 @@ def from_nasa_media():
             poster = text(item.get("links", [{}])[0].get("href")) if item.get("links") else ""
             found[nasa_id] = {
                 "id":"nasa-" + nasa_id,"name":title,"title":title,"kind":"movie",
-                "url":videos[0],"video":videos[0],"poster":poster,"logo":poster,
+                "url":videos[0].replace("http://", "https://"),"video":videos[0].replace("http://", "https://"),"poster":poster,"logo":poster,
                 "description":text(md.get("description"))[:1800],
-                "year":str(confirmed_release_year({}, title)),"creator":text(md.get("center") or "NASA"),
+                "year":str(confirmed_release_year({}, title)) if confirmed_release_year({}, title) else "","creator":text(md.get("center") or "NASA"),
                 "license":"NASA public media; review NASA usage guidance",
                 "licenseUrl":"https://www.nasa.gov/nasa-brand-center/images-and-media/",
                 "source":"nasa-media","sourceName":"NASA Image and Video Library",
@@ -582,6 +655,7 @@ def main():
         ("Internet Archive search (item metadata checked)", fallback_archive),
         ("Wikimedia Commons (per-file open licence checked)", from_wikimedia_commons),
         ("NASA public media library (long-form videos)", from_nasa_media),
+        ("Library of Congress (rights-advisory checked)", from_library_of_congress),
     )
     for source_name, collector in collectors:
         try:
