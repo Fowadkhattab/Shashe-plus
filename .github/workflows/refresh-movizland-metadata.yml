@@ -32,11 +32,19 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/movizland-discovery.json
-          if git diff --cached --quiet; then
-            echo "Metadata catalogue unchanged."
-          else
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --soft origin/main
+            git add catalog/movizland-discovery.json
+            if git diff --cached --quiet; then
+              echo "Metadata catalogue unchanged."
+              exit 0
+            fi
             git commit -m "Refresh Movizland discovery metadata"
-            git pull --rebase origin main
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push race on attempt $attempt; retrying against latest main."
+          done
+          echo "Could not publish refreshed metadata after three attempts."
+          exit 1
