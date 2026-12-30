@@ -629,7 +629,8 @@ function openMediaDetails(item,isSeries){
        episodes.push({name:ep.name||('الحلقة '+(ep.episodeNumber||'')),episodeTitle:ep.name||('الحلقة '+(ep.episodeNumber||'')),description:ep.overview||'',poster:still?(still.indexOf('http')===0?still:'https://image.tmdb.org/t/p/w500'+still):'',_season:Number(ep.seasonNumber||season.seasonNumber||1),_episode:Number(ep.episodeNumber||1),airDate:ep.airDate||'',runtime:ep.runtime||0,source:'movizland-tmdb',sourceName:'TMDB metadata',catalogOnly:true,playbackVerified:false});
       });});
       movizlandEpisodeCache[item.tmdbId]=episodes;item.episodes=episodes;item._episodeCatalogLoaded=true;item._episodeCatalogLoading=false;
-      openMediaDetails(item,true);
+      var detailsStillActive=!$('mediaDetailsModal').classList.contains('hidden')&&$('mediaDetailsTitle').textContent===(item.name||item.title||'تفاصيل العمل');
+      if(detailsStillActive)openMediaDetails(item,true);
      })
      .catch(function(){
       item._episodeCatalogLoading=false;
