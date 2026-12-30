@@ -575,6 +575,11 @@ function groupSeries(items){
   }else if(item.source!=='movizland-tmdb'){
    g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
   }
+  if(!g.tmdbId&&item.tmdbId)g.tmdbId=item.tmdbId;
+  if(!g.episodeCatalogFile&&item.episodeCatalogFile)g.episodeCatalogFile=item.episodeCatalogFile;
+  if(!g.numberOfSeasons&&item.numberOfSeasons)g.numberOfSeasons=item.numberOfSeasons;
+  if(!g.numberOfEpisodes&&item.numberOfEpisodes)g.numberOfEpisodes=item.numberOfEpisodes;
+  if((!g.seasons||!g.seasons.length)&&item.seasons&&item.seasons.length)g.seasons=item.seasons;
   if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
   if(!g.description&&item.description)g.description=item.description;
   if(!g.creator&&item.creator)g.creator=item.creator;
@@ -611,7 +616,7 @@ function openMediaDetails(item,isSeries){
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
  play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).filter(isPlayableInsideApp).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}else if(item.youtubePlaylistId)openYoutubePlaylistPlayer(item);}else playIptvItem(item);};
- if(isSeries&&item.source==='movizland-tmdb'&&item.tmdbId&&!item._episodeCatalogLoaded){
+ if(isSeries&&item.tmdbId&&item.episodeCatalogFile&&!(item.episodes&&item.episodes.some(isPlayableInsideApp))&&!item._episodeCatalogLoaded){
   if(movizlandEpisodeCache[item.tmdbId]){item.episodes=movizlandEpisodeCache[item.tmdbId];item._episodeCatalogLoaded=true;}
   else{
    play.disabled=true;play.textContent='جارٍ تحميل بيانات الحلقات…';
