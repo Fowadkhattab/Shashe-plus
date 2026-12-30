@@ -16,6 +16,7 @@ if not TOKEN:
     raise SystemExit("Missing TMDB_READ_ACCESS_TOKEN secret")
 API = "https://api.themoviedb.org/3"
 OUT = Path("catalog/movizland-discovery.json")
+EPISODE_DIR = Path("catalog/movizland-series-episodes")
 LANG = "ar"
 DETAIL_WORKERS = 8
 PREVIOUS_ADDED_AT = {}
@@ -189,6 +190,31 @@ def main():
             futures = [pool.submit(enrich_detail, item, kind) for item in normalized]
             enriched = [future.result() for future in as_completed(futures)]
         enriched.sort(key=lambda x: (x.get("popularity", 0), x.get("releaseDate", "")), reverse=True)
+        if kind == "series":
+            EPISODE_DIR.mkdir(parents=True, exist_ok=True)
+            for item in enriched:
+                seasons = item.pop("seasons", []) or []
+                episode_file = EPISODE_DIR / (str(item["tmdbId"]) + ".json")
+                episode_payload = {
+                    "schemaVersion": 1,
+                    "tmdbId": item["tmdbId"],
+                    "seriesName": item.get("title", ""),
+                    "generatedAt": generated,
+                    "seasons": seasons
+                }
+                episode_file.write_text(
+                    json.dumps(episode_payload, ensure_ascii=False, separators=(",", ":")) + "\\n",
+                    encoding="utf-8"
+                )
+                item["seasons"] = [{
+                    "seasonNumber": season.get("seasonNumber", 0),
+                    "name": season.get("name", ""),
+                    "overview": season.get("overview", ""),
+                    "posterPath": season.get("posterPath", ""),
+                    "airDate": season.get("airDate", ""),
+                    "episodeCount": season.get("episodeCount", 0)
+                } for season in seasons]
+                item["episodeCatalogFile"] = str(episode_file)
         catalog["movies" if kind == "movie" else "series"] = enriched
     catalog["movieCount"] = len(catalog["movies"])
     catalog["seriesCount"] = len(catalog["series"])
