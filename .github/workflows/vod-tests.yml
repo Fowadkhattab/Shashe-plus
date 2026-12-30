@@ -13,6 +13,8 @@ on:
     paths:
       - "tools/refresh_vod_catalog.py"
       - "tools/test_vod_catalog.py"
+      - "tools/test_movizland_metadata_catalog.py"
+      - "catalog/movizland-discovery.json"
       - ".github/workflows/vod-tests.yml"
 
 jobs:
