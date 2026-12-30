@@ -565,7 +565,15 @@ function groupSeries(items){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
   if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',externalUrl:item.externalUrl||'',catalogOnly:!!item.catalogOnly,source:item.source||'',sourceName:item.sourceName||'',numberOfSeasons:item.numberOfSeasons||0,numberOfEpisodes:item.numberOfEpisodes||0,seasons:item.seasons||[],episodes:[]});
-  var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
+  var g=groups.get(key);
+  if(item.source==='movizland-tmdb'&&Array.isArray(item.episodes)&&item.episodes.length){
+   /* Preserve the real season/episode metadata fetched from TMDB when grouping series.
+      These entries remain metadata-only; isPlayableInsideApp still blocks unverified playback. */
+   g.episodes=g.episodes.concat(item.episodes);
+  }else if(item.source!=='movizland-tmdb'){
+   g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
+  }
+  if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
   if(!g.description&&item.description)g.description=item.description;
   if(!g.creator&&item.creator)g.creator=item.creator;
   if(!g.year&&item.year)g.year=item.year;
