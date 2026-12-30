@@ -17,6 +17,8 @@ on:
       - "tools/test_vod_catalog.py"
       - "tools/test_movizland_metadata_catalog.py"
       - "catalog/movizland-discovery.json"
+      - "catalog/live-channels.json"
+      - "tools/test_live_catalog.py"
       - ".github/workflows/vod-tests.yml"
 
 jobs:
