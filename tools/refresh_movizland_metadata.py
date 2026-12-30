@@ -192,6 +192,8 @@ def main():
         enriched.sort(key=lambda x: (x.get("popularity", 0), x.get("releaseDate", "")), reverse=True)
         if kind == "series":
             EPISODE_DIR.mkdir(parents=True, exist_ok=True)
+            for stale_file in EPISODE_DIR.glob("*.json"):
+                stale_file.unlink()
             for item in enriched:
                 seasons = item.pop("seasons", []) or []
                 episode_file = EPISODE_DIR / (str(item["tmdbId"]) + ".json")
