@@ -454,6 +454,112 @@ def from_official_youtube_playlists(seed):
                 print("Official YouTube playlist unavailable:", playlist_id, str(exc)[:160])
     return results, {"playlists": len(templates), "episodesDiscovered": len(results), "failed": failures}
 
+
+def from_wikimedia_commons():
+    """Discover open video works from Commons, checking each file licence."""
+    queries = ['filemime:video/mp4 "feature film"', 'filemime:video/mp4 documentary film',
+               'filemime:video/mp4 "short film"', 'filemime:video/mp4 animation film',
+               'filemime:video/mp4 "silent film"', 'filemime:video/webm documentary']
+    found = {}
+    for query in queries:
+        params = urlencode({"action":"query","generator":"search","gsrsearch":query,
+                            "gsrnamespace":"6","gsrlimit":"50","prop":"imageinfo",
+                            "iiprop":"url|extmetadata","format":"json"})
+        try:
+            pages = (request_json("https://commons.wikimedia.org/w/api.php?" + params, timeout=30)
+                     .get("query", {}).get("pages", {}) or {}).values()
+        except Exception as exc:
+            print("Wikimedia Commons search unavailable:", str(exc)[:160])
+            continue
+        for page in pages:
+            title = text(page.get("title")).replace("File:", "").strip()
+            infos = page.get("imageinfo") or []
+            if not title or not infos: continue
+            info = infos[0]; meta = info.get("extmetadata") or {}
+            license_name = text((meta.get("LicenseShortName") or {}).get("value"))
+            license_url = text((meta.get("LicenseUrl") or {}).get("value"))
+            artist = text((meta.get("Artist") or {}).get("value"))
+            desc = text((meta.get("ImageDescription") or {}).get("value"))
+            lic = (license_name + " " + license_url).lower()
+            if not re.search(r"\bcc\s*by(?:-sa)?\b|creative commons.*(by|attribution)|public domain|cc0", lic): continue
+            if re.search(r"\b(by-nc|noncommercial|by-nd|no derivatives)\b", lic): continue
+            url = text(info.get("url"))
+            if not url.startswith("https://upload.wikimedia.org/") or not re.search(r"\.(?:mp4|webm|ogv)(?:$|\?)", url, re.I): continue
+            combined = title + " " + re.sub(r"<[^>]+>", " ", desc)
+            if PROMO.search(title) or re.search(r"\b(trailer|teaser|clip|excerpt|sample|preview|test footage)\b", combined, re.I): continue
+            duration_text = text((meta.get("Duration") or {}).get("value"))
+            dm = re.search(r"(?:(\d+):)?(\d{1,2}):(\d{2})", duration_text)
+            if dm:
+                seconds = int(dm.group(1) or 0)*3600 + int(dm.group(2))*60 + int(dm.group(3))
+                if seconds < 180: continue
+            identity = text(page.get("pageid")) or url
+            found[identity] = {
+                "id":"commons-" + str(identity), "name":title, "title":title, "kind":"movie",
+                "url":url, "video":url, "poster":text(info.get("thumburl") or ""),
+                "logo":text(info.get("thumburl") or ""),
+                "description":re.sub(r"<[^>]+>", " ", desc)[:1800],
+                "year":str(confirmed_release_year({}, title)),
+                "creator":re.sub(r"<[^>]+>", " ", artist)[:500],
+                "license":license_name, "licenseUrl":license_url,
+                "source":"wikimedia-commons", "sourceName":"Wikimedia Commons",
+                "sourceUrl":text(info.get("descriptionurl")),
+                "group":"أفلام ووثائقيات", "genres":["وثائقي"]
+            }
+    return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"Wikimedia Commons open media",
+            "stats":{"movies":{"searchedQueries":len(queries),"published":len(found)}},
+            "movieCount":len(found),"seriesEpisodeCount":0,"movies":list(found.values()),"series":[]}
+
+
+def from_nasa_media():
+    """Collect long-form videos from NASA's public media library, excluding short clips."""
+    queries = ["NASA documentary", "Apollo documentary", "space documentary film",
+               "NASA history film", "Earth science documentary"]
+    found = {}
+    for query in queries:
+        try:
+            data = request_json("https://images-api.nasa.gov/search?" +
+                                urlencode({"q":query,"media_type":"video","page_size":"100"}), timeout=30)
+            items = (data.get("collection") or {}).get("items") or []
+        except Exception as exc:
+            print("NASA media search unavailable:", str(exc)[:160])
+            continue
+        for item in items:
+            rows = item.get("data") or []
+            if not rows: continue
+            md = rows[0]; title = text(md.get("title")).strip(); nasa_id = text(md.get("nasa_id"))
+            if not title or not nasa_id or PROMO.search(title): continue
+            duration = md.get("duration")
+            try: duration = float(duration)
+            except (TypeError, ValueError): duration = 0
+            if duration and duration < 600: continue
+            if not duration and not re.search(r"\b(full|documentary|feature|film)\b", title, re.I): continue
+            try:
+                assets = request_json("https://images-api.nasa.gov/asset/" + quote(nasa_id, safe=""),
+                                      timeout=25).get("collection", {}).get("items", [])
+            except Exception:
+                continue
+            videos = [text(x.get("href")) for x in assets
+                      if re.search(r"\.(?:mp4|mov|m4v)(?:$|\?)", text(x.get("href")), re.I)]
+            if not videos: continue
+            videos.sort(key=lambda u: ("1080" in u or "large" in u, len(u)), reverse=True)
+            poster = text(item.get("links", [{}])[0].get("href")) if item.get("links") else ""
+            found[nasa_id] = {
+                "id":"nasa-" + nasa_id,"name":title,"title":title,"kind":"movie",
+                "url":videos[0],"video":videos[0],"poster":poster,"logo":poster,
+                "description":text(md.get("description"))[:1800],
+                "year":str(confirmed_release_year({}, title)),"creator":text(md.get("center") or "NASA"),
+                "license":"NASA public media; review NASA usage guidance",
+                "licenseUrl":"https://www.nasa.gov/nasa-brand-center/images-and-media/",
+                "source":"nasa-media","sourceName":"NASA Image and Video Library",
+                "sourceUrl":"https://images.nasa.gov/details/" + nasa_id,
+                "group":"وثائقي، علوم وفضاء","genres":["وثائقي","علوم"],
+                "country":"الولايات المتحدة"
+            }
+    return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"NASA public media library",
+            "stats":{"movies":{"searchedQueries":len(queries),"published":len(found)}},
+            "movieCount":len(found),"seriesEpisodeCount":0,"movies":list(found.values()),"series":[]}
+
+
 def main():
     # Keep reviewed publisher-hosted uploads and open movies in the seed, then
     # expand only from feeds whose individual Archive.org records are checked
@@ -474,6 +580,8 @@ def main():
     collectors = (
         ("Nexonic VOD (Archive metadata checked)", from_nexonic),
         ("Internet Archive search (item metadata checked)", fallback_archive),
+        ("Wikimedia Commons (per-file open licence checked)", from_wikimedia_commons),
+        ("NASA public media library (long-form videos)", from_nasa_media),
     )
     for source_name, collector in collectors:
         try:
