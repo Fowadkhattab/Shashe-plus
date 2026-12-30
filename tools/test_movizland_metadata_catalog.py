@@ -41,7 +41,7 @@ class MovizlandMetadataCatalogTests(unittest.TestCase):
             for season in payload.get("seasons", []):
                 episodes = season.get("episodes", [])
                 total_episodes += len(episodes)
-                if episodes and not season.get("episodesTruncated"):
+                if episodes:
                     self.assertEqual(
                         season.get("episodeCount"),
                         len(episodes),
