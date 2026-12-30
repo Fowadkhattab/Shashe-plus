@@ -39,6 +39,7 @@ jobs:
 
       - name: Install, launch, refresh catalogue, and test playback
         uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 18
         with:
           api-level: 34
           emulator-boot-timeout: 900
