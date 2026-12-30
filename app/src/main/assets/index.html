@@ -925,10 +925,10 @@ function renderMediaLibraries(){
  syncMediaCategoryView('movie');syncMediaCategoryView('series');
  mediaRenderLimits.homeMovieCards=5;mediaRenderLimits.homeSeriesCards=5;
  function latestScore(item){var raw=item.addedAt||item.dateAdded||item.publicDate||'',n=Number(raw);if(Number.isFinite(n)&&n>0)return n<1000000000000?n*1000:n;var date=Date.parse(raw);return Number.isFinite(date)?date:0;}
- var latestMovies=movies.slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).slice(0,5);
+ var latestMovies=movies.filter(isPlayableInsideApp).slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).slice(0,5);
  renderMediaCards(latestMovies,'homeMovieCards','');
  var seenLatestSeries=new Set();
- var latestSeriesItems=series.slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).filter(function(item){var name=String(item.seriesName||episodeParts(item).show||item.name||'').trim().toLowerCase();if(!name||seenLatestSeries.has(name))return false;seenLatestSeries.add(name);return true;}).slice(0,5);
+ var latestSeriesItems=series.filter(function(item){return !!item.youtubePlaylistId||(item.episodes||[]).some(isPlayableInsideApp);}).slice().sort(function(a,b){return latestScore(b)-latestScore(a);}).filter(function(item){var name=String(item.seriesName||episodeParts(item).show||item.name||'').trim().toLowerCase();if(!name||seenLatestSeries.has(name))return false;seenLatestSeries.add(name);return true;}).slice(0,5);
  renderMediaCards(latestSeriesItems,'homeSeriesCards','');
  $('movieStatus').textContent=movies.length?'تم تحميل '+movies.length+' فيلماً داخل المكتبة.':'لا توجد أفلام في المصادر المستوردة حالياً.';
  $('seriesStatus').textContent=series.length?'تم تحميل '+groupSeries(series).length+' مسلسلاً داخل المكتبة.':'لا توجد حلقات مسلسلات في المصادر المستوردة حالياً.';
