@@ -20,7 +20,13 @@ import java.net.URL
 class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
         return try {
-            val fresh = Repo.refresh(applicationContext)
+            // Refresh channel lists and VOD independently: a temporary channel-source
+            // failure must never prevent the films/episodes catalogue from updating.
+            val fresh = try {
+                Repo.refresh(applicationContext)
+            } catch (_: Exception) {
+                emptyList()
+            }
             refreshVodCatalog(applicationContext)
             if (fresh.isNotEmpty()) notifyNewChannels(applicationContext, fresh)
             Result.success()
