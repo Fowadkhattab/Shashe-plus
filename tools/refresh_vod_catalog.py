@@ -479,16 +479,16 @@ def from_official_channel_uploads():
                 published = text(entry.findtext(atom + "published"))
                 if not video_id or not title or PROMO.search(title):
                     continue
-                is_full = bool(re.search(r"(?i)(?:full\\s*(?:episode|movie|film)|الحلقة\\s*.*كاملة|حلقة\\s*.*كاملة|فيلم\\s*.*كامل|الفيلم\\s*.*كامل)", title))
+                is_full = bool(re.search(r"(?i)(?:full\s*(?:episode|movie|film)|الحلقة\s*.*كاملة|حلقة\s*.*كاملة|فيلم\s*.*كامل|الفيلم\s*.*كامل)", title))
                 if not is_full:
                     continue
                 link = "https://www.youtube.com/watch?v=" + video_id
                 poster = "https://img.youtube.com/vi/" + video_id + "/hqdefault.jpg"
-                episode_match = re.search(r"(?i)(?:episode|ep\\.?|الحلقة|حلقة)\\s*#?\\s*(\\d{1,3})", title)
+                episode_match = re.search(r"(?i)(?:episode|ep\.?|الحلقة|حلقة)\s*#?\s*(\d{1,3})", title)
                 if episode_match:
                     episode_number = int(episode_match.group(1))
-                    series_name = re.sub(r"(?i)(?:[-|:]?\\s*(?:episode|ep\\.?|الحلقة|حلقة)\\s*#?\\s*\\d{1,3}).*$", "", title).strip(" -|:")
-                    series_name = re.sub(r"(?i)\\bfull\\b.*$", "", series_name).strip(" -|:")
+                    series_name = re.sub(r"(?i)(?:[-|:]?\s*(?:episode|ep\.?|الحلقة|حلقة)\s*#?\s*\d{1,3}).*$", "", title).strip(" -|:")
+                    series_name = re.sub(r"(?i)\bfull\b.*$", "", series_name).strip(" -|:")
                     if not series_name:
                         continue
                     episodes.append({
@@ -502,7 +502,7 @@ def from_official_channel_uploads():
                         "episodeTitle":title,"publishedAt":published,"playbackMode":"youtube-embed"
                     })
                     added += 1
-                elif re.search(r"(?i)(?:full\\s*(?:movie|film)|فيلم\\s*.*كامل|الفيلم\\s*.*كامل)", title):
+                elif re.search(r"(?i)(?:full\s*(?:movie|film)|فيلم\s*.*كامل|الفيلم\s*.*كامل)", title):
                     movies.append({
                         "id":"official-channel-" + video_id,"name":title,"title":title,"kind":"movie",
                         "youtubeVideoId":video_id,"url":link,"poster":poster,"logo":poster,
