@@ -11,6 +11,7 @@ import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -19,6 +20,7 @@ import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
+import androidx.media3.ui.TrackSelectionDialogBuilder
 
 class PlayerActivity : Activity() {
     private var player: ExoPlayer? = null
@@ -28,6 +30,9 @@ class PlayerActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val url = intent.getStringExtra("url").orEmpty()
+        val title = intent.getStringExtra("title").orEmpty()
+        val credit = intent.getStringExtra("credit").orEmpty()
+        val subtitleUrl = intent.getStringExtra("subtitleUrl").orEmpty()
         val isRtmp = url.startsWith("rtmp://", true)
         if (!url.startsWith("https://", true) && !url.startsWith("http://", true) && !isRtmp) {
             finish()
@@ -52,6 +57,29 @@ class PlayerActivity : Activity() {
             visibility = View.GONE
         }
         layout.addView(playerView)
+        val subtitleButton = TextView(this).apply {
+            text = "CC  الترجمة"
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 14f
+            setPadding(18, 12, 18, 12)
+            setBackgroundColor(android.graphics.Color.rgb(24, 48, 38))
+            visibility = if (subtitleUrl.isNotBlank()) View.VISIBLE else View.GONE
+            setOnClickListener {
+                player?.let { active ->
+                    TrackSelectionDialogBuilder(this@PlayerActivity, "اختيار الترجمة", active, C.TRACK_TYPE_TEXT).build().show()
+                }
+            }
+        }
+        layout.addView(subtitleButton)
+        if (title.isNotBlank() || credit.isNotBlank()) {
+            val info = TextView(this).apply {
+                text = listOf(title, credit).filter { it.isNotBlank() }.joinToString("\n")
+                setTextColor(android.graphics.Color.LTGRAY)
+                textSize = 12f
+                setPadding(18, 8, 18, 8)
+            }
+            layout.addView(info)
+        }
         layout.addView(messageView, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
@@ -94,7 +122,7 @@ class PlayerActivity : Activity() {
             })
             val uri = Uri.parse(url)
             val lowerPath = (uri.path ?: "").lowercase()
-            val mediaItem = when {
+            val mediaItemBuilder = when {
                 lowerPath.endsWith(".mpd") -> MediaItem.Builder().setUri(uri)
                     .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_MPD).build()
                 lowerPath.endsWith(".ts") -> MediaItem.Builder().setUri(uri)
@@ -103,7 +131,16 @@ class PlayerActivity : Activity() {
                     .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8).build()
                 else -> MediaItem.fromUri(uri)
             }
-            exoPlayer.setMediaItem(mediaItem)
+            if (subtitleUrl.isNotBlank() && (subtitleUrl.startsWith("https://", true) || subtitleUrl.startsWith("http://", true))) {
+                val lowerSubtitle = subtitleUrl.substringBefore("?").lowercase()
+                val subtitleMime = if (lowerSubtitle.endsWith(".srt")) androidx.media3.common.MimeTypes.APPLICATION_SUBRIP else androidx.media3.common.MimeTypes.TEXT_VTT
+                mediaItemBuilder.setSubtitleConfigurations(listOf(
+                    MediaItem.SubtitleConfiguration.Builder(Uri.parse(subtitleUrl))
+                        .setMimeType(subtitleMime).setLanguage("ar")
+                        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT).build()
+                ))
+            }
+            exoPlayer.setMediaItem(mediaItemBuilder)
             exoPlayer.prepare()
             exoPlayer.playWhenReady = true
         } catch (_: Exception) {
