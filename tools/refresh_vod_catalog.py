@@ -11,8 +11,8 @@ UPSTREAM = "https://dearbulut.github.io/iptv/api/v1/vod.json"
 API = "https://archive.org/advancedsearch.php"
 FIELDS = ["identifier","title","year","date","creator","language","licenseurl","publicdate","subject","collection","series_title","series","show","program_title","season","season_number","episode","episode_number","episode_title"]
 QUERIES = {
-    "movies": 'mediatype:movies AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies) AND licenseurl:http*',
-    "series": 'mediatype:movies AND (collection:television OR collection:tvseries OR collection:community_tv OR collection:classic_tv) AND licenseurl:http*',
+    "movies": 'mediatype:movies AND (collection:feature_films OR collection:scifi_horror OR collection:public_domain_movies OR collection:prelinger OR collection:fedflix) AND licenseurl:http*',
+    "series": 'mediatype:movies AND (collection:television OR collection:tvseries OR collection:community_tv OR collection:classic_tv OR collection:tvarchive) AND licenseurl:http*',
 }
 OUT = Path("catalog/vod-catalog.json")
 BLOCK = re.compile(r"iran|iranian|persian|farsi|kurdish|kurdistan|إيران|ايران|ایرانی|فارسی|فارسي|كردي|کردی", re.I)
@@ -244,7 +244,7 @@ def fallback_archive():
     results = {"movies": [], "series": []}
     stats = {}
     for kind, query in QUERIES.items():
-        params = [("q", query), ("rows", "60"), ("page", "1"), ("output", "json"), ("sort[]", "-publicdate")]
+        params = [("q", query), ("rows", "120"), ("page", "1"), ("output", "json"), ("sort[]", "-publicdate")]
         params += [("fl[]", field) for field in FIELDS]
         docs = request_json(API + "?" + urlencode(params)).get("response", {}).get("docs", [])
         found = []
@@ -455,6 +455,72 @@ def from_official_youtube_playlists(seed):
     return results, {"playlists": len(templates), "episodesDiscovered": len(results), "failed": failures}
 
 
+
+OFFICIAL_CHANNELS = (
+    {"channelId":"UCrIy5XTmRPwZPOlilXDWacA","channelName":"Maspero Drama","country":"مصر","language":"العربية"},
+    {"channelId":"UCafWi4WXAkH2eT_0xEYMa_A","channelName":"ART TV Network","country":"مصر","language":"العربية"},
+)
+
+def from_official_channel_uploads():
+    """Add only clearly labelled full episodes and full movies from verified broadcaster channels."""
+    atom = "{http://www.w3.org/2005/Atom}"
+    yt = "{http://www.youtube.com/xml/schemas/2015}"
+    movies, episodes, stats = [], [], {}
+    for channel in OFFICIAL_CHANNELS:
+        channel_id = channel["channelId"]
+        feed_url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel_id
+        try:
+            root = ET.fromstring(request_text(feed_url, timeout=25, max_bytes=3*1024*1024))
+            entries = root.findall(atom + "entry")
+            added = 0
+            for entry in entries:
+                video_id = text(entry.findtext(yt + "videoId"))
+                title = text(entry.findtext(atom + "title")).strip()
+                published = text(entry.findtext(atom + "published"))
+                if not video_id or not title or PROMO.search(title):
+                    continue
+                is_full = bool(re.search(r"(?i)(?:full\\s*(?:episode|movie|film)|الحلقة\\s*.*كاملة|حلقة\\s*.*كاملة|فيلم\\s*.*كامل|الفيلم\\s*.*كامل)", title))
+                if not is_full:
+                    continue
+                link = "https://www.youtube.com/watch?v=" + video_id
+                poster = "https://img.youtube.com/vi/" + video_id + "/hqdefault.jpg"
+                episode_match = re.search(r"(?i)(?:episode|ep\\.?|الحلقة|حلقة)\\s*#?\\s*(\\d{1,3})", title)
+                if episode_match:
+                    episode_number = int(episode_match.group(1))
+                    series_name = re.sub(r"(?i)(?:[-|:]?\\s*(?:episode|ep\\.?|الحلقة|حلقة)\\s*#?\\s*\\d{1,3}).*$", "", title).strip(" -|:")
+                    series_name = re.sub(r"(?i)\\bfull\\b.*$", "", series_name).strip(" -|:")
+                    if not series_name:
+                        continue
+                    episodes.append({
+                        "id":"official-channel-" + video_id,"name":title,"title":title,"kind":"series",
+                        "youtubeVideoId":video_id,"url":link,"poster":poster,"logo":poster,
+                        "description":"حلقة كاملة منشورة على القناة الرسمية للناشر.",
+                        "year":"","creator":channel["channelName"],"source":"youtube-official-channel",
+                        "sourceName":channel["channelName"],"sourceUrl":"https://www.youtube.com/channel/" + channel_id,
+                        "group":"دراما","genres":["دراما"],"country":channel["country"],"language":channel["language"],
+                        "seriesName":series_name,"season":1,"episodeNumber":episode_number,
+                        "episodeTitle":title,"publishedAt":published,"playbackMode":"youtube-embed"
+                    })
+                    added += 1
+                elif re.search(r"(?i)(?:full\\s*(?:movie|film)|فيلم\\s*.*كامل|الفيلم\\s*.*كامل)", title):
+                    movies.append({
+                        "id":"official-channel-" + video_id,"name":title,"title":title,"kind":"movie",
+                        "youtubeVideoId":video_id,"url":link,"poster":poster,"logo":poster,
+                        "description":"فيلم كامل منشور على القناة الرسمية للناشر.",
+                        "year":"","creator":channel["channelName"],"source":"youtube-official-channel",
+                        "sourceName":channel["channelName"],"sourceUrl":"https://www.youtube.com/channel/" + channel_id,
+                        "group":"أفلام","genres":["دراما"],"country":channel["country"],"language":channel["language"],
+                        "publishedAt":published,"playbackMode":"youtube-embed"
+                    })
+                    added += 1
+            stats[channel["channelName"]] = {"feedEntries":len(entries),"published":added,"status":"ok"}
+        except Exception as exc:
+            stats[channel["channelName"]] = {"published":0,"status":"unavailable","error":str(exc)[:180]}
+    return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"Verified broadcaster YouTube uploads",
+            "stats":{"channels":stats},"movieCount":len(movies),"seriesEpisodeCount":len(episodes),
+            "movies":movies,"series":episodes}
+
+
 def from_wikimedia_commons():
     """Discover open video works from Commons, checking each file licence."""
     queries = ['filemime:video/mp4 "feature film"', 'filemime:video/mp4 documentary film',
@@ -657,6 +723,15 @@ def main():
     source_stats["Curated YouTube playlists (public RSS; embedded playback)"] = {
         "movies": 0, "episodes": len(youtube_episodes), "playlists": youtube_stats["playlists"],
         "failed": youtube_stats["failed"], "status": "ok" if youtube_stats["playlists"] > youtube_stats["failed"] else "unavailable"
+    }
+
+    official_channel_catalog = from_official_channel_uploads()
+    movies.extend(official_channel_catalog.get("movies", []))
+    episodes.extend(official_channel_catalog.get("series", []))
+    source_stats["Verified broadcaster channel uploads (full episodes only)"] = {
+        "movies": official_channel_catalog.get("movieCount", 0),
+        "episodes": official_channel_catalog.get("seriesEpisodeCount", 0),
+        "channels": official_channel_catalog.get("stats", {}).get("channels", {})
     }
 
     collectors = (
