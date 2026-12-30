@@ -601,6 +601,13 @@ function isPlayableInsideApp(media){
  if(media.source==='remote-vod'&&(media.url||media.video)&&(media.licenseUrl||media.license))return true;
  return media.playbackVerified===true&&!!(media.url||media.video);
 }
+function openMovizlandSearch(query){
+ var q=String(query||'').trim();if(!q)return;
+ if(window.AndroidIptv&&typeof window.AndroidIptv.openMovizlandSearch==='function'){
+  window.AndroidIptv.openMovizlandSearch(q);return;
+ }
+ window.location.href='https://movz.land/?s='+encodeURIComponent(q);
+}
 function openSeriesDetails(series){openMediaDetails(series,true);}
 var movizlandEpisodeCache={};
 function openMediaDetails(item,isSeries){
@@ -611,11 +618,20 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group,isSeries&&item.numberOfSeasons?(item.numberOfSeasons+' مواسم'): '',isSeries&&item.numberOfEpisodes?(item.numberOfEpisodes+' حلقة'): ''].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
- var canPlay=isSeries?!!(item.youtubePlaylistId||(item.episodes&&item.episodes.some(isPlayableInsideApp))):isPlayableInsideApp(item);
- play.textContent=canPlay?(isSeries?(item.youtubePlaylistId?'▶ تشغيل قائمة الحلقات':'▶ تشغيل أول حلقة'):'▶ مشاهدة الفيلم'):'المشاهدة غير متاحة داخل التطبيق حالياً';
+ var movizlandCatalog=item.source==='movizland-tmdb'&&!!item.tmdbId;
+ var canPlay=movizlandCatalog||(isSeries?!!(item.youtubePlaylistId||(item.episodes&&item.episodes.some(isPlayableInsideApp))):isPlayableInsideApp(item));
+ play.textContent=movizlandCatalog?'▶ البحث عن المشاهدة في موفيز لاند':(canPlay?(isSeries?(item.youtubePlaylistId?'▶ تشغيل قائمة الحلقات':'▶ تشغيل أول حلقة'):'▶ مشاهدة الفيلم'):'المشاهدة غير متاحة داخل التطبيق حالياً');
  play.disabled=!canPlay;
- play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
- play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).filter(isPlayableInsideApp).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}else if(item.youtubePlaylistId)openYoutubePlaylistPlayer(item);}else playIptvItem(item);};
+ play.title=movizlandCatalog?'يفتح نتائج البحث داخل نافذة مشاهدة موفيز لاند في التطبيق':(canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر');
+ play.onclick=function(){
+  if(!canPlay)return;
+  if(movizlandCatalog){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';openMovizlandSearch(item.name||item.title);return;}
+  $('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';
+  if(item.source==='archive'||item.source==='open-movie')openPlayer(item);
+  else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);
+  else if(isSeries){var first=(item.episodes||[]).filter(isPlayableInsideApp).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}else if(item.youtubePlaylistId)openYoutubePlaylistPlayer(item);}
+  else playIptvItem(item);
+ };
  if(isSeries&&item.tmdbId&&item.episodeCatalogFile&&!item._episodeCatalogLoaded){
   function mergeTmdbEpisodeMetadata(metadataEpisodes){
    var merged=new Map();
@@ -667,8 +683,8 @@ function openMediaDetails(item,isSeries){
    function renderVisibleEpisodes(){
     list.innerHTML='';
     episodes.slice(0,visibleEpisodeLimit).forEach(function(ep){
-     var b=document.createElement('button');b.className='episode-row';b.type='button';var episodePlayable=isPlayableInsideApp(ep);b.textContent=(episodePlayable?'▶  ':'ℹ  ')+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name))+(episodePlayable?'':' • التشغيل غير متاح حالياً');b.disabled=false;b.title=episodePlayable?'تشغيل داخل التطبيق':'الحلقة ظاهرة في المكتبة، لكن لا يوجد رابط تشغيل موثّق لها';
-     b.addEventListener('click',function(){if(!episodePlayable){iptvStatus('الحلقة موجودة ضمن الكتالوج، لكن مصدرها لا يوفر رابط تشغيل موثّقاً داخل التطبيق.');return;}$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='open-movie'||ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
+     var b=document.createElement('button');b.className='episode-row';b.type='button';var episodePlayable=isPlayableInsideApp(ep);var movizlandEpisode=ep.source==='movizland-tmdb';var episodeCanOpen=episodePlayable||movizlandEpisode;b.textContent=(episodeCanOpen?'▶  ':'ℹ  ')+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name))+(episodeCanOpen?'':' • التشغيل غير متاح حالياً');b.disabled=false;b.title=movizlandEpisode?'البحث عن الحلقة في موفيز لاند داخل التطبيق':(episodePlayable?'تشغيل داخل التطبيق':'الحلقة ظاهرة في المكتبة، لكن لا يوجد رابط تشغيل موثّق لها');
+     b.addEventListener('click',function(){if(movizlandEpisode){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';openMovizlandSearch((item.name||item.seriesName||'')+' الموسم '+(ep._season||1)+' الحلقة '+(ep._episode||''));return;}if(!episodePlayable){iptvStatus('الحلقة موجودة ضمن الكتالوج، لكن مصدرها لا يوفر رابط تشغيل موثّقاً داخل التطبيق.');return;}$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='open-movie'||ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
      list.appendChild(b);
     });
     if(episodes.length>visibleEpisodeLimit){
