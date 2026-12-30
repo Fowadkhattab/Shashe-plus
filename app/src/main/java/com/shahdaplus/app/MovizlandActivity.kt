@@ -97,7 +97,7 @@ class MovizlandActivity : Activity() {
                     customView = view
                     customViewCallback = callback
                     toolbar.visibility = View.GONE
-                    this@apply.visibility = View.GONE
+                    web.visibility = View.GONE
                     root.addView(
                         view,
                         FrameLayout.LayoutParams(
