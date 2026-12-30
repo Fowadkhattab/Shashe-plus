@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "provider": "TMDB metadata discovery",
-  "generatedAt": "2026-12-30T09:31:02.601236+00:00",
+  "generatedAt": "2026-12-30T09:33:17.415729+00:00",
   "note": "TMDB metadata and artwork only. Movizland is used only as a taxonomy reference; no Movizland pages, players, or streams are collected. Playback requires an independently rights-cleared provider.",
   "movies": [
     {
@@ -10456,7 +10456,7 @@
           "overview": "كودو شينتشي هو متحرٍ في المدرسة الثانوية ذاع صيته لحله العديد من القضايا الصعبة، وهو ابن مؤلف الروايات الغموض العالمي، كودو يوساكو. يتورط شينتشي في حادثة مع رجال منظمة غامضة ذوي رداء أسود، ويجبرونه على تجرع عقار غريب بقلص جسده، فيصبح إيدوغاوا كونان. على شينتشي الآن الانتقال لمنزل صديقة طفولته، موري ران، حيث يعمل والدها متحرياً لإيجاد معلومات عن أولئك الرجال.",
           "posterPath": "/qFAbDkyHMquRakR3ilCzzSWJ5Ub.jpg",
           "airDate": "1996-01-08",
-          "episodeCount": 1225
+          "episodeCount": 1226
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/30983.json"
@@ -15301,7 +15301,7 @@
           "overview": "",
           "posterPath": "/eFPIb584RMcDlvqcAtjS8Jjz7TM.jpg",
           "airDate": "2023-10-01",
-          "episodeCount": 182
+          "episodeCount": 181
         },
         {
           "seasonNumber": 12,
@@ -19580,7 +19580,7 @@
           "overview": "",
           "posterPath": "/8hDarCWTgBV2uLWglSI7qcXNLpw.jpg",
           "airDate": "2023-10-02",
-          "episodeCount": 129
+          "episodeCount": 130
         },
         {
           "seasonNumber": 10,
@@ -42730,7 +42730,7 @@
           "overview": "",
           "posterPath": "/wqKqtFIUHAiPjo38ZTZpaphMOYb.jpg",
           "airDate": "2026-12-09",
-          "episodeCount": 6
+          "episodeCount": 7
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/345379.json"
