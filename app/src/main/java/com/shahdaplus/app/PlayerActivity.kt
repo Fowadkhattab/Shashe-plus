@@ -124,12 +124,12 @@ class PlayerActivity : Activity() {
             val lowerPath = (uri.path ?: "").lowercase()
             val mediaItemBuilder = when {
                 lowerPath.endsWith(".mpd") -> MediaItem.Builder().setUri(uri)
-                    .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_MPD).build()
+                    .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_MPD)
                 lowerPath.endsWith(".ts") -> MediaItem.Builder().setUri(uri)
-                    .setMimeType(androidx.media3.common.MimeTypes.VIDEO_MP2T).build()
+                    .setMimeType(androidx.media3.common.MimeTypes.VIDEO_MP2T)
                 lowerPath.endsWith(".m3u8") -> MediaItem.Builder().setUri(uri)
-                    .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8).build()
-                else -> MediaItem.fromUri(uri)
+                    .setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8)
+                else -> MediaItem.Builder().setUri(uri)
             }
             if (subtitleUrl.isNotBlank() && (subtitleUrl.startsWith("https://", true) || subtitleUrl.startsWith("http://", true))) {
                 val lowerSubtitle = subtitleUrl.substringBefore("?").lowercase()
@@ -140,7 +140,7 @@ class PlayerActivity : Activity() {
                         .setSelectionFlags(C.SELECTION_FLAG_DEFAULT).build()
                 ))
             }
-            exoPlayer.setMediaItem(mediaItemBuilder)
+            exoPlayer.setMediaItem(mediaItemBuilder.build())
             exoPlayer.prepare()
             exoPlayer.playWhenReady = true
         } catch (_: Exception) {
