@@ -6,6 +6,8 @@ on:
     branches: [ main ]
     paths:
       - 'app/src/main/java/com/shahdaplus/app/PlayerActivity.kt'
+      - 'app/src/main/assets/index.html'
+      - 'catalog/vod-catalog.json'
       - 'app/src/debug/AndroidManifest.xml'
       - '.github/workflows/android-emulator-smoke.yml'
 
@@ -38,6 +40,8 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           target: google_apis
           arch: x86_64
           profile: pixel_2
@@ -71,7 +75,7 @@ jobs:
 
             # Test a known public, CC-licensed MP4 through the actual Media3 PlayerActivity.
             adb logcat -c
-            adb shell am start -W -n com.shahdaplus.app/.PlayerActivity --es url 'https://archive.org/download/aces-go-places-ii-1983/01.%20Aces%20Go%20Places%20II%20%281983%29.mp4' --es title 'Aces Go Places II'
+            adb shell am start -W -n com.shahdaplus.app/.PlayerActivity --es url 'https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047798/00047798.mp4' --es title 'May Irwin kiss'
             sleep 45
             adb logcat -d > /tmp/shashe-mp4-logcat.txt
             grep 'ShashePlayback' /tmp/shashe-mp4-logcat.txt || true
