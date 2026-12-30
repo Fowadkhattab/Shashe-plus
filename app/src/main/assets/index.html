@@ -1156,6 +1156,10 @@ function openPlayer(item){
  $('playerTitle').textContent=title;
  $('playerCredit').textContent=credit;
  // On Android use the native Media3 player for reliable MP4 playback and fullscreen controls.
+ if(window.AndroidIptv&&item.subtitleUrl&&typeof window.AndroidIptv.playWithSubtitle==='function'){
+  window.AndroidIptv.playWithSubtitle(item.video,title,credit,item.subtitleUrl);
+  return;
+ }
  if(window.AndroidIptv&&typeof window.AndroidIptv.playWithCredit==='function'){
   window.AndroidIptv.playWithCredit(item.video,title,credit);
   return;
