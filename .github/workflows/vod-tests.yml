@@ -1,4 +1,4 @@
-name: VOD catalogue tests
+name: Catalogue safety tests
 
 on:
   pull_request:
@@ -6,7 +6,9 @@ on:
       - "tools/refresh_vod_catalog.py"
       - "tools/test_vod_catalog.py"
       - "tools/test_movizland_metadata_catalog.py"
+      - "tools/test_live_catalog.py"
       - "catalog/movizland-discovery.json"
+      - "catalog/live-channels.json"
       - ".github/workflows/vod-tests.yml"
   push:
     branches: [main]
