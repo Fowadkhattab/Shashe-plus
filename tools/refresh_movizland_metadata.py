@@ -118,10 +118,10 @@ def enrich_detail(item, kind):
                     season_data = api("/tv/" + str(item["tmdbId"]) + "/season/" + str(season_number),
                                       {"language": LANG})
                     all_episodes = season_data.get("episodes", [])
-                    # Keep the catalogue lightweight. Preserve the true episode total,
-                    # but include the first 30 episode records per season for browsing.
+                    # Episode details are stored in one file per series and fetched on demand,
+                    # so keep the complete official season episode list rather than truncating it.
                     episodes = []
-                    for ep in all_episodes[:30]:
+                    for ep in all_episodes:
                         episodes.append({
                             "seasonNumber": season_number,
                             "episodeNumber": ep.get("episode_number", 0),
@@ -138,7 +138,7 @@ def enrich_detail(item, kind):
                         "posterPath": season_data.get("poster_path", "") or "",
                         "airDate": season_data.get("air_date", "") or "",
                         "episodeCount": season.get("episode_count", len(all_episodes)) or len(all_episodes),
-                        "episodesTruncated": len(all_episodes) > len(episodes),
+                        "episodesTruncated": False,
                         "episodes": episodes
                     })
                 except Exception as exc:
