@@ -266,7 +266,7 @@ class NativeIptvBridge(
 
     @JavascriptInterface
     fun play(url: String, title: String) {
-        startPlayer(url, title, "")
+        startPlayer(url, title, "", "")
     }
 
     @JavascriptInterface
