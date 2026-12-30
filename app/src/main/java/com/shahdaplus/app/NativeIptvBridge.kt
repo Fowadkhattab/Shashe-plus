@@ -43,6 +43,20 @@ class NativeIptvBridge(
     }
 
     @JavascriptInterface
+    fun getCachedVodCatalog(): String {
+        return try {
+            val cached = java.io.File(activity.filesDir, "shashe_vod_catalog.json")
+            if (cached.isFile && cached.length() in 1..(25L * 1024L * 1024L)) {
+                cached.readText(Charsets.UTF_8)
+            } else {
+                ""
+            }
+        } catch (_: Exception) {
+            ""
+        }
+    }
+
+    @JavascriptInterface
     fun fetchM3u(url: String, requestId: String) {
         Thread {
             var connection: HttpURLConnection? = null
