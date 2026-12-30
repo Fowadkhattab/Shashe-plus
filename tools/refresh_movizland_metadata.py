@@ -137,7 +137,7 @@ def enrich_detail(item, kind):
                         "overview": season_data.get("overview", "") or "",
                         "posterPath": season_data.get("poster_path", "") or "",
                         "airDate": season_data.get("air_date", "") or "",
-                        "episodeCount": season.get("episode_count", len(all_episodes)) or len(all_episodes),
+                        "episodeCount": len(all_episodes),
                         "episodesTruncated": False,
                         "episodes": episodes
                     })
