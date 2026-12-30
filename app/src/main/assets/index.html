@@ -875,7 +875,7 @@ function renderMediaCards(items,target,query){
   posterFor(item,img);
   var body=document.createElement('div');body.className='cardbody';
   var h=document.createElement('h3');h.textContent=item.name||'بدون عنوان';
-  var meta=document.createElement('div');meta.className='meta';meta.textContent=isSeries?((item.episodes&&item.episodes.length?item.episodes.length:(item.numberOfEpisodes||0))+' حلقة'):([item.year,item.group].filter(Boolean).join(' • ')||'متاح للمشاهدة');
+  var meta=document.createElement('div');meta.className='meta';if(isSeries){var hasPlayableSeriesSource=!!item.youtubePlaylistId||(item.episodes||[]).some(isPlayableInsideApp);meta.textContent=(item.episodes&&item.episodes.length?item.episodes.length:(item.numberOfEpisodes||0))+' حلقة'+(item.tmdbId&&!hasPlayableSeriesSource?' • بيانات فقط، لا يتوفر تشغيل':'');}else{meta.textContent=([item.year,item.group].filter(Boolean).join(' • ')||'متاح للمشاهدة')+(item.source==='movizland-tmdb'?' • بيانات فقط، لا يتوفر تشغيل':'');}
   var actions=document.createElement('div');actions.className='actions';
   var play=document.createElement('button');play.textContent=isSeries?'التفاصيل والحلقات':'التفاصيل';
   play.addEventListener('click',function(){if(isSeries&&item.source==='xtream'&&!item.episodes)openXtreamSeriesDetails(item);else openMediaDetails(item,isSeries);});
