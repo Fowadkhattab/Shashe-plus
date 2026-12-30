@@ -1430,7 +1430,7 @@ function applyRemoteVodCatalog(catalog){
   if(!(video.indexOf('https://')===0||video.indexOf('http://')===0)&&!youtubeVideoId&&!youtubePlaylistId)return null;
   return {
    id:item.id||item.url||youtubeVideoId||youtubePlaylistId,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
-   url:video,video:video,youtubeVideoId:youtubeVideoId,youtubePlaylistId:youtubePlaylistId,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:false,
+   url:video,video:video,youtubeVideoId:youtubeVideoId,youtubePlaylistId:youtubePlaylistId,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:!!(video&&(item.licenseUrl||item.license)),
    description:item.description||'',year:item.year||'',creator:item.creator||'',
    license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
    source:item.source||'archive',sourceName:item.sourceName||'Internet Archive',
@@ -1978,7 +1978,7 @@ async function openIptvSource(i){
 async function playIptvItem(item){
  var url='';
  if(item.youtubeVideoId){openYoutubeVideoPlayer(item);return;}
- if(item.source==='archive'||item.source==='open-movie'||item.source==='remote-vod'){openPlayer(item);return;}
+ if(item.source==='archive'||item.source==='open-movie'||item.source==='remote-vod'||(item.playbackVerified===true&&(item.video||item.url))){openPlayer(item);return;}
  if(item.source==='stalker'){
   var stalkerSrc=iptvSources.find(function(x){return x.id===item._sourceId;})||iptvCurrent;
   try{
