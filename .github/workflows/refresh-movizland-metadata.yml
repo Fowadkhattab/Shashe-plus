@@ -28,14 +28,21 @@ jobs:
         env:
           TMDB_READ_ACCESS_TOKEN: ${{ secrets.TMDB_READ_ACCESS_TOKEN }}
         run: python tools/refresh_movizland_metadata.py
-      - name: Commit refreshed catalogue
+      - name: Publish refreshed catalogue without overwriting concurrent changes
         run: |
+          mkdir -p /tmp/shashe-movizland
+          cp catalog/movizland-discovery.json /tmp/shashe-movizland/
+          cp -a catalog/movizland-series-episodes /tmp/shashe-movizland/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             git fetch origin main
-            git reset --soft origin/main
-            git add catalog/movizland-discovery.json
+            git reset --hard origin/main
+            cp /tmp/shashe-movizland/movizland-discovery.json catalog/movizland-discovery.json
+            rm -rf catalog/movizland-series-episodes
+            mkdir -p catalog/movizland-series-episodes
+            cp -a /tmp/shashe-movizland/movizland-series-episodes/. catalog/movizland-series-episodes/
+            git add catalog/movizland-discovery.json catalog/movizland-series-episodes
             if git diff --cached --quiet; then
               echo "Metadata catalogue unchanged."
               exit 0
@@ -44,7 +51,7 @@ jobs:
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Push race on attempt $attempt; retrying against latest main."
+            echo "Push raced with another update; retrying against latest main."
           done
           echo "Could not publish refreshed metadata after three attempts."
           exit 1
