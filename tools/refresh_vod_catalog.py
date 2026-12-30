@@ -24,7 +24,8 @@ NON_FEATURE = re.compile(
     r"vhs|dvd|blu[ -]?ray|remaster|colori[sz]ed|compilation|behind the scenes|"
     r"discussion of (?:the )?(?:documentary|film)|documentary.{0,50}(?:discussion|conversation)|"
     r"\b(?:lecture|webcast|conference|panel discussion)\b|national film registry announcement|"
-    r"fashion at the library",
+    r"fashion at the library|documentary project|documentary history|"
+    r"rehearsal and performance|paper print fragments",
     re.I,
 )
 FEATURE_CATEGORIES = re.compile(
@@ -672,6 +673,9 @@ def from_library_of_congress():
                 return None
             title = text(md.get("title") or summary.get("title")).strip()
             if not title or PROMO.search(title):
+                return None
+            metadata_text = " ".join(text(md.get(k)) for k in ("summary", "description", "notes", "abstract"))
+            if not valid_movie_candidate(md, title, metadata_text, ["documentary", "animation", "silent film"]):
                 return None
             resources = detail.get("resources") or []
             candidates = []
