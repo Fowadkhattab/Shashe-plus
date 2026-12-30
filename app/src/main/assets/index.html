@@ -564,7 +564,7 @@ function groupSeries(items){
  items.forEach(function(item){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
-  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',externalUrl:item.externalUrl||'',catalogOnly:!!item.catalogOnly,source:item.source||'',sourceName:item.sourceName||'',episodes:[]});
+  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',externalUrl:item.externalUrl||'',catalogOnly:!!item.catalogOnly,source:item.source||'',sourceName:item.sourceName||'',numberOfSeasons:item.numberOfSeasons||0,numberOfEpisodes:item.numberOfEpisodes||0,seasons:item.seasons||[],episodes:[]});
   var g=groups.get(key);if(!g.logo&&item.logo)g.logo=item.logo;if(!g.poster&&item.poster)g.poster=item.poster;
   if(!g.description&&item.description)g.description=item.description;
   if(!g.creator&&item.creator)g.creator=item.creator;
@@ -572,7 +572,8 @@ function groupSeries(items){
   if(!g.group&&item.group)g.group=item.group;
   if(!g.country&&item.country)g.country=item.country;
   if(!g.genre&&item.genre)g.genre=item.genre;if((!g.genres||!g.genres.length)&&item.genres)g.genres=item.genres;if((!g.productionCountries||!g.productionCountries.length)&&item.productionCountries)g.productionCountries=item.productionCountries;if(!g.originCountry&&item.originCountry)g.originCountry=item.originCountry;if(!g.addedAt&&item.addedAt)g.addedAt=item.addedAt;
-  if(item.source!=='movizland-tmdb')g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
+  if(item.source==='movizland-tmdb'&&Array.isArray(item.episodes)){item.episodes.forEach(function(ep){g.episodes.push(Object.assign({},ep,{_season:Number(ep._season||ep.seasonNumber||1),_episode:Number(ep._episode||ep.episodeNumber||1),_matched:true}));});}
+  else if(item.source!=='movizland-tmdb')g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
  });
  groups.forEach(function(g){g.episodes.sort(function(a,b){return a._season-b._season||a._episode-b._episode;});});
  return Array.from(groups.values());
@@ -592,7 +593,7 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsTitle').textContent=item.name||item.title||'تفاصيل العمل';
  $('mediaDetailsPoster').src=item.poster||item.logo||'';
  $('mediaDetailsPoster').alt=item.name||item.title||'';
- $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
+ $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group,isSeries&&item.numberOfSeasons?(item.numberOfSeasons+' مواسم'): '',isSeries&&item.numberOfEpisodes?(item.numberOfEpisodes+' حلقة'): ''].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
  var canPlay=isSeries?!!(item.episodes&&item.episodes.some(isPlayableInsideApp)):isPlayableInsideApp(item);
@@ -1344,6 +1345,13 @@ async function loadMovizlandCatalog(force){
     language:item.originalLanguage||'',genre:(item.genres||[]).join('، '),genres:item.genres||[],
     group:(kind==='movie'?'أفلام':'مسلسلات')+' • '+((item.genres||[]).slice(0,2).join(' • ')||'متنوع'),
     seriesName:kind==='series'?title:'',numberOfSeasons:item.numberOfSeasons||0,numberOfEpisodes:item.numberOfEpisodes||0,
+    seasons:item.seasons||[],
+    episodes:kind==='series'?(item.seasons||[]).flatMap(function(season){return (season.episodes||[]).map(function(ep){var still=ep.stillPath||'';return {
+     name:ep.name||('الحلقة '+(ep.episodeNumber||'')),episodeTitle:ep.name||('الحلقة '+(ep.episodeNumber||'')),
+     description:ep.overview||'',poster:still?(still.indexOf('http')===0?still:'https://image.tmdb.org/t/p/w500'+still):'',
+     _season:season.seasonNumber||1,_episode:ep.episodeNumber||1,airDate:ep.airDate||'',runtime:ep.runtime||0,
+     source:'movizland-tmdb',sourceName:'TMDB metadata',catalogOnly:true,playbackVerified:false
+    };});}):[],
     source:'movizland-tmdb',sourceName:'TMDB metadata',sourceUrl:item.tmdbUrl||'',externalUrl:item.tmdbUrl||'',
     catalogOnly:true,playbackVerified:false,addedAt:item.addedAt||catalog.generatedAt||''
    };
