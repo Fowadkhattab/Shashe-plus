@@ -24,6 +24,17 @@ class VodSafetyTests(unittest.TestCase):
         self.assertFalse(valid_movie_candidate(item, "Blender Official Overview (2022)", "new features", ["Open Movies"]))
         self.assertFalse(valid_movie_candidate(item, "Children's TV Collection Volume 4 (2022)", "", ["Animation"]))
 
+    def test_event_recordings_are_not_classified_as_films(self):
+        item={}
+        self.assertFalse(valid_movie_candidate(item, "Discussion of the Documentary Film Sentenced", "", ["Documentary"]))
+        self.assertFalse(valid_movie_candidate(item, "Documentary & Conversation at the Library", "", ["Documentary"]))
+        self.assertFalse(valid_movie_candidate(item, "National Film Registry Announcement", "", ["Documentary"]))
+        self.assertFalse(valid_movie_candidate(item, "AMS Lecture: Music and Film", "", ["Documentary"]))
+
+    def test_actual_documentary_films_remain_eligible(self):
+        item={}
+        self.assertTrue(valid_movie_candidate(item, "Bluegrass Odyssey: A Documentary in Pictures and Words", "", ["Documentary"]))
+
     def test_feature_film_with_permitted_category_is_accepted(self):
         item={"release_year":"2022"}
         self.assertTrue(valid_movie_candidate(item, "Example Feature Film (2022)", "A drama film", ["Feature Films"]))
