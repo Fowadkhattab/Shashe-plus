@@ -1,0 +1,98 @@
+name: Android emulator playback smoke tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/src/main/java/com/shahdaplus/app/PlayerActivity.kt'
+      - 'app/src/debug/AndroidManifest.xml'
+      - '.github/workflows/android-emulator-smoke.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  emulator-playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: gradle assembleDebug
+
+      - name: Install, launch, refresh catalogue, and test playback
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell am start -W -n com.shahdaplus.app/.MainActivity
+            sleep 35
+            adb shell dumpsys activity activities | grep -q 'com.shahdaplus.app/.MainActivity'
+
+            # Wait for the app's WorkManager fetch to cache the current VOD catalogue.
+            cached=false
+            for attempt in $(seq 1 18); do
+              if adb exec-out run-as com.shahdaplus.app cat files/shashe_vod_catalog.json > /tmp/shashe-vod.json 2>/dev/null; then
+                cached=true
+                break
+              fi
+              sleep 5
+            done
+            test "$cached" = true
+            python - <<'PY'
+            import json
+            with open('/tmp/shashe-vod.json', encoding='utf-8') as f:
+                data = json.load(f)
+            assert len(data.get('movies', [])) > 0, 'VOD cache has no movies'
+            assert len(data.get('series', [])) > 0, 'VOD cache has no episodes'
+            print('VOD cache OK:', len(data['movies']), 'movies,', len(data['series']), 'series episode records')
+            PY
+
+            # Test a known public, CC-licensed MP4 through the actual Media3 PlayerActivity.
+            adb logcat -c
+            adb shell am start -W -n com.shahdaplus.app/.PlayerActivity --es url 'https://archive.org/download/aces-go-places-ii-1983/01.%20Aces%20Go%20Places%20II%20%281983%29.mp4' --es title 'Aces Go Places II'
+            sleep 45
+            adb logcat -d > /tmp/shashe-mp4-logcat.txt
+            grep 'ShashePlayback' /tmp/shashe-mp4-logcat.txt || true
+            grep -q 'ShashePlayback.*state=3' /tmp/shashe-mp4-logcat.txt
+
+            # Test a live HLS stream through the same Media3 player.
+            adb shell am force-stop com.shahdaplus.app
+            adb logcat -c
+            adb shell am start -W -n com.shahdaplus.app/.PlayerActivity --es url 'https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8' --es title 'Syria TV'
+            sleep 60
+            adb logcat -d > /tmp/shashe-hls-logcat.txt
+            grep 'ShashePlayback' /tmp/shashe-hls-logcat.txt || true
+            grep -q 'ShashePlayback.*state=3' /tmp/shashe-hls-logcat.txt
+
+      - name: Upload emulator logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shashe-emulator-playback-logs
+          path: |
+            /tmp/shashe-mp4-logcat.txt
+            /tmp/shashe-hls-logcat.txt
+            /tmp/shashe-vod.json
+          if-no-files-found: ignore
