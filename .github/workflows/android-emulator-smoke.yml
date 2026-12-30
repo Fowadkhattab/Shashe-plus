@@ -84,6 +84,7 @@ jobs:
             adb logcat -d > /tmp/shashe-mp4-logcat.txt
             grep 'ShashePlayback' /tmp/shashe-mp4-logcat.txt || true
             grep -q 'ShashePlayback.*state=3' /tmp/shashe-mp4-logcat.txt
+            grep -q 'ShashePlayback.*renderedFirstFrame' /tmp/shashe-mp4-logcat.txt
 
             # Test Syria TV HLS through the same Media3 player.
             adb shell am force-stop com.shahdaplus.app
@@ -93,6 +94,7 @@ jobs:
             adb logcat -d > /tmp/shashe-hls-logcat.txt
             grep 'ShashePlayback' /tmp/shashe-hls-logcat.txt || true
             grep -q 'ShashePlayback.*state=3' /tmp/shashe-hls-logcat.txt
+            grep -q 'ShashePlayback.*renderedFirstFrame' /tmp/shashe-hls-logcat.txt
 
       - name: Upload emulator logs on failure
         if: failure()
