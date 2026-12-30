@@ -459,6 +459,8 @@ def from_official_youtube_playlists(seed):
 OFFICIAL_CHANNELS = (
     {"channelId":"UCrIy5XTmRPwZPOlilXDWacA","channelName":"Maspero Drama","country":"مصر","language":"العربية"},
     {"channelId":"UCafWi4WXAkH2eT_0xEYMa_A","channelName":"ART TV Network","country":"مصر","language":"العربية"},
+    {"channelId":"UColf1L4k9OVGwzuwNkzEOLg","channelName":"Maspero Zaman","country":"مصر","language":"العربية"},
+    {"channelId":"UCSVSS5aSyHh7ChJlICx_Gkg","channelName":"El Sobky Production","country":"مصر","language":"العربية"},
 )
 
 def from_official_channel_uploads():
@@ -480,6 +482,10 @@ def from_official_channel_uploads():
                 if not video_id or not title or PROMO.search(title):
                     continue
                 is_full = bool(re.search(r"(?i)(?:full\s*(?:episode|movie|film)|الحلقة\s*.*كاملة|حلقة\s*.*كاملة|فيلم\s*.*كامل|الفيلم\s*.*كامل)", title))
+                # Maspero Zaman is the official Egyptian TV archive. Its numbered
+                # "episode N of M" uploads are complete programme episodes, not teasers.
+                if channel["channelName"] == "Maspero Zaman" and re.search(r"(?i)الحلقة\s*\d+\s*من\s*\d+", title):
+                    is_full = True
                 if not is_full:
                     continue
                 link = "https://www.youtube.com/watch?v=" + video_id
