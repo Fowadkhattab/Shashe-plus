@@ -252,10 +252,15 @@ class NativeIptvBridge(
 
     @JavascriptInterface
     fun playWithCredit(url: String, title: String, credit: String) {
-        startPlayer(url, title, credit)
+        startPlayer(url, title, credit, "")
     }
 
-    private fun startPlayer(url: String, title: String, credit: String) {
+    @JavascriptInterface
+    fun playWithSubtitle(url: String, title: String, credit: String, subtitleUrl: String) {
+        startPlayer(url, title, credit, subtitleUrl)
+    }
+
+    private fun startPlayer(url: String, title: String, credit: String, subtitleUrl: String) {
         val scheme = try { URL(url).protocol.lowercase() } catch (_: Exception) { "" }
         if (scheme != "https" && scheme != "http" && scheme != "rtmp") {
             notifyPlayerLaunchError("رابط القناة غير صالح أو لا يستخدم HTTP/HTTPS.")
@@ -268,6 +273,7 @@ class NativeIptvBridge(
                         .putExtra("url", url)
                         .putExtra("title", title)
                         .putExtra("credit", credit)
+                        .putExtra("subtitleUrl", subtitleUrl)
                 )
             } catch (_: Exception) {
                 notifyPlayerLaunchError("تعذر فتح مشغّل الفيديو. لم يتم إغلاق التطبيق؛ حاول مرة أخرى.")
