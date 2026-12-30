@@ -18,6 +18,7 @@ API = "https://api.themoviedb.org/3"
 OUT = Path("catalog/movizland-discovery.json")
 LANG = "ar"
 DETAIL_WORKERS = 8
+PREVIOUS_ADDED_AT = {}
 
 MOVIE_GENRES = {28:"أكشن",12:"مغامرة",16:"رسوم متحركة",35:"كوميديا",80:"جريمة",99:"وثائقي",18:"دراما",10751:"عائلي",14:"فانتازيا",36:"تاريخي",27:"رعب",10402:"موسيقي",9648:"غموض",10749:"رومانسي",878:"خيال علمي",10770:"فيلم تلفزيوني",53:"إثارة",10752:"حربي",37:"غربي"}
 TV_GENRES = {10759:"أكشن ومغامرة",16:"رسوم متحركة",35:"كوميديا",80:"جريمة",99:"وثائقي",18:"دراما",10751:"عائلي",10762:"أطفال",9648:"غموض",10763:"أخبار",10764:"واقعي",10765:"خيال علمي وفانتازيا",10766:"دراما تلفزيونية",10767:"حواري",10768:"حرب وسياسة",37:"غربي"}
@@ -71,7 +72,7 @@ def normalize(item, kind, added_at):
         "numberOfSeasons": item.get("number_of_seasons", 0),
         "numberOfEpisodes": item.get("number_of_episodes", 0),
         "tmdbUrl": "https://www.themoviedb.org/" + ("movie/" if kind == "movie" else "tv/") + str(tmdb_id),
-        "addedAt": added_at
+        "addedAt": PREVIOUS_ADDED_AT.get((kind, tmdb_id), added_at)
     }
 
 def enrich_detail(item, kind):
@@ -86,6 +87,17 @@ def enrich_detail(item, kind):
             item["countries"] = country_names
         if not item.get("overview"):
             item["overview"] = detail.get("overview", "") or ""
+            # Some titles have no Arabic synopsis. Try the original language,
+            # then English, without replacing an available Arabic synopsis.
+            for fallback_language in (item.get("originalLanguage", ""), "en-US"):
+                if item["overview"] or not fallback_language or fallback_language == LANG:
+                    continue
+                try:
+                    translated = api("/" + ("movie/" if kind == "movie" else "tv/") + str(item["tmdbId"]),
+                                     {"language": fallback_language})
+                    item["overview"] = translated.get("overview", "") or ""
+                except Exception:
+                    pass
         if not item.get("posterPath"):
             item["posterPath"] = detail.get("poster_path", "") or ""
         if not item.get("backdropPath"):
@@ -103,9 +115,20 @@ def enrich_detail(item, kind):
         return item
 
 def main():
+    global PREVIOUS_ADDED_AT
     generated = datetime.now(timezone.utc).isoformat()
+    if OUT.exists():
+        try:
+            previous = json.loads(OUT.read_text(encoding="utf-8"))
+            for kind_key in ("movies", "series"):
+                kind = "movie" if kind_key == "movies" else "series"
+                for record in previous.get(kind_key, []):
+                    if record.get("tmdbId") and record.get("addedAt"):
+                        PREVIOUS_ADDED_AT[(kind, record["tmdbId"])] = record["addedAt"]
+        except Exception as exc:
+            print("Could not preserve previous addedAt values:", str(exc)[:160])
     catalog = {"schemaVersion": 3, "provider": "TMDB metadata discovery", "generatedAt": generated,
-               "note": "Metadata and artwork only. No Movizland page scraping and no video or stream URLs. Playback requires an independently rights-cleared provider.",
+               "note": "TMDB metadata and artwork only. Movizland is used only as a taxonomy reference; no Movizland pages, players, or streams are collected. Playback requires an independently rights-cleared provider.",
                "movies": [], "series": []}
     for kind in ("movie", "series"):
         raw = fetch_kind(kind, "popularity.desc", 10)
