@@ -68,9 +68,9 @@ def deduplicate_movie_titles(items):
         title = text(item.get("title") or item.get("name"))
         year = text(item.get("releaseYear") or item.get("year") or "")
         if title and year and year.isdigit() and int(year) > 0:
-            normalized = re.sub(r"\\b(?:19|20)\\d{2}\\b", " ", title.lower())
-            normalized = re.sub(r"\\b(?:dubbed|subtitled|english|full movie)\\b", " ", normalized)
-            normalized = re.sub(r"[^a-z0-9\\u0600-\\u06ff]+", " ", normalized).strip()
+            normalized = re.sub(r"\b(?:19|20)\d{2}\b", " ", title.lower())
+            normalized = re.sub(r"\b(?:dubbed|subtitled|english|full movie)\b", " ", normalized)
+            normalized = re.sub(r"[^a-z0-9\u0600-\u06ff]+", " ", normalized).strip()
             key = (normalized, str(int(year)))
             if normalized and key in seen:
                 continue
