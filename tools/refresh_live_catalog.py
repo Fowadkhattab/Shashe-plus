@@ -6,20 +6,31 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 BASE = "https://iptv-org.github.io/iptv/"
-COUNTRIES = ["sy","eg","sa","ae","lb","jo","iq","ps","qa","kw","bh","om","ye","ma","dz","tn","ly","sd","mr","so","dj","km","tr","us","uk","de"]
+ARAB_COUNTRIES = ["sy","eg","sa","ae","lb","jo","iq","ps","qa","kw","bh","om","ye","ma","dz","tn","ly","sd","mr","so","dj","km"]
+COUNTRIES = ARAB_COUNTRIES + ["tr","us","uk","de"]
+OTHER_COUNTRIES = [code for code in COUNTRIES if code not in ARAB_COUNTRIES]
+
+# Regional channels are deliberately collected first. The Android app keeps the
+# first 5,000 entries for fast startup, so global lists must not crowd Syria and
+# the Arabic-speaking countries out of the on-device catalogue.
 SOURCES = [
-    ("Nexonic Verified — قنوات مجانية عالمية", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u"),
-    ("Nexonic Xtream العام — قنوات مباشرة فقط", "https://nexonic-iptv.shahrukhalid.workers.dev/get.php?username=nexonic&password=free&type=m3u_plus"),
-    ("IPTV-org — جميع دول العالم", BASE + "index.m3u"),
-    ("القنوات العربية", BASE + "languages/ara.m3u"),
-    ("قنوات عالمية مجانية", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
-    ("قنوات TDT", "https://www.tdtchannels.com/lists/tv.m3u"),
+    ("قنوات سوريا — IPTV-org", BASE + "countries/sy.m3u"),
+    ("القنوات العربية — IPTV-org", BASE + "languages/ara.m3u"),
 ]
-SOURCES += [(f"قنوات {code.upper()}", BASE + f"countries/{code}.m3u") for code in COUNTRIES]
+SOURCES += [(f"قنوات {code.upper()}", BASE + f"countries/{code}.m3u")
+            for code in ARAB_COUNTRIES if code != "sy"]
+SOURCES += [(f"قنوات {code.upper()}", BASE + f"countries/{code}.m3u")
+            for code in OTHER_COUNTRIES]
 SOURCES += [(name, BASE + f"categories/{slug}.m3u") for name, slug in [
     ("أخبار","news"),("رياضة","sports"),("أطفال","kids"),("وثائقي","documentary"),
     ("ترفيه","entertainment"),("موسيقى","music"),("أفلام","movies"),("مسلسلات","series")
 ]]
+SOURCES += [
+    ("قنوات عالمية مجانية", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
+    ("قنوات TDT", "https://www.tdtchannels.com/lists/tv.m3u"),
+    ("Nexonic — قائمة قنوات عامة", "https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u"),
+    ("IPTV-org — جميع دول العالم", BASE + "index.m3u"),
+]
 BLOCK = re.compile(r"kurd|كورد|كردي|rudaw|kurdsat|iran|persian|farsi|ایران|فارسی|\.ir\b|press ?tv|irib|ifilm|manoto|gem tv|payam", re.I)
 ATTR = re.compile(r'''([\w-]+)=(?:"([^"]*)"|'([^']*)'|([^\s,]*))''')
 
