@@ -4,6 +4,7 @@ import android.app.Activity
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
@@ -76,6 +77,7 @@ class PlayerActivity : Activity() {
             playerView.player = exoPlayer
             exoPlayer.addListener(object : Player.Listener {
                 override fun onPlaybackStateChanged(playbackState: Int) {
+                    Log.i("ShashePlayback", "state=$playbackState host=${Uri.parse(url).host.orEmpty()}")
                     if (playbackState == Player.STATE_BUFFERING) {
                         showMessage("جارٍ تحميل البث…")
                     } else if (playbackState == Player.STATE_READY) {
@@ -83,6 +85,7 @@ class PlayerActivity : Activity() {
                     }
                 }
                 override fun onPlayerError(error: PlaybackException) {
+                    Log.e("ShashePlayback", "error=${error.errorCodeName} message=${error.message}", error)
                     showMessage("تعذر تشغيل هذا البث. قد يكون الرابط متوقفاً أو يحتاج بيانات دخول أو صيغة غير مدعومة. ارجع للتطبيق وحاول بمصدر آخر.")
                 }
             })
