@@ -523,9 +523,11 @@ def from_official_channel_uploads():
 
 def from_wikimedia_commons():
     """Discover open video works from Commons, checking each file licence."""
-    queries = ['filemime:video/mp4 "feature film"', 'filemime:video/mp4 documentary film',
-               'filemime:video/mp4 "short film"', 'filemime:video/mp4 animation film',
-               'filemime:video/mp4 "silent film"', 'filemime:video/webm documentary']
+    # Keep Commons focused on actual films. Broad documentary searches return
+    # unrelated personal, medical and topical recordings, so do not index them.
+    queries = ['filemime:video/mp4 "feature film"', 'filemime:video/mp4 "short film"',
+               'filemime:video/mp4 "animated film"', 'filemime:video/mp4 "silent film"',
+               'filemime:video/webm "feature film"', 'filemime:video/webm "silent film"']
     found = {}
     for query in queries:
         params = urlencode({"action":"query","generator":"search","gsrsearch":query,
@@ -552,12 +554,17 @@ def from_wikimedia_commons():
             url = text(info.get("url"))
             if not url.startswith("https://upload.wikimedia.org/") or not re.search(r"\.(?:mp4|webm|ogv)(?:$|\?)", url, re.I): continue
             combined = title + " " + re.sub(r"<[^>]+>", " ", desc)
-            if PROMO.search(title) or re.search(r"\b(trailer|teaser|clip|excerpt|sample|preview|test footage)\b", combined, re.I): continue
+            # Exclude personal/medical/sexual recordings and non-film clips.
+            if re.search(r"\b(anatomy|foreskin|genital|penis|vagina|sexual|sex education|restoration progress|medical procedure|surgery|intimate)\b", combined, re.I): continue
+            if PROMO.search(title) or re.search(r"\b(trailer|teaser|clip|excerpt|sample|preview|test footage|lecture|interview|webinar|tutorial)\b", combined, re.I): continue
             duration_text = text((meta.get("Duration") or {}).get("value"))
             dm = re.search(r"(?:(\d+):)?(\d{1,2}):(\d{2})", duration_text)
-            if dm:
-                seconds = int(dm.group(1) or 0)*3600 + int(dm.group(2))*60 + int(dm.group(3))
-                if seconds < 180: continue
+            # Require a known runtime of at least ten minutes; missing duration
+            # is not enough evidence that a result is a complete film.
+            if not dm: continue
+            seconds = int(dm.group(1) or 0)*3600 + int(dm.group(2))*60 + int(dm.group(3))
+            if seconds < 600: continue
+            if not re.search(r"\b(feature film|short film|animated film|silent film|film \(\d{4}\))\b", combined, re.I): continue
             identity = text(page.get("pageid")) or url
             found[identity] = {
                 "id":"commons-" + str(identity), "name":title, "title":title, "kind":"movie",
