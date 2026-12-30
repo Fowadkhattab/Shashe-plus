@@ -1422,54 +1422,64 @@ async function loadMovizlandCatalog(force){
   renderMediaLibraries();
  }catch(e){console.warn('Movizland/TMDB discovery catalogue unavailable',e);}
 }
+function applyRemoteVodCatalog(catalog){
+ function normalize(item,kind){
+  var video=item.video||item.url||'';
+  var youtubeVideoId=item.youtubeVideoId||'';
+  var youtubePlaylistId=item.youtubePlaylistId||item.playlistId||'';
+  if(!(video.indexOf('https://')===0||video.indexOf('http://')===0)&&!youtubeVideoId&&!youtubePlaylistId)return null;
+  return {
+   id:item.id||item.url||youtubeVideoId||youtubePlaylistId,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
+   url:video,video:video,youtubeVideoId:youtubeVideoId,youtubePlaylistId:youtubePlaylistId,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:false,
+   description:item.description||'',year:item.year||'',creator:item.creator||'',
+   license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
+   source:item.source||'archive',sourceName:item.sourceName||'Internet Archive',
+   sourceUrl:item.sourceUrl||item.archiveSource||'',archiveSource:item.archiveSource||item.sourceUrl||'',
+   kind:kind,group:(function(){
+    var labels={'Movies':'أفلام','Feature Films':'أفلام روائية','Sci-Fi & Horror':'خيال علمي ورعب','Comedy':'كوميديا','Silent Films':'أفلام صامتة','Animation':'رسوم متحركة','Open Movies':'أفلام مفتوحة','Film Noir':'أفلام الجريمة','Classic TV':'مسلسلات كلاسيكية'};
+    return String(item.group||(kind==='series'?'مسلسلات':'أفلام')).split(' • ').map(function(x){return labels[x]||x;}).join(' • ');
+   })(),
+   seriesName:item.seriesName||'',season:Number(item.season||1),
+   episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||'',
+   addedAt:item.addedAt||item.publicDate||item.dateAdded||'',
+   genres:item.genres||item.categories||item.genre||[],genre:item.genre||'',
+   productionCountries:item.productionCountries||item.production_countries||[],
+   originCountry:item.originCountry||item.origin_country||'',countries:item.countries||[],
+   country:item.country||''
+  };
+ }
+ var movies=(Array.isArray(catalog.movies)?catalog.movies:[]).map(function(x){return normalize(x,'movie');}).filter(Boolean).filter(isAllowedMovieRelease);
+ var episodes=(Array.isArray(catalog.series)?catalog.series:[]).map(function(x){return normalize(x,'series');}).filter(Boolean);
+ function unique(items){
+  var seen=new Set();return items.filter(function(x){var k=x.id||x.url;if(!k||seen.has(k))return false;seen.add(k);return true;});
+ }
+ remoteVodMovies=unique(OPEN_LICENSED_MOVIES.filter(isAllowedMovieRelease).concat(movies));
+ remoteVodSeries=unique(SIDEWAYS_OPEN_SERIES.concat(episodes));
+ localStorage.setItem('shashe_remote_vod_updated_v3',String(Date.now()));
+ renderMediaLibraries();
+ var seriesCount=groupSeries(remoteVodSeries.concat(KABAND_YOUTUBE_SERIES)).length;
+ iptvStatus('تم تحديث مكتبة الأفلام والمسلسلات تلقائياً: '+remoteVodMovies.length+' فيلم و'+seriesCount+' مسلسل، مع ترتيب الحلقات حسب الموسم ورقم الحلقة.');
+}
 async function refreshRemoteVodCatalog(force){
+ // Apply the native WorkManager cache first. It survives app closure and is refreshed every six hours.
+ try{
+  if(window.AndroidIptv&&typeof window.AndroidIptv.getCachedVodCatalog==='function'){
+   var cachedText=window.AndroidIptv.getCachedVodCatalog();
+   if(cachedText){var cachedCatalog=JSON.parse(cachedText);applyRemoteVodCatalog(cachedCatalog);}
+  }
+ }catch(cacheError){console.warn('تعذر قراءة كاش VOD المحلي',cacheError);}
  var stamp=Number(localStorage.getItem('shashe_remote_vod_updated_v3')||0);
  if(!force&&remoteVodMovies.length&&Date.now()-stamp<6*60*60*1000){renderMediaLibraries();return;}
  try{
   var response=await fetch('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/main/catalog/vod-catalog.json',{headers:{'Accept':'application/json'}});
   if(!response.ok)throw new Error('HTTP '+response.status);
   var catalog=await response.json();
-  function normalize(item,kind){
-   var video=item.video||item.url||'';
-   var youtubeVideoId=item.youtubeVideoId||'';
-   var youtubePlaylistId=item.youtubePlaylistId||item.playlistId||'';
-   if(!(video.indexOf('https://')===0||video.indexOf('http://')===0)&&!youtubeVideoId&&!youtubePlaylistId)return null;
-   return {
-    id:item.id||item.url||youtubeVideoId||youtubePlaylistId,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
-    url:video,video:video,youtubeVideoId:youtubeVideoId,youtubePlaylistId:youtubePlaylistId,poster:item.poster||item.logo||'',logo:item.logo||item.poster||'',catalogOnly:true,playbackVerified:false,
-    description:item.description||'',year:item.year||'',creator:item.creator||'',
-    license:item.license||'',licenseUrl:item.licenseUrl||item.license||'',
-    source:item.source||'archive',sourceName:item.sourceName||'Internet Archive',
-    sourceUrl:item.sourceUrl||item.archiveSource||'',archiveSource:item.archiveSource||item.sourceUrl||'',
-    kind:kind,group:(function(){
-     var labels={'Movies':'أفلام','Feature Films':'أفلام روائية','Sci-Fi & Horror':'خيال علمي ورعب','Comedy':'كوميديا','Silent Films':'أفلام صامتة','Animation':'رسوم متحركة','Open Movies':'أفلام مفتوحة','Film Noir':'أفلام الجريمة','Classic TV':'مسلسلات كلاسيكية'};
-     return String(item.group||(kind==='series'?'مسلسلات':'أفلام')).split(' • ').map(function(x){return labels[x]||x;}).join(' • ');
-    })(),
-    seriesName:item.seriesName||'',season:Number(item.season||1),
-    episodeNumber:Number(item.episodeNumber||1),episodeTitle:item.episodeTitle||item.name||item.title||'',
-    addedAt:item.addedAt||item.publicDate||item.dateAdded||'',
-    genres:item.genres||item.categories||item.genre||[],genre:item.genre||'',
-    productionCountries:item.productionCountries||item.production_countries||[],
-    originCountry:item.originCountry||item.origin_country||'',countries:item.countries||[],
-    country:item.country||''
-   };
-  }
-  var movies=(Array.isArray(catalog.movies)?catalog.movies:[]).map(function(x){return normalize(x,'movie');}).filter(Boolean).filter(isAllowedMovieRelease);
-  var episodes=(Array.isArray(catalog.series)?catalog.series:[]).map(function(x){return normalize(x,'series');}).filter(Boolean);
-  function unique(items){
-   var seen=new Set();return items.filter(function(x){var k=x.id||x.url;if(!k||seen.has(k))return false;seen.add(k);return true;});
-  }
-  remoteVodMovies=unique(OPEN_LICENSED_MOVIES.filter(isAllowedMovieRelease).concat(movies));
-  remoteVodSeries=unique(SIDEWAYS_OPEN_SERIES.concat(episodes));
-  localStorage.setItem('shashe_remote_vod_updated_v3',String(Date.now()));
-  renderMediaLibraries();
-  var seriesCount=groupSeries(remoteVodSeries.concat(KABAND_YOUTUBE_SERIES)).length;
-  iptvStatus('تم تحديث مكتبة الأفلام والمسلسلات تلقائياً: '+remoteVodMovies.length+' فيلم و'+seriesCount+' مسلسل، مع ترتيب الحلقات حسب الموسم ورقم الحلقة.');
+  applyRemoteVodCatalog(catalog);
  }catch(error){
   if(!remoteVodMovies.length)remoteVodMovies=OPEN_LICENSED_MOVIES.slice();
   if(!remoteVodSeries.length)remoteVodSeries=SIDEWAYS_OPEN_SERIES.slice();
   renderMediaLibraries();
-  iptvStatus('تعذر تحديث كتالوج الأفلام والمسلسلات السحابي حالياً. نعرض العناصر المحفوظة داخل التطبيق حتى عودة الاتصال.');
+  iptvStatus(remoteVodMovies.length||remoteVodSeries.length?'تعذر الاتصال للتحديث؛ نعرض آخر نسخة محفوظة من مكتبة الأفلام والمسلسلات.':'تعذر تحديث كتالوج الأفلام والمسلسلات السحابي حالياً.');
  }
 }
 var AUTO_COUNTRIES=[
