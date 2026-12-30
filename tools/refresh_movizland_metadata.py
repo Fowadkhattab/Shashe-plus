@@ -108,6 +108,46 @@ def enrich_detail(item, kind):
         if kind == "series":
             item["numberOfSeasons"] = detail.get("number_of_seasons", item.get("numberOfSeasons", 0)) or 0
             item["numberOfEpisodes"] = detail.get("number_of_episodes", item.get("numberOfEpisodes", 0)) or 0
+            season_rows = []
+            for season in detail.get("seasons", []):
+                season_number = season.get("season_number")
+                if season_number is None:
+                    continue
+                try:
+                    season_data = api("/tv/" + str(item["tmdbId"]) + "/season/" + str(season_number),
+                                      {"language": LANG})
+                    episodes = []
+                    for ep in season_data.get("episodes", []):
+                        episodes.append({
+                            "seasonNumber": season_number,
+                            "episodeNumber": ep.get("episode_number", 0),
+                            "name": ep.get("name", "") or "",
+                            "overview": ep.get("overview", "") or "",
+                            "airDate": ep.get("air_date", "") or "",
+                            "stillPath": ep.get("still_path", "") or "",
+                            "runtime": ep.get("runtime", 0) or 0
+                        })
+                    season_rows.append({
+                        "seasonNumber": season_number,
+                        "name": season_data.get("name", season.get("name", "")) or "",
+                        "overview": season_data.get("overview", "") or "",
+                        "posterPath": season_data.get("poster_path", "") or "",
+                        "airDate": season_data.get("air_date", "") or "",
+                        "episodeCount": len(episodes),
+                        "episodes": episodes
+                    })
+                except Exception as exc:
+                    print("Season lookup failed for", item.get("tmdbId"), season_number, str(exc)[:120])
+                    season_rows.append({
+                        "seasonNumber": season_number,
+                        "name": season.get("name", "") or "",
+                        "overview": season.get("overview", "") or "",
+                        "posterPath": season.get("poster_path", "") or "",
+                        "airDate": season.get("air_date", "") or "",
+                        "episodeCount": season.get("episode_count", 0) or 0,
+                        "episodes": []
+                    })
+            item["seasons"] = season_rows
         return item
     except Exception as exc:
         item["detailLookup"] = "unavailable"
