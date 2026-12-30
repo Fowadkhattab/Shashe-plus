@@ -1,6 +1,11 @@
 name: Refresh Movizland discovery metadata
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/refresh_movizland_metadata.py"
+      - ".github/workflows/refresh-movizland-metadata.yml"
   schedule:
     - cron: "35 */6 * * *"
 permissions:
