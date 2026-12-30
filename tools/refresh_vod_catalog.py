@@ -21,7 +21,10 @@ NON_FEATURE = re.compile(
     r"tutorial|how[- ]to|software|release notes|new features|workflow|live session|"
     r"developers? ask|ask me anything|sculpting|rendering in|polishing|official overview|"
     r"supernanny|full episode|children.?s tv collection|volume\s*\d+|"
-    r"vhs|dvd|blu[ -]?ray|remaster|colori[sz]ed|compilation|behind the scenes",
+    r"vhs|dvd|blu[ -]?ray|remaster|colori[sz]ed|compilation|behind the scenes|"
+    r"discussion of (?:the )?(?:documentary|film)|documentary.{0,50}(?:discussion|conversation)|"
+    r"\b(?:lecture|webcast|conference|panel discussion)\b|national film registry announcement|"
+    r"fashion at the library",
     re.I,
 )
 FEATURE_CATEGORIES = re.compile(
