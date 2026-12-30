@@ -6,6 +6,8 @@ on:
     branches: [ main ]
     paths:
       - 'app/src/main/java/com/shahdaplus/app/PlayerActivity.kt'
+      - 'app/src/main/java/com/shahdaplus/app/MovizlandActivity.kt'
+      - 'app/src/main/java/com/shahdaplus/app/NativeIptvBridge.kt'
       - 'app/src/main/java/com/shahdaplus/app/UpdateWorker.kt'
       - 'app/src/main/assets/index.html'
       - 'catalog/vod-catalog.json'
@@ -58,6 +60,16 @@ jobs:
             sleep 35
             adb shell dumpsys activity activities | grep -q 'com.shahdaplus.app/.MainActivity'
 
+            # Verify Movizland opens in the app's dedicated WebView activity and reaches its official search page.
+            adb logcat -c
+            adb shell am start -W -n com.shahdaplus.app/.MovizlandActivity --es query 'I Am Wrath 2016'
+            sleep 25
+            adb logcat -d > /tmp/shashe-movizland-logcat.txt
+            grep 'ShasheMovizland' /tmp/shashe-movizland-logcat.txt || true
+            grep -q 'ShasheMovizland.*pageFinished host=movz.land' /tmp/shashe-movizland-logcat.txt
+            adb shell input keyevent 4
+            sleep 2
+
             # Wait for the app's WorkManager fetch to cache the current VOD catalogue.
             cached=false
             for attempt in $(seq 1 18); do
@@ -105,4 +117,5 @@ jobs:
             /tmp/shashe-mp4-logcat.txt
             /tmp/shashe-hls-logcat.txt
             /tmp/shashe-vod.json
+            /tmp/shashe-movizland-logcat.txt
           if-no-files-found: ignore
