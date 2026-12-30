@@ -1,4 +1,4 @@
-package com.shasheplus.app
+package com.shahdaplus.app
 
 import android.app.Activity
 import android.graphics.Color
