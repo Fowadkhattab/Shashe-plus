@@ -514,31 +514,32 @@ def from_wikimedia_commons():
 def from_library_of_congress():
     """Find digitized films with explicit public-domain/no-known-restrictions status."""
     queries = ["documentary", "animation", "silent film"]
-    found = {}
+    summaries = {}
     for query in queries:
-        params = urlencode({"q":query,"fo":"json","c":"30","at":"results"})
+        params = urlencode({"q":query,"fo":"json","c":"15","at":"results"})
         try:
-            results = request_json("https://www.loc.gov/film-and-videos/?" + params, timeout=30).get("results", [])
+            results = request_json("https://www.loc.gov/film-and-videos/?" + params, timeout=18).get("results", [])
         except Exception as exc:
             print("Library of Congress search unavailable:", str(exc)[:160])
             continue
         for summary in results:
             item_url = text(summary.get("id") or "")
-            if not (item_url.startswith("http://www.loc.gov/item/") or item_url.startswith("https://www.loc.gov/item/")):
-                continue
-            try:
-                detail = request_json(item_url.replace("http://", "https://").rstrip("/") + "/?fo=json", timeout=30)
-            except Exception:
-                continue
+            if item_url.startswith(("http://www.loc.gov/item/","https://www.loc.gov/item/")):
+                summaries[item_url.replace("http://","https://").rstrip("/")] = summary
+
+    def inspect(summary):
+        item_url = text(summary.get("id") or "").replace("http://","https://").rstrip("/")
+        try:
+            detail = request_json(item_url + "/?fo=json", timeout=18)
             md = detail.get("item") or {}
             rights = " ".join(text(md.get(k)) for k in ("rights_advisory","rights","rights_information","access_advisory")).lower()
             if not (("no known restrictions" in rights) or ("public domain" in rights) or ("no copyright" in rights)):
-                continue
+                return None
             if md.get("access_restricted") or BLOCK.search(" ".join(text(md.get(k)) for k in ("language","location","subject"))):
-                continue
+                return None
             title = text(md.get("title") or summary.get("title")).strip()
             if not title or PROMO.search(title):
-                continue
+                return None
             resources = detail.get("resources") or []
             candidates = []
             def collect_video_urls(node):
@@ -557,31 +558,39 @@ def from_library_of_congress():
             collect_video_urls(resources)
             candidates = list(dict.fromkeys(u for u in candidates if "tile.loc.gov" in u or "loc.gov" in u))
             if not candidates:
-                continue
+                return None
             video = next((u for u in candidates if u.lower().endswith((".mp4",".m4v"))), candidates[0])
             poster_value = md.get("image_url") or ""
             poster = text(poster_value[0] if isinstance(poster_value,list) and poster_value else poster_value)
             ident = re.search(r"/item/([^/?]+)", item_url)
             if not ident:
-                continue
+                return None
             release_year = confirmed_release_year(md,title)
-            found[ident.group(1)] = {
+            return {
                 "id":"loc-" + ident.group(1),"name":title,"title":title,"kind":"movie",
                 "url":video,"video":video,"poster":poster,"logo":poster,
                 "description":text(md.get("summary") or md.get("description"))[:1800],
                 "year":str(release_year) if release_year else "",
                 "creator":text(md.get("contributors") or md.get("creator")),
                 "license":"Library of Congress: No known restrictions / public domain",
-                "licenseUrl":item_url.replace("http://","https://"),
-                "source":"library-of-congress","sourceName":"Library of Congress",
-                "sourceUrl":item_url.replace("http://","https://"),
-                "group":"أفلام ووثائقيات","genres":["وثائقي"],
+                "licenseUrl":item_url,"source":"library-of-congress","sourceName":"Library of Congress",
+                "sourceUrl":item_url,"group":"أفلام ووثائقيات","genres":["وثائقي"],
                 "country":"الولايات المتحدة"
             }
-    return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"Library of Congress digitized films",
-            "stats":{"movies":{"searchedQueries":len(queries),"published":len(found)}},
-            "movieCount":len(found),"seriesEpisodeCount":0,"movies":list(found.values()),"series":[]}
+        except Exception as exc:
+            print("Library of Congress item skipped:", item_url, str(exc)[:120])
+            return None
 
+    found = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(inspect, summary) for summary in summaries.values()]
+        for future in as_completed(futures):
+            item = future.result()
+            if item:
+                found[item["id"]] = item
+    return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"Library of Congress digitized films",
+            "stats":{"movies":{"searchedItems":len(summaries),"published":len(found)}},
+            "movieCount":len(found),"seriesEpisodeCount":0,"movies":list(found.values()),"series":[]}
 
 def from_nasa_media():
     """Collect long-form videos from NASA's public media library, excluding short clips."""
