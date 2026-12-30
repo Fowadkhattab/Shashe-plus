@@ -1,5 +1,5 @@
 import unittest
-from refresh_vod_catalog import confirmed_release_year, valid_movie_candidate, valid_series_year, allowed_license
+from refresh_vod_catalog import confirmed_release_year, valid_movie_candidate, valid_series_year, allowed_license, deduplicate_movie_titles
 
 class VodSafetyTests(unittest.TestCase):
     def test_title_year_is_used_not_archive_upload_year(self):
@@ -34,6 +34,15 @@ class VodSafetyTests(unittest.TestCase):
     def test_actual_documentary_films_remain_eligible(self):
         item={}
         self.assertTrue(valid_movie_candidate(item, "Bluegrass Odyssey: A Documentary in Pictures and Words", "", ["Documentary"]))
+
+    def test_duplicate_movie_uploads_are_removed_by_title_and_year(self):
+        items = [
+            {"title":"Tiger Cage III [1991 DUBBED]", "year":"1991", "id":"one"},
+            {"title":"Tiger Cage III [Dubbed] 1991", "year":"1991", "id":"two"},
+            {"title":"Tiger Cage II [1990 DUBBED]", "year":"1990", "id":"three"},
+        ]
+        result = deduplicate_movie_titles(items)
+        self.assertEqual([item["id"] for item in result], ["one", "three"])
 
     def test_feature_film_with_permitted_category_is_accepted(self):
         item={"release_year":"2022"}
