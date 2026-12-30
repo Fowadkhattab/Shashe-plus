@@ -28,12 +28,16 @@ class MovizlandMetadataCatalogTests(unittest.TestCase):
         seasons = [season for item in series for season in item.get("seasons", [])]
         self.assertGreater(len(seasons), 0, "No TMDB season metadata was collected")
         episode_files = [item.get("episodeCatalogFile") for item in series if item.get("episodeCatalogFile")]
-        self.assertGreater(len(episode_files), 0, "No per-series episode catalog files were written")
+        self.assertEqual(len(episode_files), len(series), "Every series must have its own episode catalogue file")
         total_episodes = 0
         for relative_path in episode_files:
-            path = Path(__file__).resolve().parents[1] / relative_path
+            root = Path(__file__).resolve().parents[1]
+            path = (root / relative_path).resolve()
+            self.assertTrue(path.is_relative_to(root.resolve()), f"Unsafe episode catalog path: {relative_path}")
             self.assertTrue(path.is_file(), f"Missing episode catalog file: {relative_path}")
             payload = json.loads(path.read_text(encoding="utf-8"))
+            series_id = relative_path.rsplit("/", 1)[-1].removesuffix(".json")
+            self.assertEqual(str(payload.get("tmdbId")), series_id, f"Wrong series ID in {relative_path}")
             for season in payload.get("seasons", []):
                 episodes = season.get("episodes", [])
                 total_episodes += len(episodes)
