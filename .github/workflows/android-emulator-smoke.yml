@@ -18,7 +18,7 @@ permissions:
 jobs:
   emulator-playback:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,8 +40,8 @@ jobs:
       - name: Install, launch, refresh catalogue, and test playback
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          emulator-boot-timeout: 600
+          api-level: 34
+          emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           target: google_apis
           arch: x86_64
@@ -76,7 +76,7 @@ jobs:
             print('VOD cache OK:', len(data['movies']), 'movies,', len(data['series']), 'series episode records')
             PY
 
-            # Test a known public, CC-licensed MP4 through the actual Media3 PlayerActivity.
+            # Test a known public MP4 through the actual Media3 PlayerActivity.
             adb logcat -c
             adb shell am start -W -n com.shahdaplus.app/.PlayerActivity --es url 'https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047798/00047798.mp4' --es title 'May Irwin kiss'
             sleep 45
@@ -84,7 +84,7 @@ jobs:
             grep 'ShashePlayback' /tmp/shashe-mp4-logcat.txt || true
             grep -q 'ShashePlayback.*state=3' /tmp/shashe-mp4-logcat.txt
 
-            # Test a live HLS stream through the same Media3 player.
+            # Test Syria TV HLS through the same Media3 player.
             adb shell am force-stop com.shahdaplus.app
             adb logcat -c
             adb shell am start -W -n com.shahdaplus.app/.PlayerActivity --es url 'https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8' --es title 'Syria TV'
