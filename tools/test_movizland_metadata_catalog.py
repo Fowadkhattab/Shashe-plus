@@ -23,24 +23,20 @@ class MovizlandMetadataCatalogTests(unittest.TestCase):
             self.assertTrue(all(ids))
             self.assertEqual(len(ids), len(set(ids)))
 
-    def test_series_include_split_season_and_episode_metadata(self):
+    def test_series_include_inline_season_and_episode_metadata(self):
         series = self.catalog.get("series", [])
         seasons = [season for item in series for season in item.get("seasons", [])]
         self.assertGreater(len(seasons), 0, "No TMDB season metadata was collected")
-        episode_files = [item.get("episodeCatalogFile") for item in series if item.get("episodeCatalogFile")]
-        self.assertGreater(len(episode_files), 0, "No per-series episode catalog files were written")
         total_episodes = 0
-        for relative_path in episode_files:
-            path = Path(__file__).resolve().parents[1] / relative_path
-            self.assertTrue(path.is_file(), f"Missing episode catalog file: {relative_path}")
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            for season in payload.get("seasons", []):
-                episodes = season.get("episodes", [])
-                total_episodes += len(episodes)
-                if episodes:
-                    self.assertEqual(season.get("episodeCount"), len(episodes))
-                for episode in episodes:
-                    self.assertTrue(episode.get("name") or episode.get("episodeNumber"))
+        for season in seasons:
+            episodes = season.get("episodes", [])
+            total_episodes += len(episodes)
+            episode_count = int(season.get("episodeCount") or 0)
+            self.assertGreaterEqual(episode_count, len(episodes))
+            if not season.get("episodesTruncated"):
+                self.assertEqual(episode_count, len(episodes))
+            for episode in episodes:
+                self.assertTrue(episode.get("name") or episode.get("episodeNumber"))
         self.assertGreater(total_episodes, 0, "No TMDB episode metadata was collected")
 
     def test_metadata_catalog_does_not_claim_playback(self):
