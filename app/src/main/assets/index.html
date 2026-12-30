@@ -564,12 +564,14 @@ function groupSeries(items){
  items.forEach(function(item){
   var p=episodeParts(item),show=String(item.seriesName||p.show||item.name).trim(),key=show.toLocaleLowerCase();
   var season=Number(item.season||p.season||1),episode=Number(item.episodeNumber||p.episode||1);
-  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',externalUrl:item.externalUrl||'',catalogOnly:!!item.catalogOnly,source:item.source||'',sourceName:item.sourceName||'',numberOfSeasons:item.numberOfSeasons||0,numberOfEpisodes:item.numberOfEpisodes||0,seasons:item.seasons||[],episodes:[]});
+  if(!groups.has(key))groups.set(key,{name:show,logo:item.logo||item.poster||'',poster:item.poster||item.logo||'',description:item.description||'',creator:item.creator||'',year:item.year||'',group:item.group||'',country:item.country||'',genre:item.genre||'',genres:item.genres||[],productionCountries:item.productionCountries||[],originCountry:item.originCountry||'',addedAt:item.addedAt||'',externalUrl:item.externalUrl||'',catalogOnly:!!item.catalogOnly,source:item.source||'',sourceName:item.sourceName||'',numberOfSeasons:item.numberOfSeasons||0,numberOfEpisodes:item.numberOfEpisodes||0,seasons:item.seasons||[],youtubePlaylistId:item.youtubePlaylistId||'',episodes:[]});
   var g=groups.get(key);
   if(item.source==='movizland-tmdb'&&Array.isArray(item.episodes)&&item.episodes.length){
-   /* Preserve the real season/episode metadata fetched from TMDB when grouping series.
-      These entries remain metadata-only; isPlayableInsideApp still blocks unverified playback. */
+   /* Preserve real TMDB season/episode metadata; playback remains disabled for these records. */
    g.episodes=g.episodes.concat(item.episodes);
+  }else if(item.youtubePlaylistId){
+   /* A verified official playlist belongs to the series, not as a fake single episode. */
+   g.youtubePlaylistId=item.youtubePlaylistId;
   }else if(item.source!=='movizland-tmdb'){
    g.episodes.push(Object.assign({},item,{_season:season,_episode:episode,_matched:p.matched||!!item.episodeNumber}));
   }
@@ -603,11 +605,11 @@ function openMediaDetails(item,isSeries){
  $('mediaDetailsMeta').textContent=[item.year,item.creator,item.group,isSeries&&item.numberOfSeasons?(item.numberOfSeasons+' مواسم'): '',isSeries&&item.numberOfEpisodes?(item.numberOfEpisodes+' حلقة'): ''].filter(Boolean).join(' • ')||(isSeries?'مسلسل':'فيلم');
  $('mediaDetailsSynopsis').textContent=item.description||(isSeries?'تصفّح المواسم والحلقات المتاحة لهذا المسلسل، واختر الحلقة لبدء المشاهدة داخل شاشة بلس.':'تفاصيل الفيلم ومعلوماته ستظهر هنا عند توفرها من مصدر المحتوى.');
  var play=$('mediaDetailsPlay');
- var canPlay=isSeries?!!(item.episodes&&item.episodes.some(isPlayableInsideApp)):isPlayableInsideApp(item);
- play.textContent=canPlay?(isSeries?'▶ تشغيل أول حلقة':'▶ مشاهدة الفيلم'):'المشاهدة غير متاحة داخل التطبيق حالياً';
+ var canPlay=isSeries?!!(item.youtubePlaylistId||(item.episodes&&item.episodes.some(isPlayableInsideApp))):isPlayableInsideApp(item);
+ play.textContent=canPlay?(isSeries?(item.youtubePlaylistId?'▶ تشغيل قائمة الحلقات':'▶ تشغيل أول حلقة'):'▶ مشاهدة الفيلم'):'المشاهدة غير متاحة داخل التطبيق حالياً';
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
- play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).filter(isPlayableInsideApp).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}}else playIptvItem(item);};
+ play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).filter(isPlayableInsideApp).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}else if(item.youtubePlaylistId)openYoutubePlaylistPlayer(item);}else playIptvItem(item);};
  if(isSeries){
   var bySeason=new Map();
   (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
@@ -1379,7 +1381,7 @@ async function refreshRemoteVodCatalog(force){
   function normalize(item,kind){
    var video=item.video||item.url||'';
    var youtubeVideoId=item.youtubeVideoId||'';
-   var youtubePlaylistId=item.youtubePlaylistId||'';
+   var youtubePlaylistId=item.youtubePlaylistId||item.playlistId||'';
    if(!(video.indexOf('https://')===0||video.indexOf('http://')===0)&&!youtubeVideoId&&!youtubePlaylistId)return null;
    return {
     id:item.id||item.url||youtubeVideoId||youtubePlaylistId,name:item.name||item.title||'بدون عنوان',title:item.title||item.name||'بدون عنوان',
