@@ -60,6 +60,26 @@ def request_json(url, timeout=35, max_bytes=45*1024*1024):
         if len(raw) > max_bytes: raise RuntimeError("response too large")
         return json.loads(raw.decode("utf-8"))
 
+def deduplicate_movie_titles(items):
+    """Remove duplicate uploads of the same named film and confirmed release year."""
+    result = []
+    seen = set()
+    for item in items:
+        title = text(item.get("title") or item.get("name"))
+        year = text(item.get("releaseYear") or item.get("year") or "")
+        if title and year and year.isdigit() and int(year) > 0:
+            normalized = re.sub(r"\\b(?:19|20)\\d{2}\\b", " ", title.lower())
+            normalized = re.sub(r"\\b(?:dubbed|subtitled|english|full movie)\\b", " ", normalized)
+            normalized = re.sub(r"[^a-z0-9\\u0600-\\u06ff]+", " ", normalized).strip()
+            key = (normalized, str(int(year)))
+            if normalized and key in seen:
+                continue
+            if normalized:
+                seen.add(key)
+        result.append(item)
+    return result
+
+
 def write_catalog(payload):
     # Keep the first date each item entered the Shashe Plus catalogue.
     # New IDs receive the current import time; existing IDs retain their date
@@ -851,7 +871,7 @@ def main():
             result.append(item)
         return result
 
-    movies = unique(movies)
+    movies = deduplicate_movie_titles(unique(movies))
     episodes = unique(episodes)
     payload = {
         "schemaVersion": 1,
