@@ -461,6 +461,10 @@ OFFICIAL_CHANNELS = (
     {"channelId":"UCafWi4WXAkH2eT_0xEYMa_A","channelName":"ART TV Network","country":"مصر","language":"العربية"},
     {"channelId":"UColf1L4k9OVGwzuwNkzEOLg","channelName":"Maspero Zaman","country":"مصر","language":"العربية"},
     {"channelId":"UCSVSS5aSyHh7ChJlICx_Gkg","channelName":"El Sobky Production","country":"مصر","language":"العربية"},
+    {"channelId":"UC39t9YJ_RzgKmmAkq19lhYw","channelName":"Rotana Cinema","country":"مصر","language":"العربية"},
+    {"channelId":"UCgDOoM3UddKJZqrz455A_2Q","channelName":"Rotana Cinema KSA","country":"السعودية","language":"العربية"},
+    {"channelId":"UCJY3eGNWSFRi5YnQiUyIgRA","channelName":"Rotana Classic","country":"السعودية","language":"العربية"},
+    {"channelId":"UCeObuRp8DAS-ubBtXQRt0zg","channelName":"Misr International Films","country":"مصر","language":"العربية"},
 )
 
 def from_official_channel_uploads():
