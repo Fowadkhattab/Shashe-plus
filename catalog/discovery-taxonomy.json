@@ -5,8 +5,8 @@
   "playbackPolicy": "Only publish playable URLs when redistribution or embedding permission is documented for the specific work.",
   "source": {
     "name": "Movizland",
-    "url": "https://movizland.show/",
-    "role": "discovery-only",
+    "url": "https://www.movizland.bar/",
+    "role": "discovery-and-taxonomy-reference-only",
     "categories": [
       {
         "id": "arabic",
@@ -102,6 +102,15 @@
       "seasonsAndEpisodesNestedUnderSeries": true,
       "latestAdditionsOnHome": true,
       "sourceNamesAreNotUserFacingCategories": true
-    }
+    },
+    "domain": "movizland.bar",
+    "automatedCollection": false,
+    "termsNote": "Do not scrape or bulk-copy Movizland pages. Use its public categories only as a taxonomy reference. Obtain title metadata and artwork through TMDB under its API terms; include in-app playback only from separately rights-cleared providers.",
+    "metadataProvider": "TMDB",
+    "playbackPolicy": "No Movizland stream extraction. Only separately licensed or rights-cleared playback URLs may be used."
+  },
+  "contentOrganization": {
+    "latestAdditionsOnHome": true,
+    "sourceNamesAreNotUserFacingCategories": true
   }
 }
