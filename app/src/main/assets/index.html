@@ -616,8 +616,15 @@ function openMediaDetails(item,isSeries){
  play.disabled=!canPlay;
  play.title=canPlay?'':'ننتظر صلاحية التشغيل أو رابطاً رسمياً من المصدر';
  play.onclick=function(){if(!canPlay)return;$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(item.source==='archive'||item.source==='open-movie')openPlayer(item);else if(item.youtubeVideoId)openYoutubeVideoPlayer(item);else if(isSeries){var first=(item.episodes||[]).filter(isPlayableInsideApp).slice().sort(function(a,b){return (a._season||1)-(b._season||1)||(a._episode||1)-(b._episode||1);})[0];if(first){if(first.youtubePlaylistId)openYoutubePlaylistPlayer(first);else if(first.youtubeVideoId)openYoutubeVideoPlayer(first);else playIptvItem(first);}else if(item.youtubePlaylistId)openYoutubePlaylistPlayer(item);}else playIptvItem(item);};
- if(isSeries&&item.tmdbId&&item.episodeCatalogFile&&!(item.episodes&&item.episodes.some(isPlayableInsideApp))&&!item._episodeCatalogLoaded){
-  if(movizlandEpisodeCache[item.tmdbId]){item.episodes=movizlandEpisodeCache[item.tmdbId];item._episodeCatalogLoaded=true;}
+ if(isSeries&&item.tmdbId&&item.episodeCatalogFile&&!item._episodeCatalogLoaded){
+  function mergeTmdbEpisodeMetadata(metadataEpisodes){
+   var merged=new Map();
+   (metadataEpisodes||[]).forEach(function(ep){var key=Number(ep._season||1)+'_'+Number(ep._episode||1);merged.set(key,ep);});
+   /* Keep real, playable official uploads for matching episode numbers. */
+   (item.episodes||[]).filter(isPlayableInsideApp).forEach(function(ep){var key=Number(ep._season||1)+'_'+Number(ep._episode||1);merged.set(key,ep);});
+   item.episodes=Array.from(merged.values()).sort(function(a,b){return Number(a._season||1)-Number(b._season||1)||Number(a._episode||1)-Number(b._episode||1);});
+  }
+  if(movizlandEpisodeCache[item.tmdbId]){mergeTmdbEpisodeMetadata(movizlandEpisodeCache[item.tmdbId]);item._episodeCatalogLoaded=true;}
   else{
    play.disabled=true;play.textContent='جارٍ تحميل بيانات الحلقات…';
    root.innerHTML='<div class="iptv-empty">جارٍ تحميل المواسم والحلقات من كتالوج البيانات…</div>';
@@ -633,7 +640,7 @@ function openMediaDetails(item,isSeries){
        var still=ep.stillPath||'';
        episodes.push({name:ep.name||('الحلقة '+(ep.episodeNumber||'')),episodeTitle:ep.name||('الحلقة '+(ep.episodeNumber||'')),description:ep.overview||'',poster:still?(still.indexOf('http')===0?still:'https://image.tmdb.org/t/p/w500'+still):'',_season:Number(ep.seasonNumber||season.seasonNumber||1),_episode:Number(ep.episodeNumber||1),airDate:ep.airDate||'',runtime:ep.runtime||0,source:'movizland-tmdb',sourceName:'TMDB metadata',catalogOnly:true,playbackVerified:false});
       });});
-      movizlandEpisodeCache[item.tmdbId]=episodes;item.episodes=episodes;item._episodeCatalogLoaded=true;item._episodeCatalogLoading=false;
+      movizlandEpisodeCache[item.tmdbId]=episodes;mergeTmdbEpisodeMetadata(episodes);item._episodeCatalogLoaded=true;item._episodeCatalogLoading=false;
       var detailsStillActive=!$('mediaDetailsModal').classList.contains('hidden')&&$('mediaDetailsTitle').textContent===(item.name||item.title||'تفاصيل العمل');
       if(detailsStillActive)openMediaDetails(item,true);
      })
