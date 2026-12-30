@@ -526,6 +526,53 @@ def from_official_channel_uploads():
             stats[channel["channelName"]] = {"feedEntries":len(entries),"published":added,"status":"ok"}
         except Exception as exc:
             stats[channel["channelName"]] = {"published":0,"status":"unavailable","error":str(exc)[:180]}
+
+    # Curated full-length uploads verified on the rights-holder's own YouTube channel.
+    # These are individual films/episodes, not platform or source-category shortcuts.
+    curated_movies = [
+        {"videoId":"14K1-yJlTTc","title":"فيلم تتح كامل بصيغة HD - بطولة محمد سعد","channelId":"UC39t9YJ_RzgKmmAkq19lhYw","channelName":"Rotana Cinema","country":"مصر","genre":"كوميديا","publishedAt":"2026-07-08T00:00:00Z"},
+        {"videoId":"ODqIMm7Z1NM","title":"الفيلم الكوميدي تيته رهيبة - محمد هنيدي","channelId":"UC39t9YJ_RzgKmmAkq19lhYw","channelName":"Rotana Cinema","country":"مصر","genre":"كوميديا","publishedAt":"2026-06-25T00:00:00Z"},
+    ]
+    for item in curated_movies:
+        video_id = item["videoId"]
+        if any(x.get("youtubeVideoId") == video_id for x in movies):
+            continue
+        link = "https://www.youtube.com/watch?v=" + video_id
+        poster = "https://img.youtube.com/vi/" + video_id + "/hqdefault.jpg"
+        movies.append({
+            "id":"official-channel-" + video_id,"name":item["title"],"title":item["title"],"kind":"movie",
+            "youtubeVideoId":video_id,"url":link,"poster":poster,"logo":poster,
+            "description":"فيلم كامل منشور على القناة الرسمية لصاحب الحقوق.",
+            "year":"","creator":item["channelName"],"source":"youtube-official-channel",
+            "sourceName":item["channelName"],"sourceUrl":"https://www.youtube.com/channel/"+item["channelId"],
+            "group":"أفلام • "+item["genre"],"genres":[item["genre"]],"country":item["country"],"language":"العربية",
+            "publishedAt":item["publishedAt"],"playbackMode":"youtube-embed"
+        })
+
+    curated_episodes = [
+        {"videoId":"D6XC-kyF5AQ","title":"بنت اسمها ذات - الحلقة 1","seriesName":"بنت اسمها ذات","episodeNumber":1,"channelId":"UCeObuRp8DAS-ubBtXQRt0zg","channelName":"Misr International Films"},
+        {"videoId":"3yo3-szBb8M","title":"بنت اسمها ذات - الحلقة 2","seriesName":"بنت اسمها ذات","episodeNumber":2,"channelId":"UCeObuRp8DAS-ubBtXQRt0zg","channelName":"Misr International Films"},
+    ]
+    for item in curated_episodes:
+        video_id = item["videoId"]
+        if any(x.get("youtubeVideoId") == video_id for x in episodes):
+            continue
+        link = "https://www.youtube.com/watch?v=" + video_id
+        poster = "https://img.youtube.com/vi/" + video_id + "/hqdefault.jpg"
+        episodes.append({
+            "id":"official-channel-" + video_id,"name":item["title"],"title":item["title"],"kind":"series",
+            "youtubeVideoId":video_id,"url":link,"poster":poster,"logo":poster,
+            "description":"حلقة كاملة منشورة على القناة الرسمية لشركة الإنتاج.",
+            "year":"2013","creator":item["channelName"],"source":"youtube-official-channel",
+            "sourceName":item["channelName"],"sourceUrl":"https://www.youtube.com/channel/"+item["channelId"],
+            "group":"دراما مصرية","genres":["دراما"],"country":"مصر","language":"العربية",
+            "seriesName":item["seriesName"],"season":1,"episodeNumber":item["episodeNumber"],
+            "episodeTitle":item["title"],"playbackMode":"youtube-embed"
+        })
+
+    stats["Curated rights-holder full-length uploads"] = {
+        "movies":len(curated_movies),"episodes":len(curated_episodes),"status":"ok"
+    }
     return {"schemaVersion":1,"generatedAt":int(time.time()),"provider":"Verified broadcaster YouTube uploads",
             "stats":{"channels":stats},"movieCount":len(movies),"seriesEpisodeCount":len(episodes),
             "movies":movies,"series":episodes}
