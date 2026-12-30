@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural checks for the TMDB discovery catalogue (metadata only)."""
+"""Structural checks for TMDB metadata and per-series episode catalogues."""
 import json
 import unittest
 from pathlib import Path
