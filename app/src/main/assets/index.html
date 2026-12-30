@@ -640,13 +640,17 @@ function openMediaDetails(item,isSeries){
   }
  }
  if(isSeries){
-  var bySeason=new Map();
-  (item.episodes||[]).forEach(function(ep){var n=ep._season||1;if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
-  Array.from(bySeason.keys()).sort(function(a,b){return a-b;}).forEach(function(season){
+  var bySeason=new Map(),seasonMeta=new Map();
+  (item.episodes||[]).forEach(function(ep){var n=Number(ep._season||ep.seasonNumber||1);if(!bySeason.has(n))bySeason.set(n,[]);bySeason.get(n).push(ep);});
+  (item.seasons||[]).forEach(function(season){var n=Number(season.seasonNumber||season.season_number||1);seasonMeta.set(n,season);});
+  var seasonNumbers=Array.from(new Set(Array.from(bySeason.keys()).concat(Array.from(seasonMeta.keys())))).sort(function(a,b){return a-b;});
+  seasonNumbers.forEach(function(season){
+   var episodes=bySeason.get(season)||[],meta=seasonMeta.get(season)||{},total=Number(meta.episodeCount||episodes.length);
    var block=document.createElement('section');block.className='season-block';
-   var heading=document.createElement('h3');heading.className='season-heading';heading.textContent='الموسم '+season+' • '+bySeason.get(season).length+' حلقة';
+   var heading=document.createElement('h3');heading.className='season-heading';
+   heading.textContent='الموسم '+season+' • '+(episodes.length?(total>episodes.length?'عرض '+episodes.length+' من '+total+' حلقة':total+' حلقة'):(total+' حلقة • تفاصيل الحلقات غير متاحة'));
    var list=document.createElement('div');list.className='season-episode-list';
-   bySeason.get(season).forEach(function(ep){
+   episodes.forEach(function(ep){
     var b=document.createElement('button');b.className='episode-row';b.type='button';var episodePlayable=isPlayableInsideApp(ep);b.textContent=(episodePlayable?'▶  ':'ℹ  ')+(ep.episodeTitle||(ep._matched?'الحلقة '+ep._episode:ep.name))+(episodePlayable?'':' • التشغيل غير متاح حالياً');b.disabled=false;b.title=episodePlayable?'تشغيل داخل التطبيق':'الحلقة ظاهرة في المكتبة، لكن لا يوجد رابط تشغيل موثّق لها';
     b.addEventListener('click',function(){if(!episodePlayable){iptvStatus('الحلقة موجودة ضمن الكتالوج، لكن مصدرها لا يوفر رابط تشغيل موثّقاً داخل التطبيق.');return;}$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';if(ep.youtubePlaylistId)openYoutubePlaylistPlayer(ep);else if(ep.youtubeVideoId)openYoutubeVideoPlayer(ep);else if(ep.source==='open-movie'||ep.source==='archive')openPlayer(ep);else playIptvItem(ep);});
     list.appendChild(b);
