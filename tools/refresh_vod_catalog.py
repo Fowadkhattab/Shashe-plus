@@ -741,27 +741,31 @@ def main():
         ("NASA public media library (long-form videos)", from_nasa_media),
         ("Library of Congress (rights-advisory checked)", from_library_of_congress),
     )
-    for source_name, collector in collectors:
-        try:
-            collected = collector()
-            new_movies = collected.get("movies", []) or []
-            new_episodes = collected.get("series", []) or []
-            movies.extend(new_movies)
-            episodes.extend(new_episodes)
-            source_stats[source_name] = {
-                "movies": len(new_movies),
-                "episodes": len(new_episodes),
-                "status": "ok",
-            }
-        except Exception as exc:
-            # A temporary upstream outage must not erase the last reviewed seed.
-            source_stats[source_name] = {
-                "movies": 0,
-                "episodes": 0,
-                "status": "unavailable",
-                "error": str(exc)[:240],
-            }
-            print("VOD source unavailable:", source_name, str(exc)[:240])
+    # Run independent providers together so one slow archive cannot block every other feed.
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures = {pool.submit(collector): source_name for source_name, collector in collectors}
+        for future in as_completed(futures):
+            source_name = futures[future]
+            try:
+                collected = future.result()
+                new_movies = collected.get("movies", []) or []
+                new_episodes = collected.get("series", []) or []
+                movies.extend(new_movies)
+                episodes.extend(new_episodes)
+                source_stats[source_name] = {
+                    "movies": len(new_movies),
+                    "episodes": len(new_episodes),
+                    "status": "ok",
+                }
+            except Exception as exc:
+                # A temporary upstream outage must not erase the last reviewed seed.
+                source_stats[source_name] = {
+                    "movies": 0,
+                    "episodes": 0,
+                    "status": "unavailable",
+                    "error": str(exc)[:240],
+                }
+                print("VOD source unavailable:", source_name, str(exc)[:240])
 
     def unique(items):
         result, seen = [], set()
