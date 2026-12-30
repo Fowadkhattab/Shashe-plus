@@ -205,7 +205,7 @@ def main():
                     "seasons": seasons
                 }
                 episode_file.write_text(
-                    json.dumps(episode_payload, ensure_ascii=False, separators=(",", ":")) + "\\n",
+                    json.dumps(episode_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
                     encoding="utf-8"
                 )
                 item["seasons"] = [{
