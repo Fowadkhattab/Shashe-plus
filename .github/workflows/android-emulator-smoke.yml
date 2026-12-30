@@ -6,6 +6,7 @@ on:
     branches: [ main ]
     paths:
       - 'app/src/main/java/com/shahdaplus/app/PlayerActivity.kt'
+      - 'app/src/main/java/com/shahdaplus/app/UpdateWorker.kt'
       - 'app/src/main/assets/index.html'
       - 'catalog/vod-catalog.json'
       - 'app/src/debug/AndroidManifest.xml'
@@ -17,7 +18,7 @@ permissions:
 jobs:
   emulator-playback:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,6 +49,8 @@ jobs:
           disable-animations: true
           script: |
             set -euo pipefail
+            echo 'Emulator online; installing app and starting catalogue refresh.'
+            adb devices
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb logcat -c
             adb shell am start -W -n com.shahdaplus.app/.MainActivity
