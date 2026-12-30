@@ -830,7 +830,13 @@ function renderMediaLibraries(){
  function uniqueByUrl(items){
   var seen=new Set();
   return items.filter(function(x){
-   var url=x&&(x.url||x.video||x.externalUrl||(x.youtubePlaylistId?'youtube-playlist:'+x.youtubePlaylistId:'')||(x.youtubeVideoId?'youtube-video:'+x.youtubeVideoId:''));
+   /* Metadata-only discovery entries have no playable URL yet; retain them by stable TMDB/app ID
+      so their poster and details appear, while the playback guard keeps Watch disabled. */
+   var url=x&&(x.url||x.video||x.externalUrl||
+    (x.youtubePlaylistId?'youtube-playlist:'+x.youtubePlaylistId:'')||
+    (x.youtubeVideoId?'youtube-video:'+x.youtubeVideoId:'')||
+    (x.tmdbId?'tmdb:'+x.kind+':'+x.tmdbId:'')||
+    (x.id?'catalog-id:'+x.id:''));
    if(!url||seen.has(url))return false;
    seen.add(url);return true;
   });
