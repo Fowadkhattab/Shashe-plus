@@ -42,6 +42,9 @@ jobs:
       - name: Install, launch, refresh catalogue, and test playback
         uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 18
+        env:
+          # GitHub-hosted Ubuntu runners may lack /dev/kvm; allow the emulator runner's TCG fallback.
+          ANDROID_I_WANT_MY_TCG: 'yes'
         with:
           api-level: 34
           emulator-boot-timeout: 900
