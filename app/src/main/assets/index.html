@@ -137,6 +137,15 @@ main{padding-top:10px!important}
 @media(max-width:520px){#iptvSection #iptvBrowser>.toolbar{grid-template-columns:1fr}}
 </style>
 
+<style id="channel-country-browser">
+.channel-country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:11px;padding:12px}
+.channel-country-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:82px;padding:13px!important;text-align:right;background:linear-gradient(145deg,#132b23,#101a25)!important;border:1px solid #2c5b43!important;border-radius:13px!important}
+.channel-country-card strong{font-size:14px;color:#f4fff8}
+.channel-country-card small{font-size:11px;color:#9fc4ad}
+.channel-country-bar{display:flex;align-items:center;gap:12px;margin:12px 0}
+.channel-country-bar strong{flex:1;color:#c9e8d6}
+@media(max-width:520px){.channel-country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <style id="tv-independent-windows">
 #moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
  position:fixed!important;top:74px!important;right:0!important;bottom:0!important;left:0!important;
@@ -485,12 +494,14 @@ main{margin:0!important;max-width:none!important;padding:18px clamp(14px,3vw,42p
 <button data-iptv-kind="movie">الأفلام</button>
 <button data-iptv-kind="series">المسلسلات</button>
 </div>
+<div id="channelCountryBar" class="channel-country-bar hidden"><button id="channelCountryBack" type="button">كل البلدان</button><strong id="channelCountryName"></strong></div>
 <div class="toolbar"><input id="iptvSearch" placeholder="ابحث ضمن قائمتك"><select id="iptvGroup"><option value="">كل التصنيفات</option></select></div>
 <div id="iptvItems" class="iptv-list"></div>
 </div>
 </section>
 
 </main>
+<div class="modal hidden" id="channelCountryModal" role="dialog" aria-modal="true" aria-label="اختيار بلد القنوات"><div class="modalbox"><div class="modalhead"><strong>اختر بلد القنوات</strong><button id="closeChannelCountryModal" type="button">إغلاق ✕</button></div><div id="channelCountryGrid" class="channel-country-grid"></div></div></div>
 <div class="modal hidden" id="mediaDetailsModal" role="dialog" aria-modal="true" aria-label="تفاصيل العمل"><div class="modalbox media-details-box"><div class="modalhead"><strong id="mediaDetailsTitle">تفاصيل العمل</strong><button id="closeMediaDetails">إغلاق ✕</button></div><div class="media-details-content"><img id="mediaDetailsPoster" alt="ملصق العمل"><div class="media-details-copy"><div id="mediaDetailsMeta" class="meta"></div><p id="mediaDetailsSynopsis"></p><button id="mediaDetailsPlay" class="primary" type="button">▶ مشاهدة الآن</button></div></div><div id="mediaDetailsEpisodes" class="series-episodes"></div></div></div>
 <div class="modal hidden" id="seriesDetailsModal" role="dialog" aria-modal="true" aria-label="حلقات المسلسل">
 <div class="modalbox series-modalbox"><div class="modalhead"><strong id="seriesDetailTitle">حلقات المسلسل</strong><button id="closeSeriesDetails">إغلاق ✕</button></div><div id="seriesEpisodes" class="series-episodes"></div></div>
@@ -1239,6 +1250,7 @@ $('seriesSearchBtn').addEventListener('click',renderMediaLibraries);$('seriesSea
 /* Android TV remote Back is also callable from the native Activity. */
 window.shasheHandleBack=function(){
  if(!$('playerModal').classList.contains('hidden')){closePlayer();return true;}
+ if(!$('channelCountryModal').classList.contains('hidden')){$('channelCountryModal').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');return true;}
  if(activeType==='channels'&&iptvKind==='live'&&selectedChannelCountry!==null){selectedChannelCountry=null;renderChannelCountryPicker(iptvItems);return true;}
  if(!$('mediaDetailsModal').classList.contains('hidden')){$('mediaDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
  if(!$('seriesDetailsModal').classList.contains('hidden')){$('seriesDetailsModal').classList.add('hidden');document.body.style.overflow='';return true;}
@@ -1546,6 +1558,34 @@ var AUTO_EXTRA_SOURCES=[
  {name:'قنوات الموسيقى — M3U.CL',url:'https://m3u.cl/lista/musica.m3u'},
  {name:'القنوات الدينية — M3U.CL',url:'https://m3u.cl/lista/religiosos.m3u'}
 ];
+var selectedChannelCountry=null;
+var CHANNEL_COUNTRY_ALIASES={sy:'سوريا',syr:'سوريا',syria:'سوريا',eg:'مصر',egy:'مصر',egypt:'مصر',sa:'السعودية',ksa:'السعودية','saudi arabia':'السعودية',ae:'الإمارات',uae:'الإمارات','united arab emirates':'الإمارات',lb:'لبنان',lebanon:'لبنان',jo:'الأردن',jordan:'الأردن',iq:'العراق',iraq:'العراق',ps:'فلسطين',palestine:'فلسطين',qa:'قطر',kw:'الكويت',bh:'البحرين',om:'عُمان',ye:'اليمن',ma:'المغرب',dz:'الجزائر',tn:'تونس',ly:'ليبيا',sd:'السودان',tr:'تركيا',turkey:'تركيا',us:'الولايات المتحدة',usa:'الولايات المتحدة',uk:'المملكة المتحدة',gb:'المملكة المتحدة',de:'ألمانيا',germany:'ألمانيا',es:'إسبانيا',spain:'إسبانيا',fr:'فرنسا',france:'فرنسا',it:'إيطاليا',italy:'إيطاليا',nl:'هولندا',netherlands:'هولندا',ca:'كندا',canada:'كندا',au:'أستراليا',australia:'أستراليا',in:'الهند',india:'الهند',pk:'باكستان',jp:'اليابان',japan:'اليابان',cn:'الصين',china:'الصين',kr:'كوريا الجنوبية',ru:'روسيا',russia:'روسيا',ua:'أوكرانيا',br:'البرازيل',brazil:'البرازيل',ar:'الأرجنتين',argentina:'الأرجنتين',mx:'المكسيك',mexico:'المكسيك',za:'جنوب أفريقيا',ng:'نيجيريا',gr:'اليونان',se:'السويد',no:'النرويج',pl:'بولندا',pt:'البرتغال'};
+function normalizeChannelCountry(value){
+ var raw=String(value||'').trim();if(!raw)return 'غير محدد';
+ var key=raw.toLowerCase().replace(/_/g,' ').trim();
+ if(CHANNEL_COUNTRY_ALIASES[key])return CHANNEL_COUNTRY_ALIASES[key];
+ var known=AUTO_COUNTRIES.find(function(c){return c.code===key||c.name.toLowerCase()===key;});
+ return known?known.name:raw;
+}
+function renderChannelCountryPicker(items){
+ var modal=$('channelCountryModal'),grid=$('channelCountryGrid'),browser=$('iptvBrowser');
+ if(!modal||!grid)return;
+ if(browser)browser.classList.add('hidden');
+ grid.innerHTML='';
+ var counts={};items.forEach(function(item){var country=normalizeChannelCountry(item.country||item.countryCode||item.country_code||'');counts[country]=(counts[country]||0)+1;});
+ function addCountry(key,label,count){
+  var b=document.createElement('button');b.type='button';b.className='channel-country-card';
+  var strong=document.createElement('strong');strong.textContent=label;
+  var small=document.createElement('small');small.textContent=count+' قناة';
+  b.append(strong,small);b.addEventListener('click',function(){
+   selectedChannelCountry=key;modal.classList.add('hidden');if(browser)browser.classList.remove('hidden');
+   $('iptvSearch').value='';$('iptvGroup').value='';showIptvItems(iptvItems);
+  });grid.appendChild(b);
+ }
+ addCountry('__all__','كل البلدان',items.length);
+ Object.keys(counts).sort(function(a,b){return a.localeCompare(b,'ar');}).forEach(function(country){addCountry(country,country,counts[country]);});
+ modal.classList.remove('hidden');
+}
 var stalkerChannels=[];
 var AUTO_SOURCE_ID='shashe_auto_arabic_m3u',AUTO_REFRESH_MS=6*60*60*1000;
 function showAutomaticChannels(){
@@ -1854,12 +1894,11 @@ var iptvVisibleLimit=160,lastIptvRenderedItems=null;
 function showIptvItems(items){
  if(iptvKind==='live'&&selectedChannelCountry===null){renderChannelCountryPicker(items);return;}
  if(items!==lastIptvRenderedItems){lastIptvRenderedItems=items;iptvVisibleLimit=160;}
- var countryView=$('channelCountryView'),countryBar=$('channelCountryBar'),toolbar=$('iptvSearch').closest('.toolbar');
- if(iptvKind==='live'){
-  if(countryView)countryView.classList.add('hidden');
-  if(toolbar)toolbar.classList.remove('hidden');
-  if(countryBar){countryBar.classList.remove('hidden');$('channelCountryName').textContent=selectedChannelCountry==='__all__'?'كل البلدان':selectedChannelCountry;}
- }else{if(countryBar)countryBar.classList.add('hidden');}
+ var countryBar=$('channelCountryBar');
+ if(countryBar){
+  if(iptvKind==='live'){countryBar.classList.remove('hidden');$('channelCountryName').textContent=selectedChannelCountry==='__all__'?'كل البلدان':selectedChannelCountry;}
+  else countryBar.classList.add('hidden');
+ }
  var root=$('iptvItems');root.innerHTML='';
  var groups=Array.from(new Set(items.map(function(x){return x.group||'غير مصنف';}))).sort();
  var sel=$('iptvGroup'),old=sel.value;sel.innerHTML='<option value="">كل التصنيفات</option>';
@@ -2045,6 +2084,8 @@ $('modeXtream').addEventListener('click',function(){$('xtreamForm').classList.re
 $('addM3u').addEventListener('click',addM3uSource);$('addXtream').addEventListener('click',addXtreamSource);$('addStalker').addEventListener('click',addStalkerSource);
 document.querySelectorAll('[data-iptv-kind]').forEach(function(b){b.addEventListener('click',function(){iptvKind=b.dataset.iptvKind;document.querySelectorAll('[data-iptv-kind]').forEach(function(x){x.classList.toggle('active',x===b);});if(iptvCurrent)openIptvSource(iptvSources.findIndex(function(x){return x.id===iptvCurrent.id;}));});});
 $('iptvSearch').addEventListener('input',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});$('iptvGroup').addEventListener('change',function(){iptvVisibleLimit=160;showIptvItems(iptvItems);});
+$('channelCountryBack').addEventListener('click',function(){selectedChannelCountry=null;renderChannelCountryPicker(iptvItems);});
+$('closeChannelCountryModal').addEventListener('click',function(){$('channelCountryModal').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');});
 $('channelCountryBack').addEventListener('click',function(){selectedChannelCountry=null;renderChannelCountryPicker(iptvItems);});
 renderSources();
 renderMediaLibraries();
