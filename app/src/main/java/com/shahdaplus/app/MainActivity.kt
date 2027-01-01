@@ -1,10 +1,7 @@
 package com.shahdaplus.app
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.net.Uri
 import android.webkit.ValueCallback
@@ -85,12 +82,6 @@ class MainActivity : Activity() {
 
         UpdateWorker.schedule(this)
         UpdateWorker.refreshNow(this)
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 41)
-        }
-
         // Give the bundled page an HTTPS origin for its public Archive.org APIs.
         web.loadDataWithBaseURL(
             "https://archive.org/",

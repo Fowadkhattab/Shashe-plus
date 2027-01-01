@@ -1,0 +1,23 @@
+{
+  "id": "org.shasheplus.publicdomain.archive",
+  "version": "1.0.0",
+  "name": "Shashe Plus Public Domain Archive",
+  "description": "Curated public-domain movie catalog with direct HTTP playback links.",
+  "resources": [
+    "catalog",
+    "stream"
+  ],
+  "types": [
+    "movie"
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "public-domain-classics",
+      "name": "أفلام كلاسيكية ملكية عامة"
+    }
+  ],
+  "idPrefixes": [
+    "pd_"
+  ]
+}

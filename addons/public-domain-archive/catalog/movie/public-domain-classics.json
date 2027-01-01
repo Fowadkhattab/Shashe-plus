@@ -1,0 +1,89 @@
+{
+  "metas": [
+    {
+      "id": "pd_night_of_the_living_dead_1968",
+      "type": "movie",
+      "name": "Night of the Living Dead",
+      "poster": "https://archive.org/services/img/night-of-the-living-dead-1968_202508/full/pct:200/0/default.jpg",
+      "background": "https://archive.org/services/img/night-of-the-living-dead-1968_202508",
+      "description": "1968 • Horror • Sci-Fi. Internet Archive lists this item with Public Domain Mark 1.0.",
+      "releaseInfo": "1968",
+      "genres": [
+        "Horror",
+        "Science Fiction"
+      ],
+      "country": "United States",
+      "runtime": "95 min",
+      "creator": "George A. Romero",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsVerified": true,
+      "rightsBasis": "Internet Archive item metadata carries Public Domain Mark 1.0 for this specific item. This is a source-record label, not independent legal advice for every jurisdiction.",
+      "addedAt": "2027-01-01T14:10:00Z"
+    },
+    {
+      "id": "pd_nosferatu_1922",
+      "type": "movie",
+      "name": "Nosferatu",
+      "poster": "https://archive.org/services/img/nosferatu-1922_202504",
+      "background": "https://archive.org/services/img/nosferatu-1922_202504",
+      "description": "A silent-era horror classic directed by F. W. Murnau. The Internet Archive item record carries Public Domain Mark 1.0.",
+      "releaseInfo": "1922",
+      "genres": [
+        "Horror",
+        "Fantasy"
+      ],
+      "country": "Germany",
+      "runtime": "79 min",
+      "creator": "F. W. Murnau",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsVerified": true,
+      "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. The underlying 1922 film is public domain in the United States; check local law and any separately copyrighted restoration/score.",
+      "addedAt": "2027-01-01T14:30:00Z"
+    },
+    {
+      "id": "pd_danger_lights_1930",
+      "type": "movie",
+      "name": "Danger Lights",
+      "poster": "https://archive.org/services/img/DangerLightsreformatted",
+      "background": "https://archive.org/services/img/DangerLightsreformatted",
+      "description": "A romantic drama set in the world of 1930s steam railroading, featuring Louis Wolheim, Jean Arthur and Robert Armstrong. Internet Archive item record carries Public Domain Mark 1.0.",
+      "releaseInfo": "1930",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "country": "United States",
+      "runtime": "74 min",
+      "creator": "George B. Seitz",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rightsVerified": true,
+      "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. This is a source-record label, not independent legal advice for every jurisdiction.",
+      "addedAt": "2027-01-01T14:35:00Z"
+    },
+    {
+      "id": "pd_the_general_1926",
+      "type": "movie",
+      "name": "The General",
+      "poster": "https://archive.org/services/img/The_General_Buster_Keaton",
+      "background": "https://archive.org/services/img/The_General_Buster_Keaton",
+      "description": "A silent comedy starring Buster Keaton: after spies steal his locomotive, he sets out to recover it. The Internet Archive item record marks the film Public Domain.",
+      "releaseInfo": "1926",
+      "genres": [
+        "Comedy",
+        "War",
+        "Adventure"
+      ],
+      "country": "United States",
+      "runtime": "79 min",
+      "creator": "Buster Keaton and Clyde Bruckman",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "rightsVerified": true,
+      "rightsBasis": "The specific Internet Archive item metadata carries the Creative Commons Public Domain mark. This is the source-record declaration, not independent legal advice for every jurisdiction.",
+      "addedAt": "2027-01-01T14:42:00Z"
+    }
+  ]
+}

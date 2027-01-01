@@ -1,8 +1,13 @@
 name: Build Shashe Plus APK
+# Nuvio HTTP compatibility branch validation
+# Build includes the four-title public-domain catalog and item-level rights checks.
+# Includes the Archive public-domain catalog-to-stream proof build.
 
 on:
   push:
-    branches: [main, merge-abualkhair-iptv, vod-safety-classification, fix/movie-release-year-guard, fix/moviztime-search-domain, fix/hide-source-dialogs-and-channels]
+    branches: [main, merge-abualkhair-iptv, vod-safety-classification, fix/movie-release-year-guard, fix/moviztime-search-domain, fix/hide-source-dialogs-and-channels, feature/nuvio-http-addon-compatibility]
+  pull_request:
+    branches: [fix/hide-source-dialogs-and-channels]
   workflow_dispatch:
 
 permissions:
