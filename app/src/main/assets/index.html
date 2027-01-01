@@ -138,13 +138,18 @@ main{padding-top:10px!important}
 </style>
 
 <style id="channel-country-browser">
-.channel-country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:11px;padding:12px}
-.channel-country-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:82px;padding:13px!important;text-align:right;background:linear-gradient(145deg,#132b23,#101a25)!important;border:1px solid #2c5b43!important;border-radius:13px!important}
-.channel-country-card strong{font-size:14px;color:#f4fff8}
-.channel-country-card small{font-size:11px;color:#9fc4ad}
+.channel-country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;padding:16px}
+.channel-country-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;min-height:132px;padding:12px!important;text-align:center;background:linear-gradient(145deg,#173d2d,#101a25)!important;border:1px solid #397956!important;border-radius:16px!important;box-shadow:0 7px 18px #0005}
+.channel-country-card .country-flag{font-size:clamp(38px,5vw,58px);line-height:1.15;filter:drop-shadow(0 3px 4px #0008)}
+.channel-country-card strong{font-size:15px;color:#f4fff8}
+.channel-country-card small{font-size:11px;color:#b5d8c2}
+#channelCountryModal{position:fixed!important;inset:0!important;z-index:1200!important;padding:0!important;background:#07130ff5!important}
+#channelCountryModal .modalbox{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important}
+#channelCountryModal .modalhead{position:sticky;top:0;z-index:2;padding:16px 20px!important}
+#channelCountryGrid{flex:1;overflow:auto;align-content:start}
 .channel-country-bar{display:flex;align-items:center;gap:12px;margin:12px 0}
 .channel-country-bar strong{flex:1;color:#c9e8d6}
-@media(max-width:520px){.channel-country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.channel-country-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.channel-country-card{min-height:120px}}
 </style>
 <style id="tv-independent-windows">
 #moviesSection,#seriesSection,#favoritesSection,#platformsSection,#iptvSection,#liveSection,#shahidSection,#youtubeSection,#netflixSection{
@@ -1633,17 +1638,35 @@ function normalizeChannelCountry(value){
 function renderChannelCountryPicker(items){
  var modal=$('channelCountryModal'),grid=$('channelCountryGrid'),browser=$('iptvBrowser');
  if(!modal||!grid)return;
+ /* Each level is a separate full-screen window: hide the channel list before showing country posters. */
  if(browser)browser.classList.add('hidden');
  grid.innerHTML='';
- var counts={};items.forEach(function(item){var country=normalizeChannelCountry(item.country||item.countryCode||item.country_code||'');counts[country]=(counts[country]||0)+1;});
+ var counts={};
+ items.forEach(function(item){
+  var country=normalizeChannelCountry(item.country||item.countryCode||item.country_code||'');
+  counts[country]=(counts[country]||0)+1;
+ });
+ function countryFlag(label){
+  if(label==='كل البلدان')return '🌍';
+  var known=AUTO_COUNTRIES.find(function(c){return c.name===label;});
+  var code=known&&known.code?String(known.code).toUpperCase():'';
+  if(!/^[A-Z]{2}$/.test(code))return '📺';
+  return String.fromCodePoint(127397+code.charCodeAt(0),127397+code.charCodeAt(1));
+ }
  function addCountry(key,label,count){
   var b=document.createElement('button');b.type='button';b.className='channel-country-card';
+  var flag=document.createElement('span');flag.className='country-flag';flag.textContent=countryFlag(label);flag.setAttribute('aria-hidden','true');
   var strong=document.createElement('strong');strong.textContent=label;
   var small=document.createElement('small');small.textContent=count+' قناة';
-  b.append(strong,small);b.addEventListener('click',function(){
-   selectedChannelCountry=key;modal.classList.add('hidden');if(browser)browser.classList.remove('hidden');
-   $('iptvSearch').value='';$('iptvGroup').value='';showIptvItems(iptvItems);
-  });grid.appendChild(b);
+  b.append(flag,strong,small);b.addEventListener('click',function(){
+   selectedChannelCountry=key;
+   /* Close the country window completely, then open the selected country's channel window. */
+   modal.classList.add('hidden');
+   if(browser)browser.classList.remove('hidden');
+   $('iptvSearch').value='';$('iptvGroup').value='';
+   showIptvItems(iptvItems);
+  });
+  grid.appendChild(b);
  }
  addCountry('__all__','كل البلدان',items.length);
  Object.keys(counts).sort(function(a,b){return a.localeCompare(b,'ar');}).forEach(function(country){addCountry(country,country,counts[country]);});
