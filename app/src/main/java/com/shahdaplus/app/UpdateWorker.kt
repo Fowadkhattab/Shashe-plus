@@ -1,9 +1,6 @@
 package com.shahdaplus.app
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
-import android.os.Build
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -22,13 +19,8 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
         return try {
             // Refresh channel lists and VOD independently: a temporary channel-source
             // failure must never prevent the films/episodes catalogue from updating.
-            val fresh = try {
-                Repo.refresh(applicationContext)
-            } catch (_: Exception) {
-                emptyList()
-            }
+            try { Repo.refresh(applicationContext) } catch (_: Exception) { /* VOD refresh remains independent. */ }
             refreshVodCatalog(applicationContext)
-            if (fresh.isNotEmpty()) notifyNewChannels(applicationContext, fresh)
             Result.success()
         } catch (_: Exception) {
             Result.retry()
@@ -106,26 +98,6 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
             )
         }
 
-        private fun notifyNewChannels(context: Context, names: List<String>) {
-            try {
-                val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                if (Build.VERSION.SDK_INT >= 26) {
-                    manager.createNotificationChannel(
-                        NotificationChannel("shashe_updates", "تحديثات شاشة بلس", NotificationManager.IMPORTANCE_DEFAULT)
-                    )
-                }
-                val notification = android.app.Notification.Builder(context)
-                    .apply {
-                        if (Build.VERSION.SDK_INT >= 26) setChannelId("shashe_updates")
-                        setSmallIcon(android.R.drawable.stat_notify_more)
-                        setContentTitle("محتوى جديد متاح (${names.size})")
-                        setContentText(names.take(3).joinToString("، "))
-                    }
-                    .build()
-                manager.notify(731, notification)
-            } catch (_: Exception) {
-                // Notifications are optional; refreshing the channel cache remains successful.
-            }
-        }
+
     }
 }
