@@ -13,7 +13,10 @@
         "Science Fiction"
       ],
       "country": "United States",
-      "runtime": "95 min"
+      "runtime": "95 min",
+      "creator": "George A. Romero",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   ]
 }
