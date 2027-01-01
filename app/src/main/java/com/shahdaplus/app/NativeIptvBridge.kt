@@ -15,6 +15,21 @@ class NativeIptvBridge(
     @JavascriptInterface
     fun refresh() {
         Thread {
+            // Publish the last known catalogue immediately so the screen is not blank while
+            // a network refresh is running on first open or on a slow connection.
+            fun publishCached() {
+                val cachedPayload = JSONArray()
+                Repo.load(activity).forEach { channel ->
+                    val kind = when (channel.cat) { "أفلام" -> "movie"; "مسلسلات" -> "series"; else -> "live" }
+                    cachedPayload.put(JSONObject().put("name", channel.name).put("group", channel.cat)
+                        .put("country", channel.country).put("url", channel.url).put("logo", channel.logo)
+                        .put("kind", kind).put("source", "native"))
+                }
+                activity.runOnUiThread {
+                    webView.evaluateJavascript("window.onNativeIptvSources && window.onNativeIptvSources($cachedPayload);", null)
+                }
+            }
+            publishCached()
             Repo.refresh(activity)
             val payload = JSONArray()
             Repo.load(activity).forEach { channel ->
@@ -27,6 +42,7 @@ class NativeIptvBridge(
                     JSONObject()
                         .put("name", channel.name)
                         .put("group", channel.cat)
+                        .put("country", channel.country)
                         .put("url", channel.url)
                         .put("logo", channel.logo)
                         .put("kind", kind)
