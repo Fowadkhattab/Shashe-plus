@@ -1649,7 +1649,8 @@ function renderChannelCountryPicker(items){
  function countryFlag(label){
   if(label==='كل البلدان')return '🌍';
   var known=AUTO_COUNTRIES.find(function(c){return c.name===label;});
-  var code=known&&known.code?String(known.code).toUpperCase():'';
+  var aliasCode=Object.keys(CHANNEL_COUNTRY_ALIASES).find(function(k){return /^[a-z]{2}$/.test(k)&&CHANNEL_COUNTRY_ALIASES[k]===label;});
+  var code=String(known&&known.code||aliasCode||'').toUpperCase();
   if(!/^[A-Z]{2}$/.test(code))return '📺';
   return String.fromCodePoint(127397+code.charCodeAt(0),127397+code.charCodeAt(1));
  }
