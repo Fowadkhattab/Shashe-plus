@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
  * The source list mirrors the public playlists configured in Tv-plus.
  */
 object Repo {
-    data class Ch(val cat: String, val name: String, val url: String, val logo: String)
+    data class Ch(val cat: String, val name: String, val url: String, val logo: String, val country: String = "")
 
     private const val BASE = "https://iptv-org.github.io/iptv/"
 
@@ -136,7 +136,8 @@ object Repo {
                             .replace("\t", " ")
                         val category = classify(fallbackCategory, metadataGroup, line, name)
                         val logo = attribute(info.orEmpty(), "tvg-logo")
-                        result.add(Ch(category, name, line, logo))
+                        val country = COUNTRY_SOURCES.firstOrNull { it.first == fallbackCategory }?.second.orEmpty()
+                        result.add(Ch(category, name, line, logo, country))
                     }
                     info = null
                     explicitGroup = ""
@@ -153,7 +154,7 @@ object Repo {
         if (!file.exists()) return emptyList()
         return file.readLines().mapNotNull { row ->
             val parts = row.split("\t", limit = 4)
-            if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts[3]) else null
+            if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts[3], parts.getOrNull(4).orEmpty()) else null
         }
     }
 
@@ -184,7 +185,8 @@ object Repo {
                             val name = item.optString("name").ifBlank { "بث مباشر" }
                             val group = item.optString("group").ifBlank { "قنوات متنوعة" }
                             val logo = item.optString("logo")
-                            result.add(Ch("قنوات مباشرة • $group", name, url, logo))
+                            val country = item.optString("country")
+                            result.add(Ch("قنوات مباشرة • $group", name, url, logo, country))
                         }
                     }
                     result
@@ -206,7 +208,7 @@ object Repo {
         if (remote.isNotEmpty()) {
             dataFile(context).writeText(
                 remote.joinToString("\n") {
-                    listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "))
+                    listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "), it.country.replace("\t", " "))
                         .joinToString("\t")
                 }
             )
@@ -239,7 +241,7 @@ object Repo {
         if (unique.isEmpty()) return emptyList()
         dataFile(context).writeText(
             unique.values.joinToString("\n") {
-                listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "))
+                listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "), it.country.replace("\t", " "))
                     .joinToString("\t")
             }
         )
