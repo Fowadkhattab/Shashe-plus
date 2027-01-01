@@ -223,8 +223,10 @@ object NuvioAddonRepository {
         try {
             require(connection.responseCode in 200..299) { "HTTP ${connection.responseCode}" }
             val contentType = connection.contentType.orEmpty().substringBefore(";").trim().lowercase()
+            val githubRawJson = parsed.host.equals("raw.githubusercontent.com", true) &&
+                parsed.path.lowercase().endsWith(".json") && contentType == "text/plain"
             require(contentType.isBlank() || contentType == "application/json" ||
-                contentType == "text/json" || contentType.endsWith("+json"))
+                contentType == "text/json" || contentType.endsWith("+json") || githubRawJson)
             val output = java.io.ByteArrayOutputStream()
             connection.inputStream.use { input ->
                 val buffer = ByteArray(8192)
