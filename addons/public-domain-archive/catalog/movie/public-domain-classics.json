@@ -1,0 +1,19 @@
+{
+  "metas": [
+    {
+      "id": "pd_night_of_the_living_dead_1968",
+      "type": "movie",
+      "name": "Night of the Living Dead",
+      "poster": "https://archive.org/services/img/night-of-the-living-dead-1968_202508/full/pct:200/0/default.jpg",
+      "background": "https://archive.org/services/img/night-of-the-living-dead-1968_202508",
+      "description": "1968 • Horror • Sci-Fi. Internet Archive lists this item with Public Domain Mark 1.0.",
+      "releaseInfo": "1968",
+      "genres": [
+        "Horror",
+        "Science Fiction"
+      ],
+      "country": "United States",
+      "runtime": "95 min"
+    }
+  ]
+}
