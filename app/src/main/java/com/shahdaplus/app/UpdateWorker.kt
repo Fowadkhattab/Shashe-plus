@@ -20,7 +20,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
             // Refresh channel lists and VOD independently: a temporary channel-source
             // failure must never prevent the films/episodes catalogue from updating.
             try { Repo.refresh(applicationContext) } catch (_: Exception) { /* VOD refresh remains independent. */ }
-            refreshVodCatalog(applicationContext)
+            try { refreshVodCatalog(applicationContext) } catch (_: Exception) { /* Add-on refresh must still run. */ }
             try { NuvioAddonRepository.refresh(applicationContext) } catch (_: Exception) { /* Keep the last good add-on cache. */ }
             Result.success()
         } catch (_: Exception) {
