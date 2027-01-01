@@ -82,7 +82,10 @@ object NuvioAddonRepository {
                             .put("catalogOnly", true)
                             .put("playbackVerified", false)
                             .put("addedAt", item.optString("addedAt", item.optString("dateAdded")))
-                        if (supportsResource(resources, "stream", kind)) {
+                        if (item.optBoolean("rightsVerified") &&
+                            item.optString("licenseUrl").isNotBlank() &&
+                            supportsResource(resources, "stream", kind)
+                        ) {
                             try {
                                 val streamResponse = fetchJson(resourceUrl(manifestUrl, "stream/$kind/${URLEncoder.encode(itemId, "UTF-8")}.json"))
                                 val streams = streamResponse.optJSONArray("streams") ?: JSONArray()
