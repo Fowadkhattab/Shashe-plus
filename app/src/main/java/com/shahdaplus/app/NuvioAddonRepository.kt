@@ -61,6 +61,7 @@ object NuvioAddonRepository {
                         val itemType = item.optString("type", kind)
                         if (itemType != kind) continue
 
+                        val itemGenres = item.optJSONArray("genres") ?: JSONArray()
                         val normalized = JSONObject()
                             .put("id", "nuvio:$addonId:$itemId")
                             .put("name", title)
@@ -71,7 +72,8 @@ object NuvioAddonRepository {
                             .put("backdrop", item.optString("background"))
                             .put("description", item.optString("description"))
                             .put("year", item.optString("releaseInfo"))
-                            .put("genres", item.optJSONArray("genres") ?: JSONArray())
+                            .put("genres", itemGenres)
+                            .put("genre", (0 until itemGenres.length()).joinToString(" • ") { itemGenres.optString(it) })
                             .put("country", item.optString("country"))
                             .put("group", if (kind == "movie") "أفلام" else "مسلسلات")
                             .put("source", "nuvio-catalog")
@@ -92,8 +94,8 @@ object NuvioAddonRepository {
                                         .put("sourceName", addonName)
                                         .put("video", directUrl)
                                         .put("url", directUrl)
-                                        .put("license", entry.optString("rightsBasis", "Verified public-domain source"))
-                                        .put("licenseUrl", entry.optString("rightsUrl", "https://archive.org/details/night-of-the-living-dead-1968_202508"))
+                                        .put("license", item.optString("license", "Public Domain Mark 1.0"))
+                                        .put("licenseUrl", item.optString("licenseUrl", entry.optString("rightsUrl", "https://archive.org/details/night-of-the-living-dead-1968_202508")))
                                         .put("creator", item.optString("creator", "Internet Archive"))
                                         .put("playbackVerified", true)
                                         .put("catalogOnly", false)
