@@ -271,6 +271,9 @@ class NativeIptvBridge(
     }
 
     @JavascriptInterface
+    fun getCachedNuvioCatalog(): String = NuvioAddonRepository.readCache(activity)
+
+    @JavascriptInterface
     fun fetchAddonJson(url: String, requestId: String) {
         Thread {
             var connection: HttpURLConnection? = null
