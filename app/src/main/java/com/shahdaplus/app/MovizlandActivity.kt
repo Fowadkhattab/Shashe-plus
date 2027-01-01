@@ -56,7 +56,7 @@ class MovizlandActivity : Activity() {
             setOnClickListener { finish() }
         }
         val title = TextView(this).apply {
-            text = "مشاهدة موفيز لاند"
+            text = "وقت الأفلام"
             setTextColor(Color.WHITE)
             textSize = 16f
             gravity = android.view.Gravity.CENTER
@@ -151,7 +151,7 @@ class MovizlandActivity : Activity() {
         setContentView(root)
 
         val encoded = URLEncoder.encode(query, "UTF-8")
-        web.loadUrl("https://movz.land/?s=" + encoded)
+        web.loadUrl("https://moviztime.cloud/?s=" + encoded)
     }
 
     private fun hideCustomView() {
