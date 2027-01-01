@@ -149,22 +149,44 @@ object Repo {
 
     private fun dataFile(context: Context) = File(context.filesDir, "shashe_channels.tsv")
 
+    @Synchronized
     fun load(context: Context): List<Ch> {
         val file = dataFile(context)
         if (!file.exists()) return emptyList()
-        return file.readLines().mapNotNull { row ->
-            // The cache stores five TSV columns: category, name, URL, logo and country.
-            // Keep the fifth column intact; dropping it makes every channel appear country-less.
-            val parts = row.split("\t", limit = 5)
-            if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts[3], parts.getOrNull(4).orEmpty()) else null
+        return try {
+            file.readLines().mapNotNull { row ->
+                // The cache stores five TSV columns: category, name, URL, logo and country.
+                val parts = row.split("\t", limit = 5)
+                if (parts.size >= 4 && (parts[2].startsWith("https://") || parts[2].startsWith("http://"))) {
+                    Ch(parts[0], parts[1], parts[2], parts[3], parts.getOrNull(4).orEmpty())
+                } else null
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun writeCache(context: Context, channels: List<Ch>) {
+        val target = dataFile(context)
+        val temp = File(context.filesDir, "shashe_channels.tsv.tmp")
+        temp.writeText(
+            channels.joinToString("\n") {
+                listOf(it.cat, it.name.replace("\\t", " "), it.url, it.logo.replace("\\t", " "), it.country.replace("\\t", " "))
+                    .joinToString("\t")
+            },
+            Charsets.UTF_8
+        )
+        if (!temp.renameTo(target)) {
+            target.writeText(temp.readText(Charsets.UTF_8), Charsets.UTF_8)
+            temp.delete()
         }
     }
 
     private const val REMOTE_CATALOG =
         "https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/main/catalog/live-channels.json"
 
-    private fun fetchRemoteCatalog(): List<Ch> {
-        return try {
+    private fun fetchRemoteCatalog(context: Context): List<Ch> {
+        val body = try {
             val connection = (URL(REMOTE_CATALOG).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 10000
                 readTimeout = 20000
@@ -173,58 +195,56 @@ object Repo {
                 setRequestProperty("Accept", "application/json")
             }
             try {
-                if (connection.responseCode !in 200..299) {
-                    emptyList()
-                } else {
-                    val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                    val items = org.json.JSONObject(body).optJSONArray("items")
-                    val result = ArrayList<Ch>()
-                    if (items != null) {
-                        for (i in 0 until items.length()) {
-                            val item = items.optJSONObject(i) ?: continue
-                            val url = item.optString("url")
-                            if (!url.startsWith("https://") && !url.startsWith("http://")) continue
-                            val name = item.optString("name").ifBlank { "بث مباشر" }
-                            val group = item.optString("group").ifBlank { "قنوات متنوعة" }
-                            val logo = item.optString("logo")
-                            val tvgId = item.optString("tvgId")
-                            val sourceName = item.optString("source")
-                            // IPTV-org records often omit country; infer it from TVG ID suffix
-                            // (for example SyriaTV.sy@HD) or the source label.
-                            val tvgCountry = tvgId.substringAfterLast('.', "").substringBefore('@')
-                                .takeIf { it.length in 2..3 }.orEmpty()
-                            val sourceCountry = COUNTRY_SOURCES.firstOrNull { (countryName, _) ->
-                                sourceName.contains(countryName, ignoreCase = true)
-                            }?.second.orEmpty()
-                            val country = item.optString("country")
-                                .ifBlank { tvgCountry }
-                                .ifBlank { sourceCountry }
-                            result.add(Ch("قنوات مباشرة • $group", name, url, logo, country))
-                        }
-                    }
-                    result
-                }
+                if (connection.responseCode !in 200..299) throw IllegalStateException("Remote channel catalogue unavailable")
+                connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
             } finally {
                 connection.disconnect()
             }
+        } catch (_: Exception) {
+            // The catalogue is bundled into the APK, so first launch also works offline
+            // and is not dependent on GitHub being reachable from the user's network.
+            try {
+                context.assets.open("live-channels.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            } catch (_: Exception) {
+                return emptyList()
+            }
+        }
+
+        return try {
+            val items = org.json.JSONObject(body).optJSONArray("items") ?: return emptyList()
+            val result = ArrayList<Ch>()
+            for (i in 0 until items.length()) {
+                val item = items.optJSONObject(i) ?: continue
+                val url = item.optString("url")
+                if (!url.startsWith("https://") && !url.startsWith("http://")) continue
+                val name = item.optString("name").ifBlank { "بث مباشر" }
+                val group = item.optString("group").ifBlank { "قنوات متنوعة" }
+                val logo = item.optString("logo")
+                val tvgId = item.optString("tvgId")
+                val sourceName = item.optString("source")
+                val tvgCountry = tvgId.substringAfterLast('.', "").substringBefore('@')
+                    .takeIf { it.length in 2..3 }.orEmpty()
+                val sourceCountry = COUNTRY_SOURCES.firstOrNull { (countryName, _) ->
+                    sourceName.contains(countryName, ignoreCase = true)
+                }?.second.orEmpty()
+                val country = item.optString("country").ifBlank { tvgCountry }.ifBlank { sourceCountry }
+                result.add(Ch("قنوات مباشرة • $group", name, url, logo, country))
+            }
+            result
         } catch (_: Exception) {
             emptyList()
         }
     }
 
+    @Synchronized
     fun refresh(context: Context): List<String> {
         val oldUrls = load(context).map { it.url }.toSet()
 
         // Prefer the server-generated catalogue. The phone only downloads the compact result;
         // source collection, parsing and de-duplication run in GitHub Actions in the background.
-        val remote = fetchRemoteCatalog().distinctBy { it.url }.take(5000)
+        val remote = fetchRemoteCatalog(context).distinctBy { it.url }.take(10000)
         if (remote.isNotEmpty()) {
-            dataFile(context).writeText(
-                remote.joinToString("\n") {
-                    listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "), it.country.replace("\t", " "))
-                        .joinToString("\t")
-                }
-            )
+            writeCache(context, remote)
             if (oldUrls.isEmpty()) return emptyList()
             return remote.filter { it.url !in oldUrls }.map { it.name }.take(30)
         }
@@ -252,12 +272,7 @@ object Repo {
             executor.shutdownNow()
         }
         if (unique.isEmpty()) return emptyList()
-        dataFile(context).writeText(
-            unique.values.joinToString("\n") {
-                listOf(it.cat, it.name.replace("\t", " "), it.url, it.logo.replace("\t", " "), it.country.replace("\t", " "))
-                    .joinToString("\t")
-            }
-        )
+        writeCache(context, unique.values.toList())
         if (oldUrls.isEmpty()) return emptyList()
         return unique.values.filter { it.url !in oldUrls }.map { it.name }.take(30)
     }
