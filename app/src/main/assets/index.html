@@ -998,8 +998,8 @@ function renderMediaLibraries(){
    seen.add(url);return true;
   });
  }
- var movies=uniqueByUrl(archiveMovies.concat(OFFICIAL_YOUTUBE_MOVIES,remoteVodMovies,movizlandMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
- var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,OFFICIAL_YOUTUBE_SERIES,remoteVodSeries,movizlandSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
+ var movies=uniqueByUrl(archiveMovies.concat(OFFICIAL_YOUTUBE_MOVIES,remoteVodMovies,movizlandMovies,nuvioAddonMovies,xtreamMovies,imported.filter(function(x){return x.kind==='movie';})));
+ var series=uniqueByUrl(archiveSeries.concat(KABAND_YOUTUBE_SERIES,OFFICIAL_YOUTUBE_SERIES,remoteVodSeries,movizlandSeries,nuvioAddonSeries,imported.filter(function(x){return x.kind==='series';}))).concat(xtreamSeries);
  currentMovieItems=movies;currentSeriesItems=series;
  renderCategoryTabs('movie',movies);renderCategoryTabs('series',groupSeries(series));
  renderMediaCards(movies,'movieCards',$('movieSearch').value);renderMediaCards(series,'seriesCards',$('seriesSearch').value);
@@ -1054,7 +1054,7 @@ window.requestNativeIptvRefresh=function(){
 };
 var cache={movies:[],series:[]};
 var mediaRenderLimits={movieCards:3000,seriesCards:5000,homeMovieCards:20,homeSeriesCards:20};
-var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],movizlandMovies=[],movizlandSeries=[],xtreamMovies=[],xtreamSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
+var archiveMovies=[],archiveSeries=[],remoteVodMovies=[],remoteVodSeries=[],movizlandMovies=[],movizlandSeries=[],xtreamMovies=[],xtreamSeries=[],nuvioAddonMovies=[],nuvioAddonSeries=[],ARCHIVE_CACHE_TTL=12*60*60*1000;
 var favorites=readFavorites();
 var $=function(id){return document.getElementById(id);};
 function readFavorites(){try{return JSON.parse(localStorage.getItem('shashe_favorites')||'[]');}catch(e){return [];}}
@@ -1753,6 +1753,94 @@ function renderSources(){
   root.appendChild(row);
  });
 }
+
+/* Nuvio/Stremio HTTP add-on compatibility.
+   Only manifest URLs explicitly marked approved + rightsVerified in the project registry
+   are queried. This client never evaluates add-on JavaScript and never enables playback. */
+var nuvioRequestSeq=0,nuvioPending={};
+window.onNativeAddonJsonLoaded=function(id,content,error){
+ var pending=nuvioPending[String(id)];if(!pending)return;
+ clearTimeout(pending.timer);delete nuvioPending[String(id)];
+ if(error)pending.reject(new Error(error));
+ else {try{pending.resolve(JSON.parse(content||'{}'));}catch(e){pending.reject(e);}}
+};
+function fetchNuvioJson(url){
+ if(!/^https:\/\//i.test(url))return Promise.reject(new Error('HTTPS required'));
+ if(window.AndroidIptv&&typeof window.AndroidIptv.fetchAddonJson==='function'){
+  return new Promise(function(resolve,reject){
+   var id=String(++nuvioRequestSeq);
+   var timer=setTimeout(function(){delete nuvioPending[id];reject(new Error('Addon request timeout'));},25000);
+   nuvioPending[id]={resolve:resolve,reject:reject,timer:timer};
+   try{window.AndroidIptv.fetchAddonJson(url,id);}catch(e){clearTimeout(timer);delete nuvioPending[id];reject(e);}
+  });
+ }
+ return fetch(url,{cache:'no-store',credentials:'omit'}).then(function(r){
+  if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+ });
+}
+function nuvioResourceUrl(manifestUrl,resourcePath){
+ var manifest=new URL(manifestUrl),base=new URL('.',manifest.href);
+ var target=new URL(resourcePath,base.href);
+ if(target.origin!==manifest.origin)throw new Error('Cross-origin addon resource rejected');
+ if(manifest.search)target.search=manifest.search;
+ return target.href;
+}
+function nuvioManifestSupports(manifest,resource,type){
+ var types=Array.isArray(manifest.types)?manifest.types:[];
+ return (manifest.resources||[]).some(function(r){
+  var name=typeof r==='string'?r:r&&r.name;
+  var supportedTypes=typeof r==='string'?types:(Array.isArray(r.types)?r.types:types);
+  return name===resource&&(!type||supportedTypes.indexOf(type)>=0);
+ });
+}
+function validateNuvioManifest(url,manifest){
+ var parsed=new URL(url);
+ if(parsed.protocol!=='https:'||!parsed.pathname.endsWith('/manifest.json'))throw new Error('Invalid manifest URL');
+ if(!manifest||typeof manifest.id!=='string'||typeof manifest.name!=='string'||typeof manifest.version!=='string'||
+    !Array.isArray(manifest.types)||!Array.isArray(manifest.resources)||!Array.isArray(manifest.catalogs))throw new Error('Invalid manifest');
+ return manifest;
+}
+function normalizeNuvioCatalogItem(item,kind,addon){
+ if(!item||typeof item.id!=='string'||!item.id||typeof item.name!=='string'||!item.name)return null;
+ var type=item.type||kind;if(type!==kind)return null;
+ return {
+  id:'nuvio:'+addon.id+':'+item.id,name:item.name,title:item.name,kind:kind,
+  poster:item.poster||item.background||'',logo:item.poster||'',backdrop:item.background||'',
+  description:item.description||'',year:item.releaseInfo||item.year||'',
+  genres:Array.isArray(item.genres)?item.genres:[],genre:Array.isArray(item.genres)?item.genres.join('، '):'',
+  country:item.country||'',productionCountries:item.country?[item.country]:[],
+  group:(kind==='movie'?'أفلام':'مسلسلات')+' • '+(Array.isArray(item.genres)&&item.genres.length?item.genres.slice(0,2).join(' • '):'متنوع'),
+  source:'nuvio-catalog',sourceName:addon.name,sourceUrl:addon.manifestUrl,
+  catalogOnly:true,playbackVerified:false,addedAt:item.addedAt||item.dateAdded||''
+ };
+}
+async function refreshNuvioAddonCatalogs(){
+ try{
+  var registry=await fetchNuvioJson('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/feature/nuvio-http-addon-compatibility/catalog/nuvio-addons.json');
+  var approved=(Array.isArray(registry.addons)?registry.addons:[]).filter(function(a){
+   return a&&a.approved===true&&a.rightsVerified===true&&a.catalogOnly===true&&/^https:\/\//i.test(a.manifestUrl||'');
+  }).slice(0,10);
+  var movies=[],series=[];
+  for(var i=0;i<approved.length;i++){
+   try{
+    var entry=approved[i],manifest=validateNuvioManifest(entry.manifestUrl,await fetchNuvioJson(entry.manifestUrl));
+    ['movie','series'].forEach(function(kind){
+     if(!nuvioManifestSupports(manifest,'catalog',kind))return;
+     (manifest.catalogs||[]).filter(function(c){return c&&c.type===kind&&c.id&&c.name;}).forEach(function(c){c.__nuvioType=kind;});
+    });
+    for(var j=0;j<(manifest.catalogs||[]).length;j++){
+     var catalog=manifest.catalogs[j],kind=catalog&&catalog.type;
+     if(!catalog||!catalog.id||!['movie','series'].includes(kind)||!nuvioManifestSupports(manifest,'catalog',kind))continue;
+     var response=await fetchNuvioJson(nuvioResourceUrl(entry.manifestUrl,'catalog/'+kind+'/'+encodeURIComponent(catalog.id)+'.json'));
+     var items=Array.isArray(response.metas)?response.metas:[];
+     items.forEach(function(item){var normalized=normalizeNuvioCatalogItem(item,kind,{id:manifest.id,name:manifest.name,manifestUrl:entry.manifestUrl});if(normalized)(kind==='movie'?movies:series).push(normalized);});
+    }
+   }catch(addonError){/* A broken add-on is skipped silently; other add-ons continue. */}
+  }
+  nuvioAddonMovies=movies;nuvioAddonSeries=series;renderMediaLibraries();
+ }catch(registryError){/* Keep the last in-memory catalog; source manager is intentionally silent. */}
+}
+
 var m3uRequestSeq=0,m3uPending={};
 window.onNativeM3uLoaded=function(id,content,error){var p=m3uPending[String(id)];if(!p)return;clearTimeout(p.timer);delete m3uPending[String(id)];if(error)p.reject(new Error(error));else p.resolve(content||'');};
 window.onNativePlayerLaunchError=function(message){iptvStatus(message||'تعذر فتح مشغّل الفيديو.',true);};
@@ -2175,7 +2263,7 @@ $('closeChannelCountryModal').addEventListener('click',function(){$('channelCoun
 $('channelCountryBack').addEventListener('click',function(){selectedChannelCountry=null;renderChannelCountryPicker(iptvItems);});
 renderSources();
 renderMediaLibraries();
-var startupJobs=[loadMovizlandCatalog(true),loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(true),loadSavedXtreamCatalog(),loadSavedStalkerCatalog(),refreshAllM3uSources()];
+var startupJobs=[loadMovizlandCatalog(true),loadArchiveCatalog('movies',false),loadArchiveCatalog('series',false),refreshRemoteVodCatalog(true),loadSavedXtreamCatalog(),loadSavedStalkerCatalog(),refreshAllM3uSources(),refreshNuvioAddonCatalogs()];
 $('refreshAutoSources').addEventListener('click',function(){refreshAutomaticSources(true);});
 /* The JavaScript catalog is the foreground source; WorkManager refreshes the native cache in the background. */
 var automaticRefreshJob=refreshAutomaticSources(true);
@@ -2187,6 +2275,7 @@ window.setInterval(function(){refreshAllM3uSources();},AUTO_REFRESH_MS);
 window.setInterval(function(){loadSavedXtreamCatalog();},AUTO_REFRESH_MS);
 window.setInterval(function(){loadSavedStalkerCatalog();},AUTO_REFRESH_MS);
 window.setInterval(function(){refreshRemoteVodCatalog(true);},6*60*60*1000);
+window.setInterval(function(){refreshNuvioAddonCatalogs();},6*60*60*1000);
 
 
 $('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.add('hidden');$('seriesSection').classList.add('hidden');$('platformsSection').classList.add('hidden');$('youtubeSection').classList.add('hidden');$('shahidSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='home');});renderSources();renderMediaLibraries();
