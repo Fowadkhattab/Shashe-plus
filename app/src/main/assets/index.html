@@ -1816,6 +1816,9 @@ function normalizeNuvioCatalogItem(item,kind,addon){
 }
 async function refreshNuvioAddonCatalogs(){
  try{
+  if(window.AndroidIptv&&typeof window.AndroidIptv.getCachedNuvioCatalog==='function'){
+   try{var cached=window.AndroidIptv.getCachedNuvioCatalog();if(cached){var parsedCache=JSON.parse(cached);nuvioAddonMovies=Array.isArray(parsedCache.movies)?parsedCache.movies:[];nuvioAddonSeries=Array.isArray(parsedCache.series)?parsedCache.series:[];renderMediaLibraries();}}catch(cacheError){}
+  }
   var registry=await fetchNuvioJson('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/feature/nuvio-http-addon-compatibility/catalog/nuvio-addons.json');
   var approved=(Array.isArray(registry.addons)?registry.addons:[]).filter(function(a){
    return a&&a.approved===true&&a.rightsVerified===true&&a.catalogOnly===true&&/^https:\/\//i.test(a.manifestUrl||'');
