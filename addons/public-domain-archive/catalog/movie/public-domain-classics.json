@@ -59,6 +59,27 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "rightsVerified": true,
       "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. This is a source-record label, not independent legal advice for every jurisdiction."
+    },
+    {
+      "id": "pd_the_general_1926",
+      "type": "movie",
+      "name": "The General",
+      "poster": "https://archive.org/services/img/The_General_Buster_Keaton",
+      "background": "https://archive.org/services/img/The_General_Buster_Keaton",
+      "description": "A silent comedy starring Buster Keaton: after spies steal his locomotive, he sets out to recover it. The Internet Archive item record marks the film Public Domain.",
+      "releaseInfo": "1926",
+      "genres": [
+        "Comedy",
+        "War",
+        "Adventure"
+      ],
+      "country": "United States",
+      "runtime": "79 min",
+      "creator": "Buster Keaton and Clyde Bruckman",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "rightsVerified": true,
+      "rightsBasis": "The specific Internet Archive item metadata carries the Creative Commons Public Domain mark. This is the source-record declaration, not independent legal advice for every jurisdiction."
     }
   ]
 }
