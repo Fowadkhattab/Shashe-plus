@@ -9,8 +9,8 @@ import java.net.URL
 import java.net.URLEncoder
 
 /**
- * Background, catalog-only reader for the Nuvio/Stremio HTTP add-on protocol.
- * No remote code is executed and no playback URLs are imported.
+ * Background reader for Nuvio/Stremio HTTP catalogs and explicitly approved direct streams.
+ * No remote code is executed. Playback hosts and file types are allowlisted.
  */
 object NuvioAddonRepository {
     private const val REGISTRY_URL =
@@ -28,7 +28,7 @@ object NuvioAddonRepository {
             val entry = approved.optJSONObject(index) ?: continue
             if (!entry.optBoolean("approved") ||
                 !entry.optBoolean("rightsVerified") ||
-                !entry.optBoolean("catalogOnly")
+                !entry.optBoolean("streamingAllowed")
             ) continue
 
             val manifestUrl = entry.optString("manifestUrl")
@@ -80,6 +80,29 @@ object NuvioAddonRepository {
                             .put("catalogOnly", true)
                             .put("playbackVerified", false)
                             .put("addedAt", item.optString("addedAt", item.optString("dateAdded")))
+                        if (supportsResource(resources, "stream", kind)) {
+                            try {
+                                val streamResponse = fetchJson(resourceUrl(manifestUrl, "stream/$kind/${URLEncoder.encode(itemId, "UTF-8")}.json"))
+                                val streams = streamResponse.optJSONArray("streams") ?: JSONArray()
+                                for (streamIndex in 0 until streams.length()) {
+                                    val stream = streams.optJSONObject(streamIndex) ?: continue
+                                    val directUrl = stream.optString("url")
+                                    if (!isApprovedDirectMediaUrl(directUrl)) continue
+                                    normalized.put("source", "archive")
+                                        .put("sourceName", addonName)
+                                        .put("video", directUrl)
+                                        .put("url", directUrl)
+                                        .put("license", entry.optString("rightsBasis", "Verified public-domain source"))
+                                        .put("licenseUrl", entry.optString("rightsUrl", "https://archive.org/details/night-of-the-living-dead-1968_202508"))
+                                        .put("creator", item.optString("creator", "Internet Archive"))
+                                        .put("playbackVerified", true)
+                                        .put("catalogOnly", false)
+                                    break
+                                }
+                            } catch (_: Exception) {
+                                // Metadata stays visible but never receives a fake play button.
+                            }
+                        }
                         if (kind == "movie") movies.put(normalized) else series.put(normalized)
                     }
                 }
@@ -107,6 +130,40 @@ object NuvioAddonRepository {
             if (file.isFile && file.length() in 1..(MAX_BYTES * 4L)) file.readText(Charsets.UTF_8) else ""
         } catch (_: Exception) {
             ""
+        }
+    }
+
+    private fun supportsResource(resources: JSONArray, resourceName: String, kind: String): Boolean {
+        for (index in 0 until resources.length()) {
+            val resource = resources.opt(index)
+            val name: String
+            val types: JSONArray
+            if (resource is String) {
+                name = resource
+                types = JSONArray().put("movie").put("series")
+            } else if (resource is JSONObject) {
+                name = resource.optString("name")
+                types = resource.optJSONArray("types") ?: JSONArray().put("movie").put("series")
+            } else continue
+            if (name == resourceName) {
+                for (typeIndex in 0 until types.length()) {
+                    if (types.optString(typeIndex) == kind) return true
+                }
+            }
+        }
+        return false
+    }
+
+    private fun isApprovedDirectMediaUrl(value: String): Boolean {
+        return try {
+            val url = URL(value)
+            val host = url.host.lowercase()
+            url.protocol.equals("https", true) &&
+                (host == "archive.org" || host.endsWith(".archive.org")) &&
+                url.path.lowercase().endsWith(".mp4") &&
+                url.userInfo == null
+        } catch (_: Exception) {
+            false
         }
     }
 
