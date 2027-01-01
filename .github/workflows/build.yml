@@ -1,5 +1,6 @@
 name: Build Shashe Plus APK
 # Nuvio HTTP compatibility branch validation
+# Build includes the four-title public-domain catalog and item-level rights checks.
 # Includes the Archive public-domain catalog-to-stream proof build.
 
 on:
