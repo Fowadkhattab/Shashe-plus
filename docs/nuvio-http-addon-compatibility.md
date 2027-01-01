@@ -56,3 +56,5 @@ Two more feature films were added after checking their individual Internet Archi
 - **Danger Lights (1930)** — item `DangerLightsreformatted`; metadata returns `Public Domain Mark 1.0`, MP4 `DangerLightsreformatted.mp4`, 730,391,656 bytes, duration 4,415.18 seconds, 720×540.
 
 Each catalog item now carries its own `rightsVerified`, `rightsBasis`, and `licenseUrl`. The Android repository requires the item-level flag and a non-empty license URL before requesting its stream. The add-on-level registry approval alone is not sufficient. The Public Domain Mark is the Internet Archive record's label, not independent legal advice for every jurisdiction.
+
+- **The General (1926)** — item `The_General_Buster_Keaton`; metadata declares the Creative Commons Public Domain mark and provides `The_General.mp4` (412,400,222 bytes, 4,723.85 seconds, 640×480) plus a smaller 512Kb MP4 derivative.
