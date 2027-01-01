@@ -7,6 +7,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.InetAddress
 
 class NativeIptvBridge(
     private val activity: MainActivity,
@@ -279,15 +280,17 @@ class NativeIptvBridge(
                 require(parsed.protocol.equals("https", true) && parsed.userInfo == null && host.isNotBlank()) {
                     "Addon manifests and resources must use HTTPS."
                 }
-                require(host != "localhost" && !host.endsWith(".local") &&
-                    host != "127.0.0.1" && !host.startsWith("10.") &&
-                    !host.startsWith("192.168.") && !host.startsWith("169.254.") &&
-                    !host.startsWith("172.16.") && !host.startsWith("172.17.") &&
-                    !host.startsWith("172.18.") && !host.startsWith("172.19.") &&
-                    !host.startsWith("172.2") && !host.startsWith("172.30.") &&
-                    !host.startsWith("172.31.") && host != "::1") {
+                require(host != "localhost" && !host.endsWith(".local")) {
                     "Private and local addon hosts are not allowed."
                 }
+                val addresses = InetAddress.getAllByName(host)
+                require(addresses.isNotEmpty() && addresses.all { address ->
+                    !address.isAnyLocalAddress && !address.isLoopbackAddress &&
+                        !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
+                        !address.isMulticastAddress &&
+                        !host.startsWith("fc", true) && !host.startsWith("fd", true) &&
+                        !host.startsWith("fe80", true)
+                }) { "Private and local addon hosts are not allowed." }
                 connection = (parsed.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 12000
                     readTimeout = 20000
