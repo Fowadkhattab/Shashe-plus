@@ -1814,34 +1814,16 @@ function normalizeNuvioCatalogItem(item,kind,addon){
   catalogOnly:true,playbackVerified:false,addedAt:item.addedAt||item.dateAdded||''
  };
 }
-async function refreshNuvioAddonCatalogs(){
+function refreshNuvioAddonCatalogs(){
  try{
-  if(window.AndroidIptv&&typeof window.AndroidIptv.getCachedNuvioCatalog==='function'){
-   try{var cached=window.AndroidIptv.getCachedNuvioCatalog();if(cached){var parsedCache=JSON.parse(cached);nuvioAddonMovies=Array.isArray(parsedCache.movies)?parsedCache.movies:[];nuvioAddonSeries=Array.isArray(parsedCache.series)?parsedCache.series:[];renderMediaLibraries();}}catch(cacheError){}
-  }
-  var registry=await fetchNuvioJson('https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/feature/nuvio-http-addon-compatibility/catalog/nuvio-addons.json');
-  var approved=(Array.isArray(registry.addons)?registry.addons:[]).filter(function(a){
-   return a&&a.approved===true&&a.rightsVerified===true&&a.catalogOnly===true&&/^https:\/\//i.test(a.manifestUrl||'');
-  }).slice(0,10);
-  var movies=[],series=[];
-  for(var i=0;i<approved.length;i++){
-   try{
-    var entry=approved[i],manifest=validateNuvioManifest(entry.manifestUrl,await fetchNuvioJson(entry.manifestUrl));
-    ['movie','series'].forEach(function(kind){
-     if(!nuvioManifestSupports(manifest,'catalog',kind))return;
-     (manifest.catalogs||[]).filter(function(c){return c&&c.type===kind&&c.id&&c.name;}).forEach(function(c){c.__nuvioType=kind;});
-    });
-    for(var j=0;j<(manifest.catalogs||[]).length;j++){
-     var catalog=manifest.catalogs[j],kind=catalog&&catalog.type;
-     if(!catalog||!catalog.id||!['movie','series'].includes(kind)||!nuvioManifestSupports(manifest,'catalog',kind))continue;
-     var response=await fetchNuvioJson(nuvioResourceUrl(entry.manifestUrl,'catalog/'+kind+'/'+encodeURIComponent(catalog.id)+'.json'));
-     var items=Array.isArray(response.metas)?response.metas:[];
-     items.forEach(function(item){var normalized=normalizeNuvioCatalogItem(item,kind,{id:manifest.id,name:manifest.name,manifestUrl:entry.manifestUrl});if(normalized)(kind==='movie'?movies:series).push(normalized);});
-    }
-   }catch(addonError){/* A broken add-on is skipped silently; other add-ons continue. */}
-  }
-  nuvioAddonMovies=movies;nuvioAddonSeries=series;renderMediaLibraries();
- }catch(registryError){/* Keep the last in-memory catalog; source manager is intentionally silent. */}
+  if(!window.AndroidIptv||typeof window.AndroidIptv.getCachedNuvioCatalog!=='function')return;
+  var cached=window.AndroidIptv.getCachedNuvioCatalog();
+  if(!cached)return;
+  var parsed=JSON.parse(cached);
+  nuvioAddonMovies=Array.isArray(parsed.movies)?parsed.movies:[];
+  nuvioAddonSeries=Array.isArray(parsed.series)?parsed.series:[];
+  renderMediaLibraries();
+ }catch(cacheError){/* Source manager stays silent; keep the last rendered catalogue. */}
 }
 
 var m3uRequestSeq=0,m3uPending={};
@@ -2279,6 +2261,11 @@ window.setInterval(function(){loadSavedXtreamCatalog();},AUTO_REFRESH_MS);
 window.setInterval(function(){loadSavedStalkerCatalog();},AUTO_REFRESH_MS);
 window.setInterval(function(){refreshRemoteVodCatalog(true);},6*60*60*1000);
 window.setInterval(function(){refreshNuvioAddonCatalogs();},6*60*60*1000);
+var nuvioCachePollCount=0;
+var nuvioCachePoll=window.setInterval(function(){
+ nuvioCachePollCount++;refreshNuvioAddonCatalogs();
+ if(nuvioAddonMovies.length||nuvioAddonSeries.length||nuvioCachePollCount>=40)window.clearInterval(nuvioCachePoll);
+},15000);
 
 
 $('home').classList.remove('hidden');$('liveSection').classList.add('hidden');$('favoritesSection').classList.add('hidden');$('netflixSection').classList.add('hidden');$('iptvSection').classList.add('hidden');$('moviesSection').classList.add('hidden');$('seriesSection').classList.add('hidden');$('platformsSection').classList.add('hidden');$('youtubeSection').classList.add('hidden');$('shahidSection').classList.add('hidden');$('iptvBrowser').classList.remove('hidden');iptvKind='live';document.querySelectorAll('#sideMenu .side-link').forEach(function(b){b.classList.toggle('active',b.dataset.type==='home');});renderSources();renderMediaLibraries();
