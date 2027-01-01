@@ -153,7 +153,9 @@ object Repo {
         val file = dataFile(context)
         if (!file.exists()) return emptyList()
         return file.readLines().mapNotNull { row ->
-            val parts = row.split("\t", limit = 4)
+            // The cache stores five TSV columns: category, name, URL, logo and country.
+            // Keep the fifth column intact; dropping it makes every channel appear country-less.
+            val parts = row.split("\t", limit = 5)
             if (parts.size >= 4) Ch(parts[0], parts[1], parts[2], parts[3], parts.getOrNull(4).orEmpty()) else null
         }
     }
@@ -185,7 +187,18 @@ object Repo {
                             val name = item.optString("name").ifBlank { "بث مباشر" }
                             val group = item.optString("group").ifBlank { "قنوات متنوعة" }
                             val logo = item.optString("logo")
+                            val tvgId = item.optString("tvgId")
+                            val sourceName = item.optString("source")
+                            // IPTV-org records often omit country; infer it from TVG ID suffix
+                            // (for example SyriaTV.sy@HD) or the source label.
+                            val tvgCountry = tvgId.substringAfterLast('.', "").substringBefore('@')
+                                .takeIf { it.length in 2..3 }.orEmpty()
+                            val sourceCountry = COUNTRY_SOURCES.firstOrNull { (countryName, _) ->
+                                sourceName.contains(countryName, ignoreCase = true)
+                            }?.second.orEmpty()
                             val country = item.optString("country")
+                                .ifBlank { tvgCountry }
+                                .ifBlank { sourceCountry }
                             result.add(Ch("قنوات مباشرة • $group", name, url, logo, country))
                         }
                     }
