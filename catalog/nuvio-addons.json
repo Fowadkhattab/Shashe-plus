@@ -8,7 +8,8 @@
       "rightsVerified": true,
       "catalogOnly": false,
       "streamingAllowed": true,
-      "rightsBasis": "Internet Archive item metadata marks the specific film as Public Domain Mark 1.0; source item and exact MP4 are recorded in docs."
+      "rightsBasis": "Internet Archive item metadata marks the specific film as Public Domain Mark 1.0; source item and exact MP4 are recorded in docs.",
+      "rightsUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   ]
 }
