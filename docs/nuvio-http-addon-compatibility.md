@@ -46,3 +46,13 @@ This is a user-uploaded Internet Archive item whose record carries a Public Doma
 ## Adding more titles
 
 Add only individually reviewed items with a reliable rights record, a direct supported MP4 URL, and an item-specific license reference. A manifest being public does not by itself establish the rights to its catalog or streams.
+
+
+## Additional item-level records (2027-01-01)
+
+Two more feature films were added after checking their individual Internet Archive metadata records:
+
+- **Nosferatu (1922)** — item `nosferatu-1922_202504`; metadata returns `Public Domain Mark 1.0`, MP4 `Nosferatu (1922).mp4`, 493,091,534 bytes, duration 4,751.96 seconds, 368×288. The underlying 1922 film is public domain in the United States; separately copyrighted restoration or score rights may differ.
+- **Danger Lights (1930)** — item `DangerLightsreformatted`; metadata returns `Public Domain Mark 1.0`, MP4 `DangerLightsreformatted.mp4`, 730,391,656 bytes, duration 4,415.18 seconds, 720×540.
+
+Each catalog item now carries its own `rightsVerified`, `rightsBasis`, and `licenseUrl`. The Android repository requires the item-level flag and a non-empty license URL before requesting its stream. The add-on-level registry approval alone is not sufficient. The Public Domain Mark is the Internet Archive record's label, not independent legal advice for every jurisdiction.
