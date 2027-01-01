@@ -285,11 +285,11 @@ class NativeIptvBridge(
                 }
                 val addresses = InetAddress.getAllByName(host)
                 require(addresses.isNotEmpty() && addresses.all { address ->
+                    val bytes = address.address
+                    val ipv6UniqueLocal = bytes.size == 16 && (bytes[0].toInt() and 0xfe) == 0xfc
                     !address.isAnyLocalAddress && !address.isLoopbackAddress &&
                         !address.isLinkLocalAddress && !address.isSiteLocalAddress &&
-                        !address.isMulticastAddress &&
-                        !host.startsWith("fc", true) && !host.startsWith("fd", true) &&
-                        !host.startsWith("fe80", true)
+                        !address.isMulticastAddress && !ipv6UniqueLocal
                 }) { "Private and local addon hosts are not allowed." }
                 connection = (parsed.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 12000
