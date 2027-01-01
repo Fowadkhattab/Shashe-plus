@@ -78,7 +78,7 @@ jobs:
             adb exec-out run-as com.shahdaplus.app cat files/shashe_channels.tsv > /tmp/shashe-channels.tsv
             python - <<'PY'
             from pathlib import Path
-            rows = [line.split('\\t') for line in Path('/tmp/shashe-channels.tsv').read_text(encoding='utf-8').splitlines() if line.strip()]
+            rows = [line.split('\t') for line in Path('/tmp/shashe-channels.tsv').read_text(encoding='utf-8').splitlines() if line.strip()]
             assert len(rows) >= 5000, f'Channel cache too small: {len(rows)}'
             assert all(len(row) >= 4 and row[2].startswith(('http://', 'https://')) for row in rows[:100])
             countries = {row[4] for row in rows if len(row) >= 5 and row[4]}
