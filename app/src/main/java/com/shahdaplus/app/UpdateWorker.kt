@@ -21,6 +21,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : Worker(context,
             // failure must never prevent the films/episodes catalogue from updating.
             try { Repo.refresh(applicationContext) } catch (_: Exception) { /* VOD refresh remains independent. */ }
             refreshVodCatalog(applicationContext)
+            try { NuvioAddonRepository.refresh(applicationContext) } catch (_: Exception) { /* Keep the last good add-on cache. */ }
             Result.success()
         } catch (_: Exception) {
             Result.retry()
