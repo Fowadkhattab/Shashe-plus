@@ -3,7 +3,7 @@ name: Build Shashe Plus APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, fix/hide-source-dialogs-and-channels ]
     paths:
       - 'app/**'
       - 'catalog/**'

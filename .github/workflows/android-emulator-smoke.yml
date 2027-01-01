@@ -3,12 +3,15 @@ name: Android emulator playback smoke tests
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, fix/hide-source-dialogs-and-channels ]
     paths:
       - 'app/src/main/java/com/shahdaplus/app/PlayerActivity.kt'
       - 'app/src/main/java/com/shahdaplus/app/MovizlandActivity.kt'
       - 'app/src/main/java/com/shahdaplus/app/NativeIptvBridge.kt'
       - 'app/src/main/java/com/shahdaplus/app/UpdateWorker.kt'
+      - 'app/src/main/java/com/shahdaplus/app/Repo.kt'
+      - 'app/build.gradle.kts'
+      - 'catalog/live-channels.json'
       - 'app/src/main/assets/index.html'
       - 'catalog/vod-catalog.json'
       - 'app/src/debug/AndroidManifest.xml'
@@ -55,10 +58,33 @@ jobs:
             echo 'Emulator online; installing app and starting catalogue refresh.'
             adb devices
             adb install -r app/build/outputs/apk/debug/app-debug.apk
+            python - <<'PY'
+            import json, zipfile
+            apk = 'app/build/outputs/apk/debug/app-debug.apk'
+            with zipfile.ZipFile(apk) as z:
+                names = z.namelist()
+                asset = next((n for n in names if n.endswith('/live-channels.json')), None)
+                assert asset, 'Bundled live-channels.json missing from APK assets'
+                data = json.loads(z.read(asset))
+            assert len(data.get('items', [])) >= 5000, 'Bundled channel catalogue is unexpectedly small'
+            print('Bundled channel catalogue OK:', len(data['items']), 'entries')
+            PY
             adb logcat -c
             adb shell am start -W -n com.shahdaplus.app/.MainActivity
             sleep 35
             adb shell dumpsys activity activities | grep -q 'com.shahdaplus.app/.MainActivity'
+
+            # Verify that Android loaded the bundled catalogue into its persistent channel cache.
+            adb exec-out run-as com.shahdaplus.app cat files/shashe_channels.tsv > /tmp/shashe-channels.tsv
+            python - <<'PY'
+            from pathlib import Path
+            rows = [line.split('\t') for line in Path('/tmp/shashe-channels.tsv').read_text(encoding='utf-8').splitlines() if line.strip()]
+            assert len(rows) >= 5000, f'Channel cache too small: {len(rows)}'
+            assert all(len(row) >= 4 and row[2].startswith(('http://', 'https://')) for row in rows[:100])
+            countries = {row[4] for row in rows if len(row) >= 5 and row[4]}
+            assert len(countries) >= 10, f'Country codes missing: {len(countries)}'
+            print('Android channel cache OK:', len(rows), 'channels;', len(countries), 'country codes')
+            PY
 
             # Verify Movizland opens in the app's dedicated WebView activity and reaches its official search page.
             adb logcat -c

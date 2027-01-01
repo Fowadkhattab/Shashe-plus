@@ -3,12 +3,20 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+val generatedChannelAssets = layout.buildDirectory.dir("generated/live-channel-assets")
+tasks.register<org.gradle.api.tasks.Copy>("copyLiveChannelCatalog") {
+    from(rootProject.file("catalog/live-channels.json"))
+    into(generatedChannelAssets)
+}
+
 val releaseStoreFile = System.getenv("ANDROID_KEYSTORE_PATH")
 val releaseStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 
 android {
+    sourceSets.getByName("main").assets.srcDir(generatedChannelAssets)
+
     namespace = "com.shahdaplus.app"
     compileSdk = 35
 
@@ -62,4 +70,8 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-dash:1.3.1")
     implementation("androidx.media3:media3-datasource-rtmp:1.3.1")
     implementation("androidx.media3:media3-ui:1.3.1")
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyLiveChannelCatalog")
 }

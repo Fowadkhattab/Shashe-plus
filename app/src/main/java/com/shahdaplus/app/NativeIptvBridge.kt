@@ -15,9 +15,30 @@ class NativeIptvBridge(
     @JavascriptInterface
     fun refresh() {
         Thread {
+            // Publish cached data immediately, then publish the refreshed cache.
+            // Send small chunks: a single 5,000-channel evaluateJavascript payload can
+            // exceed WebView/Binder transaction limits and leave the channel screen empty.
+            publishChannels(Repo.load(activity))
             Repo.refresh(activity)
+            publishChannels(Repo.load(activity))
+        }.start()
+    }
+
+    private fun publishChannels(channels: List<Repo.Ch>) {
+        val chunkSize = 250
+        if (channels.isEmpty()) {
+            activity.runOnUiThread {
+                webView.evaluateJavascript(
+                    "window.onNativeIptvSources && window.onNativeIptvSources([], false, true);",
+                    null
+                )
+            }
+            return
+        }
+
+        channels.chunked(chunkSize).forEachIndexed { index, batch ->
             val payload = JSONArray()
-            Repo.load(activity).forEach { channel ->
+            batch.forEach { channel ->
                 val kind = when (channel.cat) {
                     "أفلام" -> "movie"
                     "مسلسلات" -> "series"
@@ -27,19 +48,22 @@ class NativeIptvBridge(
                     JSONObject()
                         .put("name", channel.name)
                         .put("group", channel.cat)
+                        .put("country", channel.country)
                         .put("url", channel.url)
                         .put("logo", channel.logo)
                         .put("kind", kind)
                         .put("source", "native")
                 )
             }
+            val append = index > 0
+            val complete = index == channels.chunked(chunkSize).lastIndex
             activity.runOnUiThread {
                 webView.evaluateJavascript(
-                    "window.onNativeIptvSources && window.onNativeIptvSources($payload);",
+                    "window.onNativeIptvSources && window.onNativeIptvSources($payload, $append, $complete);",
                     null
                 )
             }
-        }.start()
+        }
     }
 
     @JavascriptInterface
