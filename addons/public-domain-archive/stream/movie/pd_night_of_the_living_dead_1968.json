@@ -3,22 +3,7 @@
     {
       "name": "Internet Archive • MP4",
       "title": "Public Domain Mark 1.0",
-      "url": "https://archive.org/download/night-of-the-living-dead-1968_202508/Night%20of%20the%20Living%20Dead%201968.mp4",
-      "behaviorHints": {
-        "notWebReady": false
-      }
-    },
-    {
-      "id": "pd_nosferatu_1922",
-      "url": "https://archive.org/download/nosferatu-1922_202504/Nosferatu%20%281922%29.mp4",
-      "name": "Internet Archive • MP4",
-      "title": "Public Domain Mark 1.0"
-    },
-    {
-      "id": "pd_danger_lights_1930",
-      "url": "https://archive.org/download/DangerLightsreformatted/DangerLightsreformatted.mp4",
-      "name": "Internet Archive • MP4",
-      "title": "Public Domain Mark 1.0"
+      "url": "https://archive.org/download/night-of-the-living-dead-1968_202508/Night%20of%20the%20Living%20Dead%201968.mp4"
     }
   ]
 }
