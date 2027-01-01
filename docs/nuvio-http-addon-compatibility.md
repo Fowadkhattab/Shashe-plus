@@ -1,40 +1,48 @@
 # Nuvio-compatible HTTP add-ons in Shashe Plus
 
-Status: compatibility layer implemented; no third-party add-ons are enabled by default.
+Status: first live add-on enabled for a specifically identified Internet Archive item.
 
-## Supported protocol subset
+## Supported protocol
 
-Shashe Plus reads the Stremio/Nuvio HTTP add-on manifest format:
+The client reads the Stremio/Nuvio HTTP add-on manifest and catalog resources:
 
-- HTTPS `manifest.json` endpoints only.
-- Manifest identity, version, declared types, resources and catalog descriptors are validated.
-- Catalog requests use `GET /catalog/{type}/{catalogId}.json`.
-- Manifest query parameters are preserved on resource requests.
-- Catalog records are normalized into Shashe Plus movie/series entries.
-- Metadata-only records remain non-playable; they never enable the Watch action.
-- Add-on failures are isolated and skipped without user-facing dialogs or notifications.
+- HTTPS `manifest.json`, `catalog/{type}/{catalogId}.json`, and `stream/{type}/{id}.json`.
+- Catalog and stream JSON are fetched natively by WorkManager.
+- The WebView displays the last cached catalog and refreshes its view when the background cache is populated.
+- Remote JavaScript/plugin code is never downloaded or executed.
+- Only direct HTTPS MP4 links on `archive.org` or its subdomains are currently accepted for playback.
+- Metadata-only catalog entries remain visible but have no Watch action.
 
-The client does not execute add-on JavaScript or plugin bundles. The native HTTP bridge rejects non-HTTPS URLs, private/local network targets, redirects, non-JSON responses and responses larger than 4 MiB.
+## Enabled source: Public Domain Archive
 
-## Deliberate limitations
+Manifest:
+`https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/feature/nuvio-http-addon-compatibility/addons/public-domain-archive/manifest.json`
 
-This first stage is catalog-only. It does not call `meta`, `stream` or `subtitles` resources, and does not import stream URLs. A future playback adapter requires a separately reviewed provider, documented distribution rights, explicit host allowlisting and playback-format validation.
+The first entry is **Night of the Living Dead (1968)**, directed by George A. Romero.
 
-## Enabling a source
+- Internet Archive item: `https://archive.org/details/night-of-the-living-dead-1968_202508`
+- The item's metadata and page label its usage as **Public Domain Mark 1.0**.
+- The metadata API lists an MP4 file named `Night of the Living Dead 1968.mp4`, size 596,645,320 bytes, duration 5,717 seconds, 640×480.
+- Direct media URL: `https://archive.org/download/night-of-the-living-dead-1968_202508/Night%20of%20the%20Living%20Dead%201968.mp4`
+- Rights reference: `https://creativecommons.org/publicdomain/mark/1.0/`
 
-Add an entry to `catalog/nuvio-addons.json` only after review:
+This is a user-uploaded Internet Archive item whose record carries a Public Domain Mark. The marker is the evidence available in the source record; it is not an independent legal opinion about every jurisdiction or every restoration/transfer. Keep the item-specific attribution and rights link visible in player credits.
 
-```json
-{
-  "manifestUrl": "https://provider.example/manifest.json",
-  "approved": true,
-  "rightsVerified": true,
-  "catalogOnly": true
-}
-```
+## Refresh and playback safeguards
 
-All three booleans are mandatory. The registry is intentionally empty until a specific provider is approved. A public manifest or a working endpoint is not proof of content rights.
+- Refresh runs when the app opens and every six hours through WorkManager.
+- Failed add-ons are skipped silently and the last good cache is preserved.
+- Direct stream links must use HTTPS, an allowlisted Archive.org host and an MP4 path.
+- Redirects are disabled for JSON/API retrieval. The media player follows the media host's normal streaming redirects.
+- No torrent, external browser hand-off, generic third-party host, or JavaScript plugin is enabled by this source.
 
-## Refresh behavior
+## Not yet verified
 
-The catalog adapter runs when the app opens and every six hours, alongside the existing WorkManager cache refresh. It remains hidden from the app UI.
+- A full Android device playback session has not yet been completed.
+- The 596 MB MP4 could not be downloaded/streamed by the web scraper because it exceeds its 50 MB processing limit; the Internet Archive metadata and item page do identify it as an MP4.
+- Access and playback from Syria have not been tested.
+- This is a one-film proof of a real catalog-to-stream path, not a large commercial movie library.
+
+## Adding more titles
+
+Add only individually reviewed items with a reliable rights record, a direct supported MP4 URL, and an item-specific license reference. A manifest being public does not by itself establish the rights to its catalog or streams.
