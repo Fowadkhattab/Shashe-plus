@@ -18,7 +18,8 @@
       "license": "Public Domain Mark 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "rightsVerified": true,
-      "rightsBasis": "Internet Archive item metadata carries Public Domain Mark 1.0 for this specific item. This is a source-record label, not independent legal advice for every jurisdiction."
+      "rightsBasis": "Internet Archive item metadata carries Public Domain Mark 1.0 for this specific item. This is a source-record label, not independent legal advice for every jurisdiction.",
+      "addedAt": "2027-01-01T14:10:00Z"
     },
     {
       "id": "pd_nosferatu_1922",
@@ -38,7 +39,8 @@
       "license": "Public Domain Mark 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "rightsVerified": true,
-      "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. The underlying 1922 film is public domain in the United States; check local law and any separately copyrighted restoration/score."
+      "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. The underlying 1922 film is public domain in the United States; check local law and any separately copyrighted restoration/score.",
+      "addedAt": "2027-01-01T14:30:00Z"
     },
     {
       "id": "pd_danger_lights_1930",
@@ -58,7 +60,8 @@
       "license": "Public Domain Mark 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "rightsVerified": true,
-      "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. This is a source-record label, not independent legal advice for every jurisdiction."
+      "rightsBasis": "Internet Archive item metadata licenseurl is Public Domain Mark 1.0 for this specific upload. This is a source-record label, not independent legal advice for every jurisdiction.",
+      "addedAt": "2027-01-01T14:35:00Z"
     },
     {
       "id": "pd_the_general_1926",
@@ -79,7 +82,8 @@
       "license": "Public Domain",
       "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
       "rightsVerified": true,
-      "rightsBasis": "The specific Internet Archive item metadata carries the Creative Commons Public Domain mark. This is the source-record declaration, not independent legal advice for every jurisdiction."
+      "rightsBasis": "The specific Internet Archive item metadata carries the Creative Commons Public Domain mark. This is the source-record declaration, not independent legal advice for every jurisdiction.",
+      "addedAt": "2027-01-01T14:42:00Z"
     }
   ]
 }
