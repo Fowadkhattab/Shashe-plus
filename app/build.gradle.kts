@@ -1,12 +1,12 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
 val generatedChannelAssets = layout.buildDirectory.dir("generated/live-channel-assets")
 tasks.register<org.gradle.api.tasks.Copy>("copyLiveChannelCatalog") {
     from(rootProject.file("catalog/live-channels.json"))
     into(generatedChannelAssets)
-}
-
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 val releaseStoreFile = System.getenv("ANDROID_KEYSTORE_PATH")
