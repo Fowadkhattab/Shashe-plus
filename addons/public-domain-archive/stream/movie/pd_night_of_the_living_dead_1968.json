@@ -1,0 +1,12 @@
+{
+  "streams": [
+    {
+      "name": "Internet Archive • MP4",
+      "title": "Public Domain Mark 1.0",
+      "url": "https://archive.org/download/night-of-the-living-dead-1968_202508/Night%20of%20the%20Living%20Dead%201968.mp4",
+      "behaviorHints": {
+        "notWebReady": false
+      }
+    }
+  ]
+}
