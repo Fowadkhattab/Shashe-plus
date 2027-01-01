@@ -1,5 +1,14 @@
 {
   "schemaVersion": 1,
   "description": "Only add HTTPS Nuvio-compatible manifests after confirming catalog-data rights and source trust.",
-  "addons": []
+  "addons": [
+    {
+      "manifestUrl": "https://raw.githubusercontent.com/Fowadkhattab/Shashe-plus/feature/nuvio-http-addon-compatibility/addons/public-domain-archive/manifest.json",
+      "approved": true,
+      "rightsVerified": true,
+      "catalogOnly": false,
+      "streamingAllowed": true,
+      "rightsBasis": "Internet Archive item metadata marks the specific film as Public Domain Mark 1.0; source item and exact MP4 are recorded in docs."
+    }
+  ]
 }
