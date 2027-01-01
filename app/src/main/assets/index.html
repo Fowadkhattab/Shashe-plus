@@ -1026,18 +1026,24 @@ function statusText(kind){
  if(status)status.textContent='سيتم عرض المحتوى عند توفر مصادر أخرى قابلة للتشغيل.';
 }
 
-window.onNativeIptvSources=function(items){
+var CHANNEL_GROUP_LABELS={general:'عامة',family:'عائلية',news:'أخبار',sports:'رياضية',kids:'أطفال',children:'أطفال',documentary:'وثائقية',entertainment:'ترفيه',music:'موسيقى',religious:'دينية',movies:'أفلام',movie:'أفلام',series:'مسلسلات',education:'تعليمية',culture:'ثقافية',business:'اقتصادية',science:'علمية',travel:'سياحية',weather:'طقس',legislative:'سياسية',syria:'سوريا'};
+function localizeChannelGroup(value){
+ var raw=String(value||'غير مصنف'),parts=raw.split(' • '),last=parts.pop(),translated=CHANNEL_GROUP_LABELS[last.toLowerCase()]||last;
+ return parts.concat([translated]).join(' • ');
+}
+window.onNativeIptvSources=function(items,append,complete){
  var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
- if(!safe.length){if(activeType==="channels"&&nativeChannels.length)showAutomaticChannels();return;}
+ if(!append)nativeChannels=[];
+ if(safe.length)nativeChannels=nativeChannels.concat(safe.map(function(x){return Object.assign({},x,{kind:'live',group:localizeChannelGroup(x.group),country:normalizeChannelCountry(x.country||x.countryCode||x.country_code||'')});}));
+ if(complete===false)return;
+ if(!nativeChannels.length){if(activeType==='channels')showAutomaticChannels();return;}
  /* These automatic public playlists are channel directories, not a licensed on-demand catalog. */
  nativeMovies=[];nativeSeries=[];
- nativeChannels=safe.map(function(x){return Object.assign({},x,{kind:'live'});});
  var source={id:'tvplus_native_channels',type:'m3u',name:'قنوات عربية وعالمية — تحديث تلقائي',native:true,items:nativeChannels};
  var index=iptvSources.findIndex(function(x){return x.id===source.id;});
  if(index>=0)iptvSources[index]=source;else iptvSources.unshift(source);
  saveIptvSources();renderMediaLibraries();
  if(activeType==='channels')showAutomaticChannels();
- iptvStatus('تم تحديث القنوات تلقائياً.');
 };
 window.requestNativeIptvRefresh=function(){
  if(window.AndroidIptv&&typeof window.AndroidIptv.refresh==='function')window.AndroidIptv.refresh();
@@ -1615,7 +1621,14 @@ function normalizeChannelCountry(value){
  var key=raw.toLowerCase().replace(/_/g,' ').trim();
  if(CHANNEL_COUNTRY_ALIASES[key])return CHANNEL_COUNTRY_ALIASES[key];
  var known=AUTO_COUNTRIES.find(function(c){return c.code===key||c.name.toLowerCase()===key;});
- return known?known.name:raw;
+ if(known)return known.name;
+ try{
+  if(/^[a-z]{2}$/.test(key)&&typeof Intl!=='undefined'&&Intl.DisplayNames){
+   var region=new Intl.DisplayNames(['ar'],{type:'region'}).of(key.toUpperCase());
+   if(region&&region!==key.toUpperCase())return region;
+  }
+ }catch(e){}
+ return raw;
 }
 function renderChannelCountryPicker(items){
  var modal=$('channelCountryModal'),grid=$('channelCountryGrid'),browser=$('iptvBrowser');
