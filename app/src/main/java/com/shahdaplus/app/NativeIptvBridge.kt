@@ -270,6 +270,77 @@ class NativeIptvBridge(
     }
 
     @JavascriptInterface
+    fun fetchAddonJson(url: String, requestId: String) {
+        Thread {
+            var connection: HttpURLConnection? = null
+            try {
+                val parsed = URL(url)
+                val host = parsed.host.lowercase()
+                require(parsed.protocol.equals("https", true) && parsed.userInfo == null && host.isNotBlank()) {
+                    "Addon manifests and resources must use HTTPS."
+                }
+                require(host != "localhost" && !host.endsWith(".local") &&
+                    host != "127.0.0.1" && !host.startsWith("10.") &&
+                    !host.startsWith("192.168.") && !host.startsWith("169.254.") &&
+                    !host.startsWith("172.16.") && !host.startsWith("172.17.") &&
+                    !host.startsWith("172.18.") && !host.startsWith("172.19.") &&
+                    !host.startsWith("172.2") && !host.startsWith("172.30.") &&
+                    !host.startsWith("172.31.") && host != "::1") {
+                    "Private and local addon hosts are not allowed."
+                }
+                connection = (parsed.openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 12000
+                    readTimeout = 20000
+                    instanceFollowRedirects = false
+                    requestMethod = "GET"
+                    setRequestProperty("Accept", "application/json, application/*+json")
+                    setRequestProperty("User-Agent", "ShashePlus/1.0")
+                }
+                val code = connection.responseCode
+                require(code in 200..299) { "Addon request failed (HTTP $code)." }
+                val contentType = connection.contentType.orEmpty().substringBefore(";").trim().lowercase()
+                require(contentType.isBlank() || contentType == "application/json" ||
+                    contentType == "text/json" || contentType.endsWith("+json")) {
+                    "Addon endpoint did not return JSON."
+                }
+                val output = java.io.ByteArrayOutputStream()
+                connection.inputStream.use { input ->
+                    val buffer = ByteArray(8192)
+                    var total = 0
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        total += count
+                        require(total <= 4 * 1024 * 1024) { "Addon JSON exceeds the 4 MB limit." }
+                        output.write(buffer, 0, count)
+                    }
+                }
+                val content = output.toString(Charsets.UTF_8.name()).removePrefix("\uFEFF")
+                val parsedJson = org.json.JSONTokener(content).nextValue()
+                require(parsedJson is JSONObject || parsedJson is JSONArray) { "Addon response is not a JSON object or array." }
+                activity.runOnUiThread {
+                    webView.evaluateJavascript(
+                        "window.onNativeAddonJsonLoaded && window.onNativeAddonJsonLoaded(" +
+                            "${JSONObject.quote(requestId)}, ${JSONObject.quote(content)}, null);",
+                        null
+                    )
+                }
+            } catch (e: Exception) {
+                val message = e.message ?: "Unable to retrieve add-on JSON."
+                activity.runOnUiThread {
+                    webView.evaluateJavascript(
+                        "window.onNativeAddonJsonLoaded && window.onNativeAddonJsonLoaded(" +
+                            "${JSONObject.quote(requestId)}, null, ${JSONObject.quote(message)});",
+                        null
+                    )
+                }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
+    }
+
+    @JavascriptInterface
     fun openMovizlandSearch(query: String) {
         val safeQuery = query.trim().take(180)
         if (safeQuery.isBlank()) return
