@@ -86,7 +86,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 #movieCards::-webkit-scrollbar,#seriesCards::-webkit-scrollbar{height:5px}
 #movieCards::-webkit-scrollbar-thumb,#seriesCards::-webkit-scrollbar-thumb{background:#286448;border-radius:8px}
 
-#sourceAdminPanel,#savedSources{display:none!important}#playlistImport{display:block!important}#playlistImport .iptv-source{grid-template-columns:1fr}#playlistFile{display:none}#playlistImport .import-actions{display:flex;flex-wrap:wrap;gap:8px}#playlistImport .import-actions button{flex:1}
+#sourceAdminPanel,#savedSources,#playlistImport,#stalkerForm{display:none!important}#playlistImport .iptv-source{grid-template-columns:1fr}#playlistFile{display:none}#playlistImport .import-actions{display:flex;flex-wrap:wrap;gap:8px}#playlistImport .import-actions button{flex:1}
 #iptvSection #iptvBrowser{display:block}
 #iptvSection #iptvBrowser>.iptv-tabs{display:none!important}
 #iptvSection #iptvSearch,#iptvSection #iptvGroup{display:none!important}
@@ -98,7 +98,7 @@ footer{margin-right:260px!important;border-color:#203b34!important;color:#708e80
 .drawer-shade{opacity:0;pointer-events:none;transition:opacity .2s}
 .drawer-shade.open{opacity:1;pointer-events:auto}
 @media(min-width:801px){.menu-toggle{display:inline-flex!important}.side-menu{top:0!important;z-index:40}.drawer-shade{z-index:35}}
-#playlistImport{display:none!important}#iptvSection.sources-mode #playlistImport{display:block!important}#iptvSection.sources-mode #sourceAdminPanel{display:block!important}#iptvSection.sources-mode #savedSources{display:block!important}#iptvSection.sources-mode #autoLibraryStatus,#iptvSection.sources-mode #iptvBrowser{display:none!important}.auto-library-status{display:block!important;background:#10231d;border:1px solid #28543e;border-radius:12px;padding:13px 15px;margin:12px 0 18px;color:#a9d8bd!important}.auto-library-status.error{color:#ffb1a8!important;border-color:#80443c!important}
+#playlistImport,#stalkerForm,#sourceAdminPanel,#savedSources,#autoLibraryStatus{display:none!important}#iptvSection.sources-mode #iptvBrowser{display:block!important}.auto-library-status{display:block!important;background:#10231d;border:1px solid #28543e;border-radius:12px;padding:13px 15px;margin:12px 0 18px;color:#a9d8bd!important}.auto-library-status.error{color:#ffb1a8!important;border-color:#80443c!important}
 .menu-toggle{transform:translateY(3px)!important}
 main{padding-top:10px!important}
 #moviesSection{margin-top:0!important}
@@ -1028,7 +1028,7 @@ function statusText(kind){
 
 window.onNativeIptvSources=function(items){
  var safe=Array.isArray(items)?items.filter(function(x){return x&&x.url&&(x.url.indexOf('https://')===0||x.url.indexOf('http://')===0);}):[];
- if(!safe.length)return;
+ if(!safe.length){if(activeType==="channels"&&nativeChannels.length)showAutomaticChannels();return;}
  /* These automatic public playlists are channel directories, not a licensed on-demand catalog. */
  nativeMovies=[];nativeSeries=[];
  nativeChannels=safe.map(function(x){return Object.assign({},x,{kind:'live'});});
