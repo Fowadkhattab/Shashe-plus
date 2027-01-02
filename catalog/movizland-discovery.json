@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "provider": "TMDB metadata discovery",
-  "generatedAt": "2027-01-02T07:00:07.498078+00:00",
+  "generatedAt": "2027-01-02T18:41:00.838890+00:00",
   "note": "TMDB metadata and artwork only. Movizland is used only as a taxonomy reference; no Movizland pages, players, or streams are collected. Playback requires an independently rights-cleared provider.",
   "movies": [
     {
@@ -10,7 +10,7 @@
       "kind": "movie",
       "overview": "أبطال محبوبون من ثلاثة أكوان مختلفة يُدفعون نحو صدام مميت، ويواجهون تهديدًا مرعبًا قد يمحو وجودهم بالكامل… شيء يفوق كل ما عرفوه من قبل.",
       "posterPath": "/vWHqv3l0QiOnqAbVfDcPwIDnPcO.jpg",
-      "backdropPath": "/9N21RJNwDuYJP5M0Of3mN4xG3IA.jpg",
+      "backdropPath": "/tXNt66khUBZcusc22INKCeGRr4l.jpg",
       "year": "2026",
       "releaseDate": "2026-12-16",
       "originalLanguage": "en",
@@ -23,7 +23,7 @@
         "مغامرة"
       ],
       "popularity": 1109.6706,
-      "voteAverage": 6.476,
+      "voteAverage": 6.456,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1003596",
@@ -49,7 +49,7 @@
         "حركة"
       ],
       "popularity": 428.3903,
-      "voteAverage": 7.396,
+      "voteAverage": 7.391,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1170608",
@@ -74,7 +74,7 @@
         "جريمة"
       ],
       "popularity": 368.3195,
-      "voteAverage": 5.652,
+      "voteAverage": 5.625,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1620334",
@@ -100,7 +100,7 @@
         "مغامرة"
       ],
       "popularity": 291.3911,
-      "voteAverage": 7.561,
+      "voteAverage": 7.549,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1300968",
@@ -125,7 +125,7 @@
         "مغامرة"
       ],
       "popularity": 280.5897,
-      "voteAverage": 8.4,
+      "voteAverage": 8.387,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/969681",
@@ -151,7 +151,7 @@
         "حركة"
       ],
       "popularity": 243.7521,
-      "voteAverage": 6.9,
+      "voteAverage": 6.89,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1260649",
@@ -176,7 +176,7 @@
         "جريمة"
       ],
       "popularity": 198.9265,
-      "voteAverage": 7.756,
+      "voteAverage": 7.761,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1623160",
@@ -200,7 +200,7 @@
         "جريمة"
       ],
       "popularity": 187.7709,
-      "voteAverage": 7.249,
+      "voteAverage": 7.235,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1457866",
@@ -251,7 +251,7 @@
         "إثارة"
       ],
       "popularity": 184.6802,
-      "voteAverage": 7.455,
+      "voteAverage": 7.422,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1562642",
@@ -299,7 +299,7 @@
         "دراما"
       ],
       "popularity": 170.8956,
-      "voteAverage": 7.3,
+      "voteAverage": 7.319,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1248832",
@@ -324,7 +324,7 @@
         "فانتازيا"
       ],
       "popularity": 160.0709,
-      "voteAverage": 7.901,
+      "voteAverage": 7.902,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/671",
@@ -349,7 +349,7 @@
         "كوميديا"
       ],
       "popularity": 157.5059,
-      "voteAverage": 7.451,
+      "voteAverage": 7.453,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1567605",
@@ -373,7 +373,7 @@
         "رعب"
       ],
       "popularity": 149.1811,
-      "voteAverage": 7.5,
+      "voteAverage": 7.444,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1421903",
@@ -397,7 +397,7 @@
         "عائلي"
       ],
       "popularity": 135.3134,
-      "voteAverage": 7.495,
+      "voteAverage": 7.494,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/771",
@@ -470,7 +470,7 @@
         "كوميديا"
       ],
       "popularity": 118.8905,
-      "voteAverage": 8.593,
+      "voteAverage": 8.6,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/687163",
@@ -497,7 +497,7 @@
         "غموض"
       ],
       "popularity": 109.3924,
-      "voteAverage": 7.819,
+      "voteAverage": 7.826,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/940009",
@@ -522,7 +522,7 @@
         "إثارة"
       ],
       "popularity": 107.8537,
-      "voteAverage": 8.123,
+      "voteAverage": 8.122,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1339713",
@@ -534,7 +534,7 @@
       "kind": "movie",
       "overview": "يصل بول أتريدس إلى أراكيس بعد أن قبل والده إدارة هذا الكوكب الخطير. إلا أن الفوضى تعمّ المكان إثر خيانة، حيث تتصارع القوى للسيطرة على الميلانج، وهو مورد ثمين.",
       "posterPath": "/dnB8WsuU7VAIznRIPJHJHhF1ht0.jpg",
-      "backdropPath": "/fAccm71iLrz8MTZ5ite2hgWV7I4.jpg",
+      "backdropPath": "/wYMbnrdRCREjNLwFlG5SLWzBjui.jpg",
       "year": "2021",
       "releaseDate": "2021-09-15",
       "originalLanguage": "en",
@@ -546,7 +546,7 @@
         "مغامرة"
       ],
       "popularity": 107.5492,
-      "voteAverage": 7.8,
+      "voteAverage": 7.789,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/438631",
@@ -570,7 +570,7 @@
         "رومنسية"
       ],
       "popularity": 103.3529,
-      "voteAverage": 6.719,
+      "voteAverage": 6.7,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1400336",
@@ -596,7 +596,7 @@
         "حرب"
       ],
       "popularity": 95.7021,
-      "voteAverage": 8.023,
+      "voteAverage": 8.024,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/872585",
@@ -622,7 +622,7 @@
         "فانتازيا"
       ],
       "popularity": 94.8944,
-      "voteAverage": 7.323,
+      "voteAverage": 7.311,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/656908",
@@ -647,7 +647,7 @@
         "فانتازيا"
       ],
       "popularity": 93.0886,
-      "voteAverage": 9.4,
+      "voteAverage": 9.3,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1318314",
@@ -671,7 +671,7 @@
         "رومنسية"
       ],
       "popularity": 92.6929,
-      "voteAverage": 8.2,
+      "voteAverage": 8.182,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1322273",
@@ -774,7 +774,7 @@
         "مغامرة"
       ],
       "popularity": 87.8582,
-      "voteAverage": 7.489,
+      "voteAverage": 7.487,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1423191",
@@ -898,7 +898,7 @@
         "مغامرة"
       ],
       "popularity": 71.308,
-      "voteAverage": 8.2,
+      "voteAverage": 8.204,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/791523",
@@ -922,7 +922,7 @@
         "إثارة"
       ],
       "popularity": 71.3047,
-      "voteAverage": 7.865,
+      "voteAverage": 7.866,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1263337",
@@ -1072,7 +1072,7 @@
         "مغامرة"
       ],
       "popularity": 61.8278,
-      "voteAverage": 6.8,
+      "voteAverage": 6.819,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/772",
@@ -1097,7 +1097,7 @@
         "تاريخ"
       ],
       "popularity": 60.5779,
-      "voteAverage": 8.21,
+      "voteAverage": 8.216,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1286656",
@@ -1148,7 +1148,7 @@
         "إثارة"
       ],
       "popularity": 59.9824,
-      "voteAverage": 6.891,
+      "voteAverage": 6.89,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1101383",
@@ -1198,7 +1198,7 @@
         "جريمة"
       ],
       "popularity": 58.2052,
-      "voteAverage": 8.7,
+      "voteAverage": 8.737,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/278",
@@ -1273,7 +1273,7 @@
         "مغامرة"
       ],
       "popularity": 56.502,
-      "voteAverage": 8.2,
+      "voteAverage": 8.173,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1084244",
@@ -1347,7 +1347,7 @@
         "حركة"
       ],
       "popularity": 54.5975,
-      "voteAverage": 7.134,
+      "voteAverage": 7.132,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1058424",
@@ -1421,7 +1421,7 @@
         "دراما"
       ],
       "popularity": 53.9508,
-      "voteAverage": 8.496,
+      "voteAverage": 8.495,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/936075",
@@ -1453,7 +1453,7 @@
         "خيال علمي"
       ],
       "popularity": 53.7385,
-      "voteAverage": 6.833,
+      "voteAverage": 6.6,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1300926",
@@ -1502,7 +1502,7 @@
         "دراما"
       ],
       "popularity": 52.5187,
-      "voteAverage": 8.49,
+      "voteAverage": 8.489,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/496243",
@@ -1551,7 +1551,7 @@
         "فانتازيا"
       ],
       "popularity": 50.1932,
-      "voteAverage": 8.0,
+      "voteAverage": 8.013,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/673",
@@ -1625,7 +1625,7 @@
         "رسوم متحركة"
       ],
       "popularity": 49.2435,
-      "voteAverage": 8.038,
+      "voteAverage": 8.037,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1204680",
@@ -1702,7 +1702,7 @@
         "حركة"
       ],
       "popularity": 47.9539,
-      "voteAverage": 7.629,
+      "voteAverage": 7.62,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1381071",
@@ -1727,7 +1727,7 @@
         "جريمة"
       ],
       "popularity": 47.936,
-      "voteAverage": 6.637,
+      "voteAverage": 6.636,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1375441",
@@ -1755,7 +1755,7 @@
         "حركة"
       ],
       "popularity": 46.0093,
-      "voteAverage": 8.882,
+      "voteAverage": 8.881,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/980431",
@@ -1881,7 +1881,7 @@
         "خيال علمي"
       ],
       "popularity": 44.6356,
-      "voteAverage": 8.344,
+      "voteAverage": 8.343,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/569094",
@@ -1930,7 +1930,7 @@
         "رومنسية"
       ],
       "popularity": 43.8588,
-      "voteAverage": 7.571,
+      "voteAverage": 7.6,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1260951",
@@ -1981,7 +1981,7 @@
         "كوميديا"
       ],
       "popularity": 43.5214,
-      "voteAverage": 6.484,
+      "voteAverage": 6.503,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1538497",
@@ -2006,7 +2006,7 @@
         "إثارة"
       ],
       "popularity": 43.4563,
-      "voteAverage": 7.462,
+      "voteAverage": 7.458,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1288445",
@@ -2030,7 +2030,7 @@
         "كوميديا"
       ],
       "popularity": 43.4426,
-      "voteAverage": 6.926,
+      "voteAverage": 6.929,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1579433",
@@ -2131,7 +2131,7 @@
         "إثارة"
       ],
       "popularity": 42.3306,
-      "voteAverage": 7.7,
+      "voteAverage": 7.674,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/414906",
@@ -2308,7 +2308,7 @@
         "إثارة"
       ],
       "popularity": 41.2213,
-      "voteAverage": 8.15,
+      "voteAverage": 8.149,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1280738",
@@ -2336,7 +2336,7 @@
         "كوميديا"
       ],
       "popularity": 41.1613,
-      "voteAverage": 7.086,
+      "voteAverage": 7.1,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1117898",
@@ -2361,7 +2361,7 @@
         "رومنسية"
       ],
       "popularity": 40.9389,
-      "voteAverage": 7.179,
+      "voteAverage": 7.174,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/950028",
@@ -2384,7 +2384,7 @@
         "رعب"
       ],
       "popularity": 40.8038,
-      "voteAverage": 6.591,
+      "voteAverage": 6.589,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1400837",
@@ -2433,7 +2433,7 @@
         "دراما"
       ],
       "popularity": 40.2678,
-      "voteAverage": 7.4,
+      "voteAverage": 7.377,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1391239",
@@ -2483,7 +2483,7 @@
         "رومنسية"
       ],
       "popularity": 39.8897,
-      "voteAverage": 7.097,
+      "voteAverage": 7.098,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1581",
@@ -2533,7 +2533,7 @@
         "رومنسية"
       ],
       "popularity": 39.2737,
-      "voteAverage": 8.5,
+      "voteAverage": 8.46,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/13",
@@ -2633,7 +2633,7 @@
         "خيال علمي"
       ],
       "popularity": 38.8037,
-      "voteAverage": 7.331,
+      "voteAverage": 7.332,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/315635",
@@ -2682,7 +2682,7 @@
         "إثارة"
       ],
       "popularity": 38.4648,
-      "voteAverage": 6.864,
+      "voteAverage": 6.858,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1283515",
@@ -2705,7 +2705,7 @@
         "دراما"
       ],
       "popularity": 38.3,
-      "voteAverage": 7.66,
+      "voteAverage": 7.656,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1559982",
@@ -2732,7 +2732,7 @@
         "إثارة"
       ],
       "popularity": 37.9136,
-      "voteAverage": 7.4,
+      "voteAverage": 7.419,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/466272",
@@ -2757,7 +2757,7 @@
         "إثارة"
       ],
       "popularity": 37.3856,
-      "voteAverage": 8.382,
+      "voteAverage": 8.383,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/807",
@@ -2782,7 +2782,7 @@
         "فانتازيا"
       ],
       "popularity": 37.364,
-      "voteAverage": 7.668,
+      "voteAverage": 7.669,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/675",
@@ -2814,6 +2814,33 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
+      "tmdbId": 205596,
+      "title": "لعبة التزييف",
+      "kind": "movie",
+      "overview": "استنادًا إلى قصة الحياة الواقعية لمحلل الشفرات الأسطوري آلان تورينج ، يصور الفيلم سباقًا قويًا مع الزمن بواسطة تورينج وفريقه اللامع من كاسري الشفرات في قانون الحكومة البريطاني شديد السرية ومدرسة سايفر في بلتشلي بارك ، خلال أحلك الأيام من الحرب العالمية الثانية.",
+      "posterPath": "/kWhkbzQxU1Sqjr3Waek1pMavijV.jpg",
+      "backdropPath": "/c7qt8yo8XSMex8GSgBzxZkaT7c6.jpg",
+      "year": "2014",
+      "releaseDate": "2014-11-14",
+      "originalLanguage": "en",
+      "countries": [
+        "United States",
+        "United Kingdom"
+      ],
+      "genres": [
+        "تاريخ",
+        "دراما",
+        "إثارة",
+        "حرب"
+      ],
+      "popularity": 37.3042,
+      "voteAverage": 7.974,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/205596",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 986056,
       "title": "ثاندربولتس*",
       "kind": "movie",
@@ -2832,7 +2859,7 @@
         "مغامرة"
       ],
       "popularity": 37.2309,
-      "voteAverage": 7.275,
+      "voteAverage": 7.274,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/986056",
@@ -2909,7 +2936,7 @@
         "خيال علمي"
       ],
       "popularity": 36.4492,
-      "voteAverage": 7.5,
+      "voteAverage": 7.455,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/271110",
@@ -2933,7 +2960,7 @@
         "دراما"
       ],
       "popularity": 36.025,
-      "voteAverage": 7.352,
+      "voteAverage": 7.365,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1483525",
@@ -2983,7 +3010,7 @@
         "إثارة"
       ],
       "popularity": 35.734,
-      "voteAverage": 7.8,
+      "voteAverage": 7.822,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/562",
@@ -3003,14 +3030,15 @@
         "Poland",
         "Germany",
         "France",
-        "Italy"
+        "Italy",
+        "United Kingdom"
       ],
       "genres": [
         "دراما",
         "تاريخ"
       ],
       "popularity": 35.6004,
-      "voteAverage": 7.2,
+      "voteAverage": 7.186,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1437696",
@@ -3060,7 +3088,7 @@
         "فانتازيا"
       ],
       "popularity": 35.1717,
-      "voteAverage": 7.618,
+      "voteAverage": 7.617,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/83533",
@@ -3083,7 +3111,7 @@
         "كوميديا"
       ],
       "popularity": 35.1331,
-      "voteAverage": 6.308,
+      "voteAverage": 6.314,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1515392",
@@ -3159,7 +3187,7 @@
         "فانتازيا"
       ],
       "popularity": 35.0083,
-      "voteAverage": 6.42,
+      "voteAverage": 6.424,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1137888",
@@ -3184,7 +3212,7 @@
         "خيال علمي"
       ],
       "popularity": 34.5308,
-      "voteAverage": 8.3,
+      "voteAverage": 8.331,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/105",
@@ -3368,7 +3396,7 @@
         "عائلي"
       ],
       "popularity": 33.3794,
-      "voteAverage": 7.642,
+      "voteAverage": 7.643,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1084242",
@@ -3393,7 +3421,7 @@
         "فانتازيا"
       ],
       "popularity": 33.3726,
-      "voteAverage": 6.501,
+      "voteAverage": 6.498,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1153576",
@@ -3443,7 +3471,7 @@
         "غموض"
       ],
       "popularity": 33.3098,
-      "voteAverage": 7.639,
+      "voteAverage": 7.64,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/329865",
@@ -3598,7 +3626,7 @@
         "إثارة"
       ],
       "popularity": 32.7509,
-      "voteAverage": 6.816,
+      "voteAverage": 6.817,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/131631",
@@ -3649,7 +3677,7 @@
         "دراما"
       ],
       "popularity": 32.5356,
-      "voteAverage": 8.915,
+      "voteAverage": 8.912,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1560520",
@@ -3799,7 +3827,7 @@
         "فانتازيا"
       ],
       "popularity": 31.679,
-      "voteAverage": 8.081,
+      "voteAverage": 8.08,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/508442",
@@ -3825,7 +3853,7 @@
         "مغامرة"
       ],
       "popularity": 31.5008,
-      "voteAverage": 6.933,
+      "voteAverage": 6.93,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/695721",
@@ -3849,7 +3877,7 @@
         "حرب"
       ],
       "popularity": 31.4548,
-      "voteAverage": 8.536,
+      "voteAverage": 8.531,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1391021",
@@ -3873,7 +3901,7 @@
         "إثارة"
       ],
       "popularity": 31.3826,
-      "voteAverage": 7.218,
+      "voteAverage": 7.216,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1368166",
@@ -4051,7 +4079,7 @@
         "دراما"
       ],
       "popularity": 30.8665,
-      "voteAverage": 6.9,
+      "voteAverage": 6.929,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1325734",
@@ -4076,7 +4104,7 @@
         "مغامرة"
       ],
       "popularity": 30.8266,
-      "voteAverage": 8.153,
+      "voteAverage": 8.199,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1389765",
@@ -4101,7 +4129,7 @@
         "مغامرة"
       ],
       "popularity": 30.4623,
-      "voteAverage": 8.387,
+      "voteAverage": 8.386,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/4935",
@@ -4127,7 +4155,7 @@
         "فانتازيا"
       ],
       "popularity": 30.4154,
-      "voteAverage": 6.789,
+      "voteAverage": 6.79,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/8871",
@@ -4152,7 +4180,7 @@
         "خيال علمي"
       ],
       "popularity": 30.385,
-      "voteAverage": 8.178,
+      "voteAverage": 8.2,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/348",
@@ -4210,6 +4238,31 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
+      "tmdbId": 68721,
+      "title": "آيرون مان 3",
+      "kind": "movie",
+      "overview": "عندما يتمزق عالم توني ستارك على يد إرهابي هائل يُدعى الماندرين، يبدأ رحلة إعادة البناء والانتقام.",
+      "posterPath": "/4Q6Hz03vIoMYZhD4mT1yua7U96K.jpg",
+      "backdropPath": "/iVped1djsF0tvGkvnHbzsE3ZPTF.jpg",
+      "year": "2013",
+      "releaseDate": "2013-04-18",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "حركة",
+        "مغامرة",
+        "خيال علمي"
+      ],
+      "popularity": 30.0957,
+      "voteAverage": 6.933,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/68721",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 1595124,
       "title": "أختان غير شقيقتين",
       "kind": "movie",
@@ -4235,6 +4288,32 @@
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1595124",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 14836,
+      "title": "كورالين",
+      "kind": "movie",
+      "overview": "طفلة تنتقل إلى منزل جديد، تعاني فيه من انشغال والديها بالعمل على تأليف بعض الكتب، تحصل على دمية كهدية من طفل الجيران، ثم تتمكن من الانتقال لعالم موازي من العرائس يحققون ويلبون كل طلباتها، فقط مقابل أن تبقى معهم عليها أن تتخلى عن عينيها وتضع مكانيهما زرين، فماذا يحدث؟",
+      "posterPath": "/4jeFXQYytChdZYE9JYO7Un87IlW.jpg",
+      "backdropPath": "/8GHxjXlI5rqyTBuVNekGTPjG5T6.jpg",
+      "year": "2009",
+      "releaseDate": "2009-02-05",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "رسوم متحركة",
+        "عائلي",
+        "فانتازيا",
+        "رعب"
+      ],
+      "popularity": 29.9911,
+      "voteAverage": 7.953,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/14836",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 808,
@@ -4334,7 +4413,7 @@
         "خيال علمي"
       ],
       "popularity": 29.664,
-      "voteAverage": 8.211,
+      "voteAverage": 8.212,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1124",
@@ -4358,7 +4437,7 @@
         "إثارة"
       ],
       "popularity": 29.6351,
-      "voteAverage": 7.573,
+      "voteAverage": 7.571,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1291595",
@@ -4409,7 +4488,7 @@
         "كوميديا"
       ],
       "popularity": 29.5363,
-      "voteAverage": 6.661,
+      "voteAverage": 6.649,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1551025",
@@ -4462,7 +4541,7 @@
         "رسوم متحركة"
       ],
       "popularity": 29.3445,
-      "voteAverage": 8.12,
+      "voteAverage": 8.119,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1226863",
@@ -4513,7 +4592,7 @@
         "فانتازيا"
       ],
       "popularity": 29.2712,
-      "voteAverage": 7.3,
+      "voteAverage": 7.352,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1195803",
@@ -4564,11 +4643,61 @@
         "إثارة"
       ],
       "popularity": 29.1722,
-      "voteAverage": 7.5,
+      "voteAverage": 7.52,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1233413",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 30112,
+      "title": "苹果",
+      "kind": "movie",
+      "overview": "刘苹果（范冰冰 饰）在北京一家洗脚城里做按摩妹，丈夫安坤（佟大为 饰）是负责清洗高楼落地窗的工人，二人生活贫困，却相亲相爱。洗脚城老板林东（梁家辉 饰）是个好色的港商，时常找不同小姐满足生理需要。老婆王梅（金燕玲 饰）不能生育，经营一家美容院，两人感情冷淡。\r 一日刘苹果的好友小妹因为得罪客人而被开除，二人喝得酩酊大醉。神志混乱的苹果误打误撞走到一间足浴客房，正好是林东的休息室，林东趁刘苹果酒醉强行和她发生了关系，而这时却被正在刷窗的安坤看到。安坤欲借此敲诈林东，并前去找王梅谈判，愤怒的王梅要林东也尝尝“戴绿帽”的滋味，于是与安坤发生关系。而在这时，一个更大的变故产生。苹果怀孕了，而到底谁才是这个孩子的父亲成了林东与安坤赌博的筹码，四人签订协议，如果是林东的骨肉，他将给二人十二万元的补偿费，而如果是安坤的，则双方互不相欠.....",
+      "posterPath": "/bqfeXqCSpWObWmVuZVgdezOEnS1.jpg",
+      "backdropPath": "/7F1djgcBJkMWFOeQ0ZK4b5Q3LPb.jpg",
+      "year": "2007",
+      "releaseDate": "2007-11-08",
+      "originalLanguage": "zh",
+      "countries": [
+        "China",
+        "France"
+      ],
+      "genres": [
+        "رومنسية",
+        "دراما"
+      ],
+      "popularity": 29.1186,
+      "voteAverage": 6.507,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/30112",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
+      "tmdbId": 512200,
+      "title": "جومانجي: المستوى التالي",
+      "kind": "movie",
+      "overview": "جومانجي: المستوى التالي\r 2019 | كوميديا, أكشن\r في جومانجي: المستوى التالي ، عادت العصابة لكن اللعبة تغيرت. عندما يعودون إلى جومانجي لإنقاذ أحدهم ، يكتشفون أنه لا يوجد شيء كما يتوقعون. سيتعين على اللاعبين شجاعة الأجزاء المجهولة وغير المكتشفة ، من الصحاري القاحلة إلى الجبال الثلجية ، من أجل الهروب من أخطر لعبة في العالم.",
+      "posterPath": "/gYlIM1EmVfO2HnyuyWQ1xIqJGSQ.jpg",
+      "backdropPath": "/zTxHf9iIOCqRbxvl8W5QYKrsMLq.jpg",
+      "year": "2019",
+      "releaseDate": "2019-12-04",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "مغامرة",
+        "كوميديا",
+        "فانتازيا"
+      ],
+      "popularity": 28.9903,
+      "voteAverage": 6.858,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/512200",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 8587,
@@ -4665,11 +4794,36 @@
         "إثارة"
       ],
       "popularity": 28.7189,
-      "voteAverage": 7.918,
+      "voteAverage": 7.914,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/891621",
       "addedAt": "2027-01-01T20:25:25.255432+00:00"
+    },
+    {
+      "tmdbId": 12,
+      "title": "البحث عن نيمو",
+      "kind": "movie",
+      "overview": "القصة عن سمكتين (من نوع كلون أو المهرج) تعيشان في المحيط الهادئ وبعد وضع الأنثى للبيوض تهاجم من قبل سمكة البينارا فتموت ويرعى الأب \"مرهف\" البيضة الوحيدة المتبقية ويسميها \"نيمو\" بناء لرغبة الأم \"مرجانة\". يحاول \"مرهف\" حماية ابنه من الخطر بهوس زائد عن الحد فيتمرد نيمو ويذهب ناحية قارب لقوم بتبين شجاعتة لأبوه ويقع في يد غواص ياخذه إلى أستراليا في سيدنى فيبدأ مرهف رحلة عبر المحيط لإيجاده مع سمكة تعاني من فقدان ذاكرة مؤقت! اسمها \"دوري\" في حين يحاول الابن الخروج من حوض الأسماك الذي وضعه فيه دكتور أسنان وبمساعدة بعض الأصدقاء لنيمو في الخروج من الحوض وبالفعل ينجحو ويعود الابن لأبوه.",
+      "posterPath": "/thqTmnNXS5sRAgqYsL6XoBb8AzI.jpg",
+      "backdropPath": "/eCynaAOgYYiw5yN5lBwz3IxqvaW.jpg",
+      "year": "2003",
+      "releaseDate": "2003-05-30",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "رسوم متحركة",
+        "عائلي",
+        "مغامرة"
+      ],
+      "popularity": 28.6963,
+      "voteAverage": 7.823,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/12",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 14160,
@@ -4716,11 +4870,36 @@
         "رومنسية"
       ],
       "popularity": 28.6285,
-      "voteAverage": 7.887,
+      "voteAverage": 7.9,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/313369",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 353486,
+      "title": "جومانجي: مرحبًا بكم في الأدغال",
+      "kind": "movie",
+      "overview": "أربعة طلاب بالمدرسة الثانوية يكتشفون لعبة قديمة تقحمهم داخل الغابة المرتبطة بإعدادات اللعبة ووحدة تحكمها، حرفيًا اللعبة تتجسد في اختياراتهم التي تقف عليها أنشطتهم، ليدركوا مع الوقت أن (جومانجي) ليست مجرد لعبة، بل تحدي للبقاء على قيد الحياة.",
+      "posterPath": "/h5AQqdFdOTF4B0LEJbiijUwnWk7.jpg",
+      "backdropPath": "/xu1K9wch9iu5Pqd1wIGHFs2yTfV.jpg",
+      "year": "2017",
+      "releaseDate": "2017-12-20",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "مغامرة",
+        "كوميديا",
+        "فانتازيا"
+      ],
+      "popularity": 28.6,
+      "voteAverage": 6.825,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/353486",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 424,
@@ -4766,11 +4945,37 @@
         "حركة"
       ],
       "popularity": 28.5854,
-      "voteAverage": 7.5,
+      "voteAverage": 7.546,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/228150",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 2062,
+      "title": "خلطبيطة بالصلصة",
+      "kind": "movie",
+      "overview": "\"ريمي\"، فأر يمتلك حاسة تذوق أكثر رُقيًا بكثير من بقية أبناء فصيلته. يحلم بأن يصبح طاهيًا، طاهيًا يبتكر الأطباق بدلًا من البحث عن بقايا الطعام. وعندما تقوده الأقدار إلى ما تحت أحد أرقى مطاعم باريس، يُقيم تحالفًا غير مألوف مع أحد العاملين الشباب في المطبخ، ساعيًا إلى تحقيق طموحاته في فن الطهي.  ومع انكشاف حياته المزدوجة، يجد \"ريمي\" نفسه مضطرًا للتعامل مع شكوك رئيس الطهاة المتحذلق \"سكينر\"، ورفض مستعمرته الخاصة له، والحضور المثير للرهبة لناقد الطعام الشهير \"أنتون إيغو\"، الذي يمكن لحكمه أن يصنع مستقبل الطاهي أو يحطمه.",
+      "posterPath": "/lBfftNxNUTvuWyVnhvQuvj2IOnI.jpg",
+      "backdropPath": "/qxGmHvmjlBlH5WZOhdHEHAjHaMB.jpg",
+      "year": "2007",
+      "releaseDate": "2007-06-28",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "رسوم متحركة",
+        "كوميديا",
+        "عائلي",
+        "فانتازيا"
+      ],
+      "popularity": 28.3178,
+      "voteAverage": 7.853,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/2062",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 283995,
@@ -4791,7 +4996,7 @@
         "حركة"
       ],
       "popularity": 28.3171,
-      "voteAverage": 7.6,
+      "voteAverage": 7.606,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/283995",
@@ -4822,266 +5027,36 @@
         "إثارة"
       ],
       "popularity": 28.2975,
-      "voteAverage": 7.031,
+      "voteAverage": 7.0,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1381273",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
-      "tmdbId": 911430,
-      "title": "فورمولا ١",
+      "tmdbId": 101299,
+      "title": "The Hunger Games: Catching Fire",
       "kind": "movie",
-      "overview": "يتم إقناع أسطورة السباقات \"سوني هايز\" بالعودة من التقاعد لقيادة فريق (فورمولا ١) المتعثر - وتوجيه سائق شاب موهوب على أمل تحقيق إنجاز جديد معه - بينما يطارد فرصة أخرى للمجد.",
-      "posterPath": "/pwuKaYEhycpPZmiCIwzKWETy6Zk.jpg",
-      "backdropPath": "/lkDYN0whyE82mcM20rwtwjbniKF.jpg",
-      "year": "2025",
-      "releaseDate": "2025-06-25",
+      "overview": "عادت كاتنيس إيفردين إلى منزلها بأمان بعد فوزها في دورة ألعاب الجوع السنوية رقم ٧٤ مع زميلتها بيتا ميلارك. الفوز يعني أنه يجب عليهم أن يستديروا ويتركوا عائلاتهم وأصدقائهم المقربين ، والشروع في \"جولة فيكتور\" للمناطق. على طول الطريق التي يشعر بها كاتنيس أن التمرد يغلي ، لكن الكابيتول لا يزال مسيطرًا إلى حد كبير حيث يستعد الرئيس سنو لألعاب الجوع السنوية الخامسة والسبعين (The Quarter Quell) - وهي منافسة يمكن أن تغير Panem إلى الأبد.",
+      "posterPath": "/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg",
+      "backdropPath": "/eHaazLxM5LRMh0ySkVy7SK6wUWt.jpg",
+      "year": "2013",
+      "releaseDate": "2013-11-15",
       "originalLanguage": "en",
       "countries": [
         "United States"
       ],
       "genres": [
+        "مغامرة",
         "حركة",
-        "دراما"
-      ],
-      "popularity": 28.2636,
-      "voteAverage": 7.821,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/911430",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 37165,
-      "title": "عرض ترومان",
-      "kind": "movie",
-      "overview": "ترومان بوربانك هو نجم برنامج ترومان شو ، وهو برنامج تلفزيوني واقعي مدته 24 ساعة في اليوم يبث كل جانب من جوانب حياته دون علمه. كانت حياته بأكملها عبارة عن مسلسل تلفزيوني لا ينتهي للاستهلاك من قبل بقية العالم. وكل شخص يعرفه ، بما في ذلك زوجته وصديقه المقرب ، هو بالفعل ممثل ، وقد دفع له ليكون جزءًا من حياته.",
-      "posterPath": "/nRzoM8Lvjyz3jAWAWHqbiJFUptu.jpg",
-      "backdropPath": "/rmiG2uwcNoGFmBKMoa1pIcf514L.jpg",
-      "year": "1998",
-      "releaseDate": "1998-06-04",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "كوميديا",
-        "دراما"
-      ],
-      "popularity": 28.0588,
-      "voteAverage": 8.163,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/37165",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1315772,
-      "title": "المينيون والوحوش",
-      "kind": "movie",
-      "overview": "هذه هي القصة الصاخبة والمضحكة والحقيقية تمامًا عن كيفية غزو المينيونز لهوليوود، وكيف أصبحوا نجومًا سينمائيين، وخسروا كل شيء، وأطلقوا العنان للوحوش على العالم، ثم تكاتفوا معًا لمحاولة إنقاذ الكوكب من الفوضى التي أحدثوها للتو",
-      "posterPath": "/DCFaMViLKhCCUMTJ9Anzfdd2lc.jpg",
-      "backdropPath": "/kkcwhgSFd81QDlXo8ytrpHPQjhy.jpg",
-      "year": "2026",
-      "releaseDate": "2026-06-24",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "مغامرة",
-        "رسوم متحركة",
-        "كوميديا",
-        "عائلي",
-        "فانتازيا"
-      ],
-      "popularity": 27.9967,
-      "voteAverage": 7.463,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1315772",
-      "addedAt": "2027-01-01T07:33:33.249168+00:00"
-    },
-    {
-      "tmdbId": 585,
-      "title": "شركة المرعبين المحدودة",
-      "kind": "movie",
-      "overview": "شلبي سلوفان المحبوب ومساعده مارد وشوشني هما أفضل مخوّفين في \"شركة المرعبين المحدودة\"، مصنع معالجة الصرخات في مدينة الوحوش. عندما تتسلل طفلة صغيرة تُدعى \"بو\" إلى عالمهم، يصاب الوحوش برعب شديد، ويصبح الأمر متروكاً لـ شلبي ومارد لإبقائها بعيداً عن الأنظار وإعادتها إلى منزلها بأمان.",
-      "posterPath": "/8AlzqvBM7bOO98LM61BBWMGkplH.jpg",
-      "backdropPath": "/c7VbRPlev1bRfKvTxr98erw5T7B.jpg",
-      "year": "2001",
-      "releaseDate": "2001-11-01",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "رسوم متحركة",
-        "كوميديا",
-        "عائلي",
-        "فانتازيا"
-      ],
-      "popularity": 27.9848,
-      "voteAverage": 7.861,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/585",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1327819,
-      "title": "سندس في عالم قندس",
-      "kind": "movie",
-      "overview": "تدور قصة الفيلم حول فتاة تُدعى \"مايبل تاناكا\"، الشابة الشغوفة بالحيوانات، التي ترتبط عاطفيًا بمكان طبيعي كانت تزوره مع جدتها. لكن هذا المكان مهدد بسبب مشروع طريق سريع يخطط له العمدة وبينما تحاول إنقاذه، تكتشف تقنية تمكّن البشر من الدخول في أجساد حيوانات آلية والتواصل مع الحياة البرية، فتقرر استخدامها وتتحول إلى قندس.",
-      "posterPath": "/aUhnoIdBZYETNvsR4QlZhNYZffw.jpg",
-      "backdropPath": "/u53UYu5XG2hNgWGvs3xGhAVzypl.jpg",
-      "year": "2026",
-      "releaseDate": "2026-03-04",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "رسوم متحركة",
-        "مغامرة",
-        "كوميديا",
-        "عائلي",
         "خيال علمي"
       ],
-      "popularity": 27.9628,
-      "voteAverage": 8.079,
+      "popularity": 28.2642,
+      "voteAverage": 7.43,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1327819",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 284054,
-      "title": "بلاك بانثر",
-      "kind": "movie",
-      "overview": "يجب على تشالا، وريث مملكة واكاندا الخفية والمتقدمة، أن يتقدم ليقود شعبه نحو مستقبل جديد، وأن يواجه خصماً من ماضي بلاده.",
-      "posterPath": "/sksOGFDEd9f2mvIM68m8i1XRS30.jpg",
-      "backdropPath": "/19Ed4XgjahPm4U8JT7SnntERIlt.jpg",
-      "year": "2018",
-      "releaseDate": "2018-02-13",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "حركة",
-        "مغامرة",
-        "خيال علمي"
-      ],
-      "popularity": 27.9025,
-      "voteAverage": 7.355,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/284054",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00"
-    },
-    {
-      "tmdbId": 346698,
-      "title": "باربي",
-      "kind": "movie",
-      "overview": "تعيش دمية في مدينة باربيلاند تُدعى باربي، وحينما تُطرد من المدينة بسبب عدم كونها مثالية، تنطلق باربي في مغامرة بالعالم الحقيقي على أمل إثبات جدارتها والعودة إلى وطنها.",
-      "posterPath": "/uK4n2OTAUcwS0T1JVYohioFTaZF.jpg",
-      "backdropPath": "/1esAE8sLJRWWFsLLeh5r3g2WanI.jpg",
-      "year": "2023",
-      "releaseDate": "2023-07-19",
-      "originalLanguage": "en",
-      "countries": [
-        "United Kingdom",
-        "United States"
-      ],
-      "genres": [
-        "كوميديا",
-        "مغامرة",
-        "فانتازيا"
-      ],
-      "popularity": 27.6844,
-      "voteAverage": 6.897,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/346698",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1301421,
-      "title": "المحققون الخراف",
-      "kind": "movie",
-      "overview": "عندما يُعثر على مربّيهم المحبوب ميتاً في ظروف غامضة، يستنتج قطيع من الأغنام أنه سيتعين عليهم حل جريمة القتل بأنفسهم، حتى لو كان ذلك يعني مغادرة مرعاهم لأول مرة ومواجهة حقيقة أن العالم البشري ليس بالبساطة التي يبدو عليها في الكتب.",
-      "posterPath": "/2hqxC1MvuQFAv8LdLppNuUHBz1i.jpg",
-      "backdropPath": "/t6O6XWelu27BD0OmIDCCufZZT6d.jpg",
-      "year": "2026",
-      "releaseDate": "2026-04-30",
-      "originalLanguage": "en",
-      "countries": [
-        "United States",
-        "United Kingdom"
-      ],
-      "genres": [
-        "كوميديا",
-        "غموض",
-        "عائلي"
-      ],
-      "popularity": 27.6571,
-      "voteAverage": 7.819,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1301421",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00"
-    },
-    {
-      "tmdbId": 694,
-      "title": "البريق",
-      "kind": "movie",
-      "overview": "يقبل كاتب وظيفة حارس شتوي لفندق جبلي معزول، ليعيش فيه مع زوجته وابنه الصغير بعيدًا عن العالم طوال الشتاء، لكنهم لم يكونوا مستعدين للجنون الكامن في أروقة المكان.",
-      "posterPath": "/oFGKFc0rXrkKJhoWwldSZvBlzu8.jpg",
-      "backdropPath": "/AdKA2F1SzYPhSZdEbjH1Zh75UVQ.jpg",
-      "year": "1980",
-      "releaseDate": "1980-05-23",
-      "originalLanguage": "en",
-      "countries": [
-        "United Kingdom",
-        "United States"
-      ],
-      "genres": [
-        "رعب",
-        "إثارة"
-      ],
-      "popularity": 27.4853,
-      "voteAverage": 8.197,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/694",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1585,
-      "title": "إنها حياة رائعة",
-      "kind": "movie",
-      "overview": "مفضل للعطلات لأجيال ... لقد أمضى جورج بيلي حياته كلها في العطاء لشعب بيدفورد فولز. كل ما يمنع السيد بوتر ذو البشرة الغنية من الاستيلاء على المدينة بأكملها هو شركة جورج المتواضعة للبناء والقروض. لكن عشية عيد الميلاد ، فقدت الشركة مبلغ 8000 دولار وتبدأ مشاكل جورج.",
-      "posterPath": "/kxrda0z08c7skyPpJ5MWoWZZV7l.jpg",
-      "backdropPath": "/rUITLSnNLW0JAIkZ99bS8wyCfVb.jpg",
-      "year": "1946",
-      "releaseDate": "1946-12-20",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "دراما",
-        "عائلي",
-        "فانتازيا"
-      ],
-      "popularity": 25.1257,
-      "voteAverage": 8.277,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1585",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
+      "tmdbUrl": "https://www.themoviedb.org/movie/101299",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1492198,
@@ -5103,11 +5078,36 @@
         "كوميديا"
       ],
       "popularity": 22.4853,
-      "voteAverage": 7.3,
+      "voteAverage": 7.714,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1492198",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 1357301,
+      "title": "无名之辈：意义非凡",
+      "kind": "movie",
+      "overview": "一笔回不来的账，即将燃尽小老板工厂里摇摇欲坠的灯火，更要熄灭工人们回家的希望。 一根断指，紧紧扼住了意大利龙王帮老江湖们残破的咽喉，更戳碎了年轻人辞旧迎新的幻想。 隔着半个地球，两桩倒霉事，在年末的寒风里撞了个满怀。生路还没找着，麻烦已经成团。新年的钟声就要敲响，谁能给这一地烂摊子指条明路?",
+      "posterPath": "/rJ7ERHJldGvTyXd4YpwBiQrQemn.jpg",
+      "backdropPath": "/d9P7YVYXJwZKBnWJ8G1QuteRQGk.jpg",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "originalLanguage": "zh",
+      "countries": [
+        "China",
+        "Hong Kong SAR China"
+      ],
+      "genres": [
+        "كوميديا",
+        "جريمة"
+      ],
+      "popularity": 22.4386,
+      "voteAverage": 8.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1357301",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1424330,
@@ -5128,33 +5128,11 @@
         "دراما"
       ],
       "popularity": 21.1731,
-      "voteAverage": 7.5,
+      "voteAverage": 7.0,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1424330",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1883770,
-      "title": "Ata Demirer Gazinosu 2",
-      "kind": "movie",
-      "overview": "Komedi Gazinosu formatını günümüzde ilk kez sahnelere taşıyan, mizahın yıldız adı Ata Demirer, Türk sanat müziğinden operaya, türkülerden pop müziğine, tavernadan arabeske kadar geniş bir repertuvar ve kahkaha dolu stand-up gösterisiyle \"Ata Demirer Gazinosu\"nu seyirciyle buluşturuyor!",
-      "posterPath": "/jySOr0OXY0op2RFzz7bf18MdUWZ.jpg",
-      "backdropPath": "/8FMlJdy06CSJVsUqz5iyWnravXB.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-31",
-      "originalLanguage": "tr",
-      "countries": [],
-      "genres": [
-        "كوميديا",
-        "موسيقى"
-      ],
-      "popularity": 18.207,
-      "voteAverage": 4.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1883770",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00"
     },
     {
       "tmdbId": 1727549,
@@ -5329,6 +5307,29 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
+      "tmdbId": 1890369,
+      "title": "Gay Guy Straight Guy Situation",
+      "kind": "movie",
+      "overview": "Two friends find themselves in an odd situation that ultimately deepens their connection.",
+      "posterPath": "/tm3CsFvR4oMqTL8GFpEENNlINs9.jpg",
+      "backdropPath": "/xDExcri9kLkNTBsxbrt5S3OGs3A.jpg",
+      "year": "2026",
+      "releaseDate": "2026-12-25",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "كوميديا"
+      ],
+      "popularity": 8.2187,
+      "voteAverage": 2.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1890369",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 1493004,
       "title": "Bentornati al Sud",
       "kind": "movie",
@@ -5345,7 +5346,7 @@
         "كوميديا"
       ],
       "popularity": 7.7267,
-      "voteAverage": 5.67,
+      "voteAverage": 5.7,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1493004",
@@ -5373,6 +5374,56 @@
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1280790",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 1619903,
+      "title": "Das NEINhorn",
+      "kind": "movie",
+      "overview": "Im Wald der Herzen wird ein kleines, schwungvolles, süßes Einhorn geboren. Obwohl alle es über alles lieben und es ständig mit süßem Glücksklee füttern, verhält sich das kleine Wesen überhaupt nicht einhornartig. Es sagt einfach immer nur nein, sodass seine Familie es bald nur noch Einhorn nennt.  Eines Tages bricht das Einhorn aus seiner Zuckerwattewelt aus und macht sich auf den Weg ins Nirgendwo. Unterwegs trifft es unerwartet auf einen Waschbären, der einfach nicht hören will (Was für ein Waschbär!), einen Wachhund, dem alles egal zu sein scheint (Was für ein Hund!), und eine Prinzessin, die immer frech antwortet (Prinzessin!). Die vier sind ein richtig gutes Team. Denn selbst Sturheit macht zusammen viel mehr Spaß.",
+      "posterPath": "/ovNB5oQTjJVGsheQk4SuO9QL0Tm.jpg",
+      "backdropPath": "/6WL4qkhlD3WsjkU6zXqSHw7IHnI.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "de",
+      "countries": [
+        "Germany"
+      ],
+      "genres": [
+        "فانتازيا",
+        "رسوم متحركة",
+        "عائلي"
+      ],
+      "popularity": 7.2242,
+      "voteAverage": 7.667,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1619903",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
+      "tmdbId": 1504630,
+      "title": "మైసా",
+      "kind": "movie",
+      "overview": "A fearless young police officer faces institutional corruption and political unrest in her pursuit of a serial killer with links to her own tragic past.",
+      "posterPath": "/rJa7VbffwJcGatv7bFISTlma5FQ.jpg",
+      "backdropPath": "/lZVhYUEGzd2rPPzU66P8GPDfSwP.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "te",
+      "countries": [
+        "India"
+      ],
+      "genres": [
+        "حركة",
+        "دراما",
+        "إثارة"
+      ],
+      "popularity": 6.9339,
+      "voteAverage": 3.5,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1504630",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1642283,
@@ -5422,11 +5473,33 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
+      "tmdbId": 1866931,
+      "title": "见春天",
+      "kind": "movie",
+      "overview": "　　改编自纵虎嗅花在晋江连载的小说《见春天》。  　　魏清越有一个执念，想要找到高中时给他写信的女孩江渡，但十八年来江渡却像人间蒸发一样不知所踪。终于，魏清越通过曾经让两人结缘的杂志找到了有关她的消息，也揭开了两人曾经炙热、真诚、互相慰藉却充满遗憾的青春。",
+      "posterPath": "/eTs3yPgNuD5wkjVuQhO4G1KngLM.jpg",
+      "backdropPath": "",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "originalLanguage": "zh",
+      "countries": [],
+      "genres": [
+        "دراما",
+        "رومنسية"
+      ],
+      "popularity": 5.0139,
+      "voteAverage": 5.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1866931",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 1698043,
       "title": "Salute!",
       "kind": "movie",
       "overview": "Un chirurgo estetico che passa più tempo sui social che in corsia. Una primaria che si fa in quattro per i suoi pazienti e non molla mai. Un incidente con un camion che trasporta zampogne. Una regione che forse non esiste dove si trova l’ospedale più pazzo e umano del mondo. Il Sant’Onofrio Martire non è solo un policlinico ma un microcosmo coloratissimo popolato da infermieri che ballano lo Joropo, pazienti che fanno i medici, corsie dove si mangiano cotolette e pallotte cacio e ova.",
-      "posterPath": "/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
+      "posterPath": "/h8dXfxoJDLqzfTjhVG5zJ9IeSOO.jpg",
       "backdropPath": "/e8zBekBxOyhAbbQBwHAJhlwO2Z5.jpg",
       "year": "2026",
       "releaseDate": "2026-12-25",
@@ -5438,7 +5511,7 @@
         "كوميديا"
       ],
       "popularity": 4.952,
-      "voteAverage": 5.87,
+      "voteAverage": 5.9,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1698043",
@@ -5475,7 +5548,7 @@
       "kind": "movie",
       "overview": "A gifted 10-year-old boy who can see mythical creatures must warn a skeptical village of the impending catastrophe.",
       "posterPath": "/vqOcyLeHMUow5pBnh8a62grlary.jpg",
-      "backdropPath": "/tpbd7XCdhTOjYepcNHRECk379nE.jpg",
+      "backdropPath": "/wX72k2CchEEkFd3MvANcI31jsBN.jpg",
       "year": "2026",
       "releaseDate": "2026-12-25",
       "originalLanguage": "tl",
@@ -5538,6 +5611,32 @@
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1824966",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 1511780,
+      "title": "Kvinde ukendt",
+      "kind": "movie",
+      "overview": "Marie, a former housekeeper, plans an extravagant dinner party for her engagement to the household's patriarch. As preparations unfold, hidden aspects of her past begin to surface, threatening to disrupt the celebration.",
+      "posterPath": "/moWsebxgJjFB19CcZMvDjHEEbGp.jpg",
+      "backdropPath": "/y0L94MzegJjIFCSEMThxZMfRHJg.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "da",
+      "countries": [
+        "Denmark",
+        "Sweden",
+        "Latvia"
+      ],
+      "genres": [
+        "دراما",
+        "إثارة"
+      ],
+      "popularity": 3.7816,
+      "voteAverage": 10.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1511780",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1481529,
@@ -5740,7 +5839,7 @@
       "title": "L’Homme qui s’envola",
       "kind": "movie",
       "overview": "Quand Paul Chardonnet, riche et charismatique entrepreneur meurt dans le crash de son jet privé. Sa veuve Sarah se retrouve brutalement seule à la tête de l’empire familial. Mais pour cette mère de trois enfants, la situation s'aggrave encore avec l'arrivée de François Schneider, un détective mandaté par une compagnie d’assurance, et spécialisé dans les disparitions : si la mort de Paul Chardonnet ne s’avérait pas accidentelle, sa société se verrait refusée la colossale prime d’assurance promise. À mesure que l'enquête avance, Sarah découvre alors que l’accident tragique de son mari ne manque pas de zones d’ombres…",
-      "posterPath": "/cLebcaDS18ZKNxoX4Go4CzJpMul.jpg",
+      "posterPath": "/zYhwpQx8ggowLpzibGGr5fCH1L7.jpg",
       "backdropPath": "/9QVeKcUvWtRsf1KU8ilSTdgsp2d.jpg",
       "year": "2026",
       "releaseDate": "2026-12-30",
@@ -5753,7 +5852,7 @@
         "جريمة"
       ],
       "popularity": 2.472,
-      "voteAverage": 5.667,
+      "voteAverage": 5.7,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1588900",
@@ -5809,31 +5908,28 @@
       "addedAt": "2026-12-31T20:09:40.200364+00:00"
     },
     {
-      "tmdbId": 1609274,
-      "title": "The Education of Jane Cumming",
+      "tmdbId": 1844814,
+      "title": "Noc truchleje. Zbrodnia połaniecka",
       "kind": "movie",
-      "overview": "Edinburgh, 1810. Two female teachers find themselves at the centre of a scandal when one of their pupils accuses them of having a love affair.",
-      "posterPath": "/nO79ntVzO78DxmcBZJrSHFUrhx4.jpg",
-      "backdropPath": "/oEUKetllZMCOXB9oLzisi0s3ZaV.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-23",
-      "originalLanguage": "en",
+      "overview": "Film wraca do wydarzeń, które wstrząsnęły całą powojenną Polską. Odsłania kulisy śledztwa, które przez wiele miesięcy toczyło się w cieniu strachu, gróźb, przekupstwa i solidarności lokalnej społeczności. ",
+      "posterPath": "/j9L64k8gA7zsR2hsBON46hQgxAt.jpg",
+      "backdropPath": "/hjv8l2eeVKda1bpWr3gboHccKh1.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "pl",
       "countries": [
-        "United Kingdom",
-        "Germany",
-        "Switzerland"
+        "Poland"
       ],
       "genres": [
-        "دراما",
-        "تاريخ",
-        "رومنسية"
+        "وثائقي",
+        "جريمة"
       ],
-      "popularity": 2.1391,
-      "voteAverage": 6.0,
+      "popularity": 2.1041,
+      "voteAverage": 8.0,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1609274",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
+      "tmdbUrl": "https://www.themoviedb.org/movie/1844814",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1883909,
@@ -5859,31 +5955,28 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
-      "tmdbId": 1302994,
-      "title": "Roma Elastica",
+      "tmdbId": 1603782,
+      "title": "Чебурашка 3",
       "kind": "movie",
-      "overview": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d’un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...",
-      "posterPath": "/oLHoTyRtVUkWMyacneDmM0SYf5F.jpg",
-      "backdropPath": "/aVPp9XJeYhAbGSaXOXgX8AtUq6g.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-23",
-      "originalLanguage": "fr",
+      "overview": "Жизнь Чебурашки и его друзей меняется навсегда, когда в приморский город приезжают его настоящие родители, дедушка и старший брат. Пока ушастик знакомит родных со своим миром, Гена вновь обретает любовь, хотя был уверен, что в его возрасте это уже невозможно. Героев ждут невероятные приключения, неожиданные встречи и опасности, справиться с которыми можно только вместе.",
+      "posterPath": "/7FN95Duex8XqqsB15qfRHqEAig7.jpg",
+      "backdropPath": "/6lqpbSsEQpfnIZOlzPzeMBMlvSm.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "ru",
       "countries": [
-        "France",
-        "Italy"
+        "Russia"
       ],
       "genres": [
-        "دراما",
         "كوميديا",
-        "رعب",
-        "إثارة"
+        "عائلي"
       ],
-      "popularity": 1.9468,
-      "voteAverage": 2.0,
+      "popularity": 1.8669,
+      "voteAverage": 8.0,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1302994",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
+      "tmdbUrl": "https://www.themoviedb.org/movie/1603782",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1804333,
@@ -5955,6 +6048,29 @@
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1664241",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
+    },
+    {
+      "tmdbId": 1563602,
+      "title": "ÒPI",
+      "kind": "movie",
+      "overview": "Film opowiada o osiemnastoletniej Trinie, która próbuje wyrwać się z dusznej relacji z matką i domu pełnego napięć, przemilczeń oraz rodzinnych traum. Przyjazd ciotki Heleny i sparaliżowanej babci Reginy uruchamia wydarzenia, w których codzienność coraz mocniej splata się z kaszubskimi wierzeniami i sennymi koszmarami Triny.",
+      "posterPath": "/r3stYH391FkgQeuBlu8YfuIzEwg.jpg",
+      "backdropPath": "/wfesDlRDZKmJ5jOMo56HTHJTRyC.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "pl",
+      "countries": [
+        "Poland"
+      ],
+      "genres": [
+        "رعب"
+      ],
+      "popularity": 1.5646,
+      "voteAverage": 3.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1563602",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1889654,
@@ -6123,6 +6239,30 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
+      "tmdbId": 1893817,
+      "title": "Áramótaskaup 2026",
+      "kind": "movie",
+      "overview": "Ómissandi endapunktur sjónvarpsársins. Einvalalið leikara og skemmtikrafta rýnir í fréttir, viðburði og uppákomur ársins. Handritshöfundar eru Kristín Þóra Haraldsdóttir, Mikael Kaaber, Ólafur Ásgeirsson, Snjólaug Lúðvíksdóttir og Sverrir Þór Sverrisson. Leikstjórn: Allan Sigurðsson og Hannes Þór Arason. Framleiðsla: Atlavík.",
+      "posterPath": "/igmEihLAV7hB6rL7OstXRXx3amI.jpg",
+      "backdropPath": "/amXpmSkfBUUHiKWFfaPGMoWtBdN.jpg",
+      "year": "2026",
+      "releaseDate": "2026-12-31",
+      "originalLanguage": "is",
+      "countries": [
+        "Iceland"
+      ],
+      "genres": [
+        "كوميديا",
+        "فيلم تلفازي"
+      ],
+      "popularity": 1.0266,
+      "voteAverage": 6.5,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1893817",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 1884400,
       "title": "A Christmas Carol",
       "kind": "movie",
@@ -6193,28 +6333,6 @@
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1717802",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1889471,
-      "title": "If Only They Knew",
-      "kind": "movie",
-      "overview": "\"When Cara joins her girlfriend, Mirabella and her unsuspecting conservative family at dinner, Cara comes to find out she hasn't told them she's gay.\"",
-      "posterPath": "/nIduUjEJsESbTbfi2beX0Ig8dZS.jpg",
-      "backdropPath": "",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "en",
-      "countries": [],
-      "genres": [
-        "دراما",
-        "كوميديا"
-      ],
-      "popularity": 0.9576,
-      "voteAverage": 8.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1889471",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
@@ -6308,30 +6426,6 @@
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1890684",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
-      "tmdbId": 1889551,
-      "title": "Los Tamales de Navidad",
-      "kind": "movie",
-      "overview": "When the countdown to Christmas begins in Guatemala and a radio host announces, \"Only so many days left until the most wonderful time of the year,\" the country fills with small rituals: the burning of the devil, convivios, gift shopping, warm fruit punch, tamales, and the dinner that brings everyone together. Amid that anticipation, different families navigate reunions, absences, secrets, and new ways of loving one another. Every tamale tells a story; together, these lives form an intimate, luminous portrait of how a country recognizes itself in its affections, its contradictions, and its way of celebrating.",
-      "posterPath": "/sR84nohooUSwXLkZIepcqpQg6cu.jpg",
-      "backdropPath": "/iUETuMKBGrTNmz6oKh86FUYdom7.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "es",
-      "countries": [
-        "Guatemala"
-      ],
-      "genres": [
-        "دراما",
-        "كوميديا"
-      ],
-      "popularity": 0.8189,
-      "voteAverage": 6.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1889551",
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
@@ -6449,29 +6543,6 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
-      "tmdbId": 1889247,
-      "title": "The Day",
-      "kind": "movie",
-      "overview": "A family comes together for thanksgiving to mourn the mysterious disappearance of a young child.",
-      "posterPath": "/zJXCKkRWwOwpEU2ViyYoAdCJhJz.jpg",
-      "backdropPath": "/iUVhVtglp3f2TighFdWoyI5hKEx.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "en",
-      "countries": [],
-      "genres": [
-        "دراما",
-        "رعب",
-        "إثارة"
-      ],
-      "popularity": 0.7427,
-      "voteAverage": 6.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1889247",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
-    },
-    {
       "tmdbId": 1881098,
       "title": "Les trésors des grands hôtels français",
       "kind": "movie",
@@ -6507,7 +6578,8 @@
       "countries": [],
       "genres": [
         "رومنسية",
-        "فيلم تلفازي"
+        "فيلم تلفازي",
+        "كوميديا"
       ],
       "popularity": 0.7199,
       "voteAverage": 7.0,
@@ -6533,7 +6605,7 @@
         "كوميديا"
       ],
       "popularity": 0.7119,
-      "voteAverage": 7.0,
+      "voteAverage": 6.5,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1894444",
@@ -6984,28 +7056,28 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
-      "tmdbId": 1889330,
-      "title": "Curiosos Casos del Detectiu Mach: el Plàtan",
+      "tmdbId": 1895282,
+      "title": "Katharina Tempel - Was wir verlieren",
       "kind": "movie",
-      "overview": "A veteran detective investigates the mysterious theft of a banana of mysterious value. Through a series of interrogations, each suspect’s testimony sparks the detective’s imagination, transforming seemingly ordinary accounts into increasingly absurd and comical scenarios. But beneath the madness lies one question: who stole the banana?",
-      "posterPath": "/sRa7A8G5onNDm0gevo0cRfdJear.jpg",
-      "backdropPath": "/bejEe0K1Oi8ShNXHz7AmhEXMFyV.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "ca",
+      "overview": "Katharina Tempel und ihr Kollege Georg König ermitteln im Mordfall Dennis Siegel, dem Vorstandsmitglied einer Segeljachten-Werft. Eine Spur führt die Ermittler ins Hamburger Spielhallen-Milieu.",
+      "posterPath": "/6lWXp3S8aGIondRjG1Qb84CpFlM.jpg",
+      "backdropPath": "/tHQL7VnJDLv9iXwLxWGpbQNMwII.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "de",
       "countries": [
-        "Spain"
+        "Germany"
       ],
       "genres": [
-        "كوميديا",
-        "غموض"
+        "جريمة",
+        "فيلم تلفازي"
       ],
-      "popularity": 0.3764,
-      "voteAverage": 10.0,
+      "popularity": 0.3687,
+      "voteAverage": 7.0,
       "numberOfSeasons": 0,
       "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1889330",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
+      "tmdbUrl": "https://www.themoviedb.org/movie/1895282",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
     },
     {
       "tmdbId": 1892641,
@@ -7299,27 +7371,6 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
-      "tmdbId": 1893941,
-      "title": "Hari Tanpa Ibu",
-      "kind": "movie",
-      "overview": "As Mother’s Day approaches, a woman searches for her late mother’s camera, hoping to revisit old memories while also fix her relationship with her younger brother in the wake of their mother’s passing.",
-      "posterPath": "/w3dmoyqd8kQmi77ghkYHHjLSXTl.jpg",
-      "backdropPath": "/17vd0xxneWHEHAprmRJpP9ngvZz.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "id",
-      "countries": [],
-      "genres": [
-        "دراما"
-      ],
-      "popularity": 0.3134,
-      "voteAverage": 10.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1893941",
-      "addedAt": "2026-12-31T20:09:40.200364+00:00"
-    },
-    {
       "tmdbId": 1888470,
       "title": "December, Again",
       "kind": "movie",
@@ -7433,6 +7484,27 @@
       "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
+      "tmdbId": 1895045,
+      "title": "Correveidiles Teatro: El autobús",
+      "kind": "movie",
+      "overview": "Official Music Video for Correveidiles Teatro: The Bus.",
+      "posterPath": "/2DFTcGfhYfD0Qh6cq19ZzFWGkNe.jpg",
+      "backdropPath": "",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "es",
+      "countries": [],
+      "genres": [
+        "موسيقى"
+      ],
+      "popularity": 0.2911,
+      "voteAverage": 6.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1895045",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 1894740,
       "title": "Homecide",
       "kind": "movie",
@@ -7478,29 +7550,6 @@
       "numberOfEpisodes": 0,
       "tmdbUrl": "https://www.themoviedb.org/movie/1893706",
       "addedAt": "2026-12-30T19:51:56.589757+00:00"
-    },
-    {
-      "tmdbId": 1891157,
-      "title": "Wish List",
-      "kind": "movie",
-      "overview": "A teenager encounters an entity in his home on Christmas Eve.",
-      "posterPath": "/ecngQV1BArte1GIk0q9ZjiN3pJy.jpg",
-      "backdropPath": "",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "en",
-      "countries": [
-        "Canada"
-      ],
-      "genres": [
-        "رعب"
-      ],
-      "popularity": 0.2522,
-      "voteAverage": 6.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1891157",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00"
     },
     {
       "tmdbId": 1890325,
@@ -7616,25 +7665,6 @@
       "addedAt": "2027-01-02T07:00:07.498078+00:00"
     },
     {
-      "tmdbId": 1892347,
-      "title": "I delitti del Barlume - In altissimo mare",
-      "kind": "movie",
-      "overview": "A new summer in Pineta brings with it new murders and more laughter. An entrepreneur is found dead on his yacht, while mysterious spills at sea and an unlikely collaboration with the Coast Guard complicate Commissioner Fusco's investigation.",
-      "posterPath": "/jB3nzkSX8zskVPhxbmrE8DrChjW.jpg",
-      "backdropPath": "",
-      "year": "2026",
-      "releaseDate": "2026-12-22",
-      "originalLanguage": "it",
-      "countries": [],
-      "genres": [],
-      "popularity": 0.2158,
-      "voteAverage": 7.0,
-      "numberOfSeasons": 0,
-      "numberOfEpisodes": 0,
-      "tmdbUrl": "https://www.themoviedb.org/movie/1892347",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00"
-    },
-    {
       "tmdbId": 1893573,
       "title": "Lekarapa",
       "kind": "movie",
@@ -7659,10 +7689,34 @@
       "addedAt": "2027-01-01T20:25:25.255432+00:00"
     },
     {
+      "tmdbId": 1895364,
+      "title": "告别天团",
+      "kind": "movie",
+      "overview": "范大明白经营殡葬行，接下抑郁女孩陈嘉嘉的告别仪式订单。从灵车“诈尸”到午夜惊魂，众人拼尽全力阻止她走向绝路。一筹莫展之际，一笔百万喜剧葬礼订单突然找上门，他们这才发现“救星”就在身边。陈嘉嘉受邀担任葬礼总导演，在筹备过程中，有人重拾生活信心，有人学会笑着告别，一起笑着活。",
+      "posterPath": "/mYxECuM8j0ayqRSEPOaCZFexIQP.jpg",
+      "backdropPath": "/hNiE736LlIKJsyORTRe17u7bC2s.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-02",
+      "originalLanguage": "zh",
+      "countries": [
+        "China"
+      ],
+      "genres": [
+        "دراما",
+        "كوميديا"
+      ],
+      "popularity": 0.0194,
+      "voteAverage": 2.0,
+      "numberOfSeasons": 0,
+      "numberOfEpisodes": 0,
+      "tmdbUrl": "https://www.themoviedb.org/movie/1895364",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00"
+    },
+    {
       "tmdbId": 1895425,
       "title": "The Deranged Guitarist",
       "kind": "movie",
-      "overview": "",
+      "overview": "A man is taken into a studio for tryouts, but the situation slowly spirals into something much stranger.",
       "posterPath": "",
       "backdropPath": "",
       "year": "2026",
@@ -7700,7 +7754,7 @@
         "دراما"
       ],
       "popularity": 798.2608,
-      "voteAverage": 8.85,
+      "voteAverage": 8.836,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 8,
       "tmdbUrl": "https://www.themoviedb.org/tv/337372",
@@ -7736,7 +7790,7 @@
         "حركة ومغامرة"
       ],
       "popularity": 616.4397,
-      "voteAverage": 7.847,
+      "voteAverage": 7.869,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 8,
       "tmdbUrl": "https://www.themoviedb.org/tv/224377",
@@ -7818,7 +7872,7 @@
         "دراما"
       ],
       "popularity": 357.2099,
-      "voteAverage": 7.608,
+      "voteAverage": 7.606,
       "numberOfSeasons": 4,
       "numberOfEpisodes": 32,
       "tmdbUrl": "https://www.themoviedb.org/tv/67384",
@@ -7941,7 +7995,7 @@
           "overview": "",
           "posterPath": "/4ZrxeLJW3Ar7fiQ6NJbztqP8bt9.jpg",
           "airDate": "1995-01-08",
-          "episodeCount": 1562
+          "episodeCount": 1563
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/57775.json"
@@ -8582,7 +8636,7 @@
         "واقع"
       ],
       "popularity": 277.1992,
-      "voteAverage": 8.1,
+      "voteAverage": 8.063,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 837,
       "tmdbUrl": "https://www.themoviedb.org/tv/33238",
@@ -8870,7 +8924,7 @@
         "كوميديا"
       ],
       "popularity": 265.8604,
-      "voteAverage": 8.529,
+      "voteAverage": 8.53,
       "numberOfSeasons": 9,
       "numberOfEpisodes": 162,
       "tmdbUrl": "https://www.themoviedb.org/tv/79744",
@@ -8970,7 +9024,7 @@
         "جريمة"
       ],
       "popularity": 258.1034,
-      "voteAverage": 8.388,
+      "voteAverage": 8.4,
       "numberOfSeasons": 6,
       "numberOfEpisodes": 60,
       "tmdbUrl": "https://www.themoviedb.org/tv/107113",
@@ -9759,7 +9813,7 @@
         "كوميديا"
       ],
       "popularity": 224.8678,
-      "voteAverage": 7.42,
+      "voteAverage": 7.419,
       "numberOfSeasons": 25,
       "numberOfEpisodes": 460,
       "tmdbUrl": "https://www.themoviedb.org/tv/1434",
@@ -10022,7 +10076,7 @@
           "overview": "",
           "posterPath": "/wG35RarJZHyHl4DKtQZDEatKcnl.jpg",
           "airDate": "2024-06-05",
-          "episodeCount": 10
+          "episodeCount": 12
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/9537.json"
@@ -10401,7 +10455,7 @@
         "غموض"
       ],
       "popularity": 209.5924,
-      "voteAverage": 7.4,
+      "voteAverage": 7.427,
       "numberOfSeasons": 26,
       "numberOfEpisodes": 148,
       "tmdbUrl": "https://www.themoviedb.org/tv/764",
@@ -11274,7 +11328,7 @@
         "غموض"
       ],
       "popularity": 188.2212,
-      "voteAverage": 8.248,
+      "voteAverage": 8.247,
       "numberOfSeasons": 8,
       "numberOfEpisodes": 96,
       "tmdbUrl": "https://www.themoviedb.org/tv/1405",
@@ -12388,7 +12442,7 @@
         "كوميديا"
       ],
       "popularity": 170.1789,
-      "voteAverage": 7.5,
+      "voteAverage": 7.517,
       "numberOfSeasons": 6,
       "numberOfEpisodes": 60,
       "tmdbUrl": "https://www.themoviedb.org/tv/82596",
@@ -13093,7 +13147,7 @@
         "كوميديا"
       ],
       "popularity": 159.524,
-      "voteAverage": 8.316,
+      "voteAverage": 8.317,
       "numberOfSeasons": 4,
       "numberOfEpisodes": 39,
       "tmdbUrl": "https://www.themoviedb.org/tv/153312",
@@ -14114,7 +14168,7 @@
           "overview": "",
           "posterPath": "/3UCjM1nppg4xh0ZQYCPJfch3z9R.jpg",
           "airDate": "2027-01-04",
-          "episodeCount": 2
+          "episodeCount": 3
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/22980.json"
@@ -14181,7 +14235,7 @@
         "غموض"
       ],
       "popularity": 150.9774,
-      "voteAverage": 8.579,
+      "voteAverage": 8.581,
       "numberOfSeasons": 2,
       "numberOfEpisodes": 20,
       "tmdbUrl": "https://www.themoviedb.org/tv/259909",
@@ -14231,7 +14285,7 @@
         "كوميديا"
       ],
       "popularity": 150.3626,
-      "voteAverage": 7.915,
+      "voteAverage": 7.9,
       "numberOfSeasons": 11,
       "numberOfEpisodes": 250,
       "tmdbUrl": "https://www.themoviedb.org/tv/1421",
@@ -15322,7 +15376,7 @@
       "title": "Breaking Bad",
       "kind": "series",
       "overview": "والتر وايت مدرس كيمياء موهوب يعيش حياة هادئة ومتواضعة مع عائلته، إلى أن يكتشف إصابته بالسرطان ويقرر تأمين مستقبل أسرته قبل فوات الأوان. يستعين بطالبه السابق جيسي بينكمان لدخول عالم تصنيع وبيع الميثامفيتامين، مستغلًا خبرته في الكيمياء لإنتاج مخدر عالي الجودة. ومع نجاحهما، ينغمس والتر تدريجيًا في عالم الجريمة وتجارة المخدرات، ويبدأ في بناء نفوذ متزايد يضعه في مواجهة تجار مخدرات خطرين وأجهزة إنفاذ القانون، بينما تتغير شخصيته وطموحاته مع ازدياد قوته واتساع إمبراطوريته الإجرامية.",
-      "posterPath": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+      "posterPath": "/gE1k1OaMNZbrrpzojlC0cXCvBRX.jpg",
       "backdropPath": "/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
       "year": "2008",
       "releaseDate": "2008-01-20",
@@ -15629,7 +15683,7 @@
         "جريمة"
       ],
       "popularity": 144.0009,
-      "voteAverage": 7.202,
+      "voteAverage": 7.209,
       "numberOfSeasons": 2,
       "numberOfEpisodes": 20,
       "tmdbUrl": "https://www.themoviedb.org/tv/130853",
@@ -15673,7 +15727,7 @@
         "دراما"
       ],
       "popularity": 143.7713,
-      "voteAverage": 8.059,
+      "voteAverage": 8.1,
       "numberOfSeasons": 5,
       "numberOfEpisodes": 88,
       "tmdbUrl": "https://www.themoviedb.org/tv/2288",
@@ -15807,7 +15861,7 @@
           "overview": "",
           "posterPath": "",
           "airDate": "2027-01-02",
-          "episodeCount": 3
+          "episodeCount": 13
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/154770.json"
@@ -15931,7 +15985,7 @@
         "جريمة"
       ],
       "popularity": 142.4661,
-      "voteAverage": 8.122,
+      "voteAverage": 8.123,
       "numberOfSeasons": 4,
       "numberOfEpisodes": 32,
       "tmdbUrl": "https://www.themoviedb.org/tv/108978",
@@ -16203,7 +16257,7 @@
           "overview": "",
           "posterPath": "/ArNOpZInRa80ae6oILFxsSPcCNm.jpg",
           "airDate": "2026-10-21",
-          "episodeCount": 9
+          "episodeCount": 10
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/40663.json"
@@ -16361,7 +16415,7 @@
           "overview": "",
           "posterPath": "/sXJoNC4nTGOCxrre0MrZ0HP3uQI.jpg",
           "airDate": "2015-12-05",
-          "episodeCount": 559
+          "episodeCount": 560
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/70672.json"
@@ -16614,7 +16668,7 @@
         "حركة ومغامرة"
       ],
       "popularity": 139.8605,
-      "voteAverage": 8.571,
+      "voteAverage": 8.6,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 59,
       "tmdbUrl": "https://www.themoviedb.org/tv/95479",
@@ -17330,7 +17384,7 @@
           "overview": "",
           "posterPath": "/7kuUxc3tv44OjFGvxtcrDdi0iGo.jpg",
           "airDate": "2023-07-30",
-          "episodeCount": 221
+          "episodeCount": 222
         },
         {
           "seasonNumber": 1,
@@ -18599,7 +18653,7 @@
         "دراما"
       ],
       "popularity": 126.5296,
-      "voteAverage": 8.673,
+      "voteAverage": 8.7,
       "numberOfSeasons": 3,
       "numberOfEpisodes": 21,
       "tmdbUrl": "https://www.themoviedb.org/tv/247718",
@@ -19684,7 +19738,7 @@
         "كوميديا"
       ],
       "popularity": 120.5115,
-      "voteAverage": 8.5,
+      "voteAverage": 8.531,
       "numberOfSeasons": 6,
       "numberOfEpisodes": 240,
       "tmdbUrl": "https://www.themoviedb.org/tv/37606",
@@ -19909,7 +19963,7 @@
         "خيال علمي وفانتازيا"
       ],
       "popularity": 119.1346,
-      "voteAverage": 8.532,
+      "voteAverage": 8.531,
       "numberOfSeasons": 5,
       "numberOfEpisodes": 42,
       "tmdbUrl": "https://www.themoviedb.org/tv/66732",
@@ -20093,7 +20147,7 @@
         "خيال علمي وفانتازيا"
       ],
       "popularity": 118.5603,
-      "voteAverage": 8.1,
+      "voteAverage": 8.074,
       "numberOfSeasons": 11,
       "numberOfEpisodes": 177,
       "tmdbUrl": "https://www.themoviedb.org/tv/1402",
@@ -20858,7 +20912,7 @@
         "كوميديا"
       ],
       "popularity": 115.715,
-      "voteAverage": 8.583,
+      "voteAverage": 8.584,
       "numberOfSeasons": 9,
       "numberOfEpisodes": 186,
       "tmdbUrl": "https://www.themoviedb.org/tv/2316",
@@ -21454,6 +21508,56 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/335981.json"
     },
     {
+      "tmdbId": 247085,
+      "title": "연애남매",
+      "kind": "series",
+      "overview": "남매들이 모여 서로의 연인을 찾아가는 가족 참견 연애 리얼리티 프로그램",
+      "posterPath": "/4AaRNsJjlPgty4T0sGiX3vmDOvJ.jpg",
+      "backdropPath": "/eYm3xy3FTJt4p3ynHGDrYSmTEb5.jpg",
+      "year": "2024",
+      "releaseDate": "2024-03-01",
+      "originalLanguage": "ko",
+      "countries": [
+        "South Korea"
+      ],
+      "genres": [
+        "واقع"
+      ],
+      "popularity": 113.2788,
+      "voteAverage": 7.4,
+      "numberOfSeasons": 2,
+      "numberOfEpisodes": 24,
+      "tmdbUrl": "https://www.themoviedb.org/tv/247085",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/dgrBqx2XMeIoLpgOvwziUluJp3L.jpg",
+          "airDate": "2024-06-21",
+          "episodeCount": 3
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/4AaRNsJjlPgty4T0sGiX3vmDOvJ.jpg",
+          "airDate": "2024-03-01",
+          "episodeCount": 16
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/dethFTy3aigaocE5hzIU5DNpZYI.jpg",
+          "airDate": "2026-11-27",
+          "episodeCount": 10
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/247085.json"
+    },
+    {
       "tmdbId": 1412,
       "title": "السهم",
       "kind": "series",
@@ -22028,7 +22132,7 @@
         "خيال علمي وفانتازيا"
       ],
       "popularity": 108.995,
-      "voteAverage": 7.641,
+      "voteAverage": 7.6,
       "numberOfSeasons": 13,
       "numberOfEpisodes": 153,
       "tmdbUrl": "https://www.themoviedb.org/tv/57243",
@@ -22602,7 +22706,7 @@
         "دراما"
       ],
       "popularity": 106.1663,
-      "voteAverage": 8.7,
+      "voteAverage": 8.709,
       "numberOfSeasons": 3,
       "numberOfEpisodes": 45,
       "tmdbUrl": "https://www.themoviedb.org/tv/250307",
@@ -22654,7 +22758,7 @@
         "كوميديا"
       ],
       "popularity": 105.8557,
-      "voteAverage": 7.873,
+      "voteAverage": 7.874,
       "numberOfSeasons": 8,
       "numberOfEpisodes": 177,
       "tmdbUrl": "https://www.themoviedb.org/tv/693",
@@ -22971,7 +23075,7 @@
         "دراما"
       ],
       "popularity": 103.6166,
-      "voteAverage": 7.918,
+      "voteAverage": 7.9,
       "numberOfSeasons": 9,
       "numberOfEpisodes": 168,
       "tmdbUrl": "https://www.themoviedb.org/tv/80748",
@@ -23051,6 +23155,60 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/80748.json"
+    },
+    {
+      "tmdbId": 2309,
+      "title": "داني الشبح",
+      "kind": "series",
+      "overview": "الفتى المراهق داني فونتون، الذي يتغير مجرى حياته تماماً بسبب حادث في مختبر والديه \"جاك ومادي\"، وهما عالمان مهووسان بصيد الأشباح",
+      "posterPath": "/vqaYF1ZuIliiTb3rahzz2oGD257.jpg",
+      "backdropPath": "/lnHFty7PsAnizaNjb509Kps6qeP.jpg",
+      "year": "2004",
+      "releaseDate": "2004-04-03",
+      "originalLanguage": "en",
+      "countries": [
+        "United States",
+        "Canada"
+      ],
+      "genres": [
+        "رسوم متحركة",
+        "كوميديا",
+        "خيال علمي وفانتازيا",
+        "حركة ومغامرة"
+      ],
+      "popularity": 103.0364,
+      "voteAverage": 8.3,
+      "numberOfSeasons": 3,
+      "numberOfEpisodes": 49,
+      "tmdbUrl": "https://www.themoviedb.org/tv/2309",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/qewIDYGbF3r5xUnipqBAxhAsxuR.jpg",
+          "airDate": "2004-04-03",
+          "episodeCount": 20
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/wCRd6y6u4BvVR4n4xWBFqswr6x7.jpg",
+          "airDate": "2005-06-24",
+          "episodeCount": 17
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/9Ti4ine8RG9Gp0xO47w1KSHV3sB.jpg",
+          "airDate": "2006-10-09",
+          "episodeCount": 12
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/2309.json"
     },
     {
       "tmdbId": 32726,
@@ -23243,7 +23401,7 @@
         "حرب وسياسة"
       ],
       "popularity": 102.2027,
-      "voteAverage": 8.105,
+      "voteAverage": 8.106,
       "numberOfSeasons": 6,
       "numberOfEpisodes": 89,
       "tmdbUrl": "https://www.themoviedb.org/tv/44217",
@@ -23307,6 +23465,58 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/44217.json"
+    },
+    {
+      "tmdbId": 30984,
+      "title": "المطهر",
+      "kind": "series",
+      "overview": "تحكي قصة الأنمي عن فتى في 15 من عمره يدعى كوروساكي إتشيغو لديه القدرة على رؤية الأشباح و الهولو و الشينيغاميين ….. ثم تبدأ الأحداث بمقابلة إتشيغو لروكيا كوتشيكي شينيغامية قادمة من مجتمع الأطياف ،، جاءت إلى العالم الحقيقي حتى تقضي على الأشباح التي تهاجم العالم الحقيقي ،، وجدت روكيا قوة كبيرة لدى إتشيغو فقامت بإعطائه القليل من قوتها حتى يستطيع إتشيغو استعمال طاقته الروحية  و تستمر الحلقات حتى تنشأ علاقة حميمة بين العالم الحقيقي و مجتمع الأطياف ،، و يظهر أعداء جدد و مفاجآت لا يمكن توقعها أبداً ،،",
+      "posterPath": "/l05US1nrROkFjGYR3lYLmA8xhu4.jpg",
+      "backdropPath": "/o0NsbcIvsllg6CJX0FBFY8wWbsn.jpg",
+      "year": "2004",
+      "releaseDate": "2004-10-05",
+      "originalLanguage": "ja",
+      "countries": [
+        "Japan"
+      ],
+      "genres": [
+        "حركة ومغامرة",
+        "رسوم متحركة",
+        "خيال علمي وفانتازيا"
+      ],
+      "popularity": 102.1497,
+      "voteAverage": 8.348,
+      "numberOfSeasons": 2,
+      "numberOfEpisodes": 416,
+      "tmdbUrl": "https://www.themoviedb.org/tv/30984",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/bxmbx54WhY7XFjRaQA4TmWxhucC.jpg",
+          "airDate": "2004-12-18",
+          "episodeCount": 4
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/bxmbx54WhY7XFjRaQA4TmWxhucC.jpg",
+          "airDate": "2004-10-05",
+          "episodeCount": 366
+        },
+        {
+          "seasonNumber": 2,
+          "name": "حرب الدم التي دامت ألف عام",
+          "overview": "الفصل الأخير من سلسلة بليتش، حيث يواجه إيتشيغو كوروساكي وحاصدو الأرواح جيش الكوينسي القوي بقيادة يوهاخ، في معركة تهدد توازن جميع العوالم",
+          "posterPath": "/2cT8jkEVsAL86CVKALR4pnaVLDb.jpg",
+          "airDate": "2022-10-11",
+          "episodeCount": 50
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/30984.json"
     },
     {
       "tmdbId": 220542,
@@ -25250,7 +25460,7 @@
         "دراما"
       ],
       "popularity": 96.8678,
-      "voteAverage": 7.86,
+      "voteAverage": 7.858,
       "numberOfSeasons": 7,
       "numberOfEpisodes": 153,
       "tmdbUrl": "https://www.themoviedb.org/tv/4586",
@@ -25342,7 +25552,7 @@
         "خيال علمي وفانتازيا"
       ],
       "popularity": 95.8509,
-      "voteAverage": 8.069,
+      "voteAverage": 8.1,
       "numberOfSeasons": 13,
       "numberOfEpisodes": 145,
       "tmdbUrl": "https://www.themoviedb.org/tv/1413",
@@ -25993,7 +26203,7 @@
         "خيال علمي وفانتازيا"
       ],
       "popularity": 92.4213,
-      "voteAverage": 8.6,
+      "voteAverage": 8.636,
       "numberOfSeasons": 8,
       "numberOfEpisodes": 245,
       "tmdbUrl": "https://www.themoviedb.org/tv/31132",
@@ -30730,7 +30940,7 @@
         "خيال علمي وفانتازيا"
       ],
       "popularity": 91.761,
-      "voteAverage": 8.2,
+      "voteAverage": 8.183,
       "numberOfSeasons": 2,
       "numberOfEpisodes": 12,
       "tmdbUrl": "https://www.themoviedb.org/tv/84958",
@@ -31515,6 +31725,113 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/71712.json"
     },
     {
+      "tmdbId": 12225,
+      "title": "بيبا بيغ",
+      "kind": "series",
+      "overview": "انضم إلى \"بيبا\" الخنزيرة الشجاعة وعائلتها وأصدقائها للاستمتاع بالمغامرات اليومية التي تؤكد على التعلم والضحك في أي مكان تراه.",
+      "posterPath": "/iwKVo3HlsyVNXCzFEkd0xHz3kGi.jpg",
+      "backdropPath": "/r9QAxAW2KGQaVnEOxXKJuZ6RSJe.jpg",
+      "year": "2004",
+      "releaseDate": "2004-05-31",
+      "originalLanguage": "en",
+      "countries": [
+        "United Kingdom"
+      ],
+      "genres": [
+        "رسوم متحركة",
+        "أطفال"
+      ],
+      "popularity": 90.1062,
+      "voteAverage": 6.512,
+      "numberOfSeasons": 9,
+      "numberOfEpisodes": 492,
+      "tmdbUrl": "https://www.themoviedb.org/tv/12225",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/yP7SNpC5jXEs7ydUiQTKUkhpYyR.jpg",
+          "airDate": "2007-12-25",
+          "episodeCount": 7
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/men2i9opuHgJUfjgHG5qOBmiBpi.jpg",
+          "airDate": "2004-05-31",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/neFKjqIPKUlYHNWm2AnAOywwYx4.jpg",
+          "airDate": "2006-09-04",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/wZgUu2DuazJid6e6ZNXI9A1lrag.jpg",
+          "airDate": "2009-05-04",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم 4",
+          "overview": "",
+          "posterPath": "/w0b5lzqoSZv4pUkvw8IsrVAAGlz.jpg",
+          "airDate": "2011-05-23",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 5,
+          "name": "الموسم 5",
+          "overview": "",
+          "posterPath": "/uhlCg1idf9HjOXaVHcxjbSuGela.jpg",
+          "airDate": "2016-10-24",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 6,
+          "name": "الموسم 6",
+          "overview": "",
+          "posterPath": "/fVzW2dsRiFYtzZHYZxfgzByijJJ.jpg",
+          "airDate": "2019-02-03",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 7,
+          "name": "الموسم 7",
+          "overview": "",
+          "posterPath": "/dj8jgycZTIfJC0OXaoPiVlT2Ugs.jpg",
+          "airDate": "2021-03-08",
+          "episodeCount": 65
+        },
+        {
+          "seasonNumber": 8,
+          "name": "الموسم 8",
+          "overview": "",
+          "posterPath": "/jF4wqMxD197p5kdXhQjKCbGWIMI.jpg",
+          "airDate": "2023-09-04",
+          "episodeCount": 52
+        },
+        {
+          "seasonNumber": 9,
+          "name": "الموسم 9",
+          "overview": "",
+          "posterPath": "/6iQAsm2GcYnezWOnRdIn9j0hJSX.jpg",
+          "airDate": "2025-08-04",
+          "episodeCount": 63
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/12225.json"
+    },
+    {
       "tmdbId": 32798,
       "title": "Hawaii Five-0",
       "kind": "series",
@@ -31875,7 +32192,7 @@
           "overview": "",
           "posterPath": "/20vO0sAmSMepw04oBiQlL8ZMxUX.jpg",
           "airDate": "2018-03-10",
-          "episodeCount": 432
+          "episodeCount": 433
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/80736.json"
@@ -32092,6 +32409,156 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/1407.json"
     },
     {
+      "tmdbId": 73586,
+      "title": "يلوستون",
+      "kind": "series",
+      "overview": "تعيش عائلة (دوتون) كأكبر عائلة في الولايات المتحدة تدير أراضي زراعية، ولكنهم دائمًا يتعرضون لمضايقات من تجار الأراضي، حيث يتعين على العائلة التصدي لتعدي جديد على أرضهم.",
+      "posterPath": "/oroqsEu9qKeYE1lS4Y7FXTiffb2.jpg",
+      "backdropPath": "/ynSOcgDLZfdLCZfRSYZGiTgYJVo.jpg",
+      "year": "2018",
+      "releaseDate": "2018-06-20",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "غربي",
+        "دراما"
+      ],
+      "popularity": 87.6996,
+      "voteAverage": 8.284,
+      "numberOfSeasons": 5,
+      "numberOfEpisodes": 53,
+      "tmdbUrl": "https://www.themoviedb.org/tv/73586",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/pAYgWMmwfyMTf1thfbzoPDAE7dc.jpg",
+          "airDate": "2018-06-20",
+          "episodeCount": 9
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/3ePlESS6eyUj9W7yPEbzhwWaiFo.jpg",
+          "airDate": "2019-06-19",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/eaJm0zFJenaaSNhPtgdrgGV00VG.jpg",
+          "airDate": "2020-06-21",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم 4",
+          "overview": "",
+          "posterPath": "/axyyFDEtb6BSeNjyHHh8tsOGlID.jpg",
+          "airDate": "2021-11-07",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 5,
+          "name": "الموسم 5",
+          "overview": "",
+          "posterPath": "/s4QRRYc1V2e68Qy9Wel9MI8fhRP.jpg",
+          "airDate": "2022-11-13",
+          "episodeCount": 14
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/73586.json"
+    },
+    {
+      "tmdbId": 63174,
+      "title": "لوسيفر",
+      "kind": "series",
+      "overview": "بعد أن فاض به الكيل من كونه \"ملك الجحيم\"، ينتقل الشيطان إلى \"لوس أنجلوس\" حيث يفتتح ناديًا ليليًا ويشكل تواصلًا مع محققة جرائم قتل.",
+      "posterPath": "/jKGGOdghg2qgz4UlaPPOJJC7hIl.jpg",
+      "backdropPath": "/ta5oblpMlEcIPIS2YGcq9XEkWK2.jpg",
+      "year": "2016",
+      "releaseDate": "2016-01-25",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "جريمة",
+        "خيال علمي وفانتازيا"
+      ],
+      "popularity": 87.4493,
+      "voteAverage": 8.4,
+      "numberOfSeasons": 6,
+      "numberOfEpisodes": 93,
+      "tmdbUrl": "https://www.themoviedb.org/tv/63174",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/bQ5FupU7DFTbx9pSgPsEZQwyZKj.jpg",
+          "airDate": "2015-07-10",
+          "episodeCount": 25
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/e6FQvm5jycG9xx1ZWowIYBc3Shn.jpg",
+          "airDate": "2016-01-25",
+          "episodeCount": 13
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/NhVsRaNhfXknIseUb2hY02gqom.jpg",
+          "airDate": "2016-09-19",
+          "episodeCount": 18
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/x4oi3N7JNF0QGtBzyLJjolivmWx.jpg",
+          "airDate": "2017-10-02",
+          "episodeCount": 26
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم 4",
+          "overview": "",
+          "posterPath": "/4FoFVP6wpBNutIG2FyglQhySa7V.jpg",
+          "airDate": "2019-05-08",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 5,
+          "name": "الموسم 5",
+          "overview": "",
+          "posterPath": "/f7uHY54huql9oIwMonFQd6Vylvd.jpg",
+          "airDate": "2020-08-21",
+          "episodeCount": 16
+        },
+        {
+          "seasonNumber": 6,
+          "name": "الموسم 6",
+          "overview": "",
+          "posterPath": "/uMXw2abKHDAPujZHrUKoLTHmQH1.jpg",
+          "airDate": "2021-09-10",
+          "episodeCount": 10
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/63174.json"
+    },
+    {
       "tmdbId": 88639,
       "title": "灵剑尊",
       "kind": "series",
@@ -32126,6 +32593,83 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/88639.json"
+    },
+    {
+      "tmdbId": 95480,
+      "title": "Slow Horses",
+      "kind": "series",
+      "overview": "يتتبع مسلسل الدراما الجاسوسي الذكي فريقاً مختلاً من عملاء المخابرات ومديرهم البغيض، \"جاكسون لامب\" سيئ السمعة، وهم يخوضون خدع وألاعيب عالم الجاسوسية للدفاع عن \"إنكلترا\" من قوى الشر.",
+      "posterPath": "/AdYr4DjOgXvDUMwu6vEhZy1Rnxk.jpg",
+      "backdropPath": "/gPQppUnLx9vqPDLz3WwZ2HJsNbt.jpg",
+      "year": "2022",
+      "releaseDate": "2022-04-01",
+      "originalLanguage": "en",
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "genres": [
+        "جريمة",
+        "دراما",
+        "غموض"
+      ],
+      "popularity": 86.868,
+      "voteAverage": 8.1,
+      "numberOfSeasons": 6,
+      "numberOfEpisodes": 36,
+      "tmdbUrl": "https://www.themoviedb.org/tv/95480",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم ١",
+          "overview": "",
+          "posterPath": "/oBqlO6ZjTcVFiE0lBj89lAOi18s.jpg",
+          "airDate": "2022-04-01",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم ٢",
+          "overview": "",
+          "posterPath": "/8FM8KCgZQSbLLXcZew0MSj6so1k.jpg",
+          "airDate": "2022-12-02",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم ٣",
+          "overview": "",
+          "posterPath": "/vJI9OcHFHxDy6ZeEmXfM5zhApXV.jpg",
+          "airDate": "2023-11-29",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم ٤",
+          "overview": "",
+          "posterPath": "/lQwWHQHbJkl5pbBX0nKKZpQbly2.jpg",
+          "airDate": "2024-09-04",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 5,
+          "name": "الموسم ٥",
+          "overview": "",
+          "posterPath": "/5RuZZIouptatjV96BdPmKmRsnGg.jpg",
+          "airDate": "2025-09-24",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 6,
+          "name": "الموسم ٦",
+          "overview": "",
+          "posterPath": "/w2jauz2PeSjFQifDObI3qDen4f7.jpg",
+          "airDate": "2026-09-16",
+          "episodeCount": 6
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/95480.json"
     },
     {
       "tmdbId": 100748,
@@ -32862,6 +33406,258 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/223911.json"
     },
     {
+      "tmdbId": 90,
+      "title": "تحقيقات الكوارث الجوية",
+      "kind": "series",
+      "overview": "برنامج تلفزيوني وثائقي من إنتاج Cineflix في كندا. وتم بثها على قناة ديسكفري وكندا، ومجلة ناشيونال جيوجرافيك. ويحقق هذا الفيلم الوثائقي في العديد من حوادث تحطم الطائرات في التاريخ الحديث بعد فحص الصندوق الأسود والاستماع لتسجيل الصندوقين الأسودين للطائرة. انه يكشف عن الأحداث التي أدت إلى كل من الكوارث، وأسباب الحوادث والتدابير الموصى بها في تقرير الهيئة القومية لسلامة الطيران، أو لمنع حدوث حادث مماثل مرة أخرى. انه ملامح لإعادة التشريعات، والمقابلات، والشهادات، وتوليد الصور الكمبيوتر، وبعض الحلقات، وقمرة القيادة وتسجيلات صوتية لإعادة تسلسل الأحداث إلى الجمهور.",
+      "posterPath": "/2uuVIAb4MtPmMNTpOyID5V8DzrU.jpg",
+      "backdropPath": "/vxGd8N7Vyfi49xhxZexEXQhRW7O.jpg",
+      "year": "2003",
+      "releaseDate": "2003-09-03",
+      "originalLanguage": "en",
+      "countries": [
+        "Canada"
+      ],
+      "genres": [
+        "وثائقي",
+        "دراما",
+        "جريمة"
+      ],
+      "popularity": 84.4707,
+      "voteAverage": 8.202,
+      "numberOfSeasons": 27,
+      "numberOfEpisodes": 241,
+      "tmdbUrl": "https://www.themoviedb.org/tv/90",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/bGc6mW2FjKmNVhYb9KF2HKQ1vGf.jpg",
+          "airDate": "2004-06-26",
+          "episodeCount": 59
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/oF4Z7159vBpSPglhETeKP6R41lL.jpg",
+          "airDate": "2003-09-03",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/x4AdQgmt04QHcYhAfZ55i1WViBb.jpg",
+          "airDate": "2005-01-23",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/2xPqKfDRVlg2WsOPycmEGZiXnOC.jpg",
+          "airDate": "2005-09-14",
+          "episodeCount": 13
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم 4",
+          "overview": "",
+          "posterPath": "/jVecrv1JengYGW6cn8C06hMVymR.jpg",
+          "airDate": "2007-04-15",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 5,
+          "name": "الموسم 5",
+          "overview": "",
+          "posterPath": "/A9aBuBAcddz5Zdl8gBSGTtvkYq1.jpg",
+          "airDate": "2008-04-09",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 6,
+          "name": "الموسم 6",
+          "overview": "",
+          "posterPath": "/4NV9F8xIBsp1zC577FYuTlO58MD.jpg",
+          "airDate": "2007-12-16",
+          "episodeCount": 3
+        },
+        {
+          "seasonNumber": 7,
+          "name": "الموسم 7",
+          "overview": "",
+          "posterPath": "/4jcb73bLhuzVDtypz4Gz4Bf895f.jpg",
+          "airDate": "2009-11-04",
+          "episodeCount": 8
+        },
+        {
+          "seasonNumber": 8,
+          "name": "الموسم 8",
+          "overview": "",
+          "posterPath": "/3DBuW5Ak7yfdvxQZwQFvSmCz1cS.jpg",
+          "airDate": "2009-06-10",
+          "episodeCount": 2
+        },
+        {
+          "seasonNumber": 9,
+          "name": "الموسم 9",
+          "overview": "",
+          "posterPath": "/tLRNEYQQdGjgDjWAyzju3CjeOBh.jpg",
+          "airDate": "2010-09-08",
+          "episodeCount": 8
+        },
+        {
+          "seasonNumber": 10,
+          "name": "الموسم 10",
+          "overview": "",
+          "posterPath": "/1s1zGhEcrLs4fq2smVaUxymPas8.jpg",
+          "airDate": "2011-02-28",
+          "episodeCount": 6
+        },
+        {
+          "seasonNumber": 11,
+          "name": "الموسم 11",
+          "overview": "",
+          "posterPath": "/kVwTr7GOY1KBjcJJTYFwciRmrsE.jpg",
+          "airDate": "2011-08-12",
+          "episodeCount": 13
+        },
+        {
+          "seasonNumber": 12,
+          "name": "الموسم 12",
+          "overview": "",
+          "posterPath": "/fiFxbhv3jgik8nbptlf9yVNSYmg.jpg",
+          "airDate": "2012-08-03",
+          "episodeCount": 13
+        },
+        {
+          "seasonNumber": 13,
+          "name": "الموسم 13",
+          "overview": "",
+          "posterPath": "/1aR5lIS1IPrE1VlnhPiaUenMJGR.jpg",
+          "airDate": "2013-12-16",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 14,
+          "name": "الموسم 14",
+          "overview": "",
+          "posterPath": "/wfxI5mzChiy0DZoP78QlumwF02l.jpg",
+          "airDate": "2015-01-05",
+          "episodeCount": 11
+        },
+        {
+          "seasonNumber": 15,
+          "name": "الموسم 15",
+          "overview": "",
+          "posterPath": "/j5KMJCfjkOnfms9unnfji9CnHsT.jpg",
+          "airDate": "2016-01-02",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 16,
+          "name": "الموسم 16",
+          "overview": "",
+          "posterPath": "/rD84j6VpLpbNJXqqwcIYYEIlDB5.jpg",
+          "airDate": "2016-06-07",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 17,
+          "name": "الموسم 17",
+          "overview": "",
+          "posterPath": "/pf83ig0lJofd9rdRPjQnMqbiDGV.jpg",
+          "airDate": "2017-02-20",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 18,
+          "name": "الموسم 18",
+          "overview": "",
+          "posterPath": "/x5TwzsZhWKRSPE5qlZnBXo6FUjF.jpg",
+          "airDate": "2018-02-13",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 19,
+          "name": "الموسم 19",
+          "overview": "",
+          "posterPath": "/hySuBQWEGDwn84jlQTjMdy6Tnx.jpg",
+          "airDate": "2019-01-02",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 20,
+          "name": "الموسم 20",
+          "overview": "",
+          "posterPath": "/k4IEN0ycqBzkT6WvJtyjDdIiofJ.jpg",
+          "airDate": "2020-01-09",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 21,
+          "name": "الموسم 21",
+          "overview": "",
+          "posterPath": "/szgzRP2iOo45mN3mriE2UEoklAs.jpg",
+          "airDate": "2021-04-04",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 22,
+          "name": "الموسم 22",
+          "overview": "",
+          "posterPath": "/8lZQCLxeb8PoFw0N2vKiZayHT5w.jpg",
+          "airDate": "2022-01-10",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 23,
+          "name": "الموسم 23",
+          "overview": "",
+          "posterPath": "/jzoQKf9WWqwMK4CscDcRXQOEFNz.jpg",
+          "airDate": "2023-02-13",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 24,
+          "name": "الموسم 24",
+          "overview": "",
+          "posterPath": "/9UzyP0SuiNJ93KfIZQbMpc38InU.jpg",
+          "airDate": "2024-02-18",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 25,
+          "name": "الموسم 25",
+          "overview": "",
+          "posterPath": "/swenXyByfVdSv6uOUOZesHGeDGf.jpg",
+          "airDate": "2025-02-03",
+          "episodeCount": 11
+        },
+        {
+          "seasonNumber": 26,
+          "name": "الموسم 26",
+          "overview": "",
+          "posterPath": "/v3DpeVJhMal3C3XbEHbBMB7L5yW.jpg",
+          "airDate": "2026-02-02",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 27,
+          "name": "الموسم 27",
+          "overview": "",
+          "posterPath": "",
+          "airDate": "2027-01-25",
+          "episodeCount": 1
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/90.json"
+    },
+    {
       "tmdbId": 194916,
       "title": "ちいかわ",
       "kind": "series",
@@ -33344,6 +34140,160 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/124003.json"
     },
     {
+      "tmdbId": 257161,
+      "title": "喜人奇妙夜",
+      "kind": "series",
+      "overview": "《喜人奇妙夜》是由腾讯视频、米未联合出品的一档原创新喜剧综艺，黄渤、秦昊、贾冰、高圆圆、马东、金靖、宋木子将作为观众代表，除此之外，每期还有一位神秘观众代表，陪伴大家度过一个又一个的喜剧奇妙夜晚！节目秉持“只要大声笑，烦恼都丢掉”的宗旨，喜剧小队们将围绕最具热点和最有共鸣的情绪主题演绎喜剧作品，用喜剧解构一切！",
+      "posterPath": "/jOoIvXpHOj8xnFHMMbXhw5OHnBq.jpg",
+      "backdropPath": "/2l2KlVJAmGrnnhURaMfESslMVh3.jpg",
+      "year": "2024",
+      "releaseDate": "2024-06-28",
+      "originalLanguage": "zh",
+      "countries": [
+        "China"
+      ],
+      "genres": [
+        "واقع",
+        "كوميديا"
+      ],
+      "popularity": 82.7209,
+      "voteAverage": 6.222,
+      "numberOfSeasons": 3,
+      "numberOfEpisodes": 69,
+      "tmdbUrl": "https://www.themoviedb.org/tv/257161",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/2KPPzOrotPCEBlexe2EnFnhXijv.jpg",
+          "airDate": "2024-06-17",
+          "episodeCount": 288
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/of20x9ByDjI4AEkVsNyC0JsS9fp.jpg",
+          "airDate": "2024-06-28",
+          "episodeCount": 23
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/nQFCp0Tlfqq3NhF2kiNAGwXLfnX.jpg",
+          "airDate": "2025-09-26",
+          "episodeCount": 23
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/jOoIvXpHOj8xnFHMMbXhw5OHnBq.jpg",
+          "airDate": "2026-12-11",
+          "episodeCount": 23
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/257161.json"
+    },
+    {
+      "tmdbId": 139287,
+      "title": "أكثر من زوجين، وأقل من حبيبين.",
+      "kind": "series",
+      "overview": "المشاركة في مشروع من أجل الثانوية مع الشخص الذي تكن له مشاعر الإعجاب هو حلم، لكن ماذا إن كان مع شخص لا تطيقه والمشروع هو الزواج؟ هذا ما سيكتشفه جيرو ياكوين والغيارو أكاري واتانابي بينما يختبران كزوجين. إلم يكن ذلك كافيًا، الشخصان المعجبان بهما زوجين أيضًا! إن كانوا يريدون تغيير الزوج، عليهم أن يجعلوا هذا الزواج المدبر ينجح ويدخلوا في تصنيف العشرة الأوائل.",
+      "posterPath": "/blGP300ByaQEtZ5r8V5bF75rxso.jpg",
+      "backdropPath": "/4MvUUdfM93CZP1ucanAZ2KQAecU.jpg",
+      "year": "2022",
+      "releaseDate": "2022-10-09",
+      "originalLanguage": "ja",
+      "countries": [
+        "Japan"
+      ],
+      "genres": [
+        "رسوم متحركة",
+        "كوميديا",
+        "دراما"
+      ],
+      "popularity": 82.234,
+      "voteAverage": 7.84,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 12,
+      "tmdbUrl": "https://www.themoviedb.org/tv/139287",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/blGP300ByaQEtZ5r8V5bF75rxso.jpg",
+          "airDate": "2022-10-09",
+          "episodeCount": 12
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/139287.json"
+    },
+    {
+      "tmdbId": 125988,
+      "title": "Silo",
+      "kind": "series",
+      "overview": "في مستقبل خرب وسامّ، يعيش آلاف الناس في صومعة ضخمة تحت الأرض. بعد أن يخرق مأمورهم قانونها الأساسي ويموت المواطنون بطرق غامضة، تبدأ المهندسة \"جولييت\" بكشف أسرار صادمة لتعرف الحقيقة عن الصومعة.",
+      "posterPath": "/r2QXomqKjkKHVtYGGtkf2l2Y7go.jpg",
+      "backdropPath": "/lfxJ4XNXClsJTKhweJtV4644lya.jpg",
+      "year": "2023",
+      "releaseDate": "2023-05-04",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "خيال علمي وفانتازيا",
+        "دراما"
+      ],
+      "popularity": 81.9451,
+      "voteAverage": 8.2,
+      "numberOfSeasons": 4,
+      "numberOfEpisodes": 31,
+      "tmdbUrl": "https://www.themoviedb.org/tv/125988",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "الموسم الأول من الصومعة يروي قصة مجتمع يعيش داخل سيلو ضخم تحت الأرض، حيث يسعى السكان للبقاء على قيد الحياة في عالم مغلق ومليء بالأسرار. تركز القصة على جوليت، التي تبدأ في اكتشاف حقائق غامضة حول مكانها وحول النظام الذي يسيطر على حياتهم، مما يثير صراعًا بين البحث عن الحرية وفهم الواقع المحيط بهم.",
+          "posterPath": "/ay0fwyIFEZ71NBXzyaN6d0OGxgu.jpg",
+          "airDate": "2023-05-04",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "الموسم الثاني من سايلو يستمر في استكشاف الحياة المعقدة في المجتمع المحصور داخل الصومعة، حيث يتعامل الأفراد مع تحديات جديدة تهدد استقرارهم. يتعمق الموسم في العلاقات الشخصية والأسرار المظلمة التي تتكشف تدريجيًا، مما يضيف طبقات من الإثارة والغموض. بينما يواجه السكان اختبارات قاسية في محاولة للبقاء على قيد الحياة، تتعقد المواقف بشكل أكبر مع ظهور قوى جديدة تهدد بإحداث تغييرات جذرية في حياتهم.",
+          "posterPath": "/rY2LTYNkLdfWJAoa7whge0HGFik.jpg",
+          "airDate": "2024-11-14",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "يكشف الموسم الثالث عن قصة أصلية تدور أحداثها قبل قرون، بينما يواصل سرد ملحمة مجتمع بائس يضم 10,000 شخص يعيشون تحت الأرض في ظروف غامضة. في الحاضر، تنجو جولييت نيكولز من عملية \"التطهير\" القسرية، لكنها تعود فاقدةً للذاكرة بينما تتعافى الصومعة من تمرد وتواجه تهديدًا جديدًا خطيرًا. في هذه الأثناء، في \"الأزمنة السابقة\"، تكشف الصحفية هيلين درو والنائب دانيال كين مؤامرة تجرّهما إلى سلسلة من الأحداث ذات عواقب كارثية لا رجعة فيها",
+          "posterPath": "/gMYZZvnkVNTqSVnVCphWbPXwWwb.jpg",
+          "airDate": "2026-07-02",
+          "episodeCount": 10
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم 4",
+          "overview": "",
+          "posterPath": "",
+          "airDate": "2027-07-08",
+          "episodeCount": 1
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/125988.json"
+    },
+    {
       "tmdbId": 1419,
       "title": "كاسل",
       "kind": "series",
@@ -33433,6 +34383,112 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/1419.json"
+    },
+    {
+      "tmdbId": 269,
+      "title": "One Tree Hill",
+      "kind": "series",
+      "overview": "في تري هيل، كارولينا الشمالية، يشترك شقيقان غير شقيقين في اسم عائلة ولا شيء آخر. لوكاس هو لاعب كرة سلة موهوب على جانب الشارع، ولكن مهاراته لا يقدرها سوى أصدقائه في ملعب النهر. يتشفق ناثان الشهير والثري في عبادة البطل في المدينة، كنجم لفريق مدرسته الثانوية. وكلا الصبيين هما ابن لاعب الكرة الجامعي السابق دان سكوت الذي سيطارده منذ فترة طويلة اختياره للتخلي عن لوكاس وأمه كارين، لفترة طويلة في حياته مع زوجته ديب وابنهما ناثان.",
+      "posterPath": "/sOrelBaAhp7DZbPTivDwKEyPslC.jpg",
+      "backdropPath": "/uqqResKW5q4m2mqPot8whQZLsru.jpg",
+      "year": "2003",
+      "releaseDate": "2003-09-23",
+      "originalLanguage": "en",
+      "countries": [
+        "United States"
+      ],
+      "genres": [
+        "دراما"
+      ],
+      "popularity": 81.5678,
+      "voteAverage": 7.812,
+      "numberOfSeasons": 9,
+      "numberOfEpisodes": 186,
+      "tmdbUrl": "https://www.themoviedb.org/tv/269",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 0,
+          "name": "العروض الخاصة",
+          "overview": "",
+          "posterPath": "/xTlYauTSPNA9MtkRBPUbkBFsk0d.jpg",
+          "airDate": "2003-09-23",
+          "episodeCount": 3
+        },
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/ka6laSHS9CHrDCGFxw8mcNIbZ6o.jpg",
+          "airDate": "2003-09-23",
+          "episodeCount": 22
+        },
+        {
+          "seasonNumber": 2,
+          "name": "الموسم 2",
+          "overview": "",
+          "posterPath": "/fs1P1X9zxxpHN6czc00qasjYr7c.jpg",
+          "airDate": "2004-09-21",
+          "episodeCount": 22
+        },
+        {
+          "seasonNumber": 3,
+          "name": "الموسم 3",
+          "overview": "",
+          "posterPath": "/mePTXUTxCinsidZKWaVjhXfQ526.jpg",
+          "airDate": "2005-10-05",
+          "episodeCount": 22
+        },
+        {
+          "seasonNumber": 4,
+          "name": "الموسم 4",
+          "overview": "",
+          "posterPath": "/r2XLyMogBXPaBp5wjA0PBLU5Bo1.jpg",
+          "airDate": "2006-09-27",
+          "episodeCount": 21
+        },
+        {
+          "seasonNumber": 5,
+          "name": "الموسم 5",
+          "overview": "",
+          "posterPath": "/sWxW8t6llrVrbuTjOn9BO9btADb.jpg",
+          "airDate": "2008-01-08",
+          "episodeCount": 18
+        },
+        {
+          "seasonNumber": 6,
+          "name": "الموسم 6",
+          "overview": "",
+          "posterPath": "/qESoWgXgU3UriMhPlJ2MygBItf2.jpg",
+          "airDate": "2008-09-01",
+          "episodeCount": 24
+        },
+        {
+          "seasonNumber": 7,
+          "name": "الموسم 7",
+          "overview": "",
+          "posterPath": "/cOr7jdXzNmj4z6BSL5sUhyiFmcO.jpg",
+          "airDate": "2009-09-14",
+          "episodeCount": 22
+        },
+        {
+          "seasonNumber": 8,
+          "name": "الموسم 8",
+          "overview": "",
+          "posterPath": "/6kD7uWzkRZe9l9hCJOvu4DYQVhh.jpg",
+          "airDate": "2010-09-14",
+          "episodeCount": 22
+        },
+        {
+          "seasonNumber": 9,
+          "name": "الموسم 9",
+          "overview": "في الموسم الأخير من المسلسل، يتلاعب جوليان بيكر وبروك ديفيس بين الأبوة وابنيهما ومهنهما الصغيرة جدا. تتكيف هالي جيمس سكوت مع الحياة مع طفل ثان، وجيمي المستقل بشكل متزايد، ومقهى مزدحم للتشغيل، وزوج يسافر أكثر للعمل. وجد كلاي إيفانز، صديق ناثان وشريكه التجاري، الحب والسعادة مع كوين جيمس. هل يوجد حفل زفاف للزوجين؟ أم الفم وميليسنت؟ وماذا سيحدث لأليكس دوبري وتشيس ورومانسيتهما المزدهرة؟",
+          "posterPath": "/4TrZp9LOTWHsr9CRq86I0mBI8AN.jpg",
+          "airDate": "2012-01-11",
+          "episodeCount": 13
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/269.json"
     },
     {
       "tmdbId": 66130,
@@ -33559,7 +34615,7 @@
         "أطفال"
       ],
       "popularity": 81.126,
-      "voteAverage": 8.4,
+      "voteAverage": 8.349,
       "numberOfSeasons": 5,
       "numberOfEpisodes": 200,
       "tmdbUrl": "https://www.themoviedb.org/tv/3570",
@@ -33993,1881 +35049,106 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/46078.json"
     },
     {
-      "tmdbId": 91555,
-      "title": "AEW: داينامايت",
+      "tmdbId": 1695,
+      "title": "مونك",
       "kind": "series",
-      "overview": "A world-class roster of diverse male and female wrestlers give fans a new wrestling experience for the first time in 20 years.",
-      "posterPath": "/uXst536FXtszhbUJzFikifRKvrK.jpg",
-      "backdropPath": "/vWdiP5OtIRqKyi6yKj8o6Wkaljp.jpg",
-      "year": "2019",
-      "releaseDate": "2019-10-02",
+      "overview": "بعد مقتل زوجته، تتفاقم معاناة المحقق أدريان مونك مع الوسواس والمخاوف، فيترك الشرطة ويعمل مستشارًا لها، مستعينًا بذاكرته وقدرته الاستثنائية على ملاحظة أدق التفاصيل لحل القضايا.",
+      "posterPath": "/3axGMbUecXXOPSeG47v2i9wK5y5.jpg",
+      "backdropPath": "/dMY7XUfEAK0Rl8hsgc8ufEOaiZ2.jpg",
+      "year": "2002",
+      "releaseDate": "2002-07-12",
       "originalLanguage": "en",
       "countries": [
-        "United States"
+        "United States",
+        "Canada"
       ],
       "genres": [
-        "حركة ومغامرة",
-        "دراما"
-      ],
-      "popularity": 80.4929,
-      "voteAverage": 7.8,
-      "numberOfSeasons": 9,
-      "numberOfEpisodes": 384,
-      "tmdbUrl": "https://www.themoviedb.org/tv/91555",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/9btvoirCr7P5VzbJdOOSRB2qjfo.jpg",
-          "airDate": "2019-08-30",
-          "episodeCount": 12
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/x9FLFcbTUVzdr0QB3XniMJMVNN8.jpg",
-          "airDate": "2019-10-02",
-          "episodeCount": 12
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/c4LYK0dY2ffT4MP45P6owPZ2EpX.jpg",
-          "airDate": "2020-01-01",
-          "episodeCount": 53
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/2fvSLYVosu7yhvHU85S1V8Sad1k.jpg",
-          "airDate": "2021-01-06",
-          "episodeCount": 52
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "/9Fpv6uaez8WsVIi0kG1a1iPi1HF.jpg",
-          "airDate": "2022-01-05",
-          "episodeCount": 52
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "/17pMJwrsyvu320p4mbd3MHoXbXF.jpg",
-          "airDate": "2023-01-03",
-          "episodeCount": 52
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/dHvZITPqxACRvT3ibNxJGFbOphF.jpg",
-          "airDate": "2024-01-02",
-          "episodeCount": 52
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "/fbECmnEBucTNvixUUrtNcspGsXR.jpg",
-          "airDate": "2024-12-31",
-          "episodeCount": 53
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "/j5M4bTggyrCDJR9xarGl4FtkSR6.jpg",
-          "airDate": "2026-01-07",
-          "episodeCount": 52
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "/5Xig2o9ovCy4PD6bBHHNP6ZB2Uh.jpg",
-          "airDate": "2027-01-01",
-          "episodeCount": 7
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/91555.json"
-    },
-    {
-      "tmdbId": 119353,
-      "title": "Детективы",
-      "kind": "series",
-      "overview": "«Детективы» - так называется частное сыскное агентство. Клиенты обращаются в него тогда, когда надо буквально «докопаться» до правды, когда нужен не просто правовой совет, но активная помощь. И когда надежды или желания обращаться в милицию по вполне понятным причинам быть не может. В интересах клиентов сотрудники «Детективов» разыскивают свидетелей, выезжают на место событий, с помощью современной техники добывают необходимые доказательства. Напряженное молниеносное расследование всякий раз приводит к результатам, неожиданным для клиентов, самих сыщиков и зрителей.",
-      "posterPath": "/9B93mB2Fgngf1mOtIZ2NWZbU7r0.jpg",
-      "backdropPath": "",
-      "year": "2006",
-      "releaseDate": "2006-01-03",
-      "originalLanguage": "ru",
-      "countries": [
-        "Russia"
-      ],
-      "genres": [
-        "غموض",
-        "جريمة"
-      ],
-      "popularity": 80.4501,
-      "voteAverage": 5.5,
-      "numberOfSeasons": 14,
-      "numberOfEpisodes": 2086,
-      "tmdbUrl": "https://www.themoviedb.org/tv/119353",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2006-01-03",
-          "episodeCount": 186
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2007-01-09",
-          "episodeCount": 243
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2008-01-03",
-          "episodeCount": 239
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2009-01-03",
-          "episodeCount": 195
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2010-01-11",
-          "episodeCount": 209
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2011-01-11",
-          "episodeCount": 218
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2012-09-17",
-          "episodeCount": 149
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2013-09-30",
-          "episodeCount": 100
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2014-03-12",
-          "episodeCount": 86
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2015-08-31",
-          "episodeCount": 114
-        },
-        {
-          "seasonNumber": 11,
-          "name": "الموسم 11",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2016-09-05",
-          "episodeCount": 100
-        },
-        {
-          "seasonNumber": 12,
-          "name": "الموسم 12",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2017-05-23",
-          "episodeCount": 96
-        },
-        {
-          "seasonNumber": 13,
-          "name": "الموسم 13",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2018-02-12",
-          "episodeCount": 50
-        },
-        {
-          "seasonNumber": 14,
-          "name": "الموسم 14",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2019-01-12",
-          "episodeCount": 101
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/119353.json"
-    },
-    {
-      "tmdbId": 1981,
-      "title": "Charmed",
-      "kind": "series",
-      "overview": "Three sisters (Prue, Piper and Phoebe) reunite and unlock their powers to become the Charmed Ones, the most powerful good witches of all time, whose prophesied destiny is to protect innocent lives from evil beings such as demons and warlocks. Each sister possesses unique magical powers that grow and evolve, while they attempt to maintain normal lives in modern day San Francisco. ",
-      "posterPath": "/z4bPJ1BWU2EtV69NII2GVvsugQ2.jpg",
-      "backdropPath": "/ueZFcwAUvkjyAB9beaiqJyg0M8H.jpg",
-      "year": "1998",
-      "releaseDate": "1998-10-07",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "كوميديا",
         "دراما",
-        "غموض",
-        "خيال علمي وفانتازيا"
-      ],
-      "popularity": 78.9436,
-      "voteAverage": 8.1,
-      "numberOfSeasons": 8,
-      "numberOfEpisodes": 178,
-      "tmdbUrl": "https://www.themoviedb.org/tv/1981",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/3o8Rk20PzIMha2jNOuShpt3mXue.jpg",
-          "airDate": "1998-10-07",
-          "episodeCount": 14
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/pY7VIEuecP41eBvVEO8EzmgHBKh.jpg",
-          "airDate": "1998-10-07",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/m4zHZgv8Hwsif5A3OxBB6UtFGsn.jpg",
-          "airDate": "1999-09-30",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/2z8khUNUC0CkXlS12aR9ArDMmda.jpg",
-          "airDate": "2000-10-05",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "/v2hyKZw99Nyk98nz2k5mTNunn2O.jpg",
-          "airDate": "2001-10-04",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "/1j1mNuxk2crdsXWZsEHBHgkv8R.jpg",
-          "airDate": "2002-09-22",
-          "episodeCount": 23
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/qg3iMtdMeI5u7CWwEF0vhk2wWIh.jpg",
-          "airDate": "2003-09-28",
-          "episodeCount": 23
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "/3BLFRx0WzfTKEWAPPtGvLXhxB3N.jpg",
-          "airDate": "2004-09-12",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "/no7LNlTaz1ltmFcS8zB73Ce4mSs.jpg",
-          "airDate": "2005-09-25",
-          "episodeCount": 22
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/1981.json"
-    },
-    {
-      "tmdbId": 41406,
-      "title": "渡る世間は鬼ばかり",
-      "kind": "series",
-      "overview": "橋田壽賀子ドラマ。岡倉家の5人の娘たちに起こる家庭の問題、家族の絆が描かれる。",
-      "posterPath": "/p8dl6ELOKO4Ywv38qJlAhgnX9Fr.jpg",
-      "backdropPath": "/9HDBAqZqL1SnU9LzGXIhzkSopu1.jpg",
-      "year": "1990",
-      "releaseDate": "1990-10-11",
-      "originalLanguage": "ja",
-      "countries": [
-        "Japan"
-      ],
-      "genres": [
-        "دراما"
-      ],
-      "popularity": 78.4594,
-      "voteAverage": 7.3,
-      "numberOfSeasons": 10,
-      "numberOfEpisodes": 496,
-      "tmdbUrl": "https://www.themoviedb.org/tv/41406",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1994-09-29",
-          "episodeCount": 14
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/p8dl6ELOKO4Ywv38qJlAhgnX9Fr.jpg",
-          "airDate": "1990-10-11",
-          "episodeCount": 48
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/u74E7x0kPLpw4eTqgEC8aDypoxi.jpg",
-          "airDate": "1993-04-15",
-          "episodeCount": 49
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/rKNsIks51h4ytHVbjsibuc5sYY2.jpg",
-          "airDate": "1996-04-04",
-          "episodeCount": 50
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1998-10-01",
-          "episodeCount": 51
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2000-10-05",
-          "episodeCount": 50
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/qzGgB2RnGn0BJ8t3crD4oPY5ll7.jpg",
-          "airDate": "2002-04-04",
-          "episodeCount": 51
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2004-04-01",
-          "episodeCount": 51
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2006-04-06",
-          "episodeCount": 50
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "/x6ID4Qg8lnuNT6w2nKkNJwMVJyA.jpg",
-          "airDate": "2008-04-03",
-          "episodeCount": 49
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2010-10-14",
-          "episodeCount": 47
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/41406.json"
-    },
-    {
-      "tmdbId": 15680,
-      "title": "暴れん坊将軍",
-      "kind": "series",
-      "overview": "江戸幕府の第8代将軍・徳川吉宗が、町火消“め組”に居候する貧乏旗本の三男坊・徳田新之助に姿を変え、市井へ出て江戸町民と交流しながら、世にはびこる悪を斬る勧善懲悪ものである。",
-      "posterPath": "/yveXoUqTHSdWDWwzXs23uMlNOTU.jpg",
-      "backdropPath": "/vDFrfFYqI2kXJEkkmV2PffunnTz.jpg",
-      "year": "1978",
-      "releaseDate": "1978-01-07",
-      "originalLanguage": "ja",
-      "countries": [
-        "Japan"
-      ],
-      "genres": [
-        "عائلي",
-        "دراما",
-        "حركة ومغامرة"
-      ],
-      "popularity": 78.0689,
-      "voteAverage": 8.0,
-      "numberOfSeasons": 12,
-      "numberOfEpisodes": 834,
-      "tmdbUrl": "https://www.themoviedb.org/tv/15680",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/i2SVXj2f1ep2Day2yCiLdm3iyIq.jpg",
-          "airDate": "1978-01-07",
-          "episodeCount": 207
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1983-03-05",
-          "episodeCount": 191
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1988-01-01",
-          "episodeCount": 129
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1991-04-06",
-          "episodeCount": 74
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 44
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/xWsmRPD032U7TsODrZhdBQn53ap.jpg",
-          "airDate": "1994-01-01",
-          "episodeCount": 51
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "/iWXmWYMvxUKNdyJ7AuxmXsKQjKO.jpg",
-          "airDate": "1996-07-13",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "/Aof9hE72Ov5j7pA0Kwp32OkXFsm.jpg",
-          "airDate": "1997-07-12",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 38
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 26
-        },
-        {
-          "seasonNumber": 11,
-          "name": "الموسم 11",
-          "overview": "",
-          "posterPath": "/hswxr2QZlFjhI1M5C1rjyKTEMzH.jpg",
-          "airDate": "2001-07-05",
-          "episodeCount": 19
-        },
-        {
-          "seasonNumber": 12,
-          "name": "الموسم 12",
-          "overview": "",
-          "posterPath": "/hswxr2QZlFjhI1M5C1rjyKTEMzH.jpg",
-          "airDate": "2002-07-08",
-          "episodeCount": 13
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/15680.json"
-    },
-    {
-      "tmdbId": 3452,
-      "title": "فريزر",
-      "kind": "series",
-      "overview": "في إطار كوميدي، يعود الدكتور فريزر كرين إلى موطنه الأصلي في سياتل، حيث يعيش رفقة والده، ويشغل وقته بالعمل كمعالج نفسي عبر المذياع، ليتقابل مع العديد من الشخصيات المختلفة في حياته اليومية.",
-      "posterPath": "/gYAb6GCVEFsU9hzMCG5rxaxoIv3.jpg",
-      "backdropPath": "/4FqKFhF4BrNsrK3EdRpVJofVqCp.jpg",
-      "year": "1993",
-      "releaseDate": "1993-09-16",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
         "كوميديا",
-        "عائلي"
-      ],
-      "popularity": 77.299,
-      "voteAverage": 7.698,
-      "numberOfSeasons": 11,
-      "numberOfEpisodes": 264,
-      "tmdbUrl": "https://www.themoviedb.org/tv/3452",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/lCnEv4HohxdU1cidsiB1pls011l.jpg",
-          "airDate": "2001-11-13",
-          "episodeCount": 23
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/hCWw08J3VcIkuxx26i5mOg8BLel.jpg",
-          "airDate": "1993-09-16",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/1n4dobNvDo4esXnznNzqNCgzsVP.jpg",
-          "airDate": "1994-09-20",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/uTl30mPq7f7Hw5Oo3HLs8acW3Lb.jpg",
-          "airDate": "1995-09-19",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "/fnb06oMVYOLgbPxcbG6q9qmN4MU.jpg",
-          "airDate": "1996-09-17",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "/cZTArNa4oGMjxpGGveyi0EzB0Nu.jpg",
-          "airDate": "1997-09-23",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/a0PDWJYAOcLHDPBhqaRjmyKElIb.jpg",
-          "airDate": "1998-09-24",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "/rJCnTPgFezsrNGG0bQsyFYdL6vm.jpg",
-          "airDate": "1999-09-23",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "/jERNUteJJD0FBIqxeWHJNvfxwPo.jpg",
-          "airDate": "2000-10-24",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "/oVRC5s9CF1NrLY9PIYkurvfoCQX.jpg",
-          "airDate": "2001-09-25",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "/ddPH7qhiU271Tj3hNJIdhAZF9NW.jpg",
-          "airDate": "2002-09-24",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 11,
-          "name": "الموسم 11",
-          "overview": "",
-          "posterPath": "/hUW8HFVJYiJYIFEOOcLoKJM07oV.jpg",
-          "airDate": "2003-09-23",
-          "episodeCount": 24
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/3452.json"
-    },
-    {
-      "tmdbId": 15325,
-      "title": "Dagsrevyen",
-      "kind": "series",
-      "overview": "Siste nytt fra NRKs nyhetsredaksjon med sport og vær.",
-      "posterPath": "/5wGSp6VaXG406ZbgQoJizPKUE79.jpg",
-      "backdropPath": "/lBXXZJAUN1UbuoAXxjCMVPp6hSD.jpg",
-      "year": "1958",
-      "releaseDate": "1958-12-02",
-      "originalLanguage": "no",
-      "countries": [
-        "Norway"
-      ],
-      "genres": [],
-      "popularity": 76.9025,
-      "voteAverage": 8.0,
-      "numberOfSeasons": 69,
-      "numberOfEpisodes": 21050,
-      "tmdbUrl": "https://www.themoviedb.org/tv/15325",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1958-12-02",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1959-01-02",
-          "episodeCount": 104
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1960-01-01",
-          "episodeCount": 127
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1961-01-03",
-          "episodeCount": 156
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1962-01-01",
-          "episodeCount": 210
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1963-01-01",
-          "episodeCount": 261
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1964-01-01",
-          "episodeCount": 314
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1965-01-01",
-          "episodeCount": 313
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1966-01-01",
-          "episodeCount": 313
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1967-01-02",
-          "episodeCount": 260
-        },
-        {
-          "seasonNumber": 11,
-          "name": "الموسم 11",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1968-01-01",
-          "episodeCount": 267
-        },
-        {
-          "seasonNumber": 12,
-          "name": "الموسم 12",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1969-01-01",
-          "episodeCount": 261
-        },
-        {
-          "seasonNumber": 13,
-          "name": "الموسم 13",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1970-01-01",
-          "episodeCount": 263
-        },
-        {
-          "seasonNumber": 14,
-          "name": "الموسم 14",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1971-01-01",
-          "episodeCount": 263
-        },
-        {
-          "seasonNumber": 15,
-          "name": "الموسم 15",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1972-01-03",
-          "episodeCount": 261
-        },
-        {
-          "seasonNumber": 16,
-          "name": "الموسم 16",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1973-01-01",
-          "episodeCount": 262
-        },
-        {
-          "seasonNumber": 17,
-          "name": "الموسم 17",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1974-01-01",
-          "episodeCount": 261
-        },
-        {
-          "seasonNumber": 18,
-          "name": "الموسم 18",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1975-01-01",
-          "episodeCount": 263
-        },
-        {
-          "seasonNumber": 19,
-          "name": "الموسم 19",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1976-01-01",
-          "episodeCount": 262
-        },
-        {
-          "seasonNumber": 20,
-          "name": "الموسم 20",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1977-01-03",
-          "episodeCount": 272
-        },
-        {
-          "seasonNumber": 21,
-          "name": "الموسم 21",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1978-01-01",
-          "episodeCount": 268
-        },
-        {
-          "seasonNumber": 22,
-          "name": "الموسم 22",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1979-01-01",
-          "episodeCount": 264
-        },
-        {
-          "seasonNumber": 23,
-          "name": "الموسم 23",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1980-01-01",
-          "episodeCount": 264
-        },
-        {
-          "seasonNumber": 24,
-          "name": "الموسم 24",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1981-01-01",
-          "episodeCount": 268
-        },
-        {
-          "seasonNumber": 25,
-          "name": "الموسم 25",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1982-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 26,
-          "name": "الموسم 26",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1983-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 27,
-          "name": "الموسم 27",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1984-01-01",
-          "episodeCount": 366
-        },
-        {
-          "seasonNumber": 28,
-          "name": "الموسم 28",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1985-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 29,
-          "name": "الموسم 29",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1986-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 30,
-          "name": "الموسم 30",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1987-01-01",
-          "episodeCount": 354
-        },
-        {
-          "seasonNumber": 31,
-          "name": "الموسم 31",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1988-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 32,
-          "name": "الموسم 32",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1989-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 33,
-          "name": "الموسم 33",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1990-01-01",
-          "episodeCount": 355
-        },
-        {
-          "seasonNumber": 34,
-          "name": "الموسم 34",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1991-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 35,
-          "name": "الموسم 35",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1992-01-01",
-          "episodeCount": 366
-        },
-        {
-          "seasonNumber": 36,
-          "name": "الموسم 36",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1993-01-01",
-          "episodeCount": 361
-        },
-        {
-          "seasonNumber": 37,
-          "name": "الموسم 37",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1994-01-01",
-          "episodeCount": 361
-        },
-        {
-          "seasonNumber": 38,
-          "name": "الموسم 38",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1995-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 39,
-          "name": "الموسم 39",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1996-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 40,
-          "name": "الموسم 40",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1997-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 41,
-          "name": "الموسم 41",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1998-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 42,
-          "name": "الموسم 42",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "1999-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 43,
-          "name": "الموسم 43",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2000-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 44,
-          "name": "الموسم 44",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2001-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 45,
-          "name": "الموسم 45",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2002-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 46,
-          "name": "الموسم 46",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2003-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 47,
-          "name": "الموسم 47",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2004-01-01",
-          "episodeCount": 367
-        },
-        {
-          "seasonNumber": 48,
-          "name": "الموسم 48",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2005-01-01",
-          "episodeCount": 364
-        },
-        {
-          "seasonNumber": 49,
-          "name": "الموسم 49",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2006-01-01",
-          "episodeCount": 362
-        },
-        {
-          "seasonNumber": 50,
-          "name": "الموسم 50",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2007-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 51,
-          "name": "الموسم 51",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2008-01-01",
-          "episodeCount": 362
-        },
-        {
-          "seasonNumber": 52,
-          "name": "الموسم 52",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2009-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 53,
-          "name": "الموسم 53",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2010-01-01",
-          "episodeCount": 360
-        },
-        {
-          "seasonNumber": 54,
-          "name": "الموسم 54",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2011-01-01",
-          "episodeCount": 363
-        },
-        {
-          "seasonNumber": 55,
-          "name": "الموسم 55",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2012-01-01",
-          "episodeCount": 366
-        },
-        {
-          "seasonNumber": 56,
-          "name": "الموسم 56",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2013-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 57,
-          "name": "الموسم 57",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2014-01-01",
-          "episodeCount": 387
-        },
-        {
-          "seasonNumber": 58,
-          "name": "الموسم 58",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2015-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 59,
-          "name": "الموسم 59",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2016-01-01",
-          "episodeCount": 385
-        },
-        {
-          "seasonNumber": 60,
-          "name": "الموسم 60",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2017-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 61,
-          "name": "الموسم 61",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2018-01-01",
-          "episodeCount": 382
-        },
-        {
-          "seasonNumber": 62,
-          "name": "الموسم 62",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2019-01-01",
-          "episodeCount": 365
-        },
-        {
-          "seasonNumber": 63,
-          "name": "الموسم 63",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2020-01-01",
-          "episodeCount": 366
-        },
-        {
-          "seasonNumber": 64,
-          "name": "الموسم 64",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2021-01-01",
-          "episodeCount": 383
-        },
-        {
-          "seasonNumber": 65,
-          "name": "الموسم 65",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2022-01-01",
-          "episodeCount": 382
-        },
-        {
-          "seasonNumber": 66,
-          "name": "الموسم 66",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2023-01-01",
-          "episodeCount": 280
-        },
-        {
-          "seasonNumber": 67,
-          "name": "الموسم 67",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 0
-        },
-        {
-          "seasonNumber": 68,
-          "name": "الموسم 68",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 0
-        },
-        {
-          "seasonNumber": 69,
-          "name": "الموسم 69",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 0
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/15325.json"
-    },
-    {
-      "tmdbId": 72879,
-      "title": "Demain nous appartient",
-      "kind": "series",
-      "overview": "La baie de Sète. Une violente explosion. Au milieu du chaos, une mère cherche son fils. Était-il sur l’un des bateaux qui se sont percutés ? Aurait-il participé à ce qui apparaît très vite comme un meurtre ? Prête à tout pour protéger son enfant, sa vie bascule complètement lorsque l’on retrouve sur une plage le corps d’une femme, sa propre sœur, qu’elle n’a pas revue depuis plus de quinze ans…",
-      "posterPath": "/zd4wQCN8rOC8zNd12IU2PLiRACx.jpg",
-      "backdropPath": "/c6nAwZgiMobI3HrmZR78wpIjSnr.jpg",
-      "year": "2017",
-      "releaseDate": "2017-07-17",
-      "originalLanguage": "fr",
-      "countries": [
-        "France"
-      ],
-      "genres": [
         "جريمة",
-        "دراما",
-        "أوبرا صابونية"
+        "غموض"
       ],
-      "popularity": 76.6053,
-      "voteAverage": 6.089,
-      "numberOfSeasons": 3,
-      "numberOfEpisodes": 2355,
-      "tmdbUrl": "https://www.themoviedb.org/tv/72879",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
+      "popularity": 80.6044,
+      "voteAverage": 7.923,
+      "numberOfSeasons": 8,
+      "numberOfEpisodes": 124,
+      "tmdbUrl": "https://www.themoviedb.org/tv/1695",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
       "seasons": [
         {
           "seasonNumber": 0,
           "name": "العروض الخاصة",
           "overview": "",
-          "posterPath": "/sG10mLNqedPw5nhmnXSje3ndY7H.jpg",
-          "airDate": "2019-06-10",
-          "episodeCount": 2
+          "posterPath": "/uvBspMtQqeHeZEemrebPdGVKJuG.jpg",
+          "airDate": "",
+          "episodeCount": 30
         },
         {
           "seasonNumber": 1,
           "name": "الموسم 1",
           "overview": "",
-          "posterPath": "/zd4wQCN8rOC8zNd12IU2PLiRACx.jpg",
-          "airDate": "2017-07-17",
-          "episodeCount": 2020
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/pOebrjxXUqRF5wwhkdL4IjUdZEy.jpg",
-          "airDate": "2025-09-01",
-          "episodeCount": 260
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2026-08-31",
-          "episodeCount": 95
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/72879.json"
-    },
-    {
-      "tmdbId": 45247,
-      "title": "Chihayafuru",
-      "kind": "series",
-      "overview": "أمضت تشيهايا آياسي معظم حياتها في مساندة مسيرة أختها كعارضة. لكنها تلتقي يوماً صبياً يدعى آراتا واتايا الذي يرى فيها موهبة لاعبة كاروتا بارعة. بينما تحلم تشيهايا بأن تصبح أفضل لاعبة كاروتا في اليابان، تنفصل عن أصدقائها في اللعب. والآن في المرحلة الثانوية، لا تزال تشيهايا تمارس الكاروتا وتحلم بلقاء أصدقائها مجدداً.",
-      "posterPath": "/w1oIhPunv4HIMPvMW8SJB04RNTS.jpg",
-      "backdropPath": "/e1R4kNrWvSfb8AVViMp0okVJfuk.jpg",
-      "year": "2011",
-      "releaseDate": "2011-10-05",
-      "originalLanguage": "ja",
-      "countries": [
-        "Japan"
-      ],
-      "genres": [
-        "رسوم متحركة",
-        "دراما"
-      ],
-      "popularity": 76.3267,
-      "voteAverage": 7.589,
-      "numberOfSeasons": 3,
-      "numberOfEpisodes": 74,
-      "tmdbUrl": "https://www.themoviedb.org/tv/45247",
-      "addedAt": "2026-12-30T19:51:56.589757+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/9BNowBgco3CNPBukJEWMuyXpm4O.jpg",
-          "airDate": "2013-09-13",
-          "episodeCount": 3
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/lY6x2lZfEJTYtuC1JuU5u58aP4Z.jpg",
-          "airDate": "2011-10-05",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/htJqakjLo13NFXfvEnlB42VVPq8.jpg",
-          "airDate": "2013-01-12",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/eyz6vXSkTHTHAACoGwOZYeoB3yh.jpg",
-          "airDate": "2019-10-22",
-          "episodeCount": 24
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/45247.json"
-    },
-    {
-      "tmdbId": 69830,
-      "title": "Солдаты",
-      "kind": "series",
-      "overview": "Призывниками не рождаются, а становятся. Два товарища, потерявшие связь друг с другом на гражданке, неожиданно встречаются в военкомате. Городской мажор и деревенский паренек теперь будут вместе тянуть армейскую лямку. Выполнение гражданского долга, как обычно, сопровождается большим количеством неприятностей. Главная напасть - «настоящий полковник». Это хрестоматийный командир. Такие военачальники не переходят через Альпы, зато гарантированно становятся героями анекдотов. С новобранцами случаются обычные истории, присущие военной жизни: от «дедов» до самоволок. Иногда в расположение российских войск врываются неуставные романтические отношения. Медсестра, майор и рядовой - такому любовному треугольнику позавидовал бы и Шекспир.",
-      "posterPath": "/x88SHi2awG1ydKsMzu6yBB9Ps6q.jpg",
-      "backdropPath": "/36iDIZVbdmrQroGtPyMl7DG6z4W.jpg",
-      "year": "2004",
-      "releaseDate": "2004-08-23",
-      "originalLanguage": "ru",
-      "countries": [
-        "Russia"
-      ],
-      "genres": [
-        "دراما",
-        "كوميديا",
-        "عائلي"
-      ],
-      "popularity": 75.9096,
-      "voteAverage": 7.4,
-      "numberOfSeasons": 17,
-      "numberOfEpisodes": 561,
-      "tmdbUrl": "https://www.themoviedb.org/tv/69830",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/jVHvh96wbqThNGiu1rjzg3G971n.jpg",
-          "airDate": "2004-08-23",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/3PnPZn8xKHASwqKgVZg9icst1U.jpg",
-          "airDate": "2005-02-23",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/xHdiad6Vic2KjXbuft3b8yFcDD2.jpg",
-          "airDate": "2005-05-09",
-          "episodeCount": 16
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "/gyaDcfxXEhwvLx5K6mA5cY5Um18.jpg",
-          "airDate": "2005-10-24",
-          "episodeCount": 19
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "/7NEMZ78h0dKprf2xGmixVn1yDRU.jpg",
-          "airDate": "2005-11-24",
-          "episodeCount": 19
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/tXxHzUY6OyctSQjBWWdbFi8w5mP.jpg",
-          "airDate": "2006-03-06",
-          "episodeCount": 16
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "/jCeBOCVlIes51UXNDusjm81cl1L.jpg",
-          "airDate": "2006-04-03",
-          "episodeCount": 16
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "/1KmFG3l0Yi4Y02qwV9HAllNXbVA.jpg",
-          "airDate": "2006-05-02",
-          "episodeCount": 16
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "/zfWtKdyPXE5AC9E5rqEcHsv0H4n.jpg",
-          "airDate": "2006-09-04",
-          "episodeCount": 20
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "/xMWlsPf7wIdC5yditX7ukxjZAGu.jpg",
-          "airDate": "2006-10-09",
-          "episodeCount": 20
-        },
-        {
-          "seasonNumber": 11,
-          "name": "الموسم 11",
-          "overview": "",
-          "posterPath": "/pTHSikVWUwUq8nQfGMszWHMZjFu.jpg",
-          "airDate": "2007-02-12",
+          "posterPath": "/ptrGCrl06F02vGTCP4pTjTOJRoI.jpg",
+          "airDate": "2002-07-12",
           "episodeCount": 12
         },
         {
-          "seasonNumber": 12,
-          "name": "الموسم 12",
-          "overview": "",
-          "posterPath": "/6rRf7Flsk5J7eempgafwtVD4iS8.jpg",
-          "airDate": "2007-03-05",
-          "episodeCount": 50
-        },
-        {
-          "seasonNumber": 13,
-          "name": "الموسم 13",
-          "overview": "",
-          "posterPath": "/lPqTqL6Au08NyaMP36Af6FkH1QC.jpg",
-          "airDate": "2007-09-04",
-          "episodeCount": 64
-        },
-        {
-          "seasonNumber": 14,
-          "name": "الموسم 14",
-          "overview": "",
-          "posterPath": "/qaWzfmqTiiNiJJEMzO5AlnHbH9b.jpg",
-          "airDate": "2008-02-04",
-          "episodeCount": 64
-        },
-        {
-          "seasonNumber": 15,
-          "name": "الموسم 15",
-          "overview": "",
-          "posterPath": "/q6MmHcY896brbNIs2eearu9kVoh.jpg",
-          "airDate": "2008-09-02",
-          "episodeCount": 83
-        },
-        {
-          "seasonNumber": 16,
-          "name": "الموسم 16",
-          "overview": "",
-          "posterPath": "/bk7iykEpWRzOUqSm8RR6JrFhlgv.jpg",
-          "airDate": "2010-01-11",
-          "episodeCount": 90
-        },
-        {
-          "seasonNumber": 17,
-          "name": "الموسم 17",
-          "overview": "",
-          "posterPath": "/xhBCLJedayevCFc1NDg21r2nFNE.jpg",
-          "airDate": "2013-04-29",
-          "episodeCount": 20
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/69830.json"
-    },
-    {
-      "tmdbId": 89861,
-      "title": "密室大逃脱",
-      "kind": "series",
-      "overview": "《密室大逃脱》是由芒果TV打造的大型益智类实景解密体验秀，每期6位玩家倾力合作，进入不同主题故事的密室，全未知、无扮演、不限时，以最真实的状态解谜逃脱，直到最终逃出密室。谜题涉及对玩家智力、创造力、 决策力、洞察力、协作力、逆行力的测试，通过观察玩家在游戏中的心理、行为表现，掀起全民动脑热潮。",
-      "posterPath": "/qQ221G1KxusTIotpTi4cxDk6O13.jpg",
-      "backdropPath": "/IGYjrwnFCAL2UahS7E1myQE3JT.jpg",
-      "year": "2019",
-      "releaseDate": "2019-03-30",
-      "originalLanguage": "zh",
-      "countries": [
-        "China"
-      ],
-      "genres": [
-        "واقع"
-      ],
-      "popularity": 75.7877,
-      "voteAverage": 7.6,
-      "numberOfSeasons": 8,
-      "numberOfEpisodes": 118,
-      "tmdbUrl": "https://www.themoviedb.org/tv/89861",
-      "addedAt": "2026-12-30T19:51:56.589757+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/4IHDOflcvWemO53wR4tPR6hoi97.jpg",
-          "airDate": "2019-03-23",
-          "episodeCount": 205
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/mGu7TIItDpTHvvTzVagasqZBQyV.jpg",
-          "airDate": "2019-03-30",
-          "episodeCount": 13
-        },
-        {
           "seasonNumber": 2,
           "name": "الموسم 2",
           "overview": "",
-          "posterPath": "/rpFauVka73u8Bapr3XgOMpEEtqA.jpg",
-          "airDate": "2020-06-30",
-          "episodeCount": 13
+          "posterPath": "/4rNLiOF7unzKoQVwtzgV6UlHmMo.jpg",
+          "airDate": "2003-06-20",
+          "episodeCount": 16
         },
         {
           "seasonNumber": 3,
           "name": "الموسم 3",
           "overview": "",
-          "posterPath": "/rpprH8PUdNHpxzIeD1sP4VxuKGw.jpg",
-          "airDate": "2021-05-13",
-          "episodeCount": 13
+          "posterPath": "/94uocWMVwonT9ePc11to9v4Mc9v.jpg",
+          "airDate": "2004-06-18",
+          "episodeCount": 16
         },
         {
           "seasonNumber": 4,
           "name": "الموسم 4",
           "overview": "",
-          "posterPath": "/wXYHSFYxPuHUiAdD3SdKxIUUxmh.jpg",
-          "airDate": "2022-07-14",
-          "episodeCount": 14
+          "posterPath": "/nInRIpdJGaSd3FCBjOp9kFpGzxF.jpg",
+          "airDate": "2005-07-08",
+          "episodeCount": 16
         },
         {
           "seasonNumber": 5,
           "name": "الموسم 5",
           "overview": "",
-          "posterPath": "/qvJ2Sq7pPvooH04UN2UBufG5uBy.jpg",
-          "airDate": "2023-06-14",
-          "episodeCount": 14
+          "posterPath": "/zp71ttEAeiOnSbvPMmL90yeEK7L.jpg",
+          "airDate": "2006-07-07",
+          "episodeCount": 16
         },
         {
           "seasonNumber": 6,
           "name": "الموسم 6",
           "overview": "",
-          "posterPath": "/3q1Ypqw5cV1hxsBhYdbr9zv3ttR.jpg",
-          "airDate": "2024-07-31",
-          "episodeCount": 13
+          "posterPath": "/ndGfDgq9aDkod5pPD99RthQMc4t.jpg",
+          "airDate": "2007-07-13",
+          "episodeCount": 16
         },
         {
           "seasonNumber": 7,
           "name": "الموسم 7",
           "overview": "",
-          "posterPath": "/yq6gJUXCFimaq1V8zvA27R2eODW.jpg",
-          "airDate": "2025-07-09",
-          "episodeCount": 13
+          "posterPath": "/nnhCt4K3zRxoIqo2jld6UO7GD9Y.jpg",
+          "airDate": "2008-07-18",
+          "episodeCount": 16
         },
         {
           "seasonNumber": 8,
           "name": "الموسم 8",
           "overview": "",
-          "posterPath": "/t3r5eqxwONYs5AQqhxd4uZp7aOI.jpg",
-          "airDate": "2026-07-22",
-          "episodeCount": 25
+          "posterPath": "/xyiVA4XClkaeo4KhWz8u1e0DBr3.jpg",
+          "airDate": "2009-08-07",
+          "episodeCount": 16
         }
       ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/89861.json"
-    },
-    {
-      "tmdbId": 73036,
-      "title": "냉장고를 부탁해",
-      "kind": "series",
-      "overview": "يتنافس أفضل كبار طهاة كوريا وجهًا لوجه على إعداد أطباق ارتجالية مكونة من المقادير التي يجدونها داخل ثلاجات النجوم الضيوف أنفسهم.",
-      "posterPath": "/q0ZjzXScH2bZgqIWlT2xAQOPAH8.jpg",
-      "backdropPath": "/uBp9d5J58yzjafKiWsz7cdctmIY.jpg",
-      "year": "2014",
-      "releaseDate": "2014-11-17",
-      "originalLanguage": "ko",
-      "countries": [
-        "South Korea"
-      ],
-      "genres": [
-        "واقع"
-      ],
-      "popularity": 74.0544,
-      "voteAverage": 8.9,
-      "numberOfSeasons": 2,
-      "numberOfEpisodes": 357,
-      "tmdbUrl": "https://www.themoviedb.org/tv/73036",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2018-06-18",
-          "episodeCount": 5
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/8CDte0s5Y2f07rxgbq6yLHRGY2X.jpg",
-          "airDate": "2014-11-17",
-          "episodeCount": 254
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/q0ZjzXScH2bZgqIWlT2xAQOPAH8.jpg",
-          "airDate": "2024-12-15",
-          "episodeCount": 104
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/73036.json"
-    },
-    {
-      "tmdbId": 4588,
-      "title": "غرفة الطوارئ",
-      "kind": "series",
-      "overview": "يواجه أطباء وطواقم الطوارئ في المستشفى العام بمقاطعة \"شيكاغو\" قرارات تفصل بين الحياة والموت ومعضلات أخلاقية ومشاكل شخصية.",
-      "posterPath": "/fuS63AoFTkprf8PFeL1f8z68zJr.jpg",
-      "backdropPath": "/en3zftWPQb5Ue6aA8W88RQbtqzd.jpg",
-      "year": "1994",
-      "releaseDate": "1994-09-19",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "دراما"
-      ],
-      "popularity": 73.6557,
-      "voteAverage": 7.8,
-      "numberOfSeasons": 15,
-      "numberOfEpisodes": 331,
-      "tmdbUrl": "https://www.themoviedb.org/tv/4588",
-      "addedAt": "2027-01-01T20:25:25.255432+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/yIXxtVz8dEJ1jMLQL9B9SZ0e7f8.jpg",
-          "airDate": "2009-04-02",
-          "episodeCount": 51
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/2wW9zqjnixeidYelBLC88XghP8j.jpg",
-          "airDate": "1994-09-19",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "/c8qlY6sLfXCyQuXVDFTcSWjukcn.jpg",
-          "airDate": "1995-09-21",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 3,
-          "name": "الموسم 3",
-          "overview": "",
-          "posterPath": "/8Eiv437wdPjMp62r1cXew9q4Zjn.jpg",
-          "airDate": "1996-09-26",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 4,
-          "name": "الموسم 4",
-          "overview": "",
-          "posterPath": "/3UncS415wteK6siSEhhrkR5qRUc.jpg",
-          "airDate": "1997-09-25",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 5,
-          "name": "الموسم 5",
-          "overview": "",
-          "posterPath": "/2MHXneYJvXdAqHrf5cgMtHAY9D6.jpg",
-          "airDate": "1998-09-24",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 6,
-          "name": "الموسم 6",
-          "overview": "",
-          "posterPath": "/hjNDcAzRkYuS6HrRRi3Jjzdjvzb.jpg",
-          "airDate": "1999-09-30",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 7,
-          "name": "الموسم 7",
-          "overview": "",
-          "posterPath": "/zm5RLBc41SX6SVYGX3An1P11Gh0.jpg",
-          "airDate": "2000-10-12",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 8,
-          "name": "الموسم 8",
-          "overview": "",
-          "posterPath": "/2OGCeQ5JEfehD8VTbOX3TaWuCLj.jpg",
-          "airDate": "2001-09-27",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 9,
-          "name": "الموسم 9",
-          "overview": "",
-          "posterPath": "/hlXXflzb5jiyWyXmdZ50j4uLLNQ.jpg",
-          "airDate": "2002-09-26",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 10,
-          "name": "الموسم 10",
-          "overview": "",
-          "posterPath": "/znu7CXPfog0cKNnbRUPyVpW1TOm.jpg",
-          "airDate": "2003-09-25",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 11,
-          "name": "الموسم 11",
-          "overview": "",
-          "posterPath": "/pDOfADWNG6W2KmNXtH29vXPtzCH.jpg",
-          "airDate": "2004-09-23",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 12,
-          "name": "الموسم 12",
-          "overview": "",
-          "posterPath": "/vAnC75PXVAgTi12vhyz2dHSrAZd.jpg",
-          "airDate": "2005-09-22",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 13,
-          "name": "الموسم 13",
-          "overview": "",
-          "posterPath": "/zjnOmWXJsp9f2Ia32WqUyFkE1zB.jpg",
-          "airDate": "2006-09-21",
-          "episodeCount": 23
-        },
-        {
-          "seasonNumber": 14,
-          "name": "الموسم 14",
-          "overview": "",
-          "posterPath": "/ohX937u0J6euVh1y0XpmJRhJiLK.jpg",
-          "airDate": "2007-09-27",
-          "episodeCount": 19
-        },
-        {
-          "seasonNumber": 15,
-          "name": "الموسم 15",
-          "overview": "",
-          "posterPath": "/vuD3Zsvy3XeonNTWnGrwbdzsly7.jpg",
-          "airDate": "2008-09-25",
-          "episodeCount": 22
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/4588.json"
+      "episodeCatalogFile": "catalog/movizland-series-episodes/1695.json"
     },
     {
       "tmdbId": 296244,
@@ -35959,7 +35240,7 @@
         "دراما"
       ],
       "popularity": 60.927,
-      "voteAverage": 7.462,
+      "voteAverage": 7.3,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 6,
       "tmdbUrl": "https://www.themoviedb.org/tv/249037",
@@ -36098,7 +35379,7 @@
         "دراما"
       ],
       "popularity": 41.4773,
-      "voteAverage": 6.8,
+      "voteAverage": 7.4,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 8,
       "tmdbUrl": "https://www.themoviedb.org/tv/339650",
@@ -36340,7 +35621,7 @@
         "دراما"
       ],
       "popularity": 17.9458,
-      "voteAverage": 5.658,
+      "voteAverage": 5.675,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 8,
       "tmdbUrl": "https://www.themoviedb.org/tv/283220",
@@ -36600,41 +35881,6 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/254364.json"
     },
     {
-      "tmdbId": 254480,
-      "title": "火场追凶",
-      "kind": "series",
-      "overview": "青都市消防支队的火灾调查员俞瞳，初上任就遇到离奇的湖中自燃案，用高超的火场调查手段震住了协同调查的天才刑警林耀耀。两人性格迥异却又必须联合办案，自此携手侦破多起火场奇案。随着彼此了解的加深，俞瞳表象之下的另一面也开始浮现，深埋在他心底的一桩陈年旧案被再度挖出，令人惊愕的真相逐渐浮出水面。",
-      "posterPath": "/xOwZ8FaIiYUqqbnpY3vYi9alIrv.jpg",
-      "backdropPath": "/yRx6ufbdq4xsvEMMOSrBNV1qlna.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "originalLanguage": "zh",
-      "countries": [
-        "CN"
-      ],
-      "genres": [
-        "دراما",
-        "غموض"
-      ],
-      "popularity": 12.2796,
-      "voteAverage": 8.0,
-      "numberOfSeasons": 1,
-      "numberOfEpisodes": 20,
-      "tmdbUrl": "https://www.themoviedb.org/tv/254480",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/qgDQT0gkQ4ETHbess6jjMEEZV9j.jpg",
-          "airDate": "2026-12-11",
-          "episodeCount": 20
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/254480.json"
-    },
-    {
       "tmdbId": 344317,
       "title": "كوريا: تحت تأثير المخدّر",
       "kind": "series",
@@ -36673,7 +35919,7 @@
       "tmdbId": 294442,
       "title": "芳名三九",
       "kind": "series",
-      "overview": "　　陈三九出身贫寒、性情刚烈，为改变命运，二十岁时从贫瘠的塬头村出走，扒火车南下结果被梁志成抓捕。后与商贩高大林结婚，两人共同经营鞭炮作坊，一场爆炸事故让她成了寡妇。但她不认命，带着婆婆改嫁周家辉，对他的两个儿子视同己出。周家辉酗酒病故，走投无路的陈三九重操旧业做花炮，很快成为当地的“花炮西施”，却也得罪了对她惦记的黄自力。后来她只身前往广州，通过倒卖服装小赚一笔，回乡开服装店，却又屡遭生活打击。改革开放后她重办花炮厂，在梁志成等人的帮助下一次次击破黄自力的商业阴谋，最终建立涵盖制造、物流、酒店的商贸集团，陈三九在时代沉浮中蜕变为有温度的女企业家。在共同经历了风风雨雨后，她与梁志成终于走在一起。",
+      "overview": "烟火人间三十载，笑看风云三九来。讲述草根女性陈三九从花炮小贩到商界强者的跌宕人生。以一簇烟火映照时代变迁，用一个小人物的三十年书写奋斗华章。",
       "posterPath": "/23j7rSOcdecWHFBVbNlYvuaVjZ9.jpg",
       "backdropPath": "/9pubKDfP6vZUXC2cCWuOiOP2QoH.jpg",
       "year": "2027",
@@ -36859,50 +36105,6 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/332512.json"
     },
     {
-      "tmdbId": 255834,
-      "title": "Garfield",
-      "kind": "series",
-      "overview": "Follows Garfield, the lasagna-loving orange cat, along with his owner Jon Arbuckle and Odie the dog, as they navigate daily life and various adventures.",
-      "posterPath": "/2ce5kjic2Ed0QNiigGVsQnOW8LD.jpg",
-      "backdropPath": "/jIDrv6pj4vXXDOfmeC202Ajd32N.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "رسوم متحركة",
-        "كوميديا",
-        "عائلي"
-      ],
-      "popularity": 10.402,
-      "voteAverage": 8.4,
-      "numberOfSeasons": 1,
-      "numberOfEpisodes": 17,
-      "tmdbUrl": "https://www.themoviedb.org/tv/255834",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 0,
-          "name": "العروض الخاصة",
-          "overview": "",
-          "posterPath": "/w3OKuUgRtiYYlmWBRm1puUt90XQ.jpg",
-          "airDate": "2026-11-23",
-          "episodeCount": 3
-        },
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/2ce5kjic2Ed0QNiigGVsQnOW8LD.jpg",
-          "airDate": "2026-12-11",
-          "episodeCount": 17
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/255834.json"
-    },
-    {
       "tmdbId": 345598,
       "title": "Cómo perderlo todo",
       "kind": "series",
@@ -36931,7 +36133,7 @@
           "name": "الموسم 1",
           "overview": "",
           "posterPath": "",
-          "airDate": "2027-01-01",
+          "airDate": "2026-12-31",
           "episodeCount": 12
         }
       ],
@@ -37341,7 +36543,7 @@
         "دراما"
       ],
       "popularity": 6.5683,
-      "voteAverage": 4.375,
+      "voteAverage": 4.4,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 4,
       "tmdbUrl": "https://www.themoviedb.org/tv/347538",
@@ -37604,38 +36806,38 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/345315.json"
     },
     {
-      "tmdbId": 345397,
-      "title": "فريق اسمه إسبانيا: أبطال العالم",
+      "tmdbId": 245198,
+      "title": "ゾンビのあふれた世界で俺だけが襲われない",
       "kind": "series",
-      "overview": "تصل إسبانيا إلى نهائيات كأس العالم 2026 بهدف واحد: الفوز بنجمتها الثانية. وعلى مدار أكثر من شهر، نرافق لويس دي لا فوينتي ولاعبيه الـ26 خلف الكواليس، مع إتاحة وصول غير مسبوق إلى غرف تبديل الملابس ورصد لحظات لم تُعرض من قبل، وهي اللحظات التي ستحدد مسارهم في البطولة. إنها رحلة مليئة بالتوتر والضغوط والقرارات الحاسمة، تقودهم نحو حلم خوض المباراة النهائية ضد الأرجنتين.",
-      "posterPath": "/ya84NwhfY3kwSgxnCc10BENBhcz.jpg",
-      "backdropPath": "/zDLKDTG6ZW5QB5sLFkeSqjATuxc.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "originalLanguage": "es",
+      "overview": "",
+      "posterPath": "/pWHvQysIEbDAQcdwqcLzkn2cAkS.jpg",
+      "backdropPath": "/eRTZNGkcq28IcjFcf6rF63Px3KH.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-02",
+      "originalLanguage": "ja",
       "countries": [
-        "Spain"
+        "Japan"
       ],
       "genres": [
-        "وثائقي"
+        "رسوم متحركة"
       ],
-      "popularity": 4.8998,
-      "voteAverage": 6.1,
+      "popularity": 4.876,
+      "voteAverage": 10.0,
       "numberOfSeasons": 1,
-      "numberOfEpisodes": 4,
-      "tmdbUrl": "https://www.themoviedb.org/tv/345397",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
+      "numberOfEpisodes": 1,
+      "tmdbUrl": "https://www.themoviedb.org/tv/245198",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
       "seasons": [
         {
           "seasonNumber": 1,
           "name": "الموسم 1",
           "overview": "",
-          "posterPath": "/ya84NwhfY3kwSgxnCc10BENBhcz.jpg",
-          "airDate": "2026-12-11",
-          "episodeCount": 4
+          "posterPath": "/ylPLLC1FI991hQo3OcxLjDLDY8c.jpg",
+          "airDate": "2027-01-02",
+          "episodeCount": 1
         }
       ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/345397.json"
+      "episodeCatalogFile": "catalog/movizland-series-episodes/245198.json"
     },
     {
       "tmdbId": 346943,
@@ -37710,7 +36912,7 @@
       "title": "Breaking Alcatraz: New Evidence",
       "kind": "series",
       "overview": "Breaking Alcatraz: New Evidence is a three-part documentary miniseries that premiered on December 18, 2026, on Discovery Channel (and streams on HBO Max and discovery+). It reopens the 1962 Alcatraz breakout to investigate new family records, photos, and DNA clues tied to John and Clarence Anglin.",
-      "posterPath": "/pFJNWOb4IsdSkAJfMejtI3BtVwF.jpg",
+      "posterPath": "/nyytHyElQKe0ldhQc5Cu24Q8M3F.jpg",
       "backdropPath": "/3mS61NuI20LPcZlbBju4FAFNK6O.jpg",
       "year": "2026",
       "releaseDate": "2026-12-18",
@@ -38492,6 +37694,41 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/345386.json"
     },
     {
+      "tmdbId": 347554,
+      "title": "Dopo la notte – La tragedia di Crans-Montana",
+      "kind": "series",
+      "overview": "La docu-serie ricostruisce l’incendio che, nella notte tra il 31 dicembre 2025 e il 1° gennaio 2026, ha trasformato la festa di Capodanno al Le Constellation di Crans-Montana in una strage (41 morti e oltre 110 feriti). Attraverso documenti, analisi tecniche e le testimonianze di sopravvissuti e familiari, il racconto ripercorre le ore del rogo, l'inchiesta sulle responsabilità e il percorso di cura dei feriti.",
+      "posterPath": "/qQ984pkkPTMe0T7ZXFBuP66S0Jr.jpg",
+      "backdropPath": "/5jsTxj8oqwK03n1BdbKpgxwXU6R.jpg",
+      "year": "2026",
+      "releaseDate": "2026-12-30",
+      "originalLanguage": "it",
+      "countries": [
+        "Italy"
+      ],
+      "genres": [
+        "وثائقي",
+        "جريمة"
+      ],
+      "popularity": 1.4079,
+      "voteAverage": 7.5,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 3,
+      "tmdbUrl": "https://www.themoviedb.org/tv/347554",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/es6OS68sbL3fwDH332LL3Udtfgx.jpg",
+          "airDate": "2026-12-30",
+          "episodeCount": 3
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/347554.json"
+    },
+    {
       "tmdbId": 340184,
       "title": "Op weg naar Santiago",
       "kind": "series",
@@ -38558,52 +37795,6 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/346633.json"
-    },
-    {
-      "tmdbId": 345479,
-      "title": "Skippyjon Jones",
-      "kind": "series",
-      "overview": "Everyone's favorito Siamese kitty boy with big ears has never looked as appealing as in this very special book and toy package. A soft, fuzzy 4¼-inch doll, complete with maskito, and a slightly smaller but complete hardcover edition of Skippyjon Jones make up this gift set, perfect for Skippy's fantastico fans, young and old.",
-      "posterPath": "/agHJRcNXxP8U7J148VGypH9gKmF.jpg",
-      "backdropPath": "/21oLnfbFzS3yN2Rl2ell9gHIT7Z.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "originalLanguage": "en",
-      "countries": [
-        "United States"
-      ],
-      "genres": [
-        "حركة ومغامرة",
-        "رسوم متحركة",
-        "أطفال",
-        "عائلي",
-        "خيال علمي وفانتازيا"
-      ],
-      "popularity": 1.178,
-      "voteAverage": 7.0,
-      "numberOfSeasons": 2,
-      "numberOfEpisodes": 1,
-      "tmdbUrl": "https://www.themoviedb.org/tv/345479",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2026-12-11",
-          "episodeCount": 1
-        },
-        {
-          "seasonNumber": 2,
-          "name": "الموسم 2",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "",
-          "episodeCount": 0
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/345479.json"
     },
     {
       "tmdbId": 346853,
@@ -38785,7 +37976,7 @@
       ],
       "genres": [],
       "popularity": 1.0502,
-      "voteAverage": 9.0,
+      "voteAverage": 9.5,
       "numberOfSeasons": 1,
       "numberOfEpisodes": 6,
       "tmdbUrl": "https://www.themoviedb.org/tv/346289",
@@ -38868,6 +38059,41 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/346181.json"
+    },
+    {
+      "tmdbId": 325847,
+      "title": "Crazy Mini Golf",
+      "kind": "series",
+      "overview": "Adapté de l’un des formats les plus spectaculaires de la télévision américaine, « Holey Moley » revisite le mini-golf à travers un parcours totalement démesuré, mêlant obstacles géants, défis physiques et séquences spectaculaires.",
+      "posterPath": "/y9f5BwBsG5q8E7JhAWRMnO11kxx.jpg",
+      "backdropPath": "/jSIx794ZFgsh3nQEZpnq3BSMEF3.jpg",
+      "year": "2027",
+      "releaseDate": "2027-01-01",
+      "originalLanguage": "fr",
+      "countries": [
+        "France"
+      ],
+      "genres": [
+        "واقع",
+        "كوميديا"
+      ],
+      "popularity": 0.9665,
+      "voteAverage": 7.0,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 3,
+      "tmdbUrl": "https://www.themoviedb.org/tv/325847",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/1HUx375dmqmgyaDv0yLBEPJ2vzo.jpg",
+          "airDate": "2027-01-01",
+          "episodeCount": 3
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/325847.json"
     },
     {
       "tmdbId": 346711,
@@ -39041,38 +38267,6 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/336139.json"
     },
     {
-      "tmdbId": 345487,
-      "title": "Alphabet Mystery",
-      "kind": "series",
-      "overview": "Based on Books Audrey Wood",
-      "posterPath": "/uJSeh4iY2eeaBI3zL4YmENHfJIu.jpg",
-      "backdropPath": "/dExThUbzwafk7lsueHNjZ6mvr0A.jpg",
-      "year": "2026",
-      "releaseDate": "2026-12-11",
-      "originalLanguage": "en",
-      "countries": [
-        "US"
-      ],
-      "genres": [],
-      "popularity": 0.773,
-      "voteAverage": 8.0,
-      "numberOfSeasons": 1,
-      "numberOfEpisodes": 1,
-      "tmdbUrl": "https://www.themoviedb.org/tv/345487",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "",
-          "airDate": "2026-12-11",
-          "episodeCount": 1
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/345487.json"
-    },
-    {
       "tmdbId": 345565,
       "title": "The Missadventure of carbline",
       "kind": "series",
@@ -39151,6 +38345,38 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/345727.json"
     },
     {
+      "tmdbId": 347746,
+      "title": "西院",
+      "kind": "series",
+      "overview": "本剧改编自知乎盐言故事《东院西院》 作者：伞阿花伞大王。民国乱世，卫家姐妹换嫁。妹妹卫平安误嫁病弱二少爷唐文江两人在对诗中识破彼此伪装，从互不干涉到并肩作战。他组建电台为她扩音，她以枪法为他断后。最终，硝烟散尽，乱世情缘终得圆满。",
+      "posterPath": "/xZwyR2FIZ9LanF82T3ZXJ6rkSw2.jpg",
+      "backdropPath": "",
+      "year": "2026",
+      "releaseDate": "2026-12-25",
+      "originalLanguage": "zh",
+      "countries": [
+        "CN"
+      ],
+      "genres": [],
+      "popularity": 0.7375,
+      "voteAverage": 8.0,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 1,
+      "tmdbUrl": "https://www.themoviedb.org/tv/347746",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/xZwyR2FIZ9LanF82T3ZXJ6rkSw2.jpg",
+          "airDate": "2026-12-25",
+          "episodeCount": 1
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/347746.json"
+    },
+    {
       "tmdbId": 345537,
       "title": "The Random Kids Show",
       "kind": "series",
@@ -39181,38 +38407,6 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/345537.json"
-    },
-    {
-      "tmdbId": 346060,
-      "title": "拾野驯色",
-      "kind": "series",
-      "overview": "天才画家颜醒因车祸失去色彩，世界沦为黑白灰，直到她捡回自称无业游民的他，只要他在身边，她就能重见色彩。他死缠烂打、撒娇卖乖，像小狗认主般赖着不走。颜醒嘴硬心软，一边骂他疯子，一边依赖他。当谎言层层剥落，她才发现他早已是她眼中唯一的颜色。",
-      "posterPath": "/zSRaZhJ6IyETFDrfowoFSCiD2C3.jpg",
-      "backdropPath": "",
-      "year": "2026",
-      "releaseDate": "2026-12-10",
-      "originalLanguage": "zh",
-      "countries": [
-        "China"
-      ],
-      "genres": [],
-      "popularity": 0.6854,
-      "voteAverage": 7.0,
-      "numberOfSeasons": 1,
-      "numberOfEpisodes": 1,
-      "tmdbUrl": "https://www.themoviedb.org/tv/346060",
-      "addedAt": "2026-12-30T09:21:25.030335+00:00",
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "الموسم 1",
-          "overview": "",
-          "posterPath": "/kDryR7QcqU2oOwCPZB23xrNBAYT.jpg",
-          "airDate": "2026-12-10",
-          "episodeCount": 1
-        }
-      ],
-      "episodeCatalogFile": "catalog/movizland-series-episodes/346060.json"
     },
     {
       "tmdbId": 347327,
@@ -39277,6 +38471,38 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/346851.json"
+    },
+    {
+      "tmdbId": 347747,
+      "title": "东院",
+      "kind": "series",
+      "overview": "本剧改编自知乎盐言故事《东院西院》 作者：伞阿花伞大王。讲述民国乱世，卫家姐妹换嫁。留洋归来的卫欢喜嫁给了商会会长唐易昀。新婚夜，他却发现新娘竟是邮轮上令他一见钟情的女子。战火燃起，他为护她决意离婚独面日寇，她决心等候。终于，他再次归来。",
+      "posterPath": "/rnIcxnWXpYuCH858SEvgTiezfjj.jpg",
+      "backdropPath": "",
+      "year": "2026",
+      "releaseDate": "2026-12-20",
+      "originalLanguage": "zh",
+      "countries": [
+        "CN"
+      ],
+      "genres": [],
+      "popularity": 0.621,
+      "voteAverage": 8.0,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 68,
+      "tmdbUrl": "https://www.themoviedb.org/tv/347747",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "/rnIcxnWXpYuCH858SEvgTiezfjj.jpg",
+          "airDate": "2026-12-20",
+          "episodeCount": 68
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/347747.json"
     },
     {
       "tmdbId": 345936,
@@ -39609,6 +38835,40 @@
       "episodeCatalogFile": "catalog/movizland-series-episodes/347770.json"
     },
     {
+      "tmdbId": 347774,
+      "title": "只是同居的关系",
+      "kind": "series",
+      "overview": "结婚两年的桑浅，偶然偷听到靳长屿坦言若要选妻子，他会选周云霜，心死的她果断提出离婚。离婚冷静期将尽，桑浅意外查出怀孕，本打算流产，却因身体条件不允许作罢。靳长屿给出两个抉择，桑浅选择领证离婚，但孕期需和前夫同居养胎。同居期间，昔日工作狂靳长屿一改常态，百般殷勤照料，在她和桑家对峙时挺身维护。桑浅被他的改变打动，放下过往心结，愿意重新给二人感情一次机会。",
+      "posterPath": "/9J6LLTKfMkcKC3LEOygR5csKBrd.jpg",
+      "backdropPath": "",
+      "year": "2026",
+      "releaseDate": "2026-12-21",
+      "originalLanguage": "zh",
+      "countries": [
+        "CN"
+      ],
+      "genres": [
+        "دراما"
+      ],
+      "popularity": 0.2717,
+      "voteAverage": 4.0,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 1,
+      "tmdbUrl": "https://www.themoviedb.org/tv/347774",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "",
+          "airDate": "2026-12-21",
+          "episodeCount": 1
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/347774.json"
+    },
+    {
       "tmdbId": 347658,
       "title": "You Can  Read",
       "kind": "series",
@@ -39873,8 +39133,43 @@
         }
       ],
       "episodeCatalogFile": "catalog/movizland-series-episodes/345997.json"
+    },
+    {
+      "tmdbId": 347921,
+      "title": "星野昭昭",
+      "kind": "series",
+      "overview": "",
+      "posterPath": "/oUuI2wJD0vtpv34sdeShd2Kc0pg.jpg",
+      "backdropPath": "/shghqTyZGDIYr0PiqcnBUVBt99A.jpg",
+      "year": "2026",
+      "releaseDate": "2026-12-24",
+      "originalLanguage": "zh",
+      "countries": [
+        "China"
+      ],
+      "genres": [
+        "دراما",
+        "عائلي"
+      ],
+      "popularity": 0.0,
+      "voteAverage": 10.0,
+      "numberOfSeasons": 1,
+      "numberOfEpisodes": 1,
+      "tmdbUrl": "https://www.themoviedb.org/tv/347921",
+      "addedAt": "2027-01-02T18:41:00.838890+00:00",
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "name": "الموسم 1",
+          "overview": "",
+          "posterPath": "",
+          "airDate": "2026-12-24",
+          "episodeCount": 2
+        }
+      ],
+      "episodeCatalogFile": "catalog/movizland-series-episodes/347921.json"
     }
   ],
-  "movieCount": 312,
-  "seriesCount": 315
+  "movieCount": 314,
+  "seriesCount": 316
 }
